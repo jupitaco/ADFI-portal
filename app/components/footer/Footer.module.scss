@@ -1,0 +1,52 @@
+@import "../../mixin";
+@import "../../variables";
+
+.container {
+  background: $darkGreen;
+  width: 100%;
+  padding: 2em;
+  position: fixed;
+  bottom: 0;
+}
+.content {
+  width: 90%;
+  margin: auto;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 300;
+}
+.footerTop {
+  @include flexRegular(row, space-between);
+  font-size: 14px;
+  font-weight: 500;
+}
+.socials {
+  @include flexRegular(row, flex-start);
+  gap: 1em;
+}
+.circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  @include flexRegular(row, center);
+  cursor: pointer;
+  transition: 0.3s ease-in;
+}
+
+.footerBody {
+  margin-top: 2em;
+}
+.description {
+  width: 30%;
+  border-right: 1px solid #fff;
+  p {
+    width: 65%;
+  }
+}
+.information {
+  width: 68%;
+}
+
+// 13 inches 1280px
+// 15 inches 1440px

@@ -1,0 +1,687 @@
+[
+  {
+    "id": "AFG",
+    "value": 755707
+  },
+  {
+    "id": "AGO",
+    "value": 699503
+  },
+  {
+    "id": "ALB",
+    "value": 274828
+  },
+  {
+    "id": "ARE",
+    "value": 958096
+  },
+  {
+    "id": "ARG",
+    "value": 848163
+  },
+  {
+    "id": "ARM",
+    "value": 834881
+  },
+  {
+    "id": "ATA",
+    "value": 655672
+  },
+  {
+    "id": "ATF",
+    "value": 112178
+  },
+  {
+    "id": "AUT",
+    "value": 751388
+  },
+  {
+    "id": "AZE",
+    "value": 606667
+  },
+  {
+    "id": "BDI",
+    "value": 579110
+  },
+  {
+    "id": "BEL",
+    "value": 396802
+  },
+  {
+    "id": "BEN",
+    "value": 543763
+  },
+  {
+    "id": "BFA",
+    "value": 819109
+  },
+  {
+    "id": "BGD",
+    "value": 819544
+  },
+  {
+    "id": "BGR",
+    "value": 690623
+  },
+  {
+    "id": "BHS",
+    "value": 145707
+  },
+  {
+    "id": "BIH",
+    "value": 101319
+  },
+  {
+    "id": "BLR",
+    "value": 734314
+  },
+  {
+    "id": "BLZ",
+    "value": 867202
+  },
+  {
+    "id": "BOL",
+    "value": 510738
+  },
+  {
+    "id": "BRN",
+    "value": 612669
+  },
+  {
+    "id": "BTN",
+    "value": 703492
+  },
+  {
+    "id": "BWA",
+    "value": 659290
+  },
+  {
+    "id": "CAF",
+    "value": 767442
+  },
+  {
+    "id": "CAN",
+    "value": 812135
+  },
+  {
+    "id": "CHE",
+    "value": 967136
+  },
+  {
+    "id": "CHL",
+    "value": 141413
+  },
+  {
+    "id": "CHN",
+    "value": 785678
+  },
+  {
+    "id": "CIV",
+    "value": 522024
+  },
+  {
+    "id": "CMR",
+    "value": 325023
+  },
+  {
+    "id": "COG",
+    "value": 513378
+  },
+  {
+    "id": "COL",
+    "value": 784608
+  },
+  {
+    "id": "CRI",
+    "value": 221800
+  },
+  {
+    "id": "CUB",
+    "value": 290155
+  },
+  {
+    "id": "-99",
+    "value": 379192
+  },
+  {
+    "id": "CYP",
+    "value": 957282
+  },
+  {
+    "id": "CZE",
+    "value": 327337
+  },
+  {
+    "id": "DEU",
+    "value": 481567
+  },
+  {
+    "id": "DJI",
+    "value": 614440
+  },
+  {
+    "id": "DNK",
+    "value": 534892
+  },
+  {
+    "id": "DOM",
+    "value": 204723
+  },
+  {
+    "id": "DZA",
+    "value": 804746
+  },
+  {
+    "id": "ECU",
+    "value": 286584
+  },
+  {
+    "id": "EGY",
+    "value": 944434
+  },
+  {
+    "id": "ERI",
+    "value": 371511
+  },
+  {
+    "id": "ESP",
+    "value": 269201
+  },
+  {
+    "id": "EST",
+    "value": 597315
+  },
+  {
+    "id": "ETH",
+    "value": 745926
+  },
+  {
+    "id": "FIN",
+    "value": 118745
+  },
+  {
+    "id": "FJI",
+    "value": 684964
+  },
+  {
+    "id": "FLK",
+    "value": 34308
+  },
+  {
+    "id": "FRA",
+    "value": 575446
+  },
+  {
+    "id": "GAB",
+    "value": 20672
+  },
+  {
+    "id": "GBR",
+    "value": 159922
+  },
+  {
+    "id": "GEO",
+    "value": 790386
+  },
+  {
+    "id": "GHA",
+    "value": 355874
+  },
+  {
+    "id": "GIN",
+    "value": 816719
+  },
+  {
+    "id": "GMB",
+    "value": 60165
+  },
+  {
+    "id": "GNB",
+    "value": 49827
+  },
+  {
+    "id": "GNQ",
+    "value": 752681
+  },
+  {
+    "id": "GRC",
+    "value": 190970
+  },
+  {
+    "id": "GTM",
+    "value": 606639
+  },
+  {
+    "id": "GUY",
+    "value": 398623
+  },
+  {
+    "id": "HND",
+    "value": 414204
+  },
+  {
+    "id": "HRV",
+    "value": 862944
+  },
+  {
+    "id": "HTI",
+    "value": 772648
+  },
+  {
+    "id": "HUN",
+    "value": 591158
+  },
+  {
+    "id": "IDN",
+    "value": 186239
+  },
+  {
+    "id": "IND",
+    "value": 787612
+  },
+  {
+    "id": "IRL",
+    "value": 970214
+  },
+  {
+    "id": "IRN",
+    "value": 863516
+  },
+  {
+    "id": "IRQ",
+    "value": 272402
+  },
+  {
+    "id": "ISL",
+    "value": 108882
+  },
+  {
+    "id": "ISR",
+    "value": 772528
+  },
+  {
+    "id": "ITA",
+    "value": 643786
+  },
+  {
+    "id": "JAM",
+    "value": 794487
+  },
+  {
+    "id": "JOR",
+    "value": 393571
+  },
+  {
+    "id": "JPN",
+    "value": 828983
+  },
+  {
+    "id": "KAZ",
+    "value": 92730
+  },
+  {
+    "id": "KEN",
+    "value": 221217
+  },
+  {
+    "id": "KGZ",
+    "value": 360344
+  },
+  {
+    "id": "KHM",
+    "value": 931759
+  },
+  {
+    "id": "OSA",
+    "value": 701119
+  },
+  {
+    "id": "KWT",
+    "value": 855601
+  },
+  {
+    "id": "LAO",
+    "value": 129876
+  },
+  {
+    "id": "LBN",
+    "value": 927757
+  },
+  {
+    "id": "LBR",
+    "value": 60204
+  },
+  {
+    "id": "LBY",
+    "value": 375363
+  },
+  {
+    "id": "LKA",
+    "value": 179256
+  },
+  {
+    "id": "LSO",
+    "value": 196267
+  },
+  {
+    "id": "LTU",
+    "value": 362689
+  },
+  {
+    "id": "LUX",
+    "value": 672965
+  },
+  {
+    "id": "LVA",
+    "value": 68190
+  },
+  {
+    "id": "MAR",
+    "value": 716381
+  },
+  {
+    "id": "MDA",
+    "value": 971243
+  },
+  {
+    "id": "MDG",
+    "value": 600406
+  },
+  {
+    "id": "MEX",
+    "value": 530153
+  },
+  {
+    "id": "MKD",
+    "value": 487299
+  },
+  {
+    "id": "MLI",
+    "value": 853281
+  },
+  {
+    "id": "MMR",
+    "value": 966340
+  },
+  {
+    "id": "MNE",
+    "value": 976473
+  },
+  {
+    "id": "MNG",
+    "value": 191188
+  },
+  {
+    "id": "MOZ",
+    "value": 15952
+  },
+  {
+    "id": "MRT",
+    "value": 968575
+  },
+  {
+    "id": "MWI",
+    "value": 798594
+  },
+  {
+    "id": "MYS",
+    "value": 275868
+  },
+  {
+    "id": "NAM",
+    "value": 716644
+  },
+  {
+    "id": "NCL",
+    "value": 99942
+  },
+  {
+    "id": "NER",
+    "value": 404262
+  },
+  {
+    "id": "NGA",
+
+    "value": 1700000
+  },
+  {
+    "id": "NIC",
+    "value": 243341
+  },
+  {
+    "id": "NLD",
+    "value": 164122
+  },
+  {
+    "id": "NOR",
+    "value": 899076
+  },
+  {
+    "id": "NPL",
+    "value": 821197
+  },
+  {
+    "id": "NZL",
+    "value": 470402
+  },
+  {
+    "id": "OMN",
+    "value": 60537
+  },
+  {
+    "id": "PAK",
+    "value": 905749
+  },
+  {
+    "id": "PAN",
+    "value": 929155
+  },
+  {
+    "id": "PER",
+    "value": 733318
+  },
+  {
+    "id": "PHL",
+    "value": 952272
+  },
+  {
+    "id": "PNG",
+    "value": 624711
+  },
+  {
+    "id": "POL",
+    "value": 377924
+  },
+  {
+    "id": "PRI",
+    "value": 191272
+  },
+  {
+    "id": "PRT",
+    "value": 835767
+  },
+  {
+    "id": "PRY",
+    "value": 419950
+  },
+  {
+    "id": "QAT",
+    "value": 495995
+  },
+  {
+    "id": "ROU",
+    "value": 526657
+  },
+  {
+    "id": "RUS",
+    "value": 855870
+  },
+  {
+    "id": "RWA",
+    "value": 568887
+  },
+  {
+    "id": "ESH",
+    "value": 795697
+  },
+  {
+    "id": "SAU",
+    "value": 746460
+  },
+  {
+    "id": "SDN",
+    "value": 619208
+  },
+  {
+    "id": "SDS",
+    "value": 641939
+  },
+  {
+    "id": "SEN",
+    "value": 707390
+  },
+  {
+    "id": "SLB",
+    "value": 437304
+  },
+  {
+    "id": "SLE",
+    "value": 262373
+  },
+  {
+    "id": "SLV",
+    "value": 450801
+  },
+  {
+    "id": "ABV",
+    "value": 413183
+  },
+  {
+    "id": "SOM",
+    "value": 407376
+  },
+  {
+    "id": "SRB",
+    "value": 350293
+  },
+  {
+    "id": "SUR",
+    "value": 252809
+  },
+  {
+    "id": "SVK",
+    "value": 438775
+  },
+  {
+    "id": "SVN",
+    "value": 538597
+  },
+  {
+    "id": "SWZ",
+    "value": 59446
+  },
+  {
+    "id": "SYR",
+    "value": 991423
+  },
+  {
+    "id": "TCD",
+    "value": 365597
+  },
+  {
+    "id": "TGO",
+    "value": 440342
+  },
+  {
+    "id": "THA",
+    "value": 43927
+  },
+  {
+    "id": "TJK",
+    "value": 309863
+  },
+  {
+    "id": "TKM",
+    "value": 826206
+  },
+  {
+    "id": "TLS",
+    "value": 315263
+  },
+  {
+    "id": "TTO",
+    "value": 380381
+  },
+  {
+    "id": "TUN",
+    "value": 222405
+  },
+  {
+    "id": "TUR",
+    "value": 230741
+  },
+  {
+    "id": "TWN",
+    "value": 856394
+  },
+  {
+    "id": "TZA",
+    "value": 542139
+  },
+  {
+    "id": "UGA",
+    "value": 652605
+  },
+  {
+    "id": "UKR",
+    "value": 467047
+  },
+  {
+    "id": "URY",
+    "value": 450906
+  },
+  {
+    "id": "USA",
+    "value": 877438
+  },
+  {
+    "id": "UZB",
+    "value": 451207
+  },
+  {
+    "id": "VEN",
+    "value": 678917
+  },
+  {
+    "id": "VNM",
+    "value": 288325
+  },
+  {
+    "id": "VUT",
+    "value": 85552
+  },
+  {
+    "id": "PSE",
+    "value": 967437
+  },
+  {
+    "id": "YEM",
+    "value": 763470
+  },
+  {
+    "id": "ZAF",
+    "value": 505857
+  },
+  {
+    "id": "ZMB",
+    "value": 289094
+  },
+  {
+    "id": "ZWE",
+    "value": 746059
+  },
+  {
+    "id": "KOR",
+    "value": 818228
+  }
+]

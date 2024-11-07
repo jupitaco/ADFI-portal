@@ -1,0 +1,103 @@
+@import "../../mixin";
+@import "../../variables";
+
+// 13 inches 1280px
+// 15 inches 1440px
+
+.container {
+  background: $green;
+  width: 100%;
+  position: fixed;
+  padding: 1em 0;
+  min-height: 100px;
+}
+.content {
+  @include flexRegular(row, space-between);
+  align-items: center;
+  width: 95%;
+  max-width: 1500px;
+  //border: 1px solid #ffffff54;
+  margin: auto;
+  color: #fff;
+}
+.navLinks {
+  @include flexRegular(row, flex-start);
+  font-size: 14px;
+  font-weight: 500;
+  li {
+    font-weight: 300;
+    position: relative;
+  }
+}
+.line {
+  height: 24px;
+  width: 1px;
+  background: #205067;
+  margin: 0 8px;
+}
+.dropDownMore,
+.dropDownLang {
+  background: #fff;
+  color: $textColor2;
+  position: absolute;
+  padding: 1em 0.5em;
+  width: 167px;
+  width: 170px;
+  top: 2em;
+  font-weight: 300;
+  box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.06);
+  li {
+    font-size: 13px;
+    margin-bottom: 8px;
+    padding: 0.5em;
+    transition: 0.2s ease-in-out;
+    border-radius: 8px;
+    &:hover {
+      background: #52525207;
+    }
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.dropDownLang {
+  width: 124px;
+}
+
+.searchBox {
+  @include flexRegular(row, flex-start);
+  position: relative;
+  svg {
+    position: absolute;
+    left: 16px;
+  }
+  input {
+    margin-left: 0.5em;
+    padding-left: 2em;
+    // padding-left: 44px;
+    padding-left: 34px;
+    outline: none;
+    border: 1px solid #fff;
+    background: transparent;
+    height: 36px;
+    width: 223px;
+    &::placeholder {
+      color: #fff;
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    &::-ms-input-placeholder {
+      color: #fff;
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    &:focus {
+      border: 1px solid $lightGreen;
+    }
+  }
+}

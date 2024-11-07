@@ -1,0 +1,68 @@
+@import "./variables";
+
+@mixin flexRegular($direction, $space) {
+  display: flex;
+  justify-content: $space;
+  align-items: center;
+  flex-direction: $direction;
+  //transition: 0.3s ease-in;
+}
+@mixin gridRegular($gap) {
+  display: grid;
+  gap: $gap;
+}
+@mixin inputRegular {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 100%;
+  height: 48px;
+  outline: none;
+  transition: 0.18s ease-in;
+  padding-left: 1em;
+  color: $textColor;
+  background: none;
+  &:focus {
+    border: 1.5px solid $primaryColor;
+  }
+}
+@mixin btnRegular($width) {
+  transition: 0.3s ease-in;
+  background: $primaryColor;
+  // background: #fdba51;
+  color: #fff;
+  //color: #000;
+  font-family: "Inter";
+  box-sizing: border-box;
+  width: $width;
+  height: 48px;
+  outline: none;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.9em;
+  text-transform: none;
+  &:hover {
+    background: #0f45b9;
+    //background-color: $primaryHover;
+    //opacity: 0.9;
+  }
+}
+@mixin btnOutline($width) {
+  transition: 0.3s ease-in;
+  background: transparent;
+  color: $primaryColor;
+  font-family: "Inter";
+  box-sizing: border-box;
+  width: $width;
+  height: 56px;
+  outline: none;
+  border-radius: 4px;
+  border: 1px solid $primaryColor;
+  //border: 2px solid #fdba51;
+  font-family: "Inter";
+  font-size: 0.9em;
+  text-transform: none;
+  // &:hover {
+  //   background: #ffffffa8;
+  // }
+}
