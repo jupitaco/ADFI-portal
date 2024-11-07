@@ -6,6 +6,7 @@ import "./app.css";
 import "./globals.css";
 import Header from "./components/header/Header";
 import Footer from "./components/footer/Footer";
+import Subscribe from "./components/subscriptionBox/Subscribe";
 
 export const metadata: Metadata = {
   title: "ADFI",
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body>
         <Header />
         {children}
+        <Subscribe />
         <Footer />
       </body>
     </html>

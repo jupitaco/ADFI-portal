@@ -1,0 +1,47 @@
+@import "../../mixin";
+@import "../../variables";
+
+.container {
+  margin-top: 20vh;
+  background: $green;
+  background: #1a3838;
+  width: 100%;
+  padding: 4em 2em;
+
+  bottom: 0;
+}
+.content {
+  width: 90%;
+  margin: auto;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 22px;
+  letter-spacing: 2%;
+}
+.subTxt {
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+  p {
+    line-height: 25px;
+    font-size: 16px;
+    width: 59%;
+  }
+}
+.subFields {
+  margin-top: 16px;
+  @include flexRegular(row, flex-start);
+  width: 85%;
+  input {
+    margin-right: 16px;
+    @include inputRegular(38%);
+    max-width: 340px;
+  }
+  button {
+    @include btnRegular(27%);
+    max-width: 222px;
+  }
+}

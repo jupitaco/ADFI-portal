@@ -8,6 +8,8 @@ import In from "./assets/in.svg";
 import X from "./assets/x.svg";
 import Tube from "./assets/tube.svg";
 import Mail from "./assets/mail.svg";
+import Link from "next/link";
+import path from "path";
 
 const Footer = () => {
   const socials = [
@@ -30,6 +32,110 @@ const Footer = () => {
     {
       src: Mail,
       url: "",
+    },
+  ];
+  const aboutLinks = [
+    {
+      name: "ADFI Overview",
+      path: "/",
+    },
+    {
+      name: "Our Team",
+      path: "/",
+    },
+    {
+      name: "Our Governance",
+      path: "/",
+    },
+    {
+      name: "Our Funding Partners",
+      path: "/",
+    },
+    {
+      name: "FAQs",
+      path: "/",
+    },
+    {
+      name: "How-to Guide",
+      path: "/",
+    },
+  ];
+  const workLinks = [
+    {
+      name: "Digital Infrastructure",
+      path: "/",
+    },
+    {
+      name: "Policy and Regulations",
+      path: "/",
+    },
+    {
+      name: "Digital Products and Innovations",
+      path: "/",
+    },
+    {
+      name: "Capacity Building",
+      path: "/",
+    },
+    {
+      name: "Gender Inclusivity",
+      path: "/",
+    },
+    {
+      name: "Projects",
+      path: "/",
+    },
+  ];
+  const portalLinks = [
+    {
+      name: "Countries",
+      path: "/",
+    },
+    {
+      name: "Indicators",
+      path: "/",
+    },
+    {
+      name: "About ADFI",
+      path: "/",
+    },
+    {
+      name: "DFI Data Overview",
+      path: "/",
+    },
+    {
+      name: "Metrics Directory",
+      path: "/",
+    },
+    {
+      name: "Case Studies and Reports",
+      path: "/",
+    },
+    {
+      name: "Contact Us",
+      path: "/",
+    },
+  ];
+  const newsLinks = [
+    {
+      name: "News",
+      path: "/",
+    },
+    {
+      name: "Blogs",
+      path: "/",
+    },
+    {
+      name: "Events and Webinars",
+      path: "/",
+    },
+    {
+      name: "Call for Proposals",
+      path: "/",
+    },
+    {
+      name: "Publications",
+      path: "/",
     },
   ];
   return (
@@ -64,9 +170,58 @@ const Footer = () => {
               adfi@afdb.org
             </a>
           </div>
-          <div className={style.information}></div>
+          <div className={style.information}>
+            <div className={style.infoBox}>
+              <h3>About Us</h3>
+              <ul className="mt-3">
+                {aboutLinks.map((link) => (
+                  <li key={link.path}>
+                    <Link href={link.path}>{link.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={style.infoBox}>
+              <h3>Our Work</h3>
+              <ul className="mt-3">
+                {workLinks.map((link) => (
+                  <li key={link.path}>
+                    <Link href={link.path}>{link.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={style.infoBox}>
+              <h3>ADFI Portal</h3>
+              <ul className="mt-3">
+                {portalLinks.map((link) => (
+                  <li key={link.path}>
+                    <Link href={link.path}>{link.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={style.infoBox}>
+              <h3>News & Resources</h3>
+              <ul className="mt-3">
+                {newsLinks.map((link) => (
+                  <li key={link.path}>
+                    <Link href={link.path}>{link.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-        <div className={style.footerBottom}></div>
+        <div className={style.footerBottom}>
+          <p className="mr-6">© African Development Bank Group 2024</p>
+          <Link href="/privacy-policy" className="mr-10">
+            <p>Privacy Policy</p>{" "}
+          </Link>
+          <Link href="/privacy-policy">
+            <p>Terms of use</p>{" "}
+          </Link>
+        </div>
       </div>
     </div>
   );

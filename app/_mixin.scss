@@ -11,38 +11,40 @@
   display: grid;
   gap: $gap;
 }
-@mixin inputRegular {
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  width: 100%;
+@mixin inputRegular($width) {
+  border: none;
+  //border-radius: 6px;
+  width: $width;
   max-width: 100%;
-  height: 48px;
+  height: 52px;
   outline: none;
   transition: 0.18s ease-in;
   padding-left: 1em;
-  color: $textColor;
-  background: none;
-  &:focus {
-    border: 1.5px solid $primaryColor;
-  }
+  color: #525252;
+  background: #fff;
+  font-size: 14px;
+  //   &:focus {
+  //     border: 1.5px solid $primaryColor;
+  //   }
 }
 @mixin btnRegular($width) {
   transition: 0.3s ease-in;
-  background: $primaryColor;
-  // background: #fdba51;
+  background: #de7d1e;
+
   color: #fff;
   //color: #000;
   font-family: "Inter";
   box-sizing: border-box;
   width: $width;
-  height: 48px;
+  height: 52px;
   outline: none;
   border: 0;
-  border-radius: 6px;
-  font-size: 0.9em;
+
+  font-size: 14px;
+  font-weight: 400;
   text-transform: none;
   &:hover {
-    background: #0f45b9;
+    background: #b16315;
     //background-color: $primaryHover;
     //opacity: 0.9;
   }
