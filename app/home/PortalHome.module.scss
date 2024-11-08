@@ -70,6 +70,7 @@
   }
 }
 
+//--
 .imgBg {
   position: absolute;
   top: 0;
@@ -77,4 +78,97 @@
   z-index: -1;
   width: 100%;
   height: 100%;
+}
+//--
+
+.exploreBoxes {
+  margin-top: 45px;
+  @include gridRegular(24px);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.eBox {
+  background: #fff;
+  border: 1px solid #dee5ed;
+}
+.boxTop {
+  padding: 20px;
+  border: 1px solid #dee5ed;
+  @include flexRegular(row, space-between);
+}
+.boxTop {
+  font-weight: 500;
+  font-size: 16px;
+  background: #f9f9f9;
+}
+.arrows {
+  @include flexRegular(row, flex-start);
+  img {
+    cursor: pointer;
+    &:nth-child(1) {
+      margin-right: 8px;
+    }
+  }
+}
+.boxBody {
+  // border: 2px solid red;
+  height: 411px;
+  padding-bottom: 0px;
+  overflow-x: scroll;
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #4e4e4e;
+    border-radius: 100px;
+  }
+  //   &::-webkit-scrollbar-track {
+  //     background: #e0e0e0; /* Optional: Set track color to make thumb stand out */
+  //     border-radius: 100px;
+  //   }
+}
+
+.countries {
+  li {
+    padding: 20px 21px;
+    &:hover {
+      background: #f9f9f9c1;
+    }
+  }
+}
+.sources {
+  li {
+    padding: 20px 10px;
+    &:hover {
+      background: #f9f9f9c1;
+    }
+  }
+}
+
+.singleIndicator {
+  padding: 1.25em;
+}
+.indicatorTxt {
+  margin-top: 1.5em;
+  h3 {
+    font-size: 16px;
+    color: $lightGreen;
+    line-height: 24px;
+    font-weight: 500;
+  }
+  p {
+    margin-top: 6px;
+    line-height: 20px;
+    font-size: 12px;
+    color: $textColor;
+  }
+}
+
+.boxBtn {
+  button {
+    margin-top: 10px;
+    @include btnRegular(40%);
+    max-width: 135px;
+    font-size: 14px;
+  }
 }

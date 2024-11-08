@@ -1,19 +1,49 @@
 "use client";
-import React from "react";
+import React, { useRef } from "react";
+import Slider from "react-slick";
 
 //import MapOne from "../components/charts/MapOne";
 import style from "./PortalHome.module.scss";
-
 import Lines from "./assets/lines.svg";
 import Image from "next/image";
+import Reports from "../widgets/reports/Reports";
+
+import Chart1 from "./assets/chart1.png";
+import Chart2 from "./assets/chart2.png";
+import LeftOff from "./assets/leftoff.svg";
+import LeftOn from "./assets/lefton.svg";
+import RightOn from "./assets/righton.svg";
 
 const PortalHome = () => {
+  const customSlider = useRef<Slider | null>(null);
+  const slideSettings = {
+    dots: false,
+    //fade: true,
+    arrows: false,
+    infinite: true,
+    autoplay: false,
+    speed: 600,
+    autoplaySpeed: 3000,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    pauseOnHover: true,
+    //centerMode: true,
+    //centerPadding: 50,
+    responsive: [
+      {
+        breakpoint: 1080,
+        settings: {
+          slidesToShow: 1,
+        },
+      },
+    ],
+  };
   return (
     <>
       <div className={style.container}>
         <div className={style.content}>
           <div className={style.imgBg}>
-            <Image src={Lines} alt="" />
+            <Image src={Lines} alt="lines" />
           </div>
           <div className={style.explore}>
             <div className={style.exploreTop}>
@@ -52,7 +82,118 @@ const PortalHome = () => {
                 </p>
               </div>
             </div>
+            <div className={style.exploreBoxes}>
+              <div className={style.exploreBox}>
+                <div className={style.eBox}>
+                  <div className={style.boxTop}>
+                    <p>Countries</p>
+                  </div>
+                  <div className={style.boxBody}>
+                    <ul className={style.countries}>
+                      <li>Algeria</li>
+                      <li>Angola</li>
+                      <li>Benin</li>
+                      <li>Botswana</li>
+                      <li>Burkina Faso</li>
+                      <li>Burundi</li>
+                      <li>Cape Verde</li>
+                      <li>Cameroon</li>
+                      <li>Central African Republic</li>
+                      <li>Chad</li>
+                      <li>Comoros</li>
+                      <li>Cote d'Ivoire</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className={style.boxBtn}>
+                  <button>See all countries</button>
+                </div>
+              </div>
+              <div className={style.exploreBox}>
+                <div className={style.eBox}>
+                  <div className={style.boxTop}>
+                    <p>What you can find in the ADFI Portal</p>
+                  </div>
+                  <div className={style.boxBody}>
+                    <ul className={style.sources}>
+                      <li>Population size</li>
+                      <li>Mobile money regulatory index</li>
+                      <li>Population size, Male</li>
+                      <li>Access to electricity (% of population)</li>
+                      <li>Financial Inclusion Rate, Female</li>
+                      <li>Financial inclusion strategy</li>
+                      <li>GDP per capita (constant 2015 US$)</li>
+                      <li>Measure of data connectivity</li>
+                      <li>Total number of active agents</li>
+                      <li>GDP</li>
+                      <li>Population size, Female</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className={style.boxBtn}>
+                  <button>See all indicators</button>
+                </div>
+              </div>
+              <div className={style.exploreBox}>
+                <div className={style.eBox}>
+                  <div className={style.boxTop}>
+                    <p>See the most searched indicators</p>
+                    <div className={style.arrows}>
+                      <Image
+                        src={LeftOff}
+                        alt="arrowleft"
+                        //onClick={() => customSlider.slickPrev()}
+                        onClick={() => customSlider.current?.slickPrev()}
+                      />
+                      <Image
+                        src={RightOn}
+                        alt="arrowright"
+                        onClick={() => customSlider.current?.slickNext()}
+                      />
+                    </div>
+                  </div>
+                  <div className={style.boxBody}>
+                    <Slider
+                      {...slideSettings}
+                      //ref={(slider) => {customSlider = slider}}
+                      ref={customSlider}
+                    >
+                      <div className={style.singleIndicator}>
+                        <Image src={Chart1} alt="chart1" />
+                        <div className={style.indicatorTxt}>
+                          <h3>Financial Inclusion Rate</h3>
+                          <p>
+                            The financial inclusion rate is the percentage of
+                            people with access to essential financial services
+                            like banking, credit, and digital payments.
+                          </p>
+                        </div>
+                      </div>
+                      <div className={style.singleIndicator}>
+                        <Image src={Chart2} alt="chart2" />
+                        <div className={style.indicatorTxt}>
+                          <h3>Number of Female Adults</h3>
+                          <p>
+                            Female population between the ages 15 to 64.
+                            Population is based on the de facto definition of
+                            population, which counts all residents regardless of
+                            legal status or citizenship.
+                          </p>
+                        </div>
+                      </div>
+                    </Slider>
+                  </div>
+                </div>
+
+                <div className={style.boxBtn}>
+                  <button>See all countries</button>
+                </div>
+              </div>
+            </div>
           </div>
+          <Reports />
         </div>
       </div>
     </>

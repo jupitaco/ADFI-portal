@@ -1,0 +1,79 @@
+@import "../../mixin";
+@import "../../variables";
+
+.container {
+  margin-top: 3em;
+  // background: $green;
+  // background: #1a3838;
+  width: 100%;
+  //padding: 4em 2em;
+  bottom: 0;
+  //border: 1px solid #000;
+}
+.content {
+  margin: auto;
+  //   color: #fff;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 22px;
+  letter-spacing: 2%;
+  padding: 40px 0px;
+}
+.top {
+  @include flexRegular(row, space-between);
+  button {
+    @include btnRegular(10%);
+    max-width: 95px;
+  }
+}
+.title {
+  h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    color: $headingColor;
+    line-height: 40px;
+  }
+  p {
+    color: $textColor;
+    font-size: 14px;
+    font-weight: 300;
+  }
+}
+.grid {
+  margin-top: 1.5em;
+  //32px
+  @include gridRegular(28px);
+  grid-template-columns: repeat(4, minmax(286px, 1fr));
+}
+.singleGrid {
+  //border: 0.5px solid #000;
+  span {
+    font-size: 12px;
+    line-height: 20px;
+  }
+  h3 {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+.gridBtm {
+  p {
+    font-size: 12px;
+    color: $headingColor;
+    font-weight: 500;
+  }
+  margin-top: 1em;
+  @include flexRegular(row, flex-start);
+  button {
+    margin-left: 1.5em;
+    outline: none;
+    background: transparent;
+    border: 1px solid #213738;
+    height: 28px;
+    //width: 100px;
+    min-width: 100px;
+    padding: 0 12px;
+    @include flexRegular(row, center);
+  }
+}

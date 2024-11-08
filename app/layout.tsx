@@ -4,6 +4,8 @@ import Favicon from "@/app/logo.png";
 import "animate.css";
 import "./app.css";
 import "./globals.css";
+import "./slick/slick.css";
+import "./slick/slick-theme.css";
 import Header from "./components/header/Header";
 import Footer from "./components/footer/Footer";
 import Subscribe from "./components/subscriptionBox/Subscribe";
