@@ -75,6 +75,12 @@
   font-size: 12px;
   padding-top: 16px;
 }
-
+@media (max-width: 1290px) {
+  .description {
+    p {
+      width: 70%;
+    }
+  }
+}
 // 13 inches 1280px
 // 15 inches 1440px

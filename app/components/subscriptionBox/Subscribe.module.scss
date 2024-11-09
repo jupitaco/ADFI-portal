@@ -45,3 +45,10 @@
     max-width: 222px;
   }
 }
+@media (max-width: 1290px) {
+  .subTxt {
+    p {
+      width: 64%;
+    }
+  }
+}
