@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Slider from "react-slick";
 
 //import MapOne from "../components/charts/MapOne";
@@ -13,8 +13,15 @@ import Chart2 from "./assets/chart2.png";
 import LeftOff from "./assets/leftoff.svg";
 import LeftOn from "./assets/lefton.svg";
 import RightOn from "./assets/righton.svg";
+import Posts from "../widgets/posts/Posts";
 
 const PortalHome = () => {
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [placeText, setPlaceText] = useState(
+    "Search and compare indicators across Africa, between countries, and more"
+  );
+  const [focusOn, setFocusOn] = useState(false);
+
   const customSlider = useRef<Slider | null>(null);
   const slideSettings = {
     dots: false,
@@ -29,6 +36,7 @@ const PortalHome = () => {
     pauseOnHover: true,
     //centerMode: true,
     //centerPadding: 50,
+    beforeChange: (current: any, next: any) => setSlideIndex(next),
     responsive: [
       {
         breakpoint: 1080,
@@ -38,6 +46,20 @@ const PortalHome = () => {
       },
     ],
   };
+
+  const handleFocus = () => {
+    setPlaceText("");
+    setFocusOn(true);
+  };
+
+  const handleBlur = () => {
+    setPlaceText(
+      "Search and compare indicators across Africa, between countries, and more"
+    );
+    setFocusOn(false);
+  };
+  // console.log("next>", slideIndex);
+
   return (
     <>
       <div className={style.container}>
@@ -55,7 +77,13 @@ const PortalHome = () => {
                 </p>
               </div>
 
-              <div className={style.searchBox}>
+              <div
+                className={
+                  focusOn
+                    ? style.searchBox + " " + style.searchBoxActive
+                    : style.searchBox
+                }
+              >
                 <svg
                   width="20"
                   height="20"
@@ -73,7 +101,9 @@ const PortalHome = () => {
 
                 <input
                   type="text"
-                  placeholder="Search and compare indicators across Africa, between countries, and more"
+                  placeholder={placeText}
+                  onFocus={handleFocus}
+                  onBlur={handleBlur}
                 />
               </div>
               <div className={style.exploreOther}>
@@ -142,7 +172,7 @@ const PortalHome = () => {
                     <p>See the most searched indicators</p>
                     <div className={style.arrows}>
                       <Image
-                        src={LeftOff}
+                        src={slideIndex !== 0 ? LeftOn : LeftOff}
                         alt="arrowleft"
                         //onClick={() => customSlider.slickPrev()}
                         onClick={() => customSlider.current?.slickPrev()}
@@ -193,9 +223,10 @@ const PortalHome = () => {
               </div>
             </div>
           </div>
-          <Reports />
         </div>
       </div>
+      <Posts />
+      <Reports />
     </>
   );
 };

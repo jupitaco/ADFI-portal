@@ -30,7 +30,11 @@
   li {
     font-weight: 300;
     position: relative;
+    //margin-right: 44px;
   }
+}
+.navList {
+  margin-right: 44px;
 }
 .line {
   height: 24px;
@@ -101,6 +105,16 @@
 
     &:focus {
       border: 1px solid $lightGreen;
+    }
+  }
+}
+@media (max-width: 1290px) {
+  .line {
+    margin: 0 4px;
+  }
+  .navLinks {
+    li {
+      margin-right: 22px;
     }
   }
 }

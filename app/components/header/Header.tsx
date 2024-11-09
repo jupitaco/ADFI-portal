@@ -86,9 +86,10 @@ const Header = () => {
             </div>
             <div className={style.line}></div>
             <nav aria-label="Main Navigation">
-              <ul className="flex">
+              <ul className={`flex`}>
                 {links.map((link: any) => (
-                  <li key={link.path} className="mr-11">
+                  //on smaller laptops?
+                  <li key={link.path} className={style.navList}>
                     <Link
                       href={link.path}
                       aria-current={pathname === link.path ? "page" : undefined}

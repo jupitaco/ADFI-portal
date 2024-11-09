@@ -91,7 +91,7 @@ const Reports = () => {
             </div>
             <div className={style.singleGrid}>
               <span>30 Sep 2022</span>
-              <h3>PHOTO ESSAY: Empoering women</h3>
+              <h3>PHOTO ESSAY: Empowering women</h3>
               <div className={style.gridBtm}>
                 <p>View report</p>
                 <button>

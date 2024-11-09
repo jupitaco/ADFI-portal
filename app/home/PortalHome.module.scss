@@ -5,7 +5,7 @@
   margin-top: 8em;
   //   background: $green;
   width: 100%;
-  padding: 4em 2em;
+  padding: 4em 2em 0 2em;
 }
 .content {
   width: 90%;
@@ -34,16 +34,24 @@
   @include flexRegular(row, flex-start);
   margin: 31px auto 0 auto;
   position: relative;
-  width: 47%;
+  width: 60%;
 
-  max-width: 600px;
+  //   width: 47%;
+  // max-width: 600px;
+
   input {
+    //transition: width 0.1s ease;
     margin: auto;
     @include inputRegular(100%);
     padding-left: 3em;
+    // width: 47%;
+    width: 80%;
     max-width: 600px;
     box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.06);
     height: 62px;
+    transition: width 2s ease;
+    transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+
     &::placeholder {
       color: #9fa5a5;
       font-family: "Inter";
@@ -60,9 +68,28 @@
   }
   svg {
     position: absolute;
-    left: 16px;
+    left: 86px;
+    //transform: translateY(-50%);
+    transition: all 2s ease;
+    transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  input:focus {
+    width: 95%;
+    max-width: 700px;
+    padding-left: 3.5em;
+    transition: width 2s ease;
   }
 }
+.searchBoxActive {
+  transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  svg {
+    left: 36px;
+  }
+}
+// .searchBox input:focus + svg {
+//   left: 26px;
+// }
+
 .exploreOther {
   span {
     color: #367347;
@@ -90,17 +117,19 @@
 .eBox {
   background: #fff;
   border: 1px solid #dee5ed;
+  max-height: 475px;
 }
 .boxTop {
   padding: 20px;
   border: 1px solid #dee5ed;
   @include flexRegular(row, space-between);
-}
-.boxTop {
+
   font-weight: 500;
   font-size: 16px;
   background: #f9f9f9;
+  white-space: nowrap;
 }
+
 .arrows {
   @include flexRegular(row, flex-start);
   img {
@@ -171,4 +200,24 @@
     max-width: 135px;
     font-size: 14px;
   }
+}
+
+@media (max-width: 1290px) {
+  .content {
+    width: 94%;
+  }
+  .arrows {
+    @include flexRegular(row, flex-start);
+    img {
+      cursor: pointer;
+      &:nth-child(1) {
+        margin-right: 4px;
+      }
+    }
+  }
+  //   .exploreBoxes {
+  //     margin-top: 45px;
+  //     @include gridRegular(20px);
+  //     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  //   }
 }
