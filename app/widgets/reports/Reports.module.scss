@@ -78,5 +78,15 @@
     min-width: 100px;
     padding: 0 12px;
     @include flexRegular(row, center);
+    transition: 0.2s ease-in;
+    &:hover {
+      background: $lightGreen;
+      border: 1px solid $lightGreen;
+      //border: none;
+      color: #fff;
+      svg path {
+        fill: #fff;
+      }
+    }
   }
 }
