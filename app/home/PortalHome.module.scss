@@ -9,6 +9,7 @@
 }
 .content {
   width: 90%;
+  max-width: 1500px;
   margin: auto;
   font-size: 14px;
   font-weight: 300;
@@ -35,6 +36,7 @@
   margin: 31px auto 0 auto;
   position: relative;
   width: 60%;
+  max-width: 700px;
 
   //   width: 47%;
   // max-width: 600px;
@@ -111,7 +113,7 @@
 .exploreBoxes {
   margin-top: 45px;
   @include gridRegular(24px);
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
 .eBox {
