@@ -116,6 +116,15 @@
   .pri {
     margin-right: 0;
   }
+  .footerTop {
+    @include flexRegular(column, flex-start);
+    align-items: flex-start;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .socials {
+    margin-top: 2em;
+  }
 }
 // 13 inches 1280px
 // 15 inches 1440px

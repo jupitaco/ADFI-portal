@@ -204,7 +204,16 @@
     font-size: 14px;
   }
 }
-
+@media not all and (min-resolution: 0.001dpcm) {
+  @supports (-webkit-appearance: none) {
+    /* Only for mobile Safari screens */
+    @media (max-width: 768px) {
+      body {
+        font-weight: 500; /* Adjust to desired font weight */
+      }
+    }
+  }
+}
 @media (max-width: 1290px) {
   .content {
     width: 94%;

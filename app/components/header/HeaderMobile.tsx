@@ -61,9 +61,10 @@ const HeaderMobile = () => {
       <div className={style.contentM}>
         <div className={style.navLinks}>
           <div className="flex items-center">
-            <Image src={OtherLogo} alt="Logo" />
+            <Image className={style.logo1} src={OtherLogo} alt="Logo" />
+
             <div className={style.line}></div>
-            <Image src={adfiLogo} alt="Logo" />
+            <Image className={style.logo2} src={adfiLogo} alt="Logo" />
           </div>
           <div className={style.line}></div>
           <Link href="/">

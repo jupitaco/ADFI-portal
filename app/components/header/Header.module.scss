@@ -29,16 +29,17 @@
 .navLinks {
   @include flexRegular(row, flex-start);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   li {
     font-weight: 300;
     position: relative;
     //margin-right: 44px;
   }
-  img {
-    width: 100%;
-  }
+  // img {
+  //   width: 100%;
+  // }
 }
+
 .navList {
   margin-right: 44px;
 }
@@ -250,10 +251,10 @@
 
 @media (max-width: 420px) {
   .navLinks {
-    //border: 1px solid #fff;
-
+    // border: 1px solid #fff;
+    width: 85%;
     p {
-      font-size: 11px;
+      font-size: 9px;
     }
   }
   .line {
