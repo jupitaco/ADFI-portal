@@ -7,6 +7,7 @@ import OtherLogo from "./assets/otherLogo.svg";
 import adfiLogo from "./assets/adfiLogo.svg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import HeaderMobile from "./HeaderMobile";
 
 const Header = () => {
   const pathname = usePathname();
@@ -236,6 +237,7 @@ const Header = () => {
             </nav>
           </div>
         </div>
+        <HeaderMobile />
       </header>
     </>
   );

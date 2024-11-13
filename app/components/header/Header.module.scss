@@ -23,6 +23,9 @@
   margin: auto;
   color: #fff;
 }
+.contentM {
+  display: none;
+}
 .navLinks {
   @include flexRegular(row, flex-start);
   font-size: 14px;
@@ -31,6 +34,9 @@
     font-weight: 300;
     position: relative;
     //margin-right: 44px;
+  }
+  img {
+    width: 100%;
   }
 }
 .navList {
@@ -88,7 +94,8 @@
     border: 1px solid #fff;
     background: transparent;
     height: 36px;
-    width: 223px;
+
+    min-width: 223px;
     &::placeholder {
       color: #fff;
       font-family: "Inter";
@@ -116,5 +123,140 @@
     li {
       margin-right: 22px;
     }
+  }
+}
+
+@media (max-width: 1200px) {
+  .content {
+    width: 100%;
+  }
+  .navList {
+    //border: 1px solid #fff;
+    margin-right: 22px;
+  }
+  .navLinks {
+    font-size: 0.5em;
+    // border: 1px solid #fff;
+    li {
+      margin-right: 28px;
+    }
+  }
+  .searchBox {
+    input {
+      font-size: 0.5em;
+      &::placeholder {
+        font-size: 0.5em;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .navLinks {
+    font-size: 0.4em;
+    img {
+      width: 70%;
+    }
+  }
+  .searchBox {
+    input {
+      min-width: 150px;
+    }
+  }
+}
+
+@media (max-width: 834px) {
+  .content {
+    display: none;
+  }
+  .contentM {
+    @include flexRegular(row, space-between);
+  }
+  .line {
+    margin: 0 2em;
+  }
+  .navLinks {
+    p {
+      color: #fff;
+      font-size: 1.8em;
+    }
+  }
+  .hamburger {
+    cursor: pointer;
+    padding: 1em;
+    //border: 1px solid #fff;
+  }
+  .navMenu {
+    position: absolute;
+    width: 100vw;
+    top: 0;
+    color: #fff;
+    height: 100vh;
+    z-index: 3;
+    right: -100%;
+  }
+  .menuOverlay {
+    background: #000000a1;
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    opacity: 1;
+  }
+
+  .menuMain {
+    left: 20%;
+    background: #061d29;
+    position: absolute;
+    width: 80vw;
+    height: 100vh;
+  }
+  .menuTop {
+    width: 100%;
+    margin: 1em 1em 1em 90%;
+  }
+
+  .menuContent {
+    width: 100%;
+
+    ul {
+      margin-top: 8vh;
+
+      //border: 1px solid #fff;
+    }
+    li {
+      font-weight: 200;
+      padding-left: 2.2em;
+      // margin-top: 60px;
+      // opacity: 0;
+      width: 100%;
+
+      //background: pink;
+      margin-bottom: 5vh;
+    }
+  }
+
+  .menuBtm {
+    width: 100%;
+    position: absolute;
+    bottom: 5vh;
+    ul {
+      width: 75%;
+      margin: auto;
+      @include flexRegular(row, space-between);
+      // padding: 0 2em;
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .navLinks {
+    //border: 1px solid #fff;
+
+    p {
+      font-size: 11px;
+    }
+  }
+  .line {
+    margin: 0 1em;
   }
 }
