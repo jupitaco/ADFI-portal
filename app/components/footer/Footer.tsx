@@ -215,8 +215,8 @@ const Footer = () => {
         </div>
         <div className={style.footerBottom}>
           <p className="mr-6">© African Development Bank Group 2024</p>
-          <Link href="/privacy-policy" className="mr-10">
-            <p>Privacy Policy</p>{" "}
+          <Link href="/privacy-policy" className="">
+            <p className={style.pri}>Privacy Policy</p>{" "}
           </Link>
           <Link href="/privacy-policy">
             <p>Terms of use</p>{" "}

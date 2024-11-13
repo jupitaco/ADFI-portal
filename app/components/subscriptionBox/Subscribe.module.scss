@@ -53,3 +53,33 @@
     }
   }
 }
+@media (max-width: 824px) {
+  .content {
+    width: 100%;
+    //border: 1px solid #fff;
+  }
+}
+@media (max-width: 650px) {
+  .subTxt {
+    p {
+      width: 100%;
+    }
+  }
+  .subFields {
+    @include flexRegular(column, flex-start);
+    width: 95%;
+    input {
+      margin-right: 0px;
+      @include inputRegular(100%);
+      max-width: 432px;
+      margin-bottom: 1em;
+    }
+    button {
+      @include btnRegular(100%);
+      max-width: 432px;
+      margin-top: 1em;
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+}

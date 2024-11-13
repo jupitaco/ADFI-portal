@@ -91,3 +91,15 @@
     }
   }
 }
+@media (max-width: 900px) {
+  .top {
+    @include flexRegular(column, space-between);
+    align-items: flex-start;
+    button {
+      margin-top: 1em;
+      width: 20%;
+      max-width: 400px;
+      min-width: 200px;
+    }
+  }
+}

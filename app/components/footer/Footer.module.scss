@@ -76,11 +76,45 @@
   font-size: 12px;
   padding-top: 16px;
 }
+.pri {
+  margin-right: 2em;
+}
 @media (max-width: 1290px) {
   .description {
     p {
       width: 70%;
     }
+  }
+}
+@media (max-width: 1024px) {
+  .content {
+    width: 100%;
+  }
+}
+@media (max-width: 830px) {
+  .footerBody {
+    @include flexRegular(column, space-between);
+  }
+  .description,
+  .information {
+    width: 100%;
+  }
+  .information {
+    margin-top: 4em;
+  }
+}
+@media (max-width: 428px) {
+  .information {
+    @include gridRegular(50px);
+    align-items: flex-start;
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .footerBottom {
+    @include flexRegular(column, flex-start);
+    align-items: flex-start;
+  }
+  .pri {
+    margin-right: 0;
   }
 }
 // 13 inches 1280px
