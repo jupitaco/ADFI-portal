@@ -9,6 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@emotion/styled": "^11.11.5",
+    "@mui/icons-material": "^5.15.7",
+    "@mui/material": "^5.15.17",
     "@nivo/geo": "^0.87.0",
     "@radix-ui/react-accordion": "^1.2.1",
     "animate.css": "^4.1.1",

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import style from "./Header.module.scss";
 import Image from "next/image";
 
@@ -9,13 +9,25 @@ import Link from "next/link";
 import Ham from "./assets/ham.svg";
 import Close from "./assets/close.svg";
 import { gsap, Power3, Expo } from "gsap";
-import { AccordionDemo } from "./Accordion";
+// import { AccordionDemo } from "./Accordion";
+
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import AccordionTwo from "./Accordion2";
 
 const HeaderMobile = () => {
   const menu = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const openMenu = useRef<HTMLImageElement | null>(null);
   const closeMenu = useRef<HTMLImageElement | null>(null);
+
+  const [expanded, setExpanded] = useState<any>(false);
+  const handleChange = (panel: any) => (event: any, isExpanded: any) => {
+    event.preventDefault();
+    setExpanded(isExpanded ? panel : false);
+  };
 
   const handleToggle = () => {
     openMenu.current?.classList.toggle("active");
@@ -107,7 +119,59 @@ const HeaderMobile = () => {
                   {/* <AccordionDemo /> */}
                 </li>
                 <li>
-                  <Link href="/about">More</Link>
+                  {/* <Link href="/about">More</Link> */}
+                  {/* <div className={style.accMain}>
+                    <Accordion
+                      elevation={0}
+                      sx={{
+                        borderRadius: "8px",
+                        // paddingLeft: "-1em",
+
+                        // "&:before": { height: "0px" },
+                      }}
+                      className={style.acc}
+                      expanded={expanded === 1}
+                      onChange={handleChange(1)}
+                      key={1}
+                    >
+                      <AccordionSummary
+                        className={style.accLabel}
+                        expandIcon={<ExpandMoreIcon />}
+                        aria-controls="panel1-content"
+                        id="panel1-header"
+                        sx={{
+                          paddingLeft: "2.5em",
+                        }}
+                      >
+                        More
+                      </AccordionSummary>
+                      <AccordionDetails
+                        className={style.accDetails}
+                        sx={{
+                          "&:after": { height: "0px", marginLeft: "-2em" },
+                        }}
+                      >
+                        <ul>
+                          <li>
+                            {" "}
+                            <Link href="/dashboard/applications">
+                              Visa Applications
+                            </Link>{" "}
+                          </li>
+                          <li>
+                            {" "}
+                            <Link href="/dashboard/documents">
+                              My Documents
+                            </Link>{" "}
+                          </li>
+                          <li>
+                            <Link href="/dashboard/profile">Profile</Link>{" "}
+                          </li>
+                        </ul>
+                      </AccordionDetails>
+                    </Accordion>
+                  </div> */}
+                  <AccordionTwo />
                 </li>
                 <li>
                   <Link href="/about">Contact us</Link>
