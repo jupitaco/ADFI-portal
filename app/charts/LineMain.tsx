@@ -2,16 +2,21 @@
 import React from "react";
 import LineOne from "../components/charts/LineChart";
 import style from "./Charts.module.scss";
-import LineTwo from "../components/charts/LineTwo";
+import Example from "../components/charts/Line2";
+import BarOne from "../components/charts/BarChart";
 
 const LineMain = () => {
   return (
     <>
       <div className={style.lineM}>
-        <LineOne />
+        {/* <LineOne /> */}
+        <Example />
       </div>
       <div className={style.lineeM}>
-        <LineTwo />
+        <BarOne />
+      </div>
+      <div className={style.lineeM}>
+        <LineOne />
       </div>
     </>
   );

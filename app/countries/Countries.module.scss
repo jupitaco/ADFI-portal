@@ -1,0 +1,127 @@
+@import "../mixin";
+@import "../variables";
+
+.container {
+  margin-top: 6em;
+  width: 100%;
+  padding: 2.5em 2em 0 2em;
+}
+
+.content {
+  //border: 1px solid #000;
+  width: 90%;
+  max-width: 1500px;
+  margin: auto;
+  position: relative;
+  font-weight: 300;
+  line-height: 22px;
+  letter-spacing: 2%;
+}
+
+.top {
+  h1 {
+    font-size: 2em;
+    //font-size: 32px;
+    font-weight: 500;
+    line-height: 40px;
+  }
+  p {
+    margin-top: 0.3em;
+    color: #4e4e4e;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 300;
+  }
+}
+.topTabs {
+  @include flexRegular(row, space-between);
+  border-bottom: 1px solid #f3f3f3;
+  padding-bottom: 0.5em;
+  // position: fixed;
+  // width: 100%;
+  // width: 90%;
+  background: #fff;
+}
+.filters {
+  width: 65%;
+  //border: 1px solid #e0e0e0;
+}
+.letter,
+.activeLetter {
+  font-size: 14px;
+  transition: 0.2s ease-in;
+  padding: 0.3em 0.8em;
+  margin-right: 1.5em;
+}
+.letter {
+  font-size: 14px;
+  &:hover {
+    text-decoration: underline;
+    color: $lightGreen;
+  }
+}
+
+.activeLetter {
+  font-size: 14px;
+  color: #fff;
+  background: $lightGreen;
+}
+
+.searchBox {
+  width: 25%;
+  //border: 3px solid $lightGreen;
+  @include flexRegular(row, flex-end);
+  position: relative;
+  svg {
+    position: absolute;
+    left: 3em;
+  }
+  input {
+    margin-left: 0.5em;
+    padding-left: 2em;
+    outline: none;
+    border: 1px solid #dee5ed;
+    background: transparent;
+    height: 36px;
+
+    min-width: 273px;
+    &::placeholder {
+      color: #525252;
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    &::-ms-input-placeholder {
+      color: #525252;
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    &:focus {
+      border: 1px solid #59b473;
+    }
+  }
+}
+
+.countryGroup {
+  border-bottom: 1px solid #f3f3f3;
+  padding: 2em 0;
+  h4 {
+    font-size: 2em;
+    font-weight: 600;
+    line-height: 40px;
+  }
+}
+.countries {
+  margin-top: 2em;
+  //@include gridRegular(24px);
+  @include gridRegular(3%);
+  // grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+  grid-template-columns: repeat(3, 30%);
+  p {
+    margin-bottom: 1em;
+    cursor: pointer;
+  }
+}

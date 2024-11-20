@@ -42,10 +42,10 @@ const Header = () => {
       name: "Case Studies & Reports",
       path: "/",
     },
-    {
-      name: "FAQs",
-      path: "/",
-    },
+    // {
+    //   name: "FAQs",
+    //   path: "/",
+    // },
     {
       name: "How-to Guide",
       path: "/",

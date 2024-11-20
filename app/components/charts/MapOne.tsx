@@ -52,7 +52,7 @@ const MapOne = (props: any) => {
   // Styling for the label
   const labelStyle: React.CSSProperties = {
     backgroundColor: "#f0f0f0",
-    border: "1px solid #ccc",
+    border: "11px solid #ccc",
     borderRadius: "10px",
     padding: "5px 10px",
     boxShadow: "0 2px 5px rgba(0, 0, 0, 0.2)",
@@ -69,7 +69,7 @@ const MapOne = (props: any) => {
         features={africanCountries?.features}
         margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
         //colors="RdBu"
-        colors="blues"
+        colors="nivo"
         domain={[0, 1000000]}
         unknownColor="#101b42"
         //label={customLabel}
