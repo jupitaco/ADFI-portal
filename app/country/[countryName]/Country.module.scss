@@ -1,0 +1,116 @@
+@import "../../mixin";
+@import "../../variables";
+
+.container {
+  margin-top: 6em;
+  width: 100%;
+  padding: 2.5em 2em 0 2em;
+}
+
+.content {
+  //border: 1px solid #000;
+  width: 90%;
+  max-width: 1500px;
+  margin: auto;
+  position: relative;
+  // font-weight: 300;
+  // line-height: 22px;
+  // letter-spacing: 2%;
+}
+
+.title {
+  margin-top: 1.5em;
+  h2 {
+    font-size: 2em;
+    line-height: 40px;
+    font-weight: 500;
+    color: $headingColor;
+  }
+  p {
+    line-height: 20px;
+    font-size: 12px;
+  }
+}
+
+.tabs {
+  margin-top: 12px; // @include gridRegular(0.5em);
+  // grid-template-columns: ;
+  @include flexRegular(row, flex-start);
+}
+.tab {
+  margin-right: 0.5em;
+  background: #f9f9f9;
+  border: 1px solid #f4f4f4;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 0.25em 0.75em;
+  color: #4e4e4e;
+}
+
+.info {
+  //margin: 2.5em 0 0 0;
+  //border: 1px solid #000;
+  width: 75%;
+}
+.sideBar {
+  width: 25%;
+}
+
+.tableBox {
+  h3 {
+    font-size: 1.25em;
+    color: $headingColor;
+    font-weight: 500;
+    line-height: 28px;
+  }
+}
+.table {
+  margin-top: 1em;
+  //border: 1px solid #dee5ed;
+}
+.tableTop {
+  @include gridRegular(1%);
+  grid-template-columns: 29% 25% 18% 24%;
+  background: #f9f9f9;
+  padding: 18px 40px 18px 40px;
+  p {
+    font-size: 1.15em;
+    // border: 1px solid #000;
+    color: $headingColor;
+    font-weight: 500;
+    text-align: right;
+    &:nth-child(1) {
+      text-align: left;
+    }
+  }
+}
+
+.tableItem {
+  @include gridRegular(1%);
+  grid-template-columns: 29% 25% 18% 24%;
+  padding: 18px 40px 18px 40px;
+  //border-bottom: 1px solid #d2d2d2;
+  p {
+    font-size: 0.9em;
+    line-height: 28px;
+    font-weight: 300;
+    text-align: right;
+    &:nth-child(1) {
+      text-align: left;
+    }
+  }
+}
+.chart {
+  //border: 1px solid #000;
+  @include flexRegular(column, flex-end);
+  svg {
+    width: 70%;
+    align-self: flex-end;
+  }
+}
+.line {
+  height: 1px;
+  background: #d2d2d2;
+  width: calc(100% - 80px);
+  margin: auto;
+}

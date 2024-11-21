@@ -75,9 +75,9 @@ const Countries = () => {
       const cleanedTitles = data
         .map((item) =>
           item.attributes.title
-            .replace(/[-–].*$/, "")
-            .replace(/\d+/g, "")
-            .replace(/[^\w\s]/g, "")
+            // .replace(/[-–].*$/, "")
+            //.replace(/\d+/g, "")
+            //.replace(/[^\w\s]/g, "")
             .trim()
         )
         .filter((value, index, self) => self.indexOf(value) === index)
@@ -182,6 +182,7 @@ const Countries = () => {
         {isLoading ? (
           <div className={style.loadingBx}>
             <CircularProgress color="inherit" size="50px" />
+            <p className="mt-4">Data Loading...</p>
           </div>
         ) : (
           <div className={style.countryGroups}>

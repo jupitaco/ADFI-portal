@@ -109,7 +109,7 @@
 .loadingBx {
   color: $lightGreen;
   min-height: 35vh;
-  @include flexRegular(row, center);
+  @include flexRegular(column, center);
   margin-top: 5em;
 }
 
@@ -129,7 +129,7 @@
   // grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
   grid-template-columns: repeat(3, 30%);
   p {
-    margin-bottom: 1em;
+    margin-bottom: 1.5em;
     cursor: pointer;
   }
 }
