@@ -43,7 +43,8 @@
   background: #fff;
 }
 .filters {
-  width: 65%;
+  //width: 65%;
+  max-width: 75%;
   //border: 1px solid #e0e0e0;
 }
 .letter,
@@ -103,6 +104,13 @@
       border: 1px solid #59b473;
     }
   }
+}
+
+.loadingBx {
+  color: $lightGreen;
+  min-height: 35vh;
+  @include flexRegular(row, center);
+  margin-top: 5em;
 }
 
 .countryGroup {

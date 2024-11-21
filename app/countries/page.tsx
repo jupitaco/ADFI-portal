@@ -1,9 +1,10 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import style from "./Countries.module.scss";
+import { CircularProgress } from "@mui/material";
 
-import AlphabetFilter from "./AlphaFilter";
-import CountriesRegions from "./CountriesRegionsv2";
+// import AlphabetFilter from "./AlphaFilter";
+// import CountriesRegions from "./CountriesRegionsv2";
 
 interface Country {
   attributes: {
@@ -23,25 +24,75 @@ const Countries = () => {
   const [countriesList, setCountriesList] = useState<string[]>([]);
   const [activeLetter, setActiveLetter] = useState("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [isLoading, setIsLoading] = useState(true);
+
+  // useEffect(() => {
+  //   fetch("https://adfiportal.online/jsonapi/node/all_countries")
+  //     .then((response) => response.json())
+  //     .then((data: JsonApiResponse) => {
+  //       const cleanedTitles = data.data
+  //         .map((item) =>
+  //           item.attributes.title
+  //             .replace(/[-–].*$/, "")
+  //             .replace(/\d+/g, "")
+  //             .replace(/[^\w\s]/g, "")
+  //             .trim()
+  //         )
+  //         .filter((value, index, self) => self.indexOf(value) === index)
+  //         .sort();
+
+  //       setCountriesList(cleanedTitles);
+  //       console.log("Total data:", data);
+  //       console.log("Total items:", data.data.length);
+  //       // console.log('Meta:', data?.meta);  // Check for pagination info
+  //       // console.log('Links:', data?.links);
+  //     })
+  //     .catch((error) => console.error("Error fetching titles:", error));
+  // }, []);
+
+  const fetchAllAndCleanCountries = async () => {
+    try {
+      setIsLoading(true);
+      const fetchAllPages = async (path: string): Promise<any[]> => {
+        let results: any = [];
+        let nextUrl = `${path}?page[limit]=500`;
+
+        while (nextUrl) {
+          const response = await fetch(nextUrl);
+          const data: any = await response.json();
+          results = [...results, ...data.data];
+          nextUrl = data.links?.next?.href;
+        }
+        return results;
+      };
+
+      const data = await fetchAllPages(
+        "https://adfiportal.online/jsonapi/node/all_countries"
+      );
+      console.log("Total data:", data);
+      //console.log("Total items:", data.data.length);
+
+      const cleanedTitles = data
+        .map((item) =>
+          item.attributes.title
+            .replace(/[-–].*$/, "")
+            .replace(/\d+/g, "")
+            .replace(/[^\w\s]/g, "")
+            .trim()
+        )
+        .filter((value, index, self) => self.indexOf(value) === index)
+        .sort();
+
+      setCountriesList(cleanedTitles);
+    } catch (error) {
+      console.error("Error fetching titles:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
-    fetch("https://adfiportal.online/jsonapi/node/countries_regions")
-      .then((response) => response.json())
-      .then((data: JsonApiResponse) => {
-        const cleanedTitles = data.data
-          .map((item) =>
-            item.attributes.title
-              .replace(/[-–].*$/, "")
-              .replace(/\d+/g, "")
-              .replace(/[^\w\s]/g, "")
-              .trim()
-          )
-          .filter((value, index, self) => self.indexOf(value) === index)
-          .sort();
-
-        setCountriesList(cleanedTitles);
-      })
-      .catch((error) => console.error("Error fetching titles:", error));
+    fetchAllAndCleanCountries();
   }, []);
 
   const uniqueFirstLetters = Array.from(
@@ -128,50 +179,34 @@ const Countries = () => {
             </svg>
           </div>
         </div>
-        <div className={style.countryGroups}>
-          {/* <div className={style.countryGroup}>
-            <h4>A</h4>
-            <div className={style.countries}>
-              <p>Algeria</p>
-              <p>Angola</p>
-              <p>Anguilla</p>
-              <p>Anguilla</p>
-              <p>Anguilla</p>
-            </div>
-          </div> */}
-          {/* {filteredCountries.length > 0 ? (
-            <div className={style.countryGroup}>
-              <div className={style.countries}>
-                {filteredCountries.map((country) => (
-                  <p key={country}>{country}</p>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <p className="italic text-gray-500 text-center">No results found</p>
-          )} */}
-          {Object.keys(groupedTitles).length > 0 ? (
-            <>
-              {Object.entries(groupedTitles).map(([letter, titles]) => (
-                <div className={style.countryGroup}>
-                  <div key={letter}>
-                    <h4>{letter}</h4>
-                    <div className={style.countries}>
-                      {titles.map((title) => (
-                        <p key={title}>{title}</p>
-                      ))}
+        {isLoading ? (
+          <div className={style.loadingBx}>
+            <CircularProgress color="inherit" size="50px" />
+          </div>
+        ) : (
+          <div className={style.countryGroups}>
+            {Object.keys(groupedTitles).length > 0 ? (
+              <>
+                {Object.entries(groupedTitles).map(([letter, titles]) => (
+                  <div className={style.countryGroup}>
+                    <div key={letter}>
+                      <h4>{letter}</h4>
+                      <div className={style.countries}>
+                        {titles.map((title) => (
+                          <p key={title}>{title}</p>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </>
-          ) : (
-            <p className="italic text-gray-500 text-center m-8">
-              No results found
-            </p>
-          )}
-        </div>
-        {/* <CountriesRegions /> */}
+                ))}
+              </>
+            ) : (
+              <p className="italic text-gray-500 text-center m-8">
+                No results found
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Slider from "react-slick";
 
 //import MapOne from "../components/charts/MapOne";
@@ -14,6 +14,37 @@ import LeftOff from "./assets/leftoff.svg";
 import LeftOn from "./assets/lefton.svg";
 import RightOn from "./assets/righton.svg";
 import Posts from "../widgets/posts/Posts";
+import SearchBox from "./SearchBox";
+
+const useDebounce = <T,>(value: T, delay: number): T => {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+};
+
+interface SearchResult {
+  type: "country" | "indicator";
+  title: string;
+}
+
+interface JsonApiResponse {
+  data: Array<{
+    attributes: {
+      title: string;
+      type: string;
+    };
+  }>;
+}
 
 const PortalHome = () => {
   const [slideIndex, setSlideIndex] = useState(0);
@@ -21,7 +52,11 @@ const PortalHome = () => {
     "Search and compare indicators across Africa, between countries, and more"
   );
   const [focusOn, setFocusOn] = useState(false);
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [results, setResults] = useState<SearchResult[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
+  // ui
   const customSlider = useRef<Slider | null>(null);
   const slideSettings = {
     dots: false,
@@ -46,19 +81,88 @@ const PortalHome = () => {
       },
     ],
   };
-
   const handleFocus = () => {
     setPlaceText("");
     setFocusOn(true);
   };
-
   const handleBlur = () => {
     setPlaceText(
       "Search and compare indicators across Africa, between countries, and more"
     );
     setFocusOn(false);
   };
-  // console.log("next>", slideIndex);
+
+  // func
+  // Debounce the search query
+  const debouncedQuery = useDebounce(searchQuery, 500);
+
+  const cleanAndUniqueTitles = (
+    data: JsonApiResponse,
+    type: "country" | "indicator"
+  ): SearchResult[] => {
+    if (type === "country") {
+      return Array.from(
+        new Set(
+          data.data.map((item) =>
+            item.attributes.title
+              .replace(/[-–].*$/, "")
+              .replace(/\d+/g, "")
+              .replace(/[^\w\s]/g, "")
+              .trim()
+          )
+        )
+      ).map((title) => ({
+        type,
+        title,
+      }));
+    }
+
+    return data.data.map((item) => ({
+      type,
+      title: item.attributes.title,
+    }));
+  };
+
+  // Memoize the fetch function
+  const fetchResults = useCallback(async (searchQuery: string) => {
+    if (!searchQuery) {
+      setResults([]);
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const [countriesResponse, indicatorsResponse] = await Promise.all([
+        fetch(
+          `https://adfiportal.online/jsonapi/node/all_countries?page[limit]=999`
+        ),
+        fetch(`https://adfiportal.online/jsonapi/node/indicators_and_metrics`),
+      ]);
+
+      const countriesData: JsonApiResponse = await countriesResponse.json();
+      const indicatorsData: JsonApiResponse = await indicatorsResponse.json();
+
+      const combinedResults: SearchResult[] = [
+        ...cleanAndUniqueTitles(countriesData, "country"),
+        ...cleanAndUniqueTitles(indicatorsData, "indicator"),
+      ]
+        .filter((item) =>
+          item.title.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+        .sort((a, b) => a.title.localeCompare(b.title));
+
+      setResults(combinedResults);
+    } catch (error) {
+      console.error("Error fetching search results:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  // Effect that triggers on debounced query changes
+  useEffect(() => {
+    fetchResults(debouncedQuery);
+  }, [debouncedQuery, fetchResults]);
 
   return (
     <>
@@ -68,6 +172,7 @@ const PortalHome = () => {
             <Image src={Lines} alt="lines" />
           </div>
           <div className={style.explore}>
+            {/* <SearchBox /> */}
             <div className={style.exploreTop}>
               <div className={style.titleTxt}>
                 <h1>Explore Africa Financial Inclusion Data Portal</h1>
@@ -102,10 +207,36 @@ const PortalHome = () => {
                 <input
                   type="text"
                   placeholder={placeText}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={handleFocus}
                   onBlur={handleBlur}
                 />
+
+                {searchQuery && (
+                  <div className={style.searchDrop}>
+                    {isLoading ? (
+                      <div className="p-2">Loading...</div>
+                    ) : results.length > 0 ? (
+                      <>
+                        {results.map((result, index) => (
+                          <div
+                            key={`${result.type}-${result.title}-${index}`}
+                            className={style.result}
+                          >
+                            <p>{result.title}</p>
+                            <div className={style.resTag}>
+                              <p>{result.type}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </>
+                    ) : (
+                      <div className="p-2">No results found</div>
+                    )}
+                  </div>
+                )}
               </div>
+
               <div className={style.exploreOther}>
                 <p className="mt-7">
                   Explore data by <span>Country</span> or <span>Indicator</span>
