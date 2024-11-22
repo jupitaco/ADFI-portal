@@ -7,11 +7,12 @@ import MultiTagInput from "./MultiInput";
 import SearchMultiTagInput from "./MultiSearchCustom";
 import { useParams } from "next/navigation";
 import { capitalizeFirstLetter } from "@/app/utils/format";
+//import Chart from "./Chart.svg";
 
 const SingleCountry = () => {
   const param = useParams()?.countryName.toString();
   const currentCountry = capitalizeFirstLetter(param);
-  console.log("currentCountry", currentCountry);
+  //console.log("currentCountry", currentCountry);
 
   const [currentView, setCurrentView] = useState("All");
 
@@ -29,8 +30,8 @@ const SingleCountry = () => {
               {/* <MultiTagInput /> */}
               <SearchMultiTagInput
                 currentCountry={currentCountry}
-                placeText={placeText}
-                setPlaceText={setPlaceText}
+                // placeText={placeText}
+                // setPlaceText={setPlaceText}
               />
             </div>
             <div className={style.title}>
