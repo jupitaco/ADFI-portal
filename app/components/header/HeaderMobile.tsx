@@ -11,17 +11,23 @@ import Close from "./assets/close.svg";
 import { gsap, Power3, Expo } from "gsap";
 // import { AccordionDemo } from "./Accordion";
 
-import Accordion from "@mui/material/Accordion";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+// import Accordion from "@mui/material/Accordion";
+// import AccordionDetails from "@mui/material/AccordionDetails";
+// import AccordionSummary from "@mui/material/AccordionSummary";
+// import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AccordionTwo from "./Accordion2";
+import { useRouter } from "next/navigation";
 
 const HeaderMobile = () => {
   const menu = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const openMenu = useRef<HTMLImageElement | null>(null);
   const closeMenu = useRef<HTMLImageElement | null>(null);
+  const router = useRouter();
+  const link1 = useRef<any>(null);
+  const link2 = useRef<any>(null);
+  const link3 = useRef<any>(null);
+  const link4 = useRef<any>(null);
 
   const [expanded, setExpanded] = useState<any>(false);
   const handleChange = (panel: any) => (event: any, isExpanded: any) => {
@@ -53,8 +59,6 @@ const HeaderMobile = () => {
     //   "0.1"
     // );
 
-    t1.reverse();
-
     (openMenu.current as HTMLDivElement).onclick = function () {
       t1.reversed(!t1.reversed());
     };
@@ -62,6 +66,21 @@ const HeaderMobile = () => {
     (closeMenu.current as HTMLDivElement).onclick = function () {
       t1.reversed(!t1.reversed());
     };
+
+    (link1.current as HTMLDivElement).onclick = function () {
+      t1.reversed(!t1.reversed());
+    };
+    (link2.current as HTMLDivElement).onclick = function () {
+      t1.reversed(!t1.reversed());
+    };
+    (link3.current as HTMLDivElement).onclick = function () {
+      t1.reversed(!t1.reversed());
+    };
+    (link4.current as HTMLDivElement).onclick = function () {
+      t1.reversed(!t1.reversed());
+    };
+
+    t1.reverse();
 
     // const handleLinksToggle = () => {
     //   t1.reversed(!t1.reversed());
@@ -105,13 +124,13 @@ const HeaderMobile = () => {
             </div>
             <div className={style.menuContent}>
               <ul className={`${style.menuLinks} mLinks`}>
-                <li>
+                <li ref={link1}>
                   <Link href="/">Home</Link>
                 </li>
-                <li>
+                <li ref={link2}>
                   <Link href="/countries">Countries</Link>
                 </li>
-                <li>
+                <li ref={link3}>
                   <Link href="/indicators">Indicators</Link>
                 </li>
                 <li>
@@ -173,7 +192,7 @@ const HeaderMobile = () => {
                   </div> */}
                   <AccordionTwo />
                 </li>
-                <li>
+                <li ref={link4}>
                   <Link href="/about">Contact us</Link>
                 </li>
               </ul>
