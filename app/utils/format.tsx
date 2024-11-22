@@ -1,0 +1,42 @@
+export function formatNumber(value: string | number): string {
+  // Convert the value to a number type
+  const number: number = typeof value === "string" ? parseFloat(value) : value;
+  // Check if the conversion resulted in a valid number
+  if (isNaN(number)) {
+    return "Invalid number";
+  }
+  // Format the number with commas as thousands separators and round to two decimal places
+  return number.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+export function toPascalCase(str: string): string {
+  return str
+    .replace(/(?:^\w|\b\w)/g, (word: string) => {
+      return word.toUpperCase();
+    })
+    .replace(/\s+/g, " ")
+    .trim(); // Add space between words and trim any leading/trailing spaces
+}
+
+export function toCamelCase(str: string): string {
+  return str
+    .replace(/(?:^\w|[A-Z]|\b\w)/g, (word: string, index: number) => {
+      return index === 0 ? word.toLowerCase() : word.toUpperCase();
+    })
+    .replace(/\s+/g, "");
+}
+
+// export const capitalizeFirstLetter = (value: string) => {
+//   return value.charAt(0).toUpperCase() + value.slice(1);
+// };
+
+export function capitalizeFirstLetter(str: string): string {
+  if (str.length === 0) {
+    return ""; // Handle empty string case
+  }
+
+  return str[0].toUpperCase() + str.slice(1).toLowerCase();
+}

@@ -15,6 +15,7 @@ import LeftOn from "./assets/lefton.svg";
 import RightOn from "./assets/righton.svg";
 import Posts from "../widgets/posts/Posts";
 import SearchBox from "./SearchBox";
+import Link from "next/link";
 
 const useDebounce = <T,>(value: T, delay: number): T => {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -219,7 +220,8 @@ const PortalHome = () => {
                     ) : results.length > 0 ? (
                       <>
                         {results.map((result, index) => (
-                          <div
+                          <Link
+                            href={`/country/${result.title}`}
                             key={`${result.type}-${result.title}-${index}`}
                             className={style.result}
                           >
@@ -227,7 +229,7 @@ const PortalHome = () => {
                             <div className={style.resTag}>
                               <p>{result.type}</p>
                             </div>
-                          </div>
+                          </Link>
                         ))}
                       </>
                     ) : (

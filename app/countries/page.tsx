@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import style from "./Countries.module.scss";
 import { CircularProgress } from "@mui/material";
+import Link from "next/link";
 
 // import AlphabetFilter from "./AlphaFilter";
 // import CountriesRegions from "./CountriesRegionsv2";
@@ -194,7 +195,9 @@ const Countries = () => {
                       <h4>{letter}</h4>
                       <div className={style.countries}>
                         {titles.map((title) => (
-                          <p key={title}>{title}</p>
+                          <Link href={`/country/${title}`}>
+                            <p key={title}>{title}</p>
+                          </Link>
                         ))}
                       </div>
                     </div>

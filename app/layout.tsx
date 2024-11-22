@@ -11,7 +11,7 @@ import Footer from "./components/footer/Footer";
 import Subscribe from "./components/subscriptionBox/Subscribe";
 
 export const metadata: Metadata = {
-  title: "ADFI",
+  title: "ADFI Portal",
   description: "Africa Digital Financial Inclusion Facility",
   icons: [{ rel: "icon", url: Favicon.src }],
 };
