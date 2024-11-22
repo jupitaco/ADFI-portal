@@ -151,12 +151,6 @@ const Countries = () => {
             ))}
           </div>
           <div className={style.searchBox}>
-            <input
-              type="text"
-              placeholder="Search for country or region..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
             <svg
               width="16"
               height="16"
@@ -178,6 +172,12 @@ const Countries = () => {
                 </clipPath>
               </defs>
             </svg>
+            <input
+              type="text"
+              placeholder="Search for country or region..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
         </div>
         {isLoading ? (
@@ -203,6 +203,14 @@ const Countries = () => {
                     </div>
                   </div>
                 ))}
+                <div className={style.regions}>
+                  <h4>Regions</h4>
+                  <p>Central Africa</p>
+                  <p>Eastern Africa</p>
+                  <p>Northern Africa</p>
+                  <p>Southern Africa</p>
+                  <p>Western Africa</p>
+                </div>
               </>
             ) : (
               <p className="italic text-gray-500 text-center m-8">

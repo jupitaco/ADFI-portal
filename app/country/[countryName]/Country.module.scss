@@ -9,7 +9,7 @@
 
 .content {
   //border: 1px solid #000;
-  width: 90%;
+  width: 92%;
   max-width: 1500px;
   margin: 0 auto;
   position: relative;
@@ -17,8 +17,7 @@
   // line-height: 22px;
   // letter-spacing: 2%;
 }
-.top {
-}
+
 // .searchBox {
 //   width: 100%;
 //   border: 1px solid #000;
@@ -189,12 +188,17 @@
   font-weight: 400;
   padding: 0.25em 0.75em;
   color: #4e4e4e;
+  transition: 0.2s ease-in;
+  &:hover {
+    cursor: pointer;
+    background: #7a797922;
+  }
 }
 
 .info {
   //margin: 2.5em 0 0 0;
   //border: 1px solid #000;
-  width: 75%;
+  width: 72%;
 }
 
 .tableBox {
@@ -259,7 +263,7 @@
 }
 
 .sideBar {
-  width: 25%;
+  width: 28%;
   //border: 1px solid #000;
   padding: 2.6em 0 0 4em;
 }
@@ -281,9 +285,12 @@
     margin-top: 1em;
     list-style-type: disc;
     color: $lightGreen;
+    //border: 1px solid #000;
     li {
+      font-size: 14px;
       margin-top: 8px;
       padding: 4px 0;
+      font-weight: 300;
     }
   }
 }
