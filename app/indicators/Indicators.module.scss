@@ -1,0 +1,57 @@
+@import "../mixin";
+@import "../variables";
+
+.container {
+  margin-top: 6em;
+  width: 100%;
+  padding: 2.5em 2em 0 2em;
+}
+.content {
+  //border: 1px solid #000;
+  width: 90%;
+  max-width: 1500px;
+  margin: auto;
+  position: relative;
+  font-weight: 300;
+  line-height: 22px;
+  letter-spacing: 2%;
+}
+
+.top {
+  h1 {
+    font-size: 2em;
+    //font-size: 32px;
+    font-weight: 500;
+    line-height: 40px;
+  }
+  p {
+    margin-top: 0.3em;
+    color: #4e4e4e;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 300;
+  }
+}
+
+.tabs {
+  margin-top: 12px; // @include gridRegular(0.5em);
+  // grid-template-columns: ;
+  @include flexRegular(row, flex-start);
+  //border-bottom: 1px solid #f3f3f3;
+  padding-bottom: 0.5em;
+  width: 75%;
+}
+.tab {
+  margin-right: 0.5em;
+  background: #f9f9f9;
+  border: 1px solid #f4f4f4;
+  font-size: 13.5px;
+  font-weight: 400;
+  padding: 0.25em 0.75em;
+  color: #4e4e4e;
+  transition: 0.2s ease-in;
+  &:hover {
+    cursor: pointer;
+    background: #7a797922;
+  }
+}

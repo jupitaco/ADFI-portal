@@ -269,9 +269,9 @@ const PortalHome = () => {
                   </div>
                 </div>
 
-                <div className={style.boxBtn}>
+                <Link href="/countries" className={style.boxBtn}>
                   <button>See all countries</button>
-                </div>
+                </Link>
               </div>
               <div className={style.exploreBox}>
                 <div className={style.eBox}>
@@ -351,7 +351,7 @@ const PortalHome = () => {
                 </div>
 
                 <div className={style.boxBtn}>
-                  <button>See all countries</button>
+                  <button>See data</button>
                 </div>
               </div>
             </div>

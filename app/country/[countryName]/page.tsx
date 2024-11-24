@@ -7,6 +7,7 @@ import MultiTagInput from "./MultiInput";
 import SearchMultiTagInput from "./MultiSearchCustom";
 import { useParams } from "next/navigation";
 import { capitalizeFirstLetter } from "@/app/utils/format";
+import Link from "next/link";
 //import Chart from "./Chart.svg";
 
 const SingleCountry = () => {
@@ -30,7 +31,7 @@ const SingleCountry = () => {
               {/* <MultiTagInput /> */}
               <SearchMultiTagInput
                 currentCountry={currentCountry}
-                // placeText={placeText}
+                //  placeText={placeText}
                 // setPlaceText={setPlaceText}
               />
             </div>
@@ -39,9 +40,13 @@ const SingleCountry = () => {
                 <h2>{currentCountry}</h2>
                 <p>Data availability: 98 / 104 metrics available (94.23%)</p>
               </div>
-              <div className={style.titleBtn}>
+              <Link
+                href="https://www.adfi.org/news-resources/projects"
+                target="_blank"
+                className={style.titleBtn}
+              >
                 <button>See ADFI's work</button>
-              </div>
+              </Link>
             </div>
             <div className={style.tabs}>
               <div

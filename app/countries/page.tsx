@@ -27,6 +27,16 @@ const Countries = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
 
+  useEffect(() => {
+    const scrollToTop = () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth", // for a smooth scrolling effect
+      });
+    };
+    scrollToTop();
+  }, []);
+
   // useEffect(() => {
   //   fetch("https://adfiportal.online/jsonapi/node/all_countries")
   //     .then((response) => response.json())

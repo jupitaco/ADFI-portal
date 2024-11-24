@@ -9,6 +9,7 @@ import "./slick/slick-theme.css";
 import Header from "./components/header/Header";
 import Footer from "./components/footer/Footer";
 import Subscribe from "./components/subscriptionBox/Subscribe";
+import ScrollToTop from "./utils/scrollToTop";
 
 export const metadata: Metadata = {
   title: "ADFI Portal",
