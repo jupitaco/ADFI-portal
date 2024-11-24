@@ -164,20 +164,20 @@ const SearchMultiTagInput: React.FC<Props> = ({
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <circle cx="10" cy="10" r="10" fill="#F0F0F0" />
-                <g clip-path="url(#clip0_3495_6659)">
+                <g clipPath="url(#clip0_3495_6659)">
                   <path
                     d="M13.125 6.875L6.875 13.125"
                     stroke="#525252"
                     stroke-width="1.04167"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
                   <path
                     d="M6.875 6.875L13.125 13.125"
                     stroke="#525252"
                     stroke-width="1.04167"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
                 </g>
                 <defs>

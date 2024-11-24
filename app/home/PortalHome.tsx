@@ -16,6 +16,8 @@ import RightOn from "./assets/righton.svg";
 import Posts from "../widgets/posts/Posts";
 import SearchBox from "./SearchBox";
 import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
+import { publicRequest } from "../utils/requestMethods";
 
 const useDebounce = <T,>(value: T, delay: number): T => {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -106,9 +108,9 @@ const PortalHome = () => {
         new Set(
           data.data.map((item) =>
             item.attributes.title
-              .replace(/[-–].*$/, "")
-              .replace(/\d+/g, "")
-              .replace(/[^\w\s]/g, "")
+              // .replace(/[-–].*$/, "")
+              // .replace(/\d+/g, "")
+              // .replace(/[^\w\s]/g, "")
               .trim()
           )
         )
@@ -124,24 +126,46 @@ const PortalHome = () => {
     }));
   };
 
+  const countriesEndpoint = "/jsonapi/node/all_countries?page[limit]=999";
+  const indicatorsEndpoint =
+    "/jsonapi/node/indicators_and_metrics?page[limit]=999";
+
+  const countriesQuery = useQuery({
+    queryKey: ["countries"],
+    queryFn: async () =>
+      await publicRequest.get(countriesEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  console.log("countriesQuery", countriesQuery);
+
+  const indicatorsQuery = useQuery({
+    queryKey: ["indicators"],
+    queryFn: async () =>
+      await publicRequest.get(indicatorsEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  console.log("indicatorsQuery", indicatorsQuery);
+
   // Memoize the fetch function
   const fetchResults = useCallback(async (searchQuery: string) => {
     if (!searchQuery) {
       setResults([]);
       return;
     }
+    //setIsLoading(true);
 
-    setIsLoading(true);
     try {
-      const [countriesResponse, indicatorsResponse] = await Promise.all([
-        fetch(
-          `https://adfiportal.online/jsonapi/node/all_countries?page[limit]=999`
-        ),
-        fetch(`https://adfiportal.online/jsonapi/node/indicators_and_metrics`),
-      ]);
+      // const [countriesResponse, indicatorsResponse] = await Promise.all([
+      //   fetch(
+      //     `https://adfiportal.online/jsonapi/node/all_countries?page[limit]=999`
+      //   ),
+      //   fetch(`https://adfiportal.online/jsonapi/node/indicators_and_metrics`),
+      // ]);
 
-      const countriesData: JsonApiResponse = await countriesResponse.json();
-      const indicatorsData: JsonApiResponse = await indicatorsResponse.json();
+      const countriesData: JsonApiResponse = await countriesQuery?.data;
+      const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
 
       const combinedResults: SearchResult[] = [
         ...cleanAndUniqueTitles(countriesData, "country"),
@@ -151,6 +175,7 @@ const PortalHome = () => {
           item.title.toLowerCase().includes(searchQuery.toLowerCase())
         )
         .sort((a, b) => a.title.localeCompare(b.title));
+      console.log("combinedResults", combinedResults);
 
       setResults(combinedResults);
     } catch (error) {

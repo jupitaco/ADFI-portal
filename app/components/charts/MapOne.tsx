@@ -1,9 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import { ResponsiveChoroplethCanvas } from "@nivo/geo";
-import data from "@/app/utils/mapdata.json";
-import countries from "@/app/utils/world_countries.json";
-import africanCountryCodes from "@/app/utils/africanCodes.json";
+import data from "@/app/utils/data/africanCodes.json";
+import countries from "@/app/utils/data/world_countries.json";
+import africanCountryCodes from "@/app/utils/data/africanCodes.json";
 
 const MapOne = (props: any) => {
   function getAfricanCountries(geojsonData: any) {

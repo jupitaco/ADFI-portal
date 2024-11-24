@@ -40,3 +40,44 @@ export function capitalizeFirstLetter(str: string): string {
 
   return str[0].toUpperCase() + str.slice(1).toLowerCase();
 }
+
+interface SearchResult {
+  type: "country" | "indicator";
+  title: string;
+}
+
+interface JsonApiResponse {
+  data: Array<{
+    attributes: {
+      title: string;
+      type: string;
+    };
+  }>;
+}
+
+export const cleanAndUniqueTitles = (
+  data: JsonApiResponse,
+  type: "country" | "indicator"
+): SearchResult[] => {
+  if (type === "country") {
+    return Array.from(
+      new Set(
+        data.data.map((item) =>
+          item.attributes.title
+            .replace(/[-–].*$/, "")
+            .replace(/\d+/g, "")
+            .replace(/[^\w\s]/g, "")
+            .trim()
+        )
+      )
+    ).map((title) => ({
+      type,
+      title,
+    }));
+  }
+
+  return data.data.map((item) => ({
+    type,
+    title: item.attributes.title,
+  }));
+};

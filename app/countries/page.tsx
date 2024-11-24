@@ -3,9 +3,7 @@ import React, { useEffect, useState } from "react";
 import style from "./Countries.module.scss";
 import { CircularProgress } from "@mui/material";
 import Link from "next/link";
-
-// import AlphabetFilter from "./AlphaFilter";
-// import CountriesRegions from "./CountriesRegionsv2";
+import { useQuery } from "@tanstack/react-query";
 
 interface Country {
   attributes: {
@@ -27,71 +25,59 @@ const Countries = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const scrollToTop = () => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth", // for a smooth scrolling effect
-      });
-    };
-    scrollToTop();
-  }, []);
-
   // useEffect(() => {
-  //   fetch("https://adfiportal.online/jsonapi/node/all_countries")
-  //     .then((response) => response.json())
-  //     .then((data: JsonApiResponse) => {
-  //       const cleanedTitles = data.data
-  //         .map((item) =>
-  //           item.attributes.title
-  //             .replace(/[-–].*$/, "")
-  //             .replace(/\d+/g, "")
-  //             .replace(/[^\w\s]/g, "")
-  //             .trim()
-  //         )
-  //         .filter((value, index, self) => self.indexOf(value) === index)
-  //         .sort();
-
-  //       setCountriesList(cleanedTitles);
-  //       console.log("Total data:", data);
-  //       console.log("Total items:", data.data.length);
-  //       // console.log('Meta:', data?.meta);  // Check for pagination info
-  //       // console.log('Links:', data?.links);
-  //     })
-  //     .catch((error) => console.error("Error fetching titles:", error));
+  //   const scrollToTop = () => {
+  //     window.scrollTo({
+  //       top: 0,
+  //       behavior: "smooth", // for a smooth scrolling effect
+  //     });
+  //   };
+  //   scrollToTop();
   // }, []);
+
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const countriesEndpoint = `${baseUrl}jsonapi/node/all_countries`;
+  const fetchAllPages = async (path: string): Promise<any[]> => {
+    let results: any = [];
+    let nextUrl = `${path}?page[limit]=999`;
+
+    while (nextUrl) {
+      const response = await fetch(nextUrl);
+      const data: any = await response.json();
+      results = [...results, ...data.data];
+      nextUrl = data.links?.next?.href;
+    }
+    //console.log("results", results);
+
+    return results;
+  };
+
+  const countriesQuery = useQuery({
+    queryKey: ["allCountries"],
+    queryFn: async () =>
+      await fetchAllPages(countriesEndpoint).then((res: any) => {
+        return res;
+      }),
+  });
+  console.log("countriesQuery", countriesQuery.data);
 
   const fetchAllAndCleanCountries = async () => {
     try {
       setIsLoading(true);
-      const fetchAllPages = async (path: string): Promise<any[]> => {
-        let results: any = [];
-        let nextUrl = `${path}?page[limit]=500`;
 
-        while (nextUrl) {
-          const response = await fetch(nextUrl);
-          const data: any = await response.json();
-          results = [...results, ...data.data];
-          nextUrl = data.links?.next?.href;
-        }
-        return results;
-      };
-
-      const data = await fetchAllPages(
-        "https://adfiportal.online/jsonapi/node/all_countries"
-      );
-      console.log("Total data:", data);
+      // const data = await fetchAllPages(
+      //   "https://adfiportal.online/jsonapi/node/all_countries"
+      // );
+      // console.log("Total data:", data);
       //console.log("Total items:", data.data.length);
+      const data = countriesQuery?.data && countriesQuery.data;
+      console.log("data", data);
 
       const cleanedTitles = data
-        .map((item) =>
-          item.attributes.title
-            // .replace(/[-–].*$/, "")
-            //.replace(/\d+/g, "")
-            //.replace(/[^\w\s]/g, "")
-            .trim()
+        .map((item: any) => item.attributes.title.trim())
+        .filter(
+          (value: any, index: any, self: any) => self.indexOf(value) === index
         )
-        .filter((value, index, self) => self.indexOf(value) === index)
         .sort();
 
       setCountriesList(cleanedTitles);
@@ -104,7 +90,7 @@ const Countries = () => {
 
   useEffect(() => {
     fetchAllAndCleanCountries();
-  }, []);
+  }, [countriesQuery?.data]);
 
   const uniqueFirstLetters = Array.from(
     new Set(
@@ -168,12 +154,12 @@ const Countries = () => {
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <g clip-path="url(#clip0_7854_8857)">
+              <g clipPath="url(#clip0_7854_8857)">
                 <path
                   d="M14.6667 14.6668L13.3333 13.3335M7.66668 14.0002C8.49838 14.0002 9.32194 13.8363 10.0903 13.5181C10.8587 13.1998 11.5569 12.7333 12.145 12.1452C12.7331 11.5571 13.1996 10.8589 13.5179 10.0905C13.8362 9.3221 14 8.49853 14 7.66683C14 6.83512 13.8362 6.01156 13.5179 5.24317C13.1996 4.47477 12.7331 3.77659 12.145 3.18849C11.5569 2.60038 10.8587 2.13387 10.0903 1.81559C9.32194 1.49731 8.49838 1.3335 7.66668 1.3335C5.98697 1.3335 4.37606 2.00076 3.18833 3.18849C2.0006 4.37622 1.33334 5.98713 1.33334 7.66683C1.33334 9.34653 2.0006 10.9574 3.18833 12.1452C4.37606 13.3329 5.98697 14.0002 7.66668 14.0002Z"
                   stroke="#525252"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </g>
               <defs>
@@ -190,7 +176,7 @@ const Countries = () => {
             />
           </div>
         </div>
-        {isLoading ? (
+        {countriesQuery?.isLoading ? (
           <div className={style.loadingBx}>
             <CircularProgress color="inherit" size="50px" />
             <p className="mt-4">Data Loading...</p>

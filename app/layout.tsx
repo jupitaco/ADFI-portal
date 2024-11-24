@@ -9,7 +9,8 @@ import "./slick/slick-theme.css";
 import Header from "./components/header/Header";
 import Footer from "./components/footer/Footer";
 import Subscribe from "./components/subscriptionBox/Subscribe";
-import ScrollToTop from "./utils/scrollToTop";
+
+import { ReactQueryProvider } from "./utils/queryProvider";
 
 export const metadata: Metadata = {
   title: "ADFI Portal",
@@ -24,12 +25,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <Header />
-        {children}
-        <Subscribe />
-        <Footer />
-      </body>
+      <ReactQueryProvider>
+        <body>
+          <Header />
+          {children}
+          <Subscribe />
+          <Footer />
+        </body>
+      </ReactQueryProvider>
     </html>
   );
 }
