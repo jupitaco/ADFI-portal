@@ -18,6 +18,7 @@ import SearchBox from "./SearchBox";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "../utils/requestMethods";
+import { cleanAndUniqueTitles, cleanUrlPath } from "../utils/format";
 
 const useDebounce = <T,>(value: T, delay: number): T => {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -97,34 +98,7 @@ const PortalHome = () => {
 
   // func
   // Debounce the search query
-  const debouncedQuery = useDebounce(searchQuery, 500);
-
-  const cleanAndUniqueTitles = (
-    data: JsonApiResponse,
-    type: "country" | "indicator"
-  ): SearchResult[] => {
-    if (type === "country") {
-      return Array.from(
-        new Set(
-          data.data.map((item) =>
-            item.attributes.title
-              // .replace(/[-–].*$/, "")
-              // .replace(/\d+/g, "")
-              // .replace(/[^\w\s]/g, "")
-              .trim()
-          )
-        )
-      ).map((title) => ({
-        type,
-        title,
-      }));
-    }
-
-    return data.data.map((item) => ({
-      type,
-      title: item.attributes.title,
-    }));
-  };
+  const debouncedQuery = useDebounce(searchQuery, 400);
 
   const countriesEndpoint = "/jsonapi/node/all_countries?page[limit]=999";
   const indicatorsEndpoint =
@@ -137,7 +111,7 @@ const PortalHome = () => {
         return res?.data;
       }),
   });
-  console.log("countriesQuery", countriesQuery);
+  //console.log("countriesQuery", countriesQuery);
 
   const indicatorsQuery = useQuery({
     queryKey: ["indicators"],
@@ -146,44 +120,40 @@ const PortalHome = () => {
         return res?.data;
       }),
   });
-  console.log("indicatorsQuery", indicatorsQuery);
+  //console.log("indicatorsQuery", indicatorsQuery);
 
   // Memoize the fetch function
-  const fetchResults = useCallback(async (searchQuery: string) => {
-    if (!searchQuery) {
-      setResults([]);
-      return;
-    }
-    //setIsLoading(true);
+  const fetchResults = useCallback(
+    async (searchQuery: string) => {
+      if (!searchQuery) {
+        setResults([]);
+        return;
+      }
+      console.log("searchQuery", searchQuery);
 
-    try {
-      // const [countriesResponse, indicatorsResponse] = await Promise.all([
-      //   fetch(
-      //     `https://adfiportal.online/jsonapi/node/all_countries?page[limit]=999`
-      //   ),
-      //   fetch(`https://adfiportal.online/jsonapi/node/indicators_and_metrics`),
-      // ]);
+      try {
+        const countriesData: JsonApiResponse = await countriesQuery?.data;
+        const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
 
-      const countriesData: JsonApiResponse = await countriesQuery?.data;
-      const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
+        const combinedResults: SearchResult[] = [
+          ...cleanAndUniqueTitles(countriesData, "country"),
+          ...cleanAndUniqueTitles(indicatorsData, "indicator"),
+        ]
+          .filter((item) =>
+            item.title.toLowerCase().includes(searchQuery.toLowerCase())
+          )
+          .sort((a, b) => a.title.localeCompare(b.title));
+        console.log("combinedResults", combinedResults);
 
-      const combinedResults: SearchResult[] = [
-        ...cleanAndUniqueTitles(countriesData, "country"),
-        ...cleanAndUniqueTitles(indicatorsData, "indicator"),
-      ]
-        .filter((item) =>
-          item.title.toLowerCase().includes(searchQuery.toLowerCase())
-        )
-        .sort((a, b) => a.title.localeCompare(b.title));
-      console.log("combinedResults", combinedResults);
-
-      setResults(combinedResults);
-    } catch (error) {
-      console.error("Error fetching search results:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+        setResults(combinedResults);
+      } catch (error) {
+        console.error("Error fetching search results:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [countriesQuery?.data, indicatorsQuery?.data]
+  );
 
   // Effect that triggers on debounced query changes
   useEffect(() => {
@@ -240,13 +210,13 @@ const PortalHome = () => {
 
                 {searchQuery && (
                   <div className={style.searchDrop}>
-                    {isLoading ? (
+                    {countriesQuery.isLoading || indicatorsQuery.isLoading ? (
                       <div className="p-2">Loading...</div>
                     ) : results.length > 0 ? (
                       <>
                         {results.map((result, index) => (
                           <Link
-                            href={`/country/${result.title}`}
+                            href={`/country/${cleanUrlPath(result.title)}`}
                             key={`${result.type}-${result.title}-${index}`}
                             className={style.result}
                           >
@@ -257,16 +227,25 @@ const PortalHome = () => {
                           </Link>
                         ))}
                       </>
-                    ) : (
+                    ) : results.length === 0 ? (
                       <div className="p-2">No results found</div>
-                    )}
+                    ) : null}
                   </div>
                 )}
               </div>
 
               <div className={style.exploreOther}>
                 <p className="mt-7">
-                  Explore data by <span>Country</span> or <span>Indicator</span>
+                  Explore data by
+                  <Link href="/countries">
+                    {" "}
+                    <span>Country</span>
+                  </Link>{" "}
+                  or
+                  <Link href="/indicators">
+                    {" "}
+                    <span>Indicator</span>
+                  </Link>
                 </p>
               </div>
             </div>
@@ -321,7 +300,9 @@ const PortalHome = () => {
                 </div>
 
                 <div className={style.boxBtn}>
-                  <button>See all indicators</button>
+                  <Link href="/indicators" className={style.boxBtn}>
+                    <button>See all indicators</button>
+                  </Link>
                 </div>
               </div>
               <div className={style.exploreBox}>

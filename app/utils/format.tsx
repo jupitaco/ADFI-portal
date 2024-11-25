@@ -59,7 +59,7 @@ export const cleanAndUniqueTitles = (
   data: JsonApiResponse,
   type: "country" | "indicator"
 ): SearchResult[] => {
-  if (type === "country") {
+  if (type === "indicator") {
     return Array.from(
       new Set(
         data.data.map((item) =>
@@ -74,10 +74,35 @@ export const cleanAndUniqueTitles = (
       type,
       title,
     }));
+  } else if (type === "country") {
+    return Array.from(
+      new Set(data.data.map((item) => item.attributes.title.trim()))
+    ).map((title) => ({
+      type,
+      title,
+    }));
   }
 
   return data.data.map((item) => ({
     type,
     title: item.attributes.title,
   }));
+};
+
+export const cleanString = (str: string): string => {
+  return str
+    .replace(/[-–].*$/, "")
+    .replace(/\d+/g, "")
+    .replace(/[^\w\s]/g, "")
+    .trim();
+};
+
+export const cleanUrlPath = (url: string): string => {
+  return url
+    .replace(/%20/g, "-")
+    .replace(/\s+/g, "-")
+    .replace(/%[0-9A-F]{2}/gi, "_")
+    .replace(/-+/g, "_")
+    .replace(/^-+|-+$/g, "")
+    .toLowerCase();
 };

@@ -4,6 +4,7 @@ import style from "./Countries.module.scss";
 import { CircularProgress } from "@mui/material";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { cleanString, cleanUrlPath } from "../utils/format";
 
 interface Country {
   attributes: {
@@ -191,7 +192,7 @@ const Countries = () => {
                       <h4>{letter}</h4>
                       <div className={style.countries}>
                         {titles.map((title) => (
-                          <Link href={`/country/${title}`}>
+                          <Link href={`/country/${cleanUrlPath(title)}`}>
                             <p key={title}>{title}</p>
                           </Link>
                         ))}
