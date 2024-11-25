@@ -7,6 +7,12 @@
   padding: 1em 2em 0 2em;
 }
 
+.loadingBx {
+  color: $lightGreen;
+  min-height: 50vh;
+  @include flexRegular(column, center);
+  margin-top: 5em;
+}
 .content {
   //border: 1px solid #000;
   width: 92%;

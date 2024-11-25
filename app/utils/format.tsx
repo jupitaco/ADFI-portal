@@ -1,15 +1,22 @@
 export function formatNumber(value: string | number): string {
-  // Convert the value to a number type
-  const number: number = typeof value === "string" ? parseFloat(value) : value;
-  // Check if the conversion resulted in a valid number
-  if (isNaN(number)) {
-    return "Invalid number";
+  const strValue = value.toString();
+
+  if (strValue.includes("%")) {
+    return strValue;
+  } else {
+    // Convert the value to a number type
+    const number: number =
+      typeof value === "string" ? parseFloat(value) : value;
+    // Check if the conversion resulted in a valid number
+    if (isNaN(number)) {
+      return "N/A"; //Invalid number
+    }
+    // Format the number with commas as thousands separators and round to two decimal places
+    return number.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
   }
-  // Format the number with commas as thousands separators and round to two decimal places
-  return number.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
 }
 
 export function toPascalCase(str: string): string {
@@ -106,3 +113,20 @@ export const cleanUrlPath = (url: string): string => {
     .replace(/^-+|-+$/g, "")
     .toLowerCase();
 };
+
+export function convertFieldName(machineName: string): string {
+  return (
+    machineName
+      // Handle special character sequences first
+      .replace(/--/g, "(") // Replace 00 with opening bracket
+      .replace(/111/g, ")") // Replace 111 with closing bracket
+      .replace(/55/g, "$") // Replace 55 with dollar sign
+      .replace(/18/g, "%") // Replace 18 with percentage sign
+      .replace(/05/g, ",") // Replace 05 with comma
+      .replace(/93/g, "/") // Replace 93 with slash
+      // .replace(/05/g, ",") // Replace 05 with comma
+      .replace(/399/g, "15") // Replace 399 with 15
+      .replace(/799/g, "+") // Replace 799 with +
+      .replace(/_/g, " ")
+  ); // Replace underscores with spaces
+}
