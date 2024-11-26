@@ -1,6 +1,14 @@
-<svg width="93" height="57" viewBox="0 0 93 57" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="91" height="57" transform="translate(1)" fill="white"/>
-<path d="M0.999939 49C7.99999 21 69.5 25 92.1999 9.88883" stroke="#4FC570" stroke-width="1.5" stroke-dasharray="2 2"/>
-<path d="M0.999939 49C7.99999 21 69.5 25 92.1999 9.88883" stroke="#4FC570" stroke-width="1.5" stroke-dasharray="10 10"/>
-<circle cx="90.5" cy="9.5" r="2.5" fill="#4FC570"/>
+<svg width="166" height="91" viewBox="0 0 166 91" fill="none" xmlns="http://www.w3.org/2000/svg">
+<line x1="0.634766" y1="7.65079" x2="165.357" y2="7.65079" stroke="#E9E9E9" stroke-width="0.188902" stroke-dasharray="0.76 0.76"/>
+<line x1="0.634766" y1="17.8515" x2="165.357" y2="17.8515" stroke="#E9E9E9" stroke-width="0.188902" stroke-dasharray="0.76 0.76"/>
+<line x1="0.634766" y1="28.0522" x2="165.357" y2="28.0522" stroke="#E9E9E9" stroke-width="0.188902" stroke-dasharray="0.76 0.76"/>
+<line x1="0.634766" y1="38.2529" x2="165.357" y2="38.2529" stroke="#E9E9E9" stroke-width="0.188902" stroke-dasharray="0.76 0.76"/>
+<line x1="0.634766" y1="48.4536" x2="165.357" y2="48.4536" stroke="#E9E9E9" stroke-width="0.188902" stroke-dasharray="0.76 0.76"/>
+<line x1="0.634766" y1="58.6543" x2="165.357" y2="58.6543" stroke="#E9E9E9" stroke-width="0.188902" stroke-dasharray="0.76 0.76"/>
+<line x1="0.634766" y1="68.855" x2="165.357" y2="68.855" stroke="#E9E9E9" stroke-width="0.188902" stroke-dasharray="0.76 0.76"/>
+<line x1="0.634766" y1="79.0557" x2="165.357" y2="79.0557" stroke="#E9E9E9" stroke-width="0.188902" stroke-dasharray="0.76 0.76"/>
+<path d="M0.874023 77.4745C50.0499 52.7148 113.22 17.6624 165.356 12.751" stroke="#A83EFB" stroke-width="0.908255" stroke-dasharray="1.89 1.89"/>
+<path d="M0.874023 77.4745C50.0499 52.7148 113.22 17.6624 165.356 12.751" stroke="#A83EFB" stroke-width="0.908255" stroke-dasharray="0.38 0.38"/>
+<path d="M0.874431 68.4745C50.0503 43.7148 47 9.99997 165.356 3.75096" stroke="#367347" stroke-width="0.908255" stroke-dasharray="0.38 0.38"/>
+<path d="M0.874431 68.4745C50.0503 43.7148 47 9.99998 165.356 3.75098" stroke="#367347" stroke-width="0.908255" stroke-dasharray="1.89 1.89"/>
 </svg>

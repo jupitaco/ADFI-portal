@@ -10,7 +10,8 @@
 
 .loadingBx {
   color: $lightGreen;
-  min-height: 120vh;
+  //min-height: 120vh;
+  min-height: 35vh;
   @include flexRegular(column, center);
   margin-top: 5em;
 }
@@ -23,6 +24,7 @@
   // font-weight: 300;
   // line-height: 22px;
   // letter-spacing: 2%;
+  //border-bottom: 3px solid #000;
 }
 
 .top {
@@ -51,6 +53,16 @@
   position: relative;
 }
 
+.yearsDiv {
+  //border: 1px solid #000;
+  width: 80%;
+  margin: auto;
+}
+.countryVals {
+  @include flexRegular(column, flex-end);
+  align-items: flex-end;
+}
+
 .searchBox {
   //border: 1px solid #000;
   @include flexRegular(row, center);
@@ -61,7 +73,7 @@
     //transition: width 0.1s ease;
     margin: auto;
     @include inputRegular(100%);
-    padding-left: 6em;
+    padding-left: 8em;
     // width: 47%;
     //max-width: 600px;
     box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.06);
@@ -70,6 +82,7 @@
     transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
     width: 75%;
     //max-width: 700px;
+    //background: pink;
     transition: width 2s ease;
     &::placeholder {
       color: #9fa5a5;
@@ -98,8 +111,10 @@
   @include flexRegular(row, flex-start);
   position: absolute;
   z-index: 1;
+  //position: relative;
   //border: 1px solid #000;
   left: 14%;
+  //margin-left: 12.5%;
 }
 .groupTag {
   padding: 6px 8px;
@@ -200,7 +215,7 @@
   @include flexRegular(row, flex-start);
   //border-bottom: 1px solid #f3f3f3;
   padding-bottom: 0.5em;
-  width: 75%;
+  width: 80%;
 }
 .tab {
   margin-right: 0.5em;
@@ -221,7 +236,7 @@
   //margin: 2.5em 0 0 0;
   //border: 1px solid #000;
   width: 72%;
-  height: 80vh;
+  height: 95vh;
   //border: 1px solid #000;
   overflow: scroll;
 }
@@ -258,7 +273,7 @@
 
 .tableItem {
   @include gridRegular(1%);
-  grid-template-columns: 29% 25% 18% 24%;
+  grid-template-columns: 30% 26% 18% 22%;
   margin: 0 40px;
   padding: 18px 0 18px 0;
   align-items: center;

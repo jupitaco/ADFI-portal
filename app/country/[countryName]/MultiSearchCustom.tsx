@@ -1,7 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { X } from "lucide-react";
 
 import style from "./Country.module.scss";
+import { useQuery } from "@tanstack/react-query";
+import { publicRequest } from "@/app/utils/requestMethods";
+import { cleanAndUniqueTitles } from "@/app/utils/format";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -12,20 +15,43 @@ interface JsonApiResponse {
   data: Array<{
     attributes: {
       title: string;
+      type: string;
     };
   }>;
 }
 
 interface Props {
   currentCountry: string;
+  placeText: string;
+  setPlaceText: React.Dispatch<React.SetStateAction<string>>;
+  tags: SearchResult[];
+  setTags: React.Dispatch<React.SetStateAction<SearchResult[]>>;
 }
+
+const useDebounce = <T,>(value: T, delay: number): T => {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+};
 
 const SearchMultiTagInput: React.FC<Props> = ({
   currentCountry,
   placeText,
   setPlaceText,
-}: any) => {
-  const [tags, setTags] = useState<SearchResult[]>([]);
+  tags,
+  setTags,
+}) => {
+  //const [tags, setTags] = useState<SearchResult[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -43,56 +69,120 @@ const SearchMultiTagInput: React.FC<Props> = ({
     }
   }, [currentCountry]);
 
-  const fetchResults = async (searchQuery: string) => {
-    if (!searchQuery) {
-      setResults([]);
-      return;
-    }
+  // const fetchResults = async (searchQuery: string) => {
+  //   if (!searchQuery) {
+  //     setResults([]);
+  //     return;
+  //   }
 
-    setIsLoading(true);
-    try {
-      const [countriesResponse, indicatorsResponse] = await Promise.all([
-        fetch(
-          `https://adfiportal.online/jsonapi/node/all_countries?page[limit]=500`
-        ),
-        fetch(
-          `https://adfiportal.online/jsonapi/node/indicators_and_metrics?page[limit]=500`
-        ),
-      ]);
+  //   setIsLoading(true);
+  //   try {
+  //     const [countriesResponse, indicatorsResponse] = await Promise.all([
+  //       fetch(
+  //         `https://adfiportal.online/jsonapi/node/all_countries?page[limit]=500`
+  //       ),
+  //       fetch(
+  //         `https://adfiportal.online/jsonapi/node/indicators_and_metrics?page[limit]=500`
+  //       ),
+  //     ]);
 
-      const countriesData: JsonApiResponse = await countriesResponse.json();
-      const indicatorsData: JsonApiResponse = await indicatorsResponse.json();
+  //     const countriesData: JsonApiResponse = await countriesResponse.json();
+  //     const indicatorsData: JsonApiResponse = await indicatorsResponse.json();
 
-      const combinedResults: SearchResult[] = [
-        ...countriesData.data.map((item) => ({
-          type: "country" as const,
-          title: item.attributes.title,
-        })),
-        ...indicatorsData.data.map((item) => ({
-          type: "indicator" as const,
-          title: item.attributes.title,
-        })),
-      ]
-        .filter((item) =>
-          item.title.toLowerCase().includes(searchQuery.toLowerCase())
-        )
-        .sort((a, b) => a.title.localeCompare(b.title));
+  //     const combinedResults: SearchResult[] = [
+  //       ...countriesData.data.map((item) => ({
+  //         type: "country" as const,
+  //         title: item.attributes.title,
+  //       })),
+  //       ...indicatorsData.data.map((item) => ({
+  //         type: "indicator" as const,
+  //         title: item.attributes.title,
+  //       })),
+  //     ]
+  //       .filter((item) =>
+  //         item.title.toLowerCase().includes(searchQuery.toLowerCase())
+  //       )
+  //       .sort((a, b) => a.title.localeCompare(b.title));
 
-      setResults(combinedResults);
-    } catch (error) {
-      console.error("Error fetching search results:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  //     setResults(combinedResults);
+  //   } catch (error) {
+  //     console.error("Error fetching search results:", error);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
+  // useEffect(() => {
+  //   const timeoutId = setTimeout(() => {
+  //     fetchResults(inputValue);
+  //   }, 300);
+
+  //   return () => clearTimeout(timeoutId);
+  // }, [inputValue]);
+
+  // func
+  // Debounce the search query
+  const debouncedQuery = useDebounce(inputValue, 400);
+
+  const countriesEndpoint = "/jsonapi/node/all_countries?page[limit]=999";
+  const indicatorsEndpoint =
+    "/jsonapi/node/indicators_and_metrics?page[limit]=999";
+
+  const countriesQuery = useQuery({
+    queryKey: ["countries"],
+    queryFn: async () =>
+      await publicRequest.get(countriesEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  //console.log("countriesQuery", countriesQuery);
+
+  const indicatorsQuery = useQuery({
+    queryKey: ["indicators"],
+    queryFn: async () =>
+      await publicRequest.get(indicatorsEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  //console.log("indicatorsQuery", indicatorsQuery);
+
+  // Memoize the fetch function
+  const fetchResults = useCallback(
+    async (inputValue: string) => {
+      if (!inputValue) {
+        setResults([]);
+        return;
+      }
+      console.log("searchQuery", inputValue);
+
+      try {
+        const countriesData: JsonApiResponse = await countriesQuery?.data;
+        const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
+
+        const combinedResults: SearchResult[] = [
+          ...cleanAndUniqueTitles(countriesData, "country"),
+          ...cleanAndUniqueTitles(indicatorsData, "indicator"),
+        ]
+          .filter((item) =>
+            item.title.toLowerCase().includes(inputValue.toLowerCase())
+          )
+          .sort((a, b) => a.title.localeCompare(b.title));
+        console.log("combinedResults", combinedResults);
+
+        setResults(combinedResults);
+      } catch (error) {
+        console.error("Error fetching search results:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [countriesQuery?.data, indicatorsQuery?.data]
+  );
+
+  // Effect that triggers on debounced query changes
   useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      fetchResults(inputValue);
-    }, 300);
-
-    return () => clearTimeout(timeoutId);
-  }, [inputValue]);
+    fetchResults(debouncedQuery);
+  }, [debouncedQuery, fetchResults]);
 
   const addTag = (result: SearchResult) => {
     if (
@@ -195,7 +285,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
           )}
           {inputValue && (
             <div className={style.searchDrop}>
-              {isLoading ? (
+              {countriesQuery.isLoading || indicatorsQuery.isLoading ? (
                 <div className="p-2">Loading...</div>
               ) : results.length > 0 ? (
                 <>
