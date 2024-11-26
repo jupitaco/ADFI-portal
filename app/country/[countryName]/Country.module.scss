@@ -4,12 +4,13 @@
 .container {
   margin-top: 6em;
   width: 100%;
+  // min-height: 150vh;
   padding: 1em 2em 0 2em;
 }
 
 .loadingBx {
   color: $lightGreen;
-  min-height: 50vh;
+  min-height: 120vh;
   @include flexRegular(column, center);
   margin-top: 5em;
 }
@@ -22,6 +23,21 @@
   // font-weight: 300;
   // line-height: 22px;
   // letter-spacing: 2%;
+}
+
+.top {
+  position: relative;
+  //border: 1px solid #000;
+}
+
+.topSticky {
+  width: 88%;
+  left: 6%;
+  position: fixed;
+  z-index: 1;
+  background: pink;
+  border: 1px solid #000;
+  background: #fff;
 }
 
 // .searchBox {
@@ -205,6 +221,9 @@
   //margin: 2.5em 0 0 0;
   //border: 1px solid #000;
   width: 72%;
+  height: 80vh;
+  //border: 1px solid #000;
+  overflow: scroll;
 }
 
 .tableBox {
@@ -240,9 +259,16 @@
 .tableItem {
   @include gridRegular(1%);
   grid-template-columns: 29% 25% 18% 24%;
-  padding: 18px 40px 18px 40px;
+  margin: 0 40px;
+  padding: 18px 0 18px 0;
   align-items: center;
-  //border: 1px solid #d2d2d2;
+  border-bottom: 1px solid #d2d2d2;
+  &:last-child {
+    border-bottom: none;
+  }
+  // &:nth-child(even) {
+  //   border-bottom: 1px solid #fff;
+  // }
   p {
     font-size: 0.9em;
     line-height: 28px;
@@ -262,17 +288,42 @@
   }
 }
 .line {
-  height: 1px;
+  height: 0;
   background: #d2d2d2;
+  background: #fff;
   width: calc(100% - 80px);
   margin: auto;
 }
 
 .sideBar {
   width: 28%;
-  //border: 1px solid #000;
+  position: relative;
+
+  // border: 1px solid #000;
+  height: 80vh;
   padding: 2.6em 0 0 4em;
+  transition: all 0.3s ease;
+  // border: 1px solid #ccc;
+
+  // Smooth transition for sticky behavior
+  transition: position 0.3s ease, top 0.3s ease;
 }
+.sticky {
+  transition: all 0.3s ease;
+  position: fixed;
+  //background: pink;
+  //border: 1px solid #000;
+  //z-index: 1000;
+  top: 6.5em; // Adjust this value for desired spacing from top
+  height: 80vh;
+  right: 5em;
+  width: 25%;
+  // Prevent sidebar from sticking to the very edge
+  @media (max-height: 800px) {
+    top: 10px;
+  }
+}
+
 .downloadLinks {
   @include flexRegular(row, flex-start);
   margin-top: 1em;
