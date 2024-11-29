@@ -84,7 +84,6 @@ const MapOne = (props: any) => {
         borderWidth={0.3}
         //borderColor="transparent"
         borderColor="#999999"
-        tooltip={(e) => {}}
         legends={[
           {
             anchor: "right",
