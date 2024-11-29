@@ -1,0 +1,55 @@
+@import "./mixin";
+@import "./variables";
+
+.container {
+  margin-top: 6em;
+  width: 100%;
+  //padding: 2.5em 2em 0 2em;
+}
+
+.heroContent {
+  @include flexRegular(row, flex-start);
+  max-width: 1500px;
+  margin: auto;
+  background: #f3f4f6;
+}
+.heroTxt {
+  // border: 1px solid #000;
+  @include flexRegular(column, flex-start);
+  align-items: flex-start;
+  height: 100%;
+  width: 53%;
+  background: #f3f4f6;
+  text-align: left;
+}
+.heroTxtC {
+  width: 83%;
+  margin: auto;
+  h2 {
+    font-size: 3em;
+    line-height: 64px;
+    color: $headingColor;
+    font-weight: 500;
+    //border: 1px solid #000;
+  }
+  p {
+    width: 95%;
+    margin: 8px 0;
+    line-height: 24px;
+    font-size: 1em;
+    color: #525252;
+    font-weight: 300;
+    //border: 1px solid #000;
+    span {
+      font-weight: 500;
+      color: $lightGreen;
+    }
+  }
+}
+.heroImg {
+  width: 47%;
+  img {
+    width: 100%;
+  }
+  //background: #f3f4f6;
+}

@@ -6,6 +6,7 @@ import countries from "@/app/utils/data/world_countries.json";
 import africanCountryCodes from "@/app/utils/data/africanCodes.json";
 
 const MapOne = (props: any) => {
+  const [tooltipContent, setTooltipContent] = useState("");
   function getAfricanCountries(geojsonData: any) {
     // List of ISO codes for African countries
 
@@ -67,22 +68,23 @@ const MapOne = (props: any) => {
       <ResponsiveChoroplethCanvas
         data={data}
         features={africanCountries?.features}
-        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
         //colors="RdBu"
-        colors="nivo"
+        colors="BuGn"
         domain={[0, 1000000]}
-        unknownColor="#101b42"
-        //label={customLabel}
+        unknownColor="#F0F0F0"
         label="properties.name"
         //label={customLabel}
         valueFormat=".2s"
+        graticuleLineColor="#dddddd"
         projectionScale={projectionScale}
         projectionTranslation={props?.translation}
         projectionRotation={[0, 0, 0]}
-        enableGraticule={false}
-        //graticuleLineColor="transparent"
-        borderWidth={0}
-        borderColor="transparent"
+        //enableGraticule={true}
+        // graticuleLineColor="transparent"
+        borderWidth={0.3}
+        //borderColor="transparent"
+        borderColor="#999999"
+        tooltip={(e) => {}}
         legends={[
           {
             anchor: "right",
@@ -96,6 +98,15 @@ const MapOne = (props: any) => {
             itemDirection: "left-to-right",
             itemOpacity: 0.85,
             symbolSize: 18,
+            effects: [
+              {
+                on: "hover",
+                style: {
+                  itemTextColor: "#000000",
+                  itemOpacity: 1,
+                },
+              },
+            ],
           },
         ]}
       />

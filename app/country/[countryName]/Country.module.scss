@@ -297,9 +297,10 @@
 .chart {
   //border: 1px solid #000;
   @include flexRegular(column, flex-end);
-  svg {
-    width: 70%;
+  img {
+    width: 60%;
     align-self: flex-end;
+    //margin-left: 2em;
   }
 }
 .line {

@@ -4,7 +4,7 @@ import MapOne from "../components/charts/MapOne";
 import style from "./Charts.module.scss";
 
 const MapMain = () => {
-  const [translation, setTranslation] = useState<[number, number]>([0.5, 0.5]); // Initial translate values
+  const [translation, setTranslation] = useState<[number, number]>([0.3, 0.55]); // Initial translate values
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(
     null

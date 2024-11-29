@@ -177,7 +177,8 @@
           ]
         ]
       },
-      "id": "AGO"
+      "id": "AGO",
+      "value": 200
     },
     {
       "type": "Feature",
@@ -4690,7 +4691,8 @@
           ]
         ]
       },
-      "id": "DZA"
+      "id": "DZA",
+      "value": 30000
     },
     {
       "type": "Feature",
@@ -7250,7 +7252,8 @@
           ]
         ]
       },
-      "id": "KEN"
+      "id": "KEN",
+      "value": 50
     },
     {
       "type": "Feature",
@@ -8904,7 +8907,8 @@
           ]
         ]
       },
-      "id": "NGA"
+      "id": "NGA",
+      "value": 20000000000
     },
     {
       "type": "Feature",
@@ -10970,7 +10974,8 @@
           ]
         ]
       },
-      "id": "SDN"
+      "id": "SDN",
+      "value": 340000
     },
     {
       "type": "Feature",

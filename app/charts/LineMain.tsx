@@ -12,12 +12,12 @@ const LineMain = () => {
         {/* <LineOne /> */}
         <Example />
       </div>
-      <div className={style.lineeM}>
+      {/* <div className={style.lineeM}>
         <BarOne />
       </div>
       <div className={style.lineeM}>
         <LineOne />
-      </div>
+      </div> */}
     </>
   );
 };

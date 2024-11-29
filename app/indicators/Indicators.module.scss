@@ -32,12 +32,14 @@
     font-weight: 300;
   }
 }
-
+.filters {
+  @include flexRegular(row, space-between);
+}
 .tabs {
   margin-top: 12px; // @include gridRegular(0.5em);
   // grid-template-columns: ;
   @include flexRegular(row, flex-start);
-  //border-bottom: 1px solid #f3f3f3;
+  border-bottom: 1px solid #f3f3f3;
   padding-bottom: 0.5em;
   width: 75%;
 }
@@ -53,5 +55,101 @@
   &:hover {
     cursor: pointer;
     background: #7a797922;
+  }
+}
+.searchBox {
+  @include flexRegular(row, flex-end);
+  position: relative;
+  svg {
+    position: absolute;
+    left: 1.18em;
+  }
+  input {
+    margin-left: 0.5em;
+    padding-left: 2em;
+    outline: none;
+    border: 1px solid #dee5ed;
+    background: transparent;
+    height: 36px;
+
+    min-width: 273px;
+    &::placeholder {
+      color: #525252;
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    &::-ms-input-placeholder {
+      color: #525252;
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    &:focus {
+      border: 1px solid #59b473;
+    }
+  }
+}
+.loadingBx {
+  color: $lightGreen;
+  min-height: 35vh;
+  @include flexRegular(column, center);
+  margin-top: 5em;
+}
+
+.indicatorsContent {
+  height: 95vh;
+  overflow: scroll;
+}
+
+.indicatorGroup {
+  //border-bottom: 1px solid #f3f3f3;
+  padding: 2em 0;
+  h4 {
+    font-size: 1.5em;
+    font-weight: 600;
+    line-height: 40px;
+  }
+}
+.subTabs {
+  //margin-top: 12px; // @include gridRegular(0.5em);
+  // grid-template-columns: ;
+  @include flexRegular(row, flex-start);
+  margin: 0.9em 0;
+  //padding-bottom: 0.5em;
+  width: 75%;
+  //border: 1px solid #000;
+}
+.subTab {
+  margin-right: 0.5em;
+  background: #f9f9f9;
+  border: 1px solid #f4f4f4;
+  font-size: 13.5px;
+  font-weight: 400;
+  padding: 0.25em 0.75em;
+  color: #4e4e4e;
+  transition: 0.2s ease-in;
+  &:hover {
+    cursor: pointer;
+    background: #7a797922;
+  }
+}
+.subTabActive {
+  background: $lightGreen;
+  color: #fff;
+}
+.indicators {
+  margin: 1.1em 0 0 0;
+  @include gridRegular(2em);
+  grid-template-columns: repeat(3, 30%);
+  border-bottom: 1px solid #9fa5a5;
+  padding-bottom: 4em;
+  p {
+    margin-bottom: 1.5em;
+    cursor: pointer;
+    /* Hide overflowing text */
+    text-overflow: ellipsis;
   }
 }

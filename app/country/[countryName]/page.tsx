@@ -24,6 +24,13 @@ import Image from "next/image";
 
 import green from "./green.svg";
 import purple from "./purple.svg";
+//import ExportableReport from "./Exports";
+import {
+  exportToCSV,
+  exportToExcel,
+  exportToPNG,
+  exportToXML,
+} from "@/app/utils/exports";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -61,13 +68,20 @@ const SingleCountry = () => {
   const [paymentCombined, setPaymentCombined] = useState<any>();
   const [policyCombined, setPolicyCombined] = useState<any>();
   const [MsmeCombined, setMsmeCombined] = useState<any>();
-  //
+  // export groups
+  const [socialExport, setSocialExport] = useState<any>();
+  const [digitalExport, setDigitalExport] = useState<any>();
+  const [financialExport, setFinancialExport] = useState<any>();
+  const [paymentExport, setPaymentExport] = useState<any>();
+  const [policyExport, setPolicyExport] = useState<any>();
+  const [MsmeExport, setMsmeExport] = useState<any>();
 
   const [currentView, setCurrentView] = useState("All");
   const [placeText, setPlaceText] = useState(
     "Search and compare indicators across Africa, between countries, and more"
   );
   const [tags, setTags] = useState<SearchResult[]>([]);
+  const [exportData, setExportData] = useState<any>([]);
 
   const sidebarRef = useRef<HTMLDivElement>(null);
   // Priority 1: Socio and Digital (fetch immediately)
@@ -211,7 +225,7 @@ const SingleCountry = () => {
   useEffect(() => {
     if (tags.length > 1) {
       setSecondCountry(tags[1]?.title);
-      console.log("second country", tags[1]?.title);
+      //console.log("second country", tags[1]?.title);
       // second country Queries if it exists
     } else {
       setSecondCountry("");
@@ -252,6 +266,10 @@ const SingleCountry = () => {
           ])
         )
       );
+      // Combine keys from both objects
+      // const fields = Array.from(new Set([...Object.keys(data1), ...Object.keys(data2)]));
+
+      // Generate the array of objects
     }
   }, [countryTwoSocial, secondCountry]);
 
@@ -323,8 +341,8 @@ const SingleCountry = () => {
         )
       );
     }
-    console.log("policyCombined", policyCombined);
-    console.log("country two policy", countryTwoPolicy);
+    // console.log("policyCombined", policyCombined);
+    // console.log("country two policy", countryTwoPolicy);
   }, [countryTwoPolicy, secondCountry]);
 
   // Country Two MsME
@@ -348,9 +366,208 @@ const SingleCountry = () => {
     ? cleanString(countryOneSocial?.title)
     : currentCountry;
 
+  //console.log("social and digital", countryOneSocial, socialCombined);
+
+  const handleView = (view: string) => {
+    setCurrentView(view);
+    if (secondCountry !== "") {
+      const socialResult = socialCombined
+        ? socialCombined?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [
+              countryOneSocial[field] || "N/A",
+              countryTwoSocial[field] || "N/A",
+            ],
+          }))
+        : null;
+      setSocialExport(socialResult);
+
+      const financialResult = financialCombined
+        ? financialCombined?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [
+              countryOneFinancial[field] || "N/A",
+              countryTwoFinancial[field] || "N/A",
+            ],
+          }))
+        : null;
+      setFinancialExport(financialResult);
+
+      const digitalResult = digitalCombined
+        ? digitalCombined?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [
+              countryOneDigital[field] || "N/A",
+              countryTwoDigital[field] || "N/A",
+            ],
+          }))
+        : null;
+      setDigitalExport(digitalResult);
+
+      const paymentResult = paymentCombined
+        ? paymentCombined?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [
+              countryOnePayments[field] || "N/A",
+              countryTwoPayment[field] || "N/A",
+            ],
+          }))
+        : null;
+      setPaymentExport(paymentResult);
+
+      const policyResult = policyCombined
+        ? policyCombined?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [
+              countryOnePolicy[field] || "N/A",
+              countryTwoPolicy[field] || "N/A",
+            ],
+          }))
+        : null;
+      setPolicyExport(policyResult);
+
+      const msmeResult = MsmeCombined
+        ? MsmeCombined?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [
+              countryOneMsme[field] || "N/A",
+              countryTwoMsme[field] || "N/A",
+            ],
+          }))
+        : null;
+      setMsmeExport(msmeResult);
+    } else {
+      const socialFull = Array.from(
+        new Set([...Object.keys(countryOneSocial)])
+      );
+      const socialResult = socialFull
+        ? socialFull?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [countryOneSocial[field] || "N/A"],
+          }))
+        : null;
+      setSocialExport(socialResult);
+
+      const financialFull = Array.from(
+        new Set([...Object.keys(countryOneFinancial)])
+      );
+      const financialResult = financialFull
+        ? financialFull?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [countryOneFinancial[field] || "N/A"],
+          }))
+        : null;
+      setFinancialExport(financialResult);
+
+      const digitalFull = Array.from(
+        new Set([...Object.keys(countryOneDigital)])
+      );
+      const digitalResult = digitalCombined
+        ? digitalCombined?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [countryOneDigital[field] || "N/A"],
+          }))
+        : null;
+      setDigitalExport(digitalResult);
+
+      const paymentFull = Array.from(
+        new Set([...Object.keys(countryOnePayments)])
+      );
+      const paymentResult = paymentFull
+        ? paymentFull?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [countryOnePayments[field] || "N/A"],
+          }))
+        : null;
+      setPaymentExport(paymentResult);
+
+      const policyFull = Array.from(
+        new Set([...Object.keys(countryOnePolicy)])
+      );
+      const policyResult = policyFull
+        ? policyFull?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [countryOnePolicy[field] || "N/A"],
+          }))
+        : null;
+      setPolicyExport(policyResult);
+
+      const MsmeFull = Array.from(new Set([...Object.keys(countryOneMsme)]));
+      const msmeResult = MsmeFull
+        ? MsmeFull?.map((field: string) => ({
+            field: convertFieldName(field),
+            values: [countryOneMsme[field] || "N/A"],
+          }))
+        : null;
+      setMsmeExport(msmeResult);
+    }
+
+    if (view === "All") {
+      //setExportData() the array of objects
+      //Combine data dynamically
+      const allObjects = [
+        socialExport,
+        digitalExport,
+        financialExport,
+        paymentExport,
+        policyExport,
+        MsmeExport,
+      ];
+      const combinedResult = Object.keys(socialExport).map((key) => ({
+        field: key,
+        values: allObjects.map((obj) => obj[key]),
+      }));
+      console.log("combined result", combinedResult);
+
+      // const pillars = [
+      //   "Socio-economic overview",
+      //   "Digital Infrastructure",
+      //   "Financial inclusion",
+      //   "Payments",
+      //   "Policy & Regulations",
+      //   "MSME Development",
+      // ];
+
+      // const stackedResult = [
+      //   socialExport,
+      //   digitalExport,
+      //   financialExport,
+      //   paymentExport,
+      //   policyExport,
+      //   MsmeExport,
+      // ].map((obj, index) => ({
+      //   details: {
+      //     pillar: pillars[index],
+      //     ...obj,
+      //   },
+      // }));
+
+      //console.log("stacked result", stackedResult);
+      //setExportData(stackedResult);
+    } else if (view === "Socio-economic") {
+      setExportData(socialExport);
+    } else if (view === "Digital") {
+      setExportData(digitalExport);
+      console.log("digital export>", digitalExport);
+    } else if (view === "Financial") {
+      setExportData(financialExport);
+      console.log("financial export>", financialExport);
+    } else if (view === "Payments") {
+      setExportData(paymentExport);
+      console.log("payment export>", paymentExport);
+    } else if (view === "Policy") {
+      setExportData(policyExport);
+      console.log("policy export>", policyExport);
+    } else if (view === "Development") {
+      setExportData(MsmeExport);
+    }
+  };
+
   return (
     <>
       <div className={style.container}>
+        {/* <ExportableReport /> */}
+
         {isLoading?.priority1 ? (
           <div className={style.loadingBx}>
             <CircularProgress color="inherit" size="50px" />
@@ -386,45 +603,40 @@ const SingleCountry = () => {
                 </Link>
               </div>
               <div className={style.tabs}>
-                <div
-                  className={style.tab}
-                  onClick={() => setCurrentView("All")}
-                >
+                <div className={style.tab} onClick={() => handleView("All")}>
                   All
                 </div>
                 <div
                   className={style.tab}
-                  onClick={() => setCurrentView("Socio-economic")}
+                  //onClick={() => setCurrentView("Socio-economic")}
+                  onClick={() => handleView("Socio-economic")}
                 >
                   Socio-Economic Overview
                 </div>
                 <div
                   className={style.tab}
-                  onClick={() => setCurrentView("Digital")}
+                  onClick={() => handleView("Digital")}
                 >
                   Digital Infrastructure
                 </div>
                 <div
                   className={style.tab}
-                  onClick={() => setCurrentView("Financial")}
+                  onClick={() => handleView("Financial")}
                 >
                   Financial inclusion
                 </div>
                 <div
                   className={style.tab}
-                  onClick={() => setCurrentView("Payments")}
+                  onClick={() => handleView("Payments")}
                 >
                   Payments
                 </div>
-                <div
-                  className={style.tab}
-                  onClick={() => setCurrentView("Policy")}
-                >
+                <div className={style.tab} onClick={() => handleView("Policy")}>
                   Policy & Regulations
                 </div>
                 <div
                   className={style.tab}
-                  onClick={() => setCurrentView("Development")}
+                  onClick={() => handleView("Development")}
                 >
                   MSME Development
                 </div>
@@ -934,7 +1146,7 @@ const SingleCountry = () => {
                     </p>
                   </div>
                   <div className={style.downloadLinks}>
-                    <p>CSV</p>
+                    <p onClick={() => exportToCSV(exportData)}>CSV</p>
                     <svg
                       width="5"
                       height="4"
@@ -945,7 +1157,7 @@ const SingleCountry = () => {
                       <circle cx="2.5" cy="2" r="2" fill="#E5E5E5" />
                     </svg>
 
-                    <p>XML</p>
+                    <p onClick={() => exportToXML(exportData)}>XML</p>
                     <svg
                       width="5"
                       height="4"
@@ -956,7 +1168,7 @@ const SingleCountry = () => {
                       <circle cx="2.5" cy="2" r="2" fill="#E5E5E5" />
                     </svg>
 
-                    <p>Excel</p>
+                    <p onClick={() => exportToExcel(exportData)}>Excel</p>
                     <svg
                       width="5"
                       height="4"
@@ -967,7 +1179,7 @@ const SingleCountry = () => {
                       <circle cx="2.5" cy="2" r="2" fill="#E5E5E5" />
                     </svg>
 
-                    <p>PNG</p>
+                    <p onClick={() => exportToPNG(exportData)}>PNG</p>
                   </div>
                 </div>
                 <div className={style.explore}>
