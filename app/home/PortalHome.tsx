@@ -45,6 +45,7 @@ interface JsonApiResponse {
   data: Array<{
     attributes: {
       title: string;
+      field_metric_input_short_definit: string;
       type: string;
     };
   }>;
@@ -216,7 +217,13 @@ const PortalHome = () => {
                       <>
                         {results.map((result, index) => (
                           <Link
-                            href={`/country/${cleanUrlPath(result.title)}`}
+                            href={
+                              result.type === "country"
+                                ? `/country/${cleanUrlPath(result.title)}`
+                                : `/indicator/${encodeURIComponent(
+                                    cleanUrlPath(result.title)
+                                  )}`
+                            }
                             key={`${result.type}-${result.title}-${index}`}
                             className={style.result}
                           >

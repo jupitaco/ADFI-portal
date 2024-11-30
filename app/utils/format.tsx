@@ -57,6 +57,7 @@ interface JsonApiResponse {
   data: Array<{
     attributes: {
       title: string;
+      field_metric_input_short_definit?: string;
       type: string;
     };
   }>;
@@ -69,13 +70,18 @@ export const cleanAndUniqueTitles = (
   if (type === "indicator") {
     return Array.from(
       new Set(
-        data.data.map((item) =>
-          item.attributes.title
-            .replace(/[-–].*$/, "")
-            .replace(/\d+/g, "")
-            .replace(/[^\w\s]/g, "")
-            .trim()
-        )
+        data.data.map((item) => {
+          const textToClean =
+            item.attributes.field_metric_input_short_definit ||
+            item.attributes.title;
+          return (
+            textToClean
+              //.replace(/[-–].*$/, "")
+              //.replace(/\d+/g, "")
+              //.replace(/[^\w\s]/g, "")
+              .trim()
+          );
+        })
       )
     ).map((title) => ({
       type,
@@ -92,7 +98,8 @@ export const cleanAndUniqueTitles = (
 
   return data.data.map((item) => ({
     type,
-    title: item.attributes.title,
+    title:
+      item.attributes.field_metric_input_short_definit || item.attributes.title,
   }));
 };
 
@@ -127,6 +134,7 @@ export function convertFieldName(machineName: string): string {
       // .replace(/05/g, ",") // Replace 05 with comma
       .replace(/399/g, "15") // Replace 399 with 15
       .replace(/799/g, "+") // Replace 799 with +
+      .replace(/%25/g, "%") // Replace %25 with %
       .replace(/_/g, " ")
   ); // Replace underscores with spaces
 }
