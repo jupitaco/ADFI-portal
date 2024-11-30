@@ -195,7 +195,7 @@
   // border: 1px solid #ccc;
 
   // Smooth transition for sticky behavior
-  transition: position 0.3s ease, top 0.3s ease;
+  //transition: position 0.3s ease, top 0.3s ease;
 }
 .sticky {
   transition: all 0.3s ease;
@@ -206,6 +206,7 @@
   //top: 24.5em; // Adjust this value for desired spacing from top
 
   margin-top: 5em;
+  top: 5em;
   height: 80vh;
   right: 5em;
   width: 25%;

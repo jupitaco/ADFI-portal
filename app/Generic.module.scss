@@ -59,12 +59,57 @@
   margin: auto;
 }
 .filters {
+  position: relative;
   margin-top: 3.5em;
+  @include flexRegular(row, space-between);
+}
+.filtersBox {
+  width: 58%;
+  @include gridRegular(1%);
+  grid-template-columns: repeat(4, 24%);
 }
 .reports {
   margin-top: 2.5em;
   @include gridRegular(4em);
   grid-template-columns: repeat(5, 19%);
+}
+
+.searchBox {
+  //border: 1px solid #dee5ed;
+  width: 37%;
+  @include flexRegular(row, flex-end);
+  position: relative;
+  svg {
+    position: absolute;
+    left: 0.8em;
+  }
+  input {
+    width: 100%;
+    padding-left: 2.2em;
+    outline: none;
+    border: 1px solid #dee5ed;
+    background: transparent;
+    height: 46px;
+
+    min-width: 373px;
+    &::placeholder {
+      color: #525252;
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    &::-ms-input-placeholder {
+      color: #525252;
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    &:focus {
+      border: 1px solid #59b473;
+    }
+  }
 }
 
 .report {

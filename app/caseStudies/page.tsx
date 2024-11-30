@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import style from "@/app/Generic.module.scss";
 import Image from "next/image";
@@ -5,6 +7,8 @@ import Image from "next/image";
 import heroImg from "./assets/case.png";
 import Re1 from "./assets/re1.png";
 import Re2 from "./assets/re2.png";
+import { SelectFilter } from "./FilterSelect";
+import Dropdown from "./Dropdown";
 
 const CaseStudies = () => {
   return (
@@ -27,7 +31,90 @@ const CaseStudies = () => {
           </div>
         </div>
         <div className={style.content}>
-          <div className={style.filters}></div>
+          <div className={style.filters}>
+            <div className={style.filtersBox}>
+              {/* <SelectFilter /> */}
+              <div className={style.filter}>
+                <Dropdown
+                  value="Type"
+                  options={["Reports", "Case Studies", "Guides"]}
+                  content="Regular"
+                />
+              </div>
+              <div className={style.filter}>
+                <Dropdown
+                  value="Publisher"
+                  options={[
+                    "AFDB",
+                    "AFDB and African Export-Impo",
+                    "AfricaNenda",
+                    "World Bank",
+                    "GSMA",
+                    "UNDP",
+                    "IFC",
+                    "Mckinsey & Company",
+                    "Better than Cash",
+                  ]}
+                  content="Multi"
+                />
+              </div>
+              <div className={style.filter}>
+                <Dropdown
+                  value="Sector"
+                  options={[
+                    "Digital Financial Infrastructure",
+                    "Agriculture",
+                    "Cybersecurity",
+                    "African Development Bank Group Publication",
+                  ]}
+                  content="Multi"
+                />
+              </div>
+              <div className={style.filter}>
+                <Dropdown
+                  value="Date range"
+                  options={[
+                    "This month",
+                    "Last month",
+                    "Last year",
+                    "Last 3 years",
+                    "Last 5 years",
+                    "Older than 5 years",
+                  ]}
+                  content="Regular"
+                />
+              </div>
+            </div>
+            <div className={style.searchBox}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g clipPath="url(#clip0_7854_8857)">
+                  <path
+                    d="M14.6667 14.6668L13.3333 13.3335M7.66668 14.0002C8.49838 14.0002 9.32194 13.8363 10.0903 13.5181C10.8587 13.1998 11.5569 12.7333 12.145 12.1452C12.7331 11.5571 13.1996 10.8589 13.5179 10.0905C13.8362 9.3221 14 8.49853 14 7.66683C14 6.83512 13.8362 6.01156 13.5179 5.24317C13.1996 4.47477 12.7331 3.77659 12.145 3.18849C11.5569 2.60038 10.8587 2.13387 10.0903 1.81559C9.32194 1.49731 8.49838 1.3335 7.66668 1.3335C5.98697 1.3335 4.37606 2.00076 3.18833 3.18849C2.0006 4.37622 1.33334 5.98713 1.33334 7.66683C1.33334 9.34653 2.0006 10.9574 3.18833 12.1452C4.37606 13.3329 5.98697 14.0002 7.66668 14.0002Z"
+                    stroke="#525252"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_7854_8857">
+                    <rect width="16" height="16" fill="white" />
+                  </clipPath>
+                </defs>
+              </svg>
+              <input
+                type="text"
+                placeholder="Search "
+                // value={searchQuery}
+                // onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+          </div>
           <div className={style.reports}>
             <div className={style.report}>
               <div className={style.date}>
