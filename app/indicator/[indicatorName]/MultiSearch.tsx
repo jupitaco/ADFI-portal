@@ -178,7 +178,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
             value={inputValue}
             onChange={handleInputChange}
             onFocus={() => setPlaceText("")}
-            placeholder={placeText}
+            //placeholder={placeText}
           />
           {tags.length > 1 && (
             <div className={style.clearTag} onClick={clearAll}>

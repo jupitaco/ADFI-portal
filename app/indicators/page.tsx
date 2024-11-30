@@ -42,8 +42,55 @@ const Indicators = () => {
           return res?.data;
         }),
   });
-  //console.log("socialQuery", socialQuery?.data);
   const digitalData = digitalQuery?.data ? digitalQuery?.data[0] : {};
+
+  const financialQuery = useQuery({
+    queryKey: ["financial"],
+    queryFn: async () =>
+      await publicRequest
+        .get(`/api/group/financial_inclusion?title=Algeria-2010`)
+        .then((res: any) => {
+          return res?.data;
+        }),
+    enabled: !!socialQuery.data && !!digitalQuery.data,
+  });
+  const financialData = financialQuery?.data ? financialQuery?.data[0] : {};
+
+  const paymentQuery = useQuery({
+    queryKey: ["payment"],
+    queryFn: async () =>
+      await publicRequest
+        .get(`/api/group/payments?title=Algeria-2010`)
+        .then((res: any) => {
+          return res?.data;
+        }),
+    enabled: !!socialQuery.data && !!digitalQuery.data,
+  });
+  const paymentData = paymentQuery?.data ? paymentQuery?.data[0] : {};
+
+  const policyQuery = useQuery({
+    queryKey: ["policy_regulation"],
+    queryFn: async () =>
+      await publicRequest
+        .get(`api/group/policy_and_regulation?title=Algeria-2010`)
+        .then((res: any) => {
+          return res?.data;
+        }),
+    enabled: !!financialQuery.data && !!paymentQuery.data,
+  });
+  const policyData = policyQuery?.data ? policyQuery?.data[0] : {};
+
+  const msmeQuery = useQuery({
+    queryKey: ["msme"],
+    queryFn: async () =>
+      await publicRequest
+        .get(`/api/group/msme_development?title=Algeria-2010`)
+        .then((res: any) => {
+          return res?.data;
+        }),
+    enabled: !!financialQuery.data && !!paymentQuery.data,
+  });
+  const msmeData = msmeQuery?.data ? msmeQuery?.data[0] : {};
 
   return (
     <div className={style.container}>
@@ -134,26 +181,7 @@ const Indicators = () => {
             {(currentView === "All" || currentView === "Socio-economic") && (
               <div className={style.indicatorGroup}>
                 <h4>Socio-Economic Overview</h4>
-                <div className={style.subTabs}>
-                  <div
-                    className={style.subTab + " " + style.subTabActive}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    All
-                  </div>
-                  <div
-                    className={style.subTab}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    Electricity coverage
-                  </div>
-                  <div
-                    className={style.subTab}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    Identity
-                  </div>
-                </div>
+                <div className={style.subTabs}></div>
 
                 <div className={style.indicators}>
                   {Object.entries(socialData)
@@ -173,7 +201,67 @@ const Indicators = () => {
             {(currentView === "All" || currentView === "Digital") && (
               <div className={style.indicatorGroup}>
                 <h4>Digital Infrastructure</h4>
-                <div className={style.subTabs}>
+                <div className={style.subTabs}></div>
+
+                <div className={style.indicators}>
+                  {Object.entries(digitalData)
+                    .slice(1)
+                    .map(([key]: any) => (
+                      <Link
+                        href={`/indicator/${cleanUrlPath(
+                          convertFieldName(key)
+                        )}`}
+                      >
+                        <p>{convertFieldName(key)}</p>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            )}
+            {(currentView === "All" || currentView === "Financial") && (
+              <div className={style.indicatorGroup}>
+                <h4>Financial Inclusion</h4>
+                <div className={style.subTabs}></div>
+
+                <div className={style.indicators}>
+                  {Object.entries(financialData)
+                    .slice(1)
+                    .map(([key]: any) => (
+                      <Link
+                        href={`/indicator/${cleanUrlPath(
+                          convertFieldName(key)
+                        )}`}
+                      >
+                        <p>{convertFieldName(key)}</p>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            )}
+            {(currentView === "All" || currentView === "Payments") && (
+              <div className={style.indicatorGroup}>
+                <h4>Payments</h4>
+                <div className={style.subTabs}></div>
+
+                <div className={style.indicators}>
+                  {Object.entries(paymentData)
+                    .slice(1)
+                    .map(([key]: any) => (
+                      <Link
+                        href={`/indicator/${cleanUrlPath(
+                          convertFieldName(key)
+                        )}`}
+                      >
+                        <p>{convertFieldName(key)}</p>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            )}
+            {(currentView === "All" || currentView === "Policy") && (
+              <div className={style.indicatorGroup}>
+                <h4>Policy & Regulations</h4>
+                {/* <div className={style.subTabs}>
                   <div
                     className={style.subTab + " " + style.subTabActive}
                     //onClick={() => setCurrentView("Socio-economic")}
@@ -192,10 +280,49 @@ const Indicators = () => {
                   >
                     Identity
                   </div>
-                </div>
+                </div> */}
 
                 <div className={style.indicators}>
-                  {Object.entries(digitalData)
+                  {Object.entries(policyData)
+                    .slice(1)
+                    .map(([key]: any) => (
+                      <Link
+                        href={`/indicator/${cleanUrlPath(
+                          convertFieldName(key)
+                        )}`}
+                      >
+                        <p>{convertFieldName(key)}</p>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            )}
+            {(currentView === "All" || currentView === "Development") && (
+              <div className={style.indicatorGroup}>
+                <h4>MSME Development</h4>
+                {/* <div className={style.subTabs}>
+                  <div
+                    className={style.subTab + " " + style.subTabActive}
+                    //onClick={() => setCurrentView("Socio-economic")}
+                  >
+                    All
+                  </div>
+                  <div
+                    className={style.subTab}
+                    //onClick={() => setCurrentView("Socio-economic")}
+                  >
+                    Electricity coverage
+                  </div>
+                  <div
+                    className={style.subTab}
+                    //onClick={() => setCurrentView("Socio-economic")}
+                  >
+                    Identity
+                  </div>
+                </div> */}
+
+                <div className={style.indicators}>
+                  {Object.entries(msmeData)
                     .slice(1)
                     .map(([key]: any) => (
                       <Link

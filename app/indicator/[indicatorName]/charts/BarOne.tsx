@@ -82,7 +82,7 @@ const AfricanCountriesChart = () => {
           {/* Bars */}
           {data.map((d, i) => (
             <g key={d.country}>
-              <rect
+              {/* <rect
                 x={i * (barWidth + barSpacing)}
                 y={innerHeight}
                 width={barWidth}
@@ -94,6 +94,29 @@ const AfricanCountriesChart = () => {
                   y: !isLoading
                     ? innerHeight * (1 - d.value / maxValue)
                     : innerHeight,
+                  // y:innerHeight * (1 - d.value / maxValue),
+                  transitionDelay: `${i * 100}ms`,
+                  transform:
+                    hoveredBar?.country === d.country
+                      ? "scaleY(1.02)"
+                      : "scaleY(1)",
+                  transformOrigin: "bottom",
+                }}
+                onMouseEnter={() => setHoveredBar(d)}
+                onMouseLeave={() => setHoveredBar(null)}
+              /> */}
+              <rect
+                x={i * (barWidth + barSpacing)}
+                y={
+                  !isLoading
+                    ? innerHeight * (1 - d.value / maxValue)
+                    : innerHeight
+                }
+                width={barWidth}
+                height={!isLoading ? innerHeight * (d.value / maxValue) : 0}
+                fill="#367347"
+                className="cursor-pointer transition-all duration-300 ease-out"
+                style={{
                   transitionDelay: `${i * 100}ms`,
                   transform:
                     hoveredBar?.country === d.country
