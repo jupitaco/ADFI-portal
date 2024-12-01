@@ -23,10 +23,15 @@
 }
 .top {
   @include flexRegular(row, space-between);
-  button {
-    @include btnRegular(10%);
-    max-width: 95px;
-  }
+  // button {
+  //   @include btnRegular(100%);
+  //   max-width: 95px;
+  // }
+}
+.reBtn {
+  @include btnRegular(10%);
+  @include flexRegular(row, center);
+  max-width: 95px;
 }
 .title {
   h2 {

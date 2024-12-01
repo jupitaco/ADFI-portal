@@ -42,10 +42,10 @@ const Header = () => {
       name: "Case Studies & Reports",
       path: "/caseStudies",
     },
-    // {
-    //   name: "FAQs",
-    //   path: "/",
-    // },
+    {
+      name: "FAQs",
+      path: "/faqs",
+    },
     {
       name: "How-to Guide",
       path: "/",
@@ -225,13 +225,14 @@ const Header = () => {
                   )}
                 </li>
                 <li>
-                  <Link
-                    href="/contact"
+                  <a
+                    href="mailto:adfi@afdb.org"
+                    rel="noopener noreferrer"
                     aria-current={pathname === "/contact" ? "page" : undefined}
-                    passHref
+                    //passHref
                   >
                     Contact us
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </nav>

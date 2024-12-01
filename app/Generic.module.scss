@@ -72,9 +72,16 @@
   grid-template-columns: repeat(4, 24%);
 }
 .reports {
+  //border: 1px solid #000;
   margin-top: 2.5em;
-  @include gridRegular(2.8em);
-  grid-template-columns: repeat(5, 19%);
+  @include gridRegular(0);
+  justify-content: space-between;
+  // row-gap: 2%;
+  // column-gap: 2%;
+  grid-template-columns: repeat(5, 17.5%);
+}
+.report {
+  margin-bottom: 2.5em;
 }
 
 .searchBox {
@@ -195,4 +202,30 @@
   svg {
     margin-right: 5px;
   }
+}
+
+.moreBtn {
+  //border: 1px solid #000;
+  width: 100%;
+  @include flexRegular(row, center);
+  button {
+    background: #f4f4f4;
+    border-radius: 100px;
+    color: #213738;
+    padding: 0.25em 0.8em;
+    font-size: 0.8em;
+    height: 30px;
+  }
+}
+@keyframes skeleton {
+  to {
+    opacity: 0.2;
+  }
+}
+.skeleton {
+  height: 150px;
+  background: #313131;
+  //background: #f4f4f4;
+  animation: skeleton 1s ease infinite alternate;
+  margin-bottom: 1em;
 }

@@ -225,9 +225,17 @@ const SearchMultiTagInput: React.FC<Props> = ({
               <div key={index} className={style.groupTag}>
                 <span>{tag.title}</span>
                 {/* Only show remove button if it's not the default country tag */}
-                {!(index === 0 && tag.title === currentCountry) && (
+                {!(index === 0 && tag.title === currentCountry) ? (
                   <button
                     onClick={() => removeTag(index)}
+                    className={`rounded-full p-0.5 
+                  ${style.tagBtn}`}
+                  >
+                    <X size={11} />
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => removeTag(index)} // go back to home
                     className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
                   >

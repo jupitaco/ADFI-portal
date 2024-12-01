@@ -13,10 +13,10 @@ interface ContinentData {
   data: DataPoint[];
 }
 
-const MultiContinentChart = () => {
+const MultiContinentChart = ({ data }: any) => {
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
-  const [data, setData] = useState<ContinentData[]>([]);
+
   const [loading, setLoading] = useState(true);
   const [hoveredPoint, setHoveredPoint] = useState<{
     continent: string;
@@ -92,7 +92,9 @@ const MultiContinentChart = () => {
           ]);
         }, 1000);
       });
-      setData(response);
+      //setData(response);
+      console.log("response", response);
+
       setLoading(false);
     };
 
@@ -108,12 +110,16 @@ const MultiContinentChart = () => {
     }
   }, [data]);
 
-  const allYears = data.flatMap((d) => d.data.map((point) => point.year));
-  const allValues = data.flatMap((d) => d.data.map((point) => point.value));
-  const minYear = Math.min(...allYears);
-  const maxYear = Math.max(...allYears);
-  const minValue = Math.min(...allValues);
-  const maxValue = Math.max(...allValues);
+  const allYears = data?.data?.flatMap((d: any) =>
+    d?.data.map((point: any) => point?.year)
+  );
+  const allValues = data?.data?.flatMap((d: any) =>
+    d?.data.map((point: any) => point?.value)
+  );
+  const minYear = Math?.min(...allYears);
+  const maxYear = Math?.max(...allYears);
+  const minValue = Math?.min(...allValues);
+  const maxValue = Math?.max(...allValues);
 
   //   const xScale = (x: number) =>
   //     ((x - minYear) / (maxYear - minYear)) * innerWidth;
@@ -212,7 +218,7 @@ const MultiContinentChart = () => {
           ))}
 
           {/* Trend lines */}
-          {data.map((continent, i) => {
+          {data.map((continent: any, i: any) => {
             const pathLength = 1000; // Approximate path length for animation
             return (
               <g key={continent.continent}>
@@ -260,7 +266,7 @@ const MultiContinentChart = () => {
                 )}
 
                 {/* Hover points */}
-                {continent.data.map((point) => (
+                {continent.data.map((point: any) => (
                   <circle
                     key={`${point.year}-${point.value}`}
                     cx={xScale(point.year)}

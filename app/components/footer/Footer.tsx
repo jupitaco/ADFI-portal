@@ -37,27 +37,27 @@ const Footer = () => {
   const aboutLinks = [
     {
       name: "ADFI Overview",
-      path: "/",
+      path: "https://www.adfi.org/about-us/overview",
     },
     {
       name: "Our Team",
-      path: "/",
+      path: "https://www.adfi.org/about-us/our-team",
     },
     {
       name: "Our Governance",
-      path: "/",
+      path: "https://www.adfi.org/about-us/our-governance",
     },
     {
       name: "Our Funding Partners",
-      path: "/",
+      path: "https://www.adfi.org/about-us/our-partners",
     },
     {
       name: "FAQs",
-      path: "/",
+      path: "/faqs",
     },
     {
       name: "How-to Guide",
-      path: "/",
+      path: "/#",
     },
   ];
   const workLinks = [
@@ -71,29 +71,29 @@ const Footer = () => {
     },
     {
       name: "Digital Products and Innovations",
-      path: "/",
+      path: "https://www.adfi.org/digital-infrastructure",
     },
     {
       name: "Capacity Building",
-      path: "/",
+      path: "https://www.adfi.org/capacity-building",
     },
     {
       name: "Gender Inclusivity",
-      path: "/",
+      path: "https://www.adfi.org/gender-inclusivity",
     },
     {
       name: "Projects",
-      path: "/",
+      path: "https://www.adfi.org/news-resources/projects",
     },
   ];
   const portalLinks = [
     {
       name: "Countries",
-      path: "/",
+      path: "/countries",
     },
     {
       name: "Indicators",
-      path: "/",
+      path: "/indicators",
     },
     {
       name: "About ADFI",
@@ -109,33 +109,33 @@ const Footer = () => {
     },
     {
       name: "Case Studies and Reports",
-      path: "/",
+      path: "/caseStudies",
     },
     {
       name: "Contact Us",
-      path: "/",
+      path: "mailto:adfi@afdb.org",
     },
   ];
   const newsLinks = [
     {
       name: "News",
-      path: "/",
+      path: "https://www.adfi.org/news-resources/news",
     },
     {
       name: "Blogs",
-      path: "/",
+      path: "https://www.adfi.org/news-resources/blog",
     },
     {
       name: "Events and Webinars",
-      path: "/",
+      path: "https://www.adfi.org/news-resources/events",
     },
     {
       name: "Call for Proposals",
-      path: "/",
+      path: "https://www.adfi.org/news-resources/call-for-proposals",
     },
     {
       name: "Publications",
-      path: "/",
+      path: "https://www.adfi.org/news-resources/publications",
     },
   ];
   return (

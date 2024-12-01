@@ -1,5 +1,6 @@
 import React from "react";
 import style from "./Reports.module.scss";
+import Link from "next/link";
 
 const Reports = () => {
   return (
@@ -11,7 +12,10 @@ const Reports = () => {
               <h2>Access ADFI Reports</h2>
               <p>View and download comprehensive reports in Africa</p>
             </div>
-            <button>View more</button>
+            <Link href="/caseStudies" className={style.reBtn}>
+              {" "}
+              View more
+            </Link>
           </div>
           <div className={style.grid}>
             <div className={style.singleGrid}>

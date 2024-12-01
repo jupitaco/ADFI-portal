@@ -86,6 +86,7 @@ const SingleCountry = () => {
   const sidebarRef = useRef<HTMLDivElement>(null);
   // Priority 1: Socio and Digital (fetch immediately)
 
+  const countryMain = `${currentCountry.replaceAll("_", " ")} `;
   const countryYear = `${currentCountry.replaceAll("_", " ")} 2023`;
   const countryYear01 = `${currentCountry.replaceAll("_", " ")} 2022`;
   const countryYear21 = `${currentCountry.replaceAll("_", " ")} 2021`;
@@ -99,7 +100,7 @@ const SingleCountry = () => {
     queryKey: ["socio_economic_overview"],
     queryFn: async () =>
       await publicRequest
-        .get(`api/group/socio_economic_overview?title=${countryYear}`)
+        .get(`api/group/socio_economic_overview?title=${countryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -367,6 +368,8 @@ const SingleCountry = () => {
     : currentCountry;
 
   //console.log("social and digital", countryOneSocial, socialCombined);
+
+  console.log("socialQ", socialQuery?.data);
 
   const handleView = (view: string) => {
     setCurrentView(view);

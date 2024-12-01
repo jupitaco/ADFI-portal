@@ -1,10 +1,14 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "./Indicator.module.scss";
 import SearchMultiTagInput from "./MultiSearch";
 import { CircularProgress } from "@mui/material";
 import { useParams } from "next/navigation";
-import { capitalizeFirstLetter, convertFieldName } from "@/app/utils/format";
+import {
+  capitalizeFirstLetter,
+  convertFieldName,
+  convertLinkUrl,
+} from "@/app/utils/format";
 
 import Share from "./share.svg";
 import Info from "./info.svg";
@@ -19,10 +23,28 @@ import AfricanCountriesChart from "./charts/BarOne";
 import AfricaMap from "./charts/MapOne";
 
 import Chart from "./Chart.svg";
+import { useQuery } from "@tanstack/react-query";
+import { publicRequest } from "@/app/utils/requestMethods";
+import ContinentYearDisplay from "./IndiDisplay";
 
 interface SearchResult {
   type: "country" | "indicator";
   title: string;
+}
+
+interface RegionData {
+  title: string;
+  attributes: any;
+}
+
+interface DataPoint {
+  year: number;
+  value: number;
+}
+
+interface Props {
+  data: RegionData[];
+  continent: string;
 }
 
 const SingleIndicator = () => {
@@ -30,9 +52,11 @@ const SingleIndicator = () => {
   const [placeText, setPlaceText] = useState(
     "Search and compare indicators across Africa, between countries, and more"
   );
+  const [location, setLocation] = useState<any>("Nigeria");
   const [currentChart, setCurrentChart] = useState<string>("line");
+  const [data, setData] = useState<any>([]);
   const param = useParams()?.indicatorName.toString();
-  const currentIndicator = capitalizeFirstLetter(convertFieldName(param));
+  const currentIndicator = capitalizeFirstLetter(convertLinkUrl(param));
   const sideBar = document.getElementById("sideBar");
 
   window.addEventListener("scroll", function () {
@@ -43,6 +67,105 @@ const SingleIndicator = () => {
       sideBar?.classList.remove(style.sticky);
     }
   });
+  //
+
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const indicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
+  const fetchAllPages = async (path: string): Promise<any[]> => {
+    let results: any = [];
+    let nextUrl = `${path}&page[limit]=999`;
+
+    while (nextUrl) {
+      const response = await fetch(nextUrl);
+      const data: any = await response.json();
+      results = [...results, ...data.data];
+      nextUrl = data.links?.next?.href;
+    }
+    //console.log("results", results);
+
+    return results;
+  };
+
+  const indicatorQuery = useQuery({
+    queryKey: ["singleIndicator"],
+    queryFn: async () =>
+      await fetchAllPages(indicatorEndpoint).then((res: any) => {
+        return res;
+      }),
+  });
+  //console.log("Query>>", indicatorQuery.data);
+  // indicatorQuery &&
+  //   indicatorQuery?.data?.forEach((item: any) => {
+  //     console.log("Query>>>?", item.attributes?.title);
+  //   });
+  const attributesArray = indicatorQuery
+    ? indicatorQuery?.data?.map((item: any) => item.attributes)
+    : "";
+  console.log("Query>>>?", attributesArray);
+  if (attributesArray) {
+  }
+
+  const filterRegionData = (data: any[], region: string) => {
+    return data
+      .filter((item) => {
+        const words = item.title.split(/[\s-]+/);
+        return words[0] === region && words.length > 1;
+      })
+      .sort((a, b) => {
+        const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
+        const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
+        return yearA - yearB;
+      });
+  };
+
+  // Example usage:
+
+  const regionData = attributesArray
+    ? filterRegionData(attributesArray, location)
+    : "";
+  console.log("regionData", regionData);
+
+  // Filter for continent data and sort by year
+  const continentData = attributesArray
+    ?.filter((item: any) => {
+      const words = item.title.split(/[\s-]+/);
+      return words[0] === location && words.length > 1;
+    })
+    .sort((a: any, b: any) => {
+      const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
+      const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
+      return yearA - yearB;
+    });
+
+  console.log("cont data", continentData);
+
+  // Process data to handle missing amounts
+  const processedData = continentData?.map((item: any, index: any) => {
+    const year = item.title.split(/[\s-]+/).pop() || "";
+    let value = parseFloat(item?.field_population);
+
+    // If amount is missing, get from previous year
+    if (!value && index > 0) {
+      value = continentData[index - 1].attributes?.field_population;
+    }
+
+    return {
+      year,
+      value,
+    };
+  });
+
+  console.log("processedData", processedData);
+
+  useEffect(() => {
+    if (attributesArray) {
+      setData({
+        region: location,
+        color: "#047857",
+        data: processedData,
+      });
+    }
+  }, [indicatorQuery?.data, attributesArray, processedData]);
 
   return (
     <>
@@ -64,6 +187,7 @@ const SingleIndicator = () => {
                 setPlaceText={setPlaceText}
               />
             </div>
+            {/* <ContinentYearDisplay data={attributesArray} continent={location} /> */}
             <div className={style.title}>
               <div>
                 <h2>
@@ -137,7 +261,10 @@ const SingleIndicator = () => {
                 <div className={style.chartContainer}>
                   {/* <LineChartMain />
                   <MapMain /> */}
-                  {currentChart === "line" && <MultiContinentChart />}
+
+                  {currentChart === "line" && processedData && (
+                    <MultiContinentChart data={data} />
+                  )}
                   {currentChart === "bar" && <AfricanCountriesChart />}
                   {currentChart === "map" && <MapMain />}
                 </div>

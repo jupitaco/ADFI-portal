@@ -48,6 +48,11 @@ export function capitalizeFirstLetter(str: string): string {
   return str[0].toUpperCase() + str.slice(1).toLowerCase();
 }
 
+export function formatDateSlash(dateStr: string) {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString("en-GB");
+}
+
 interface SearchResult {
   type: "country" | "indicator";
   title: string;
@@ -134,7 +139,26 @@ export function convertFieldName(machineName: string): string {
       // .replace(/05/g, ",") // Replace 05 with comma
       .replace(/399/g, "15") // Replace 399 with 15
       .replace(/799/g, "+") // Replace 799 with +
+
+      .replace(/_/g, " ")
+  ); // Replace underscores with spaces
+}
+
+export function convertLinkUrl(machineName: string): string {
+  return (
+    machineName
+      // Handle special character sequences first
+      .replace(/--/g, "(") // Replace 00 with opening bracket
+      .replace(/111/g, ")") // Replace 111 with closing bracket
+      .replace(/55/g, "$") // Replace 55 with dollar sign
+      .replace(/18/g, "%") // Replace 18 with percentage sign
+      .replace(/05/g, ",") // Replace 05 with comma
+      .replace(/93/g, "/") // Replace 93 with slash
+      // .replace(/05/g, ",") // Replace 05 with comma
+      .replace(/399/g, "15") // Replace 399 with 15
+      .replace(/799/g, "+") // Replace 799 with +
       .replace(/%25/g, "%") // Replace %25 with %
+      .replace(/%24/g, "$") // Replace %24 with $
       .replace(/_/g, " ")
   ); // Replace underscores with spaces
 }
