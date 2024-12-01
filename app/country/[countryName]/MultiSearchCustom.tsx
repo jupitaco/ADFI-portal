@@ -5,6 +5,7 @@ import style from "./Country.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "@/app/utils/requestMethods";
 import { cleanAndUniqueTitles } from "@/app/utils/format";
+import { useRouter } from "next/navigation";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -215,6 +216,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
     setInputValue(e.target.value);
   };
 
+  const router = useRouter();
+
   return (
     <>
       <div>
@@ -235,7 +238,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
                   </button>
                 ) : (
                   <button
-                    onClick={() => removeTag(index)} // go back to home
+                    onClick={() => router.back()} // go back to home
                     className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
                   >
