@@ -126,8 +126,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const debouncedQuery = useDebounce(inputValue, 400);
 
   const countriesEndpoint = "/jsonapi/node/all_countries?page[limit]=999";
-  const indicatorsEndpoint =
-    "/jsonapi/node/indicators_and_metrics?page[limit]=999";
+  // const indicatorsEndpoint =
+  //   "/jsonapi/node/indicators_and_metrics?page[limit]=999";
 
   const countriesQuery = useQuery({
     queryKey: ["countries"],
@@ -138,13 +138,13 @@ const SearchMultiTagInput: React.FC<Props> = ({
   });
   //console.log("countriesQuery", countriesQuery);
 
-  const indicatorsQuery = useQuery({
-    queryKey: ["indicators"],
-    queryFn: async () =>
-      await publicRequest.get(indicatorsEndpoint).then((res: any) => {
-        return res?.data;
-      }),
-  });
+  // const indicatorsQuery = useQuery({
+  //   queryKey: ["indicators"],
+  //   queryFn: async () =>
+  //     await publicRequest.get(indicatorsEndpoint).then((res: any) => {
+  //       return res?.data;
+  //     }),
+  // });
   //console.log("indicatorsQuery", indicatorsQuery);
 
   // Memoize the fetch function
@@ -158,11 +158,11 @@ const SearchMultiTagInput: React.FC<Props> = ({
 
       try {
         const countriesData: JsonApiResponse = await countriesQuery?.data;
-        const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
+        //const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
 
         const combinedResults: SearchResult[] = [
           ...cleanAndUniqueTitles(countriesData, "country"),
-          ...cleanAndUniqueTitles(indicatorsData, "indicator"),
+          // ...cleanAndUniqueTitles(indicatorsData, "indicator"),
         ]
           .filter((item) =>
             item.title.toLowerCase().includes(inputValue.toLowerCase())
@@ -177,7 +177,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
         setIsLoading(false);
       }
     },
-    [countriesQuery?.data, indicatorsQuery?.data]
+    [countriesQuery?.data]
   );
 
   // Effect that triggers on debounced query changes
@@ -296,7 +296,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
           )}
           {inputValue && (
             <div className={style.searchDrop}>
-              {countriesQuery.isLoading || indicatorsQuery.isLoading ? (
+              {countriesQuery.isLoading ? (
                 <div className="p-2">Loading...</div>
               ) : results.length > 0 ? (
                 <>

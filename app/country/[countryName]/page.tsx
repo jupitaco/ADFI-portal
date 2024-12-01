@@ -32,6 +32,9 @@ import {
   exportToXML,
 } from "@/app/utils/exports";
 
+import DataTableSingle from "./DataTableSingle";
+import DataTableMulti from "./DataTableMulti";
+
 interface SearchResult {
   type: "country" | "indicator";
   title: string;
@@ -87,6 +90,8 @@ const SingleCountry = () => {
   // Priority 1: Socio and Digital (fetch immediately)
 
   const countryMain = `${currentCountry.replaceAll("_", " ")} `;
+  const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
+
   const countryYear = `${currentCountry.replaceAll("_", " ")} 2023`;
   const countryYear01 = `${currentCountry.replaceAll("_", " ")} 2022`;
   const countryYear21 = `${currentCountry.replaceAll("_", " ")} 2021`;
@@ -109,7 +114,7 @@ const SingleCountry = () => {
     queryKey: ["socio_economic_overview_2", secondCountry],
     queryFn: async () =>
       await publicRequest
-        .get(`api/group/socio_economic_overview?title=${secondCountryYear}`)
+        .get(`api/group/socio_economic_overview?title=${secondCountryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -239,7 +244,42 @@ const SingleCountry = () => {
     priority3: financialQuery.isLoading || digitalQuery.isLoading,
   };
 
-  const countryOneSocial = socialQuery?.data ? socialQuery?.data[0] : {};
+  const countryOneSocial = socialQuery?.data ? socialQuery?.data : {};
+
+  // const processTimeSeriesData = (countryOneSocial:any, excludeFields = ['title']) => {
+  //   // Sort by year in descending order
+  //   const sortedData = countryOneSocial.sort((a:any, b:any) => {
+  //     const yearA = parseInt(a.title.split('-')[1]);
+  //     const yearB = parseInt(b.title.split('-')[1]);
+  //     return yearB - yearA;
+  //   });
+
+  //   // Get all field names excluding specified ones
+  //   const fieldNames = Object.keys(sortedData[0] || {}).filter(
+  //     key => !excludeFields.includes(key)
+  //   );
+
+  //   // Track last valid values for each field
+  //   const lastValidValues = {};
+
+  //   return sortedData.map(item => {
+  //     const processedItem = { ...item };
+
+  //     fieldNames.forEach(field => {
+  //       // If current value is empty, use last valid value
+  //       if (!item[field]) {
+  //         processedItem[field] = lastValidValues[field];
+  //       } else {
+  //         // Update last valid value
+  //         lastValidValues[field] = item[field];
+  //       }
+  //     });
+
+  //     return processedItem;
+  //   });
+  //  };
+
+  ///
   const countryOneDigital = digitalQuery?.data ? digitalQuery?.data[0] : {};
   const countryOneFinancial = financialQuery?.data
     ? financialQuery?.data[0]
@@ -251,13 +291,13 @@ const SingleCountry = () => {
   // Country Two Social
   useEffect(() => {
     setCountryTwoSocial(
-      socialQueryCountry2?.data ? socialQueryCountry2?.data[0] : {}
+      socialQueryCountry2?.data ? socialQueryCountry2?.data : {}
     );
   }, [tags, secondCountry, socialQueryCountry2?.data]);
   useEffect(() => {
     if (countryOneSocial && countryTwoSocial) {
-      // console.log("countryOneSocial>>>", countryOneSocial);
-      // console.log("countryTwoSocial>>>", countryTwoSocial);
+      console.log("countryOneSocial>>>", countryOneSocial);
+      console.log("countryTwoSocial>>>", countryTwoSocial);
 
       setSocialCombined(
         Array.from(
@@ -267,10 +307,6 @@ const SingleCountry = () => {
           ])
         )
       );
-      // Combine keys from both objects
-      // const fields = Array.from(new Set([...Object.keys(data1), ...Object.keys(data2)]));
-
-      // Generate the array of objects
     }
   }, [countryTwoSocial, secondCountry]);
 
@@ -521,32 +557,6 @@ const SingleCountry = () => {
         values: allObjects.map((obj) => obj[key]),
       }));
       console.log("combined result", combinedResult);
-
-      // const pillars = [
-      //   "Socio-economic overview",
-      //   "Digital Infrastructure",
-      //   "Financial inclusion",
-      //   "Payments",
-      //   "Policy & Regulations",
-      //   "MSME Development",
-      // ];
-
-      // const stackedResult = [
-      //   socialExport,
-      //   digitalExport,
-      //   financialExport,
-      //   paymentExport,
-      //   policyExport,
-      //   MsmeExport,
-      // ].map((obj, index) => ({
-      //   details: {
-      //     pillar: pillars[index],
-      //     ...obj,
-      //   },
-      // }));
-
-      //console.log("stacked result", stackedResult);
-      //setExportData(stackedResult);
     } else if (view === "Socio-economic") {
       setExportData(socialExport);
     } else if (view === "Digital") {
@@ -655,78 +665,16 @@ const SingleCountry = () => {
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
                       <h3>Socio-Economic Overview</h3>
-                      <div className={style.table}>
-                        <div className={style.tableTop}>
-                          <p>Indicator</p>
-                          <p>Most recent year</p>
-                          <p>Value</p>
-                          <p>Trend</p>
-                        </div>
-                        {socialCombined?.slice(1).map((value: any) => (
-                          <>
-                            <div className={style.tableItem} key={value}>
-                              <p>{convertFieldName(value)}</p>
-                              {secondCountry !== "" ? (
-                                <div className={style.yearsDiv}>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={green}
-                                        alt="green"
-                                      />
-                                      {currentCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={purple}
-                                        alt="purple"
-                                      />
-                                      {secondCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                </div>
-                              ) : (
-                                <p className="mr-8">2023</p>
-                              )}
-
-                              <p
-                                className={
-                                  secondCountry ? style.countryVals : ""
-                                }
-                              >
-                                <span>
-                                  {countryOneSocial[value]
-                                    ? formatNumber(countryOneSocial[value])
-                                    : "N/A"}
-                                </span>
-                                {secondCountry !== "" && (
-                                  <span>
-                                    {countryTwoSocial[value]
-                                      ? formatNumber(countryTwoSocial[value])
-                                      : "N/A"}
-                                  </span>
-                                )}
-                              </p>
-
-                              <div className={style.chart}>
-                                <Image
-                                  src={secondCountry !== "" ? Chart2 : Chart}
-                                  alt="chart"
-                                />
-                              </div>
-                            </div>
-                            <div className={style.line}></div>
-                          </>
-                        ))}
-
-                        {/* <div className={style.line}></div> */}
-                      </div>
+                      {secondCountry !== "" ? (
+                        <DataTableMulti
+                          data1={countryOneSocial}
+                          data2={countryTwoSocial}
+                          country1Name={countryOneTitle}
+                          country2Name={secondCountry}
+                        />
+                      ) : (
+                        <DataTableSingle data={countryOneSocial} />
+                      )}
                     </div>
                   )}
 
