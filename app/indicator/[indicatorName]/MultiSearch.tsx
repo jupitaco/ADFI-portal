@@ -5,6 +5,7 @@ import style from "./Indicator.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "@/app/utils/requestMethods";
 import { cleanAndUniqueTitles } from "@/app/utils/format";
+import { useRouter } from "next/navigation";
 
 interface SearchResult {
   type: "indicator" | "country";
@@ -150,7 +151,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
   };
-
+  const router = useRouter();
   return (
     <>
       <div>
@@ -161,9 +162,18 @@ const SearchMultiTagInput: React.FC<Props> = ({
               <div key={index} className={style.groupTag}>
                 <span>{tag.title}</span>
                 {/* Only show remove button if it's not the default country tag */}
-                {!(index === 0 && tag.title === currentIndicator) && (
+
+                {!(tag.title === currentIndicator) ? (
                   <button
                     onClick={() => removeTag(index)}
+                    className={`rounded-full p-0.5 
+                  ${style.tagBtn}`}
+                  >
+                    <X size={11} />
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => router.push("/")}
                     className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
                   >

@@ -126,7 +126,7 @@ const SingleCountry = () => {
     queryKey: ["digital"],
     queryFn: async () =>
       await publicRequest
-        .get(`api/group/digital_infrastructure?title=${countryYear}`)
+        .get(`api/group/digital_infrastructure?title=${countryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -135,7 +135,7 @@ const SingleCountry = () => {
     queryKey: ["digital_2", secondCountry],
     queryFn: async () =>
       await publicRequest
-        .get(`api/group/digital_infrastructure?title=${secondCountryYear}`)
+        .get(`api/group/digital_infrastructure?title=${secondCountryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -147,7 +147,7 @@ const SingleCountry = () => {
     queryKey: ["financial"],
     queryFn: async () =>
       await publicRequest
-        .get(`/api/group/financial_inclusion?title=${countryYear01}`)
+        .get(`/api/group/financial_inclusion?title=${countryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -157,7 +157,7 @@ const SingleCountry = () => {
     queryKey: ["financial_2", secondCountry],
     queryFn: async () =>
       await publicRequest
-        .get(`/api/group/financial_inclusion?title=${secondCountryYear01}`)
+        .get(`/api/group/financial_inclusion?title=${secondCountryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -168,7 +168,7 @@ const SingleCountry = () => {
     queryKey: ["payment"],
     queryFn: async () =>
       await publicRequest
-        .get(`/api/group/payments?title=${countryYear21}`)
+        .get(`/api/group/payments?title=${countryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -178,7 +178,7 @@ const SingleCountry = () => {
     queryKey: ["payment_2", secondCountry],
     queryFn: async () =>
       await publicRequest
-        .get(`/api/group/payments?title=${secondCountryYear21}`)
+        .get(`/api/group/payments?title=${secondCountryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -190,7 +190,7 @@ const SingleCountry = () => {
     queryKey: ["policy_regulation"],
     queryFn: async () =>
       await publicRequest
-        .get(`api/group/policy_and_regulation?title=${countryYear}`)
+        .get(`api/group/policy_and_regulation?title=${countryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -200,7 +200,7 @@ const SingleCountry = () => {
     queryKey: ["policy_regulation_2", secondCountry],
     queryFn: async () =>
       await publicRequest
-        .get(`api/group/policy_and_regulation?title=${secondCountryYear}`)
+        .get(`api/group/policy_and_regulation?title=${secondCountryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -211,7 +211,7 @@ const SingleCountry = () => {
     queryKey: ["msme"],
     queryFn: async () =>
       await publicRequest
-        .get(`/api/group/msme_development?title=${countryYear}`)
+        .get(`/api/group/msme_development?title=${countryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -221,7 +221,7 @@ const SingleCountry = () => {
     queryKey: ["msme_2", secondCountry],
     queryFn: async () =>
       await publicRequest
-        .get(`/api/group/msme_development?title=${secondCountryYear}`)
+        .get(`/api/group/msme_development?title=${secondCountryMain}`)
         .then((res: any) => {
           return res?.data;
         }),
@@ -246,7 +246,6 @@ const SingleCountry = () => {
 
   const countryOneSocial = socialQuery?.data ? socialQuery?.data : {};
 
-  // const processTimeSeriesData = (countryOneSocial:any, excludeFields = ['title']) => {
   //   // Sort by year in descending order
   //   const sortedData = countryOneSocial.sort((a:any, b:any) => {
   //     const yearA = parseInt(a.title.split('-')[1]);
@@ -280,13 +279,12 @@ const SingleCountry = () => {
   //  };
 
   ///
-  const countryOneDigital = digitalQuery?.data ? digitalQuery?.data[0] : {};
-  const countryOneFinancial = financialQuery?.data
-    ? financialQuery?.data[0]
-    : {};
-  const countryOnePayments = paymentQuery?.data ? paymentQuery?.data[0] : {};
-  const countryOnePolicy = policyQuery?.data ? policyQuery?.data[0] : {};
-  const countryOneMsme = msmeQuery?.data ? msmeQuery?.data[0] : {};
+  const countryOneDigital = digitalQuery?.data ? digitalQuery?.data : {};
+  const countryOneFinancial = financialQuery?.data ? financialQuery?.data : {};
+  const countryOnePayments = paymentQuery?.data ? paymentQuery?.data : {};
+  const countryOnePolicy = policyQuery?.data ? policyQuery?.data : {};
+  //console.log("policy", policyQuery?.data);
+  const countryOneMsme = msmeQuery?.data ? msmeQuery?.data : {};
 
   // Country Two Social
   useEffect(() => {
@@ -294,119 +292,38 @@ const SingleCountry = () => {
       socialQueryCountry2?.data ? socialQueryCountry2?.data : {}
     );
   }, [tags, secondCountry, socialQueryCountry2?.data]);
-  useEffect(() => {
-    if (countryOneSocial && countryTwoSocial) {
-      console.log("countryOneSocial>>>", countryOneSocial);
-      console.log("countryTwoSocial>>>", countryTwoSocial);
-
-      setSocialCombined(
-        Array.from(
-          new Set([
-            ...Object.keys(countryOneSocial),
-            ...Object.keys(countryTwoSocial),
-          ])
-        )
-      );
-    }
-  }, [countryTwoSocial, secondCountry]);
 
   // Country Two Digital
   useEffect(() => {
-    setCountryTwoDigital(digitalQuery2?.data ? digitalQuery2?.data[0] : {});
+    setCountryTwoDigital(digitalQuery2?.data ? digitalQuery2?.data : {});
   }, [tags, secondCountry, digitalQuery2?.data]);
-  useEffect(() => {
-    if (countryOneDigital && countryTwoDigital) {
-      setDigitalCombined(
-        Array.from(
-          new Set([
-            ...Object.keys(countryOneDigital),
-            ...Object.keys(countryTwoDigital),
-          ])
-        )
-      );
-    }
-  }, [countryTwoDigital, secondCountry]);
 
   // Country Two Financial
   useEffect(() => {
-    setCountryTwoFinancial(
-      financialQuery2?.data ? financialQuery2?.data[0] : {}
-    );
+    setCountryTwoFinancial(financialQuery2?.data ? financialQuery2?.data : {});
   }, [tags, secondCountry, financialQuery2?.data]);
-  useEffect(() => {
-    if (countryOneFinancial && countryTwoFinancial) {
-      setFinancialCombined(
-        Array.from(
-          new Set([
-            ...Object.keys(countryOneFinancial),
-            ...Object.keys(countryTwoFinancial),
-          ])
-        )
-      );
-    }
-  }, [countryTwoFinancial, secondCountry]);
 
   // Country Two Payments
   useEffect(() => {
-    setCountryTwoPayment(paymentQuery2?.data ? paymentQuery2?.data[0] : {});
+    setCountryTwoPayment(paymentQuery2?.data ? paymentQuery2?.data : {});
   }, [tags, secondCountry, paymentQuery2?.data]);
-  useEffect(() => {
-    if (countryOnePayments && countryTwoPayment) {
-      setPaymentCombined(
-        Array.from(
-          new Set([
-            ...Object.keys(countryOnePayments),
-            ...Object.keys(countryTwoPayment),
-          ])
-        )
-      );
-    }
-  }, [countryTwoPayment, secondCountry]);
 
   // Country Two Policy
   useEffect(() => {
-    setCountryTwoPolicy(policyQuery2?.data ? policyQuery2?.data[0] : {});
+    setCountryTwoPolicy(policyQuery2?.data ? policyQuery2?.data : {});
+    // console.log("policy", policyQuery2?.data);
   }, [tags, secondCountry, policyQuery2?.data]);
-  useEffect(() => {
-    if (countryOnePolicy && countryTwoPolicy) {
-      setPolicyCombined(
-        Array.from(
-          new Set([
-            ...Object.keys(countryOnePolicy),
-            ...Object.keys(countryTwoPolicy),
-          ])
-        )
-      );
-    }
-    // console.log("policyCombined", policyCombined);
-    // console.log("country two policy", countryTwoPolicy);
-  }, [countryTwoPolicy, secondCountry]);
 
   // Country Two MsME
   useEffect(() => {
-    setCountryTwoMsme(msmeQuery2.data ? msmeQuery2?.data[0] : {});
+    setCountryTwoMsme(msmeQuery2.data ? msmeQuery2?.data : {});
   }, [tags, secondCountry, msmeQuery2?.data]);
-  useEffect(() => {
-    if (countryOneMsme && countryTwoMsme) {
-      setMsmeCombined(
-        Array.from(
-          new Set([
-            ...Object.keys(countryOneMsme),
-            ...Object.keys(countryTwoMsme),
-          ])
-        )
-      );
-    }
-  }, [countryTwoMsme, secondCountry]);
 
   const countryOneTitle = countryOneSocial?.title
     ? cleanString(countryOneSocial?.title)
     : currentCountry;
 
-  //console.log("social and digital", countryOneSocial, socialCombined);
-
-  console.log("socialQ", socialQuery?.data);
-
+  // Exports
   const handleView = (view: string) => {
     setCurrentView(view);
     if (secondCountry !== "") {
@@ -590,7 +507,6 @@ const SingleCountry = () => {
           <div className={style.content}>
             <div className={style.top} id="topBar">
               <div className={style.searchContainer}>
-                {/* <MultiTagInput /> */}
                 <SearchMultiTagInput
                   currentCountry={countryOneTitle}
                   tags={tags}
@@ -683,79 +599,16 @@ const SingleCountry = () => {
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
                       <h3>Digital Infrastructure</h3>
-                      <div className={style.table}>
-                        <div className={style.tableTop}>
-                          <p>Indicator</p>
-                          <p>Most recent year</p>
-                          <p>Value</p>
-                          <p>Trend</p>
-                        </div>
-
-                        {digitalCombined?.slice(1).map((value: any) => (
-                          <>
-                            <div className={style.tableItem} key={value}>
-                              <p>{convertFieldName(value)}</p>
-                              {secondCountry !== "" ? (
-                                <div className={style.yearsDiv}>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={green}
-                                        alt="green"
-                                      />
-                                      {currentCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={purple}
-                                        alt="purple"
-                                      />
-                                      {secondCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                </div>
-                              ) : (
-                                <p className="mr-8">2023</p>
-                              )}
-
-                              <p
-                                className={
-                                  secondCountry ? style.countryVals : ""
-                                }
-                              >
-                                <span>
-                                  {countryOneDigital[value]
-                                    ? formatNumber(countryOneDigital[value])
-                                    : "N/A"}
-                                </span>
-                                {secondCountry !== "" && (
-                                  <span>
-                                    {countryTwoSocial[value]
-                                      ? formatNumber(countryTwoDigital[value])
-                                      : "N/A"}
-                                  </span>
-                                )}
-                              </p>
-
-                              <div className={style.chart}>
-                                <Image
-                                  src={secondCountry !== "" ? Chart2 : Chart}
-                                  alt="chart"
-                                />
-                              </div>
-                            </div>
-                            <div className={style.line}></div>
-                          </>
-                        ))}
-
-                        {/* <div className={style.line}></div> */}
-                      </div>
+                      {secondCountry !== "" ? (
+                        <DataTableMulti
+                          data1={countryOneDigital}
+                          data2={countryTwoDigital}
+                          country1Name={countryOneTitle}
+                          country2Name={secondCountry}
+                        />
+                      ) : (
+                        <DataTableSingle data={countryOneDigital} />
+                      )}
                     </div>
                   )}
 
@@ -764,76 +617,16 @@ const SingleCountry = () => {
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
                       <h3>Financial Inclusion</h3>
-                      <div className={style.table}>
-                        <div className={style.tableTop}>
-                          <p>Indicator</p>
-                          <p>Most recent year</p>
-                          <p>Value</p>
-                          <p>Trend</p>
-                        </div>
-                        {financialCombined?.slice(1).map((value: any) => (
-                          <>
-                            <div className={style.tableItem} key={value}>
-                              <p>{convertFieldName(value)}</p>
-                              {secondCountry !== "" ? (
-                                <div className={style.yearsDiv}>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={green}
-                                        alt="green"
-                                      />
-                                      {currentCountry} -
-                                    </p>
-                                    <p>2022</p>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={purple}
-                                        alt="purple"
-                                      />
-                                      {secondCountry} -
-                                    </p>
-                                    <p>2022</p>
-                                  </div>
-                                </div>
-                              ) : (
-                                <p className="mr-8">2022</p>
-                              )}
-
-                              <p
-                                className={
-                                  secondCountry ? style.countryVals : ""
-                                }
-                              >
-                                <span>
-                                  {countryOneFinancial[value]
-                                    ? formatNumber(countryOneFinancial[value])
-                                    : "N/A"}
-                                </span>
-                                {secondCountry !== "" && (
-                                  <span>
-                                    {countryTwoFinancial[value]
-                                      ? formatNumber(countryTwoFinancial[value])
-                                      : "N/A"}
-                                  </span>
-                                )}
-                              </p>
-
-                              <div className={style.chart}>
-                                <Image
-                                  src={secondCountry !== "" ? Chart2 : Chart}
-                                  alt="chart"
-                                />
-                              </div>
-                            </div>
-                            <div className={style.line}></div>
-                          </>
-                        ))}
-                      </div>
+                      {secondCountry !== "" ? (
+                        <DataTableMulti
+                          data1={countryOneFinancial}
+                          data2={countryTwoFinancial}
+                          country1Name={countryOneTitle}
+                          country2Name={secondCountry}
+                        />
+                      ) : (
+                        <DataTableSingle data={countryOneFinancial} />
+                      )}
                     </div>
                   )}
 
@@ -842,76 +635,16 @@ const SingleCountry = () => {
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
                       <h3>Payments</h3>
-                      <div className={style.table}>
-                        <div className={style.tableTop}>
-                          <p>Indicator</p>
-                          <p>Most recent year</p>
-                          <p>Value</p>
-                          <p>Trend</p>
-                        </div>
-                        {paymentCombined?.slice(1).map((value: any) => (
-                          <>
-                            <div className={style.tableItem} key={value}>
-                              <p>{convertFieldName(value)}</p>
-                              {secondCountry !== "" ? (
-                                <div className={style.yearsDiv}>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={green}
-                                        alt="green"
-                                      />
-                                      {currentCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={purple}
-                                        alt="purple"
-                                      />
-                                      {secondCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                </div>
-                              ) : (
-                                <p className="mr-8">2023</p>
-                              )}
-
-                              <p
-                                className={
-                                  secondCountry ? style.countryVals : ""
-                                }
-                              >
-                                <span>
-                                  {countryOnePayments[value]
-                                    ? formatNumber(countryOnePayments[value])
-                                    : "N/A"}
-                                </span>
-                                {secondCountry !== "" && (
-                                  <span>
-                                    {countryTwoPayment[value]
-                                      ? formatNumber(countryTwoPayment[value])
-                                      : "N/A"}
-                                  </span>
-                                )}
-                              </p>
-
-                              <div className={style.chart}>
-                                <Image
-                                  src={secondCountry !== "" ? Chart2 : Chart}
-                                  alt="chart"
-                                />
-                              </div>
-                            </div>
-                            <div className={style.line}></div>
-                          </>
-                        ))}
-                      </div>
+                      {secondCountry !== "" ? (
+                        <DataTableMulti
+                          data1={countryOnePayments}
+                          data2={countryTwoPayment}
+                          country1Name={countryOneTitle}
+                          country2Name={secondCountry}
+                        />
+                      ) : (
+                        <DataTableSingle data={countryOnePayments} />
+                      )}
                     </div>
                   )}
 
@@ -920,76 +653,16 @@ const SingleCountry = () => {
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
                       <h3>Policy & Regulations</h3>
-                      <div className={style.table}>
-                        <div className={style.tableTop}>
-                          <p>Indicator</p>
-                          <p>Most recent year</p>
-                          <p>Value</p>
-                          <p>Trend</p>
-                        </div>
-                        {policyCombined?.slice(1).map((value: any) => (
-                          <>
-                            <div className={style.tableItem} key={value}>
-                              <p>{convertFieldName(value)}</p>
-                              {secondCountry !== "" ? (
-                                <div className={style.yearsDiv}>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={green}
-                                        alt="green"
-                                      />
-                                      {currentCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={purple}
-                                        alt="purple"
-                                      />
-                                      {secondCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                </div>
-                              ) : (
-                                <p className="mr-8">2023</p>
-                              )}
-
-                              <p
-                                className={
-                                  secondCountry ? style.countryVals : ""
-                                }
-                              >
-                                <span>
-                                  {countryOnePolicy[value]
-                                    ? formatNumber(countryOnePolicy[value])
-                                    : "N/A"}
-                                </span>
-                                {secondCountry !== "" && (
-                                  <span>
-                                    {countryTwoPolicy[value]
-                                      ? formatNumber(countryTwoPolicy[value])
-                                      : "N/A"}
-                                  </span>
-                                )}
-                              </p>
-
-                              <div className={style.chart}>
-                                <Image
-                                  src={secondCountry !== "" ? Chart2 : Chart}
-                                  alt="chart"
-                                />
-                              </div>
-                            </div>
-                            <div className={style.line}></div>
-                          </>
-                        ))}
-                      </div>
+                      {secondCountry !== "" ? (
+                        <DataTableMulti
+                          data1={countryOnePolicy}
+                          data2={countryTwoPolicy}
+                          country1Name={countryOneTitle}
+                          country2Name={secondCountry}
+                        />
+                      ) : (
+                        <DataTableSingle data={countryOnePolicy} />
+                      )}
                     </div>
                   )}
 
@@ -998,76 +671,16 @@ const SingleCountry = () => {
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
                       <h3>MSME Development</h3>
-                      <div className={style.table}>
-                        <div className={style.tableTop}>
-                          <p>Indicator</p>
-                          <p>Most recent year</p>
-                          <p>Value</p>
-                          <p>Trend</p>
-                        </div>
-                        {MsmeCombined?.slice(1).map((value: any) => (
-                          <>
-                            <div className={style.tableItem} key={value}>
-                              <p>{convertFieldName(value)}</p>
-                              {secondCountry !== "" ? (
-                                <div className={style.yearsDiv}>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={green}
-                                        alt="green"
-                                      />
-                                      {currentCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                  <div className="flex justify-between">
-                                    <p className="flex">
-                                      <Image
-                                        className="mr-1"
-                                        src={purple}
-                                        alt="purple"
-                                      />
-                                      {secondCountry} -
-                                    </p>
-                                    <p>2023</p>
-                                  </div>
-                                </div>
-                              ) : (
-                                <p className="mr-8">2023</p>
-                              )}
-
-                              <p
-                                className={
-                                  secondCountry ? style.countryVals : ""
-                                }
-                              >
-                                <span>
-                                  {countryOneMsme[value]
-                                    ? formatNumber(countryOneMsme[value])
-                                    : "N/A"}
-                                </span>
-                                {secondCountry !== "" && (
-                                  <span>
-                                    {countryTwoMsme[value]
-                                      ? formatNumber(countryTwoMsme[value])
-                                      : "N/A"}
-                                  </span>
-                                )}
-                              </p>
-
-                              <div className={style.chart}>
-                                <Image
-                                  src={secondCountry !== "" ? Chart2 : Chart}
-                                  alt="chart"
-                                />
-                              </div>
-                            </div>
-                            <div className={style.line}></div>
-                          </>
-                        ))}
-                      </div>
+                      {secondCountry !== "" ? (
+                        <DataTableMulti
+                          data1={countryOneMsme}
+                          data2={countryTwoMsme}
+                          country1Name={countryOneTitle}
+                          country2Name={secondCountry}
+                        />
+                      ) : (
+                        <DataTableSingle data={countryOneMsme} />
+                      )}
                     </div>
                   )}
                 </div>

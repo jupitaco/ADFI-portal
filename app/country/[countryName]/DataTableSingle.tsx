@@ -16,6 +16,9 @@ interface ProcessedField {
 }
 
 const DataTableSingle = ({ data }: { data: TimeSeriesData[] }) => {
+  if (!Array.isArray(data) || !data.length) {
+    return [];
+  }
   const processFields = (data: TimeSeriesData[]) => {
     // Sort by year descending
     const sortedData = [...data].sort((a, b) => {

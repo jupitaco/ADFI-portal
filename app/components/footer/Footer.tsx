@@ -15,23 +15,23 @@ const Footer = () => {
   const socials = [
     {
       src: Facebook,
-      url: "",
+      url: "https://www.facebook.com/adfiAfDB",
     },
     {
       src: X,
-      url: "",
+      url: "https://twitter.com/ADFI_AfDB",
     },
     {
       src: In,
-      url: "",
+      url: "https://www.linkedin.com/company/africa-digital-financial-inclusion-facility-adfi/",
     },
     {
       src: Tube,
-      url: "",
+      url: "https://www.youtube.com/channel/UCyCr344gthWIVfjZKMu6KmA/",
     },
     {
       src: Mail,
-      url: "",
+      url: "mailto:adfi@afdb.org",
     },
   ];
   const aboutLinks = [
@@ -63,11 +63,11 @@ const Footer = () => {
   const workLinks = [
     {
       name: "Digital Infrastructure",
-      path: "/",
+      path: "https://www.adfi.org/digital-infrastructure",
     },
     {
       name: "Policy and Regulations",
-      path: "/",
+      path: "https://www.adfi.org/policy-and-regulation",
     },
     {
       name: "Digital Products and Innovations",

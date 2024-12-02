@@ -170,7 +170,7 @@ const Indicators = () => {
                 </svg>
                 <input
                   type="text"
-                  placeholder="Search for country or region..."
+                  placeholder="Search for indicator..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -261,26 +261,6 @@ const Indicators = () => {
             {(currentView === "All" || currentView === "Policy") && (
               <div className={style.indicatorGroup}>
                 <h4>Policy & Regulations</h4>
-                {/* <div className={style.subTabs}>
-                  <div
-                    className={style.subTab + " " + style.subTabActive}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    All
-                  </div>
-                  <div
-                    className={style.subTab}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    Electricity coverage
-                  </div>
-                  <div
-                    className={style.subTab}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    Identity
-                  </div>
-                </div> */}
 
                 <div className={style.indicators}>
                   {Object.entries(policyData)

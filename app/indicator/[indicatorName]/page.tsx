@@ -262,9 +262,9 @@ const SingleIndicator = () => {
                   {/* <LineChartMain />
                   <MapMain /> */}
 
-                  {currentChart === "line" && processedData && (
+                  {/* {currentChart === "line" && processedData && (
                     <MultiContinentChart data={data} />
-                  )}
+                  )} */}
                   {currentChart === "bar" && <AfricanCountriesChart />}
                   {currentChart === "map" && <MapMain />}
                 </div>
