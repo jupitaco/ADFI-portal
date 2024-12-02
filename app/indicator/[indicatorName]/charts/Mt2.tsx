@@ -115,8 +115,6 @@ const MultiContinentChart = () => {
     );
   };
 
-  // Rest of your existing code...
-
   return (
     <div
       ref={containerRef}
@@ -152,8 +150,10 @@ const MultiContinentChart = () => {
             data.map((continent) => (
               <g
                 key={continent.continent}
-                transform={`translate(${xScale(2024) + 10}, 
+                transform={`translate(${xScale(2024) + 1}, 
                 ${yScale(continent.data[continent.data.length - 1].value)})`}
+                //className="absolute right-0"
+                className="mt-4"
               >
                 <rect
                   x={0}

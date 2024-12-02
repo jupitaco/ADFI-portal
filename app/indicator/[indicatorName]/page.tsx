@@ -26,6 +26,9 @@ import Chart from "./Chart.svg";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "@/app/utils/requestMethods";
 import ContinentYearDisplay from "./IndiDisplay";
+import { AnimatePresence } from "framer-motion";
+import Details from "./modals/Details";
+import ShareModal from "./modals/Share";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -33,8 +36,9 @@ interface SearchResult {
 }
 
 interface RegionData {
-  title: string;
-  attributes: any;
+  region: string;
+  color: string;
+  data: DataPoint[];
 }
 
 interface DataPoint {
@@ -54,7 +58,11 @@ const SingleIndicator = () => {
   );
   const [location, setLocation] = useState<any>("Nigeria");
   const [currentChart, setCurrentChart] = useState<string>("line");
-  const [data, setData] = useState<any>([]);
+  const [currentModal, setCurrentModal] = useState<string>("none");
+  const [isLoading, setIsLoading] = useState(false);
+  const [currentField, setCurrentField] = useState("");
+  //const [data, setData] = useState<any>([]);
+  const [chartData, setChartData] = useState<RegionData[]>([]);
   const param = useParams()?.indicatorName.toString();
   const currentIndicator = capitalizeFirstLetter(convertLinkUrl(param));
   const sideBar = document.getElementById("sideBar");
@@ -102,8 +110,6 @@ const SingleIndicator = () => {
     ? indicatorQuery?.data?.map((item: any) => item.attributes)
     : "";
   console.log("Query>>>?", attributesArray);
-  if (attributesArray) {
-  }
 
   const filterRegionData = (data: any[], region: string) => {
     return data
@@ -120,55 +126,90 @@ const SingleIndicator = () => {
 
   // Example usage:
 
-  const regionData = attributesArray
-    ? filterRegionData(attributesArray, location)
-    : "";
-  console.log("regionData", regionData);
-
-  // Filter for continent data and sort by year
-  const continentData = attributesArray
-    ?.filter((item: any) => {
-      const words = item.title.split(/[\s-]+/);
-      return words[0] === location && words.length > 1;
-    })
-    .sort((a: any, b: any) => {
-      const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
-      const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
-      return yearA - yearB;
-    });
-
-  console.log("cont data", continentData);
-
-  // Process data to handle missing amounts
-  const processedData = continentData?.map((item: any, index: any) => {
-    const year = item.title.split(/[\s-]+/).pop() || "";
-    let value = parseFloat(item?.field_population);
-
-    // If amount is missing, get from previous year
-    if (!value && index > 0) {
-      value = continentData[index - 1].attributes?.field_population;
-    }
-
-    return {
-      year,
-      value,
-    };
-  });
-
-  console.log("processedData", processedData);
+  //console.log("processedData", processedData);
 
   useEffect(() => {
-    if (attributesArray) {
-      setData({
+    const regionData = attributesArray
+      ? filterRegionData(attributesArray, location)
+      : "";
+    //console.log("regionData", regionData);
+
+    // Filter for continent data and sort by year
+    const continentData = attributesArray
+      ?.filter((item: any) => {
+        const words = item.title.split(/[\s-]+/);
+        return words[0] === location && words.length > 1;
+      })
+      .sort((a: any, b: any) => {
+        const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
+        const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
+        return yearA - yearB;
+      });
+
+    //console.log("cont data", continentData);
+
+    // Process data to handle missing amounts
+    const processedData = continentData
+      ?.slice(0, -1)
+      .map((item: any, index: any) => {
+        const year = item.title.split(/[\s-]+/).pop() || "";
+        const fieldName = `field_${param}`;
+        let value = parseFloat(item ? item[fieldName] : 0);
+
+        // If amount is missing, get from previous year
+        if (!value && index > 0) {
+          value = continentData[index - 1].attributes?.[`field_${param}`];
+        }
+
+        return {
+          year,
+          value,
+        };
+      });
+
+    if (attributesArray && processedData) {
+      // Convert single object to array and ensure processedData matches DataPoint type
+      const formattedData: RegionData = {
         region: location,
         color: "#047857",
-        data: processedData,
+        data: processedData.map((item: any) => ({
+          year: Number(item.year),
+          value: Number(item.value) || 0,
+        })),
+      };
+      processedData.map((item: any) => {
+        console.log("value type:", typeof item.value, "value:", item.value);
+        return item;
       });
+
+      setChartData([formattedData]); // Wrap in array since RegionData[] is expected
+      console.log("chartData", formattedData?.data);
+      // processedData.map((item: any) => ({
+
+      // })),
     }
-  }, [indicatorQuery?.data, attributesArray, processedData]);
+  }, [indicatorQuery?.data, location]);
+  const handleClose = () => {
+    setCurrentModal("none");
+  };
 
   return (
     <>
+      <AnimatePresence mode="wait">
+        {currentModal === "Details" ? (
+          <Details
+            currentIndicator={currentIndicator}
+            handleClose={handleClose}
+          />
+        ) : currentModal === "Share" ? (
+          <ShareModal
+            currentIndicator={currentIndicator}
+            handleClose={handleClose}
+          />
+        ) : (
+          ""
+        )}
+      </AnimatePresence>
       <div className={style.container}>
         {/* {isLoading?.priority1 ? ( */}
         {/* <div className={style.loadingBx}>
@@ -248,11 +289,11 @@ const SingleIndicator = () => {
                     </div>
                   </div>
                   <div className={style.chartsBtns}>
-                    <button>
+                    <button onClick={() => setCurrentModal("Share")}>
                       <Image src={Share} alt="share" />
                       Share
                     </button>
-                    <button>
+                    <button onClick={() => setCurrentModal("Details")}>
                       <Image src={Info} alt="share" />
                       Details
                     </button>
@@ -262,9 +303,12 @@ const SingleIndicator = () => {
                   {/* <LineChartMain />
                   <MapMain /> */}
 
-                  {/* {currentChart === "line" && processedData && (
-                    <MultiContinentChart data={data} />
-                  )} */}
+                  {currentChart === "line" && chartData && (
+                    <MultiContinentChart
+                      chartData={chartData}
+                      isLoading={isLoading}
+                    />
+                  )}
                   {currentChart === "bar" && <AfricanCountriesChart />}
                   {currentChart === "map" && <MapMain />}
                 </div>

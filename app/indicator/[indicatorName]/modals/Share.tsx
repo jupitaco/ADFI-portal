@@ -1,0 +1,80 @@
+import React from "react";
+import style from "./Modal.module.scss";
+import { motion } from "framer-motion";
+import Image from "next/image";
+
+import Close from "./close.svg";
+
+const overlayFunc = {
+  hidden: {
+    opacity: 0,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      duration: 0.4,
+    },
+  },
+  exit: {
+    opacity: 0,
+    transition: {
+      duration: 0.4,
+    },
+  },
+};
+const modalFunc = {
+  hidden: {
+    y: 200,
+    opacity: 0,
+  },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.2,
+      type: "spring",
+    },
+  },
+  exit: {
+    //scale: 0,
+    y: 200,
+    opacity: 0,
+    transition: {
+      duration: 0.2,
+    },
+    //opacity: 0,
+  },
+};
+
+const Share = (props: any) => {
+  return (
+    <>
+      <div className={style.container}>
+        <motion.div
+          className={style.overlay}
+          key="overlay"
+          onClick={props?.handleClose}
+          variants={overlayFunc}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        ></motion.div>
+        <motion.div
+          className={style.modal}
+          key="modal"
+          variants={modalFunc}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+        >
+          <div className={style.top}>
+            <h3>Share chart as a widget</h3>
+            <Image onClick={props?.handleClose} src={Close} alt="close" />
+          </div>
+        </motion.div>
+      </div>
+    </>
+  );
+};
+
+export default Share;

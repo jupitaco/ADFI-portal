@@ -1,49 +1,51 @@
 import React, { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
-import style from "./Indicator.module.scss";
+import { formatLargeNumber } from "@/app/utils/format";
 
 interface DataPoint {
   year: number;
   value: number;
 }
 
-interface ContinentData {
-  continent: string;
+interface RegionData {
+  region: string;
   color: string;
   data: DataPoint[];
 }
+interface MultiregionChartProps {
+  chartData: RegionData[];
+  isLoading?: boolean;
+}
 
-const MultiContinentChart = ({ data }: any) => {
+const MultiregionChart = ({
+  chartData,
+  isLoading = false,
+}: MultiregionChartProps) => {
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
-
+  //const [data, setData] = useState<RegionData[]>([]);
   const [loading, setLoading] = useState(true);
   const [hoveredPoint, setHoveredPoint] = useState<{
-    continent: string;
+    region: string;
     point: DataPoint;
     color: string;
     x: number;
     y: number;
   } | null>(null);
 
-  // Chart dimensions
-  //const width = 1000;
   const width = 1000;
   const height = 500;
-  //const margin = { top: 40, right: 120, bottom: 40, left: 60 };
-  const margin = { top: 40, right: 120, bottom: 40, left: 60 }; // changed from 120 to 140
-
+  const margin = { top: 40, right: 120, bottom: 40, left: 70 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
   useEffect(() => {
     const fetchData = async () => {
-      // Simulated API call
-      const response = await new Promise<ContinentData[]>((resolve) => {
+      const response = await new Promise<RegionData[]>((resolve) => {
         setTimeout(() => {
           resolve([
             {
-              continent: "AFRICA",
+              region: "AFRICA",
               color: "#047857",
               data: [
                 { year: 2010, value: 1.2 },
@@ -63,70 +65,40 @@ const MultiContinentChart = ({ data }: any) => {
                 { year: 2024, value: 7.5 },
               ],
             },
-            // {
-            //   continent: "ASIA",
-            //   color: "#0369a1",
-            //   data: [
-            //     { year: 2000, value: 2.5 },
-            //     { year: 2004, value: 3.8 },
-            //     { year: 2008, value: 4.9 },
-            //     { year: 2012, value: 5.8 },
-            //     { year: 2016, value: 6.5 },
-            //     { year: 2020, value: 7.2 },
-            //     { year: 2024, value: 8.0 },
-            //   ],
-            // },
-            // {
-            //   continent: "EUROPE",
-            //   color: "#7c3aed",
-            //   data: [
-            //     { year: 2000, value: 3.0 },
-            //     { year: 2004, value: 3.2 },
-            //     { year: 2008, value: 3.5 },
-            //     { year: 2012, value: 3.8 },
-            //     { year: 2016, value: 4.0 },
-            //     { year: 2020, value: 4.2 },
-            //     { year: 2024, value: 4.5 },
-            //   ],
-            // },
           ]);
         }, 1000);
       });
       //setData(response);
-      console.log("response", response);
-
       setLoading(false);
     };
 
     fetchData();
   }, []);
 
-  // Animation reset when data changes
   useEffect(() => {
-    if (data.length > 0) {
+    if (chartData.length > 0) {
       setIsAnimating(true);
       const timer = setTimeout(() => setIsAnimating(false), 2000);
       return () => clearTimeout(timer);
     }
-  }, [data]);
+  }, [chartData]);
 
-  const allYears = data?.data?.flatMap((d: any) =>
-    d?.data.map((point: any) => point?.year)
+  // Fixed data processing
+  const allYears = chartData.flatMap((d) => d.data.map((point) => point.year));
+  const allValues = chartData.flatMap((d) =>
+    d.data.map((point) => point.value)
   );
-  const allValues = data?.data?.flatMap((d: any) =>
-    d?.data.map((point: any) => point?.value)
-  );
-  const minYear = Math?.min(...allYears);
-  const maxYear = Math?.max(...allYears);
-  const minValue = Math?.min(...allValues);
-  const maxValue = Math?.max(...allValues);
 
-  //   const xScale = (x: number) =>
-  //     ((x - minYear) / (maxYear - minYear)) * innerWidth;
+  const minYear = Math.min(...allYears);
+  const maxYear = Math.max(...allYears);
+  const minValue = Math.min(...allValues);
+  const maxValue = Math.max(...allValues);
+
   const xScale = (x: number) => {
     const paddingFactor = 0.98;
     return ((x - minYear) / (maxYear - minYear)) * (innerWidth * paddingFactor);
   };
+
   const yScale = (y: number) =>
     innerHeight - ((y - minValue) / (maxValue - minValue)) * innerHeight;
 
@@ -151,14 +123,14 @@ const MultiContinentChart = ({ data }: any) => {
     { length: 8 },
     (_, i) => minValue + i * ((maxValue - minValue) / 7)
   );
-  const xGridLines = Array.from({ length: 8 }, (_, i) => minYear + i * 2);
+  const xGridLines = Array.from(
+    { length: 8 },
+    (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 7)
+  );
 
   return (
-    <div className="relative bg-white ">
-      <div
-        className="absolute right-4 top-0 flex items-center gap-2"
-        //className={style.chartTop}
-      >
+    <div className="relative bg-white">
+      <div className="absolute right-4 top-0 flex items-center gap-2">
         <Switch
           checked={showLabels}
           onCheckedChange={setShowLabels}
@@ -172,7 +144,7 @@ const MultiContinentChart = ({ data }: any) => {
         </span>
       </div>
 
-      <div className="ml-8 mb-4 text-xs text-#525252">Billion</div>
+      <div className="ml-8 mb-4 text-xs text-gray-600">Value</div>
 
       <svg width={width} height={height} className="overflow-visible">
         <g transform={`translate(${margin.left}, ${margin.top})`}>
@@ -192,9 +164,9 @@ const MultiContinentChart = ({ data }: any) => {
                 y={yScale(value)}
                 textAnchor="end"
                 alignmentBaseline="middle"
-                className="text-xs text-#525252  animate-fadeIn"
+                className="text-xs text-gray-600 animate-fadeIn"
               >
-                {value.toFixed(1)}
+                {formatLargeNumber(value)}
               </text>
             </g>
           ))}
@@ -205,12 +177,7 @@ const MultiContinentChart = ({ data }: any) => {
                 x={xScale(year)}
                 y={innerHeight + 30}
                 textAnchor="middle"
-                className=" text-xs  text-{#525252}  animate-fadeIn"
-                // style={{
-                //   marginTop: "2em",
-                //   backgroundColor: "pink",
-                //   color: "red",
-                // }}
+                className="text-xs text-gray-600 animate-fadeIn"
               >
                 {year}
               </text>
@@ -218,30 +185,30 @@ const MultiContinentChart = ({ data }: any) => {
           ))}
 
           {/* Trend lines */}
-          {data.map((continent: any, i: any) => {
-            const pathLength = 1000; // Approximate path length for animation
+          {chartData.map((region) => {
+            const pathLength = 1000;
             return (
-              <g key={continent.continent}>
+              <g key={region.region}>
                 <path
-                  d={generatePathD(continent.data)}
+                  d={generatePathD(region.data)}
                   fill="none"
-                  stroke={continent.color}
+                  stroke={region.color}
                   strokeWidth="2"
                   strokeDasharray="8, 4, 1, 4"
                   style={{
-                    strokeDasharray: isAnimating ? pathLength : "8, 4, 1, 4",
+                    strokeDasharray: isAnimating
+                      ? `${pathLength}`
+                      : "8, 4, 1, 4",
                     strokeDashoffset: isAnimating ? pathLength : 0,
                     transition: "stroke-dashoffset 2s ease-in-out",
                   }}
                 />
 
-                {/* Continent label boxes */}
                 {showLabels && (
                   <g
-                    //className="absolute right-0"
                     className="mt-4"
                     transform={`translate(${innerWidth - 100}, ${yScale(
-                      continent.data[continent.data.length - 1].value
+                      region.data[region.data.length - 1].value
                     )})`}
                   >
                     <rect
@@ -250,23 +217,23 @@ const MultiContinentChart = ({ data }: any) => {
                       width={80}
                       height={30}
                       fill="white"
-                      stroke={continent.color}
+                      stroke={region.color}
                       strokeWidth="1"
                     />
                     <text
                       x={40}
                       y={5}
                       textAnchor="middle"
-                      fill={continent.color}
+                      fill={region.color}
                       className="text-sm font-medium"
                     >
-                      {continent.continent}
+                      {region.region}
                     </text>
                   </g>
                 )}
 
                 {/* Hover points */}
-                {continent.data.map((point: any) => (
+                {region.data.map((point) => (
                   <circle
                     key={`${point.year}-${point.value}`}
                     cx={xScale(point.year)}
@@ -277,9 +244,9 @@ const MultiContinentChart = ({ data }: any) => {
                     className="cursor-pointer"
                     onMouseEnter={() =>
                       setHoveredPoint({
-                        continent: continent.continent,
+                        region: region.region,
                         point,
-                        color: continent.color,
+                        color: region.color,
                         x: xScale(point.year),
                         y: yScale(point.value),
                       })
@@ -295,7 +262,7 @@ const MultiContinentChart = ({ data }: any) => {
           {hoveredPoint && (
             <g
               transform={`translate(${hoveredPoint.x}, ${hoveredPoint.y - 20})`}
-              className="z-10 relative"
+              className="z-10"
             >
               <rect
                 x={-60}
@@ -314,7 +281,7 @@ const MultiContinentChart = ({ data }: any) => {
                 className="text-xs text-gray-500"
                 style={{ fontWeight: "300" }}
               >
-                {hoveredPoint.continent} ({hoveredPoint.point.year})
+                {hoveredPoint.region} ({hoveredPoint.point.year})
               </text>
               <text
                 x={0}
@@ -323,7 +290,9 @@ const MultiContinentChart = ({ data }: any) => {
                 className="text-sm font-medium"
                 fill={hoveredPoint.color}
               >
-                {hoveredPoint.point.value.toFixed(1)} Billion
+                {hoveredPoint.point.value > 1e6
+                  ? formatLargeNumber(hoveredPoint.point.value)
+                  : hoveredPoint.point.value.toFixed(1)}
               </text>
             </g>
           )}
@@ -333,4 +302,4 @@ const MultiContinentChart = ({ data }: any) => {
   );
 };
 
-export default MultiContinentChart;
+export default MultiregionChart;
