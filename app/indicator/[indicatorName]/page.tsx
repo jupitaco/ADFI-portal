@@ -62,6 +62,7 @@ const SingleIndicator = () => {
   const [currentModal, setCurrentModal] = useState<string>("none");
   const [isLoading, setIsLoading] = useState(false);
   const [currentField, setCurrentField] = useState("");
+  const [indicatorInfo, setIndicatorInfo] = useState<any>();
   //const [data, setData] = useState<any>([]);
   const [chartData, setChartData] = useState<RegionData[]>([]);
   const param = useParams()?.indicatorName.toString();
@@ -102,6 +103,24 @@ const SingleIndicator = () => {
         return res;
       }),
   });
+
+  const infoEndpoint = `https://adfiportal.online/jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${currentIndicator.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
+  const indicatorInfoQuery = useQuery({
+    queryKey: ["indicatorInfo"],
+    queryFn: async () =>
+      await publicRequest.get(infoEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  console.log(
+    "indicatorInfoQuery",
+    indicatorInfoQuery?.data?.data[0]?.attributes
+  );
+
+  useEffect(() => {
+    setIndicatorInfo(indicatorInfoQuery?.data?.data[0]?.attributes);
+  }, [indicatorInfoQuery?.data]);
+
   //console.log("Query>>", indicatorQuery.data);
   // indicatorQuery &&
   //   indicatorQuery?.data?.forEach((item: any) => {
@@ -198,6 +217,7 @@ const SingleIndicator = () => {
         {currentModal === "Details" ? (
           <Details
             currentIndicator={currentIndicator}
+            indicatorInfo={indicatorInfo}
             handleClose={handleClose}
           />
         ) : currentModal === "Share" ? (
@@ -236,10 +256,7 @@ const SingleIndicator = () => {
                   {secondCountry !== "" ? ", " + secondCountry : ""} */}
                 </h2>
                 <p>
-                  The mobile money regulatory index in ADFI evaluates the
-                  effectiveness of Africa's mobile money regulations, focusing
-                  on licensing, consumer protection, interoperability, and
-                  anti-money laundering.
+                  {indicatorInfo ? indicatorInfo.field_long_definition : ""}
                 </p>
               </div>
             </div>

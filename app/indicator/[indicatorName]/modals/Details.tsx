@@ -71,17 +71,23 @@ const Details = (props: any) => {
             <Image onClick={props?.handleClose} src={Close} alt="close" />
           </div>
           <div className={style.detailsContent}>
+            <p>{props?.indicatorInfo?.field_long_definition}</p>
+            {/* <p>ID: </p> */}
+            <p>Source: {props?.indicatorInfo?.field_dir_source}</p>
+            <p>License: {props?.indicatorInfo?.field_license}</p>
+            <p>Aggregation method: {props?.indicatorInfo?.field_aggregation}</p>
+            {/* <p>Development reference: </p>
+            <p>General comments:</p> */}
             <p>
-              The mobile money regulatory index in ADFI evaluates the
-              effectiveness of Africa's mobile money regulations, focusing on
-              licensing, consumer protection, interoperability, and anti-money
-              laundering.
+              Limitations and expectations:{" "}
+              {props?.indicatorInfo?.field_limitations}
             </p>
-            <p>ID: {props?.currentIndicator}</p>
-            <p>Source: {props?.currentIndicator}</p>
-            <p>License: {props?.currentIndicator}</p>
-            <p>Aggregation method: {props?.currentIndicator}</p>
-            <p>Development reference: {props?.currentIndicator}</p>
+            <p>
+              Long definition: {props?.indicatorInfo?.field_long_definition}
+            </p>
+            <p>Periodicity: {props?.indicatorInfo?.field_periodicity}</p>
+            {/* <p>Statistical concept and methodology:</p> */}
+            {/* <p>Topic</p> */}
           </div>
         </motion.div>
       </div>
