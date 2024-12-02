@@ -74,7 +74,7 @@ const Posts = () => {
                 </p>
               </div>
               <div className={style.gridBtm}>
-                <button>Nisha Singh and Joanna Ledgerwood</button>
+                <button>Nisha Singh </button>
               </div>
             </div>
           </div>
