@@ -1,11 +1,24 @@
+import { formatLargeNumber } from "@/app/utils/format";
 import React, { useState, useEffect } from "react";
 
 interface BarData {
-  country: string;
+  year: number;
   value: number;
 }
+interface DataPoint {
+  year: number;
+  value: number;
+}
+interface RegionData {
+  region: string;
+  color: string;
+  data: DataPoint[];
+}
+interface MultiregionChartProps {
+  chartData: RegionData[];
+}
 
-const AfricanCountriesChart = () => {
+const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
   const [hoveredBar, setHoveredBar] = useState<BarData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -17,13 +30,7 @@ const AfricanCountriesChart = () => {
   const innerHeight = height - margin.top - margin.bottom;
 
   // Data
-  const data: BarData[] = [
-    { country: "Nigeria", value: 3.1 },
-    { country: "Ghana", value: 2.2 },
-    { country: "Rwanda", value: 1.6 },
-    { country: "Algeria", value: 1.3 },
-    { country: "South Africa", value: 0.9 },
-  ];
+  const data: DataPoint[] = chartData?.[0]?.data;
 
   useEffect(() => {
     // Simulate data loading for animation
@@ -43,7 +50,7 @@ const AfricanCountriesChart = () => {
 
   return (
     <div className="relative bg-white ">
-      <div className="ml-8 mb-4 text-xs text-#525252">Million</div>
+      <div className="ml-8 mb-4 text-xs text-#525252">Value</div>
 
       <svg width={width} height={height} className="overflow-visible">
         <g transform={`translate(${margin.left}, ${margin.top})`}>
@@ -74,14 +81,14 @@ const AfricanCountriesChart = () => {
                   animationFillMode: "forwards",
                 }}
               >
-                {tick.toFixed(1)}
+                {formatLargeNumber(tick)}
               </text>
             </g>
           ))}
 
           {/* Bars */}
           {data.map((d, i) => (
-            <g key={d.country}>
+            <g key={d.year}>
               {/* <rect
                 x={i * (barWidth + barSpacing)}
                 y={innerHeight}
@@ -119,9 +126,7 @@ const AfricanCountriesChart = () => {
                 style={{
                   transitionDelay: `${i * 100}ms`,
                   transform:
-                    hoveredBar?.country === d.country
-                      ? "scaleY(1.02)"
-                      : "scaleY(1)",
+                    hoveredBar?.year === d.year ? "scaleY(1.02)" : "scaleY(1)",
                   transformOrigin: "bottom",
                 }}
                 onMouseEnter={() => setHoveredBar(d)}
@@ -139,7 +144,7 @@ const AfricanCountriesChart = () => {
                   animationFillMode: "forwards",
                 }}
               >
-                {d.country}
+                {d.year}
               </text>
             </g>
           ))}
@@ -149,7 +154,7 @@ const AfricanCountriesChart = () => {
             <g
               transform={`translate(
                 ${
-                  data.findIndex((d) => d.country === hoveredBar.country) *
+                  data.findIndex((d) => d.year === hoveredBar.year) *
                     (barWidth + barSpacing) +
                   barWidth / 2
                 }, 
@@ -174,7 +179,7 @@ const AfricanCountriesChart = () => {
                 textAnchor="middle"
                 className="text-xs text-gray-600"
               >
-                {hoveredBar.country} (2024)
+                {hoveredBar.year}
               </text>
               <text
                 x={0}
@@ -182,7 +187,7 @@ const AfricanCountriesChart = () => {
                 textAnchor="middle"
                 className="text-xs font-medium text-emerald-700"
               >
-                {hoveredBar.value.toFixed(1)} Million
+                {hoveredBar.value.toFixed(1)}
               </text>
             </g>
           )}

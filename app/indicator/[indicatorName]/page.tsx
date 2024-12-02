@@ -29,6 +29,7 @@ import ContinentYearDisplay from "./IndiDisplay";
 import { AnimatePresence } from "framer-motion";
 import Details from "./modals/Details";
 import ShareModal from "./modals/Share";
+import Table from "./charts/Table";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -123,8 +124,6 @@ const SingleIndicator = () => {
         return yearA - yearB;
       });
   };
-
-  // Example usage:
 
   //console.log("processedData", processedData);
 
@@ -284,7 +283,15 @@ const SingleIndicator = () => {
                     >
                       <p>Map</p>
                     </div>
-                    <div className={style.chartsTab}>
+                    <div
+                      onClick={() => setCurrentChart("table")}
+                      className={`
+                  ${
+                    currentChart === "table"
+                      ? style.chartsTab + " " + style.tabActive
+                      : style.chartsTab
+                  } }`}
+                    >
                       <p>View as Table</p>
                     </div>
                   </div>
@@ -309,12 +316,17 @@ const SingleIndicator = () => {
                       isLoading={isLoading}
                     />
                   )}
-                  {currentChart === "bar" && <AfricanCountriesChart />}
+                  {currentChart === "bar" && chartData && (
+                    <AfricanCountriesChart chartData={chartData} />
+                  )}
                   {currentChart === "map" && <MapMain />}
+                  {currentChart === "table" && chartData && (
+                    <Table chartData={chartData} location={location} />
+                  )}
                 </div>
                 <div className={style.chartsBottom}></div>
               </div>
-              <div className={style.tableContainer}>
+              {/* <div className={style.tableContainer}>
                 <div className={style.titleSm}>
                   <div>
                     <h2>Selected countries and their data</h2>
@@ -436,7 +448,7 @@ const SingleIndicator = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> */}
             </div>
             <div className={style.sideBar} id="sideBar">
               <div className={style.downloadBox}>

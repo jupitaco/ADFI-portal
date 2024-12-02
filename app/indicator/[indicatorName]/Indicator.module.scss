@@ -316,6 +316,55 @@
   margin: auto;
 }
 
+.chartTable {
+  //margin-left: 1.5em;
+  width: 55%;
+  //border: 1px solid #dee5ed;
+}
+
+.chartTableTop {
+  margin-left: 1.5em;
+  @include flexRegular(row, space-between);
+  border-bottom: 1px solid #525252;
+  padding-bottom: 0.8em;
+  p {
+    color: #333333;
+    font-weight: 500;
+    font-size: 0.8em;
+    &:nth-child(1) {
+      width: 30%;
+    }
+    &:nth-child(2) {
+      width: 70%;
+
+      text-align: center;
+    }
+  }
+}
+
+.chartTableItemS {
+  padding-left: 1.5em;
+  @include flexRegular(row, space-between);
+}
+.chartTableItem,
+.chartTableValue {
+  padding: 0.85em 0;
+  p {
+    font-size: 0.76em;
+    color: #525252;
+  }
+}
+.chartTableItem {
+  width: 30%;
+  border-right: 1px solid #525252;
+}
+.chartTableValue {
+  width: 70%;
+  //border: 1px solid #000;
+  text-align: center;
+  p {
+  }
+}
 .tableContainer {
   margin-top: 4em;
 }
