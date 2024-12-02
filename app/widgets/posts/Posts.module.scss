@@ -27,6 +27,13 @@
     max-width: 95px;
   }
 }
+.viewBtn {
+  margin-top: 1.5em;
+  button {
+    @include btnRegular(10%);
+    max-width: 95px;
+  }
+}
 .title {
   h2 {
     font-size: 2rem;

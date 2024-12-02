@@ -14,7 +14,6 @@ const Posts = () => {
                 across Africa
               </p>
             </div>
-            <button>View more</button>
           </div>
           <div className={style.grid}>
             <div className={style.singleGrid}>
@@ -78,6 +77,9 @@ const Posts = () => {
                 <button>Nisha Singh and Joanna Ledgerwood</button>
               </div>
             </div>
+          </div>
+          <div className={style.viewBtn}>
+            <button>View more</button>
           </div>
         </div>
       </div>

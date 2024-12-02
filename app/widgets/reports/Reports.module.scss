@@ -22,16 +22,18 @@
   padding: 40px 0px;
 }
 .top {
-  @include flexRegular(row, space-between);
+  @include flexRegular(row, center);
   // button {
   //   @include btnRegular(100%);
   //   max-width: 95px;
   // }
 }
 .reBtn {
+  margin-top: 1.4em;
   @include btnRegular(10%);
   @include flexRegular(row, center);
   max-width: 95px;
+  height: 48px;
 }
 .title {
   h2 {
@@ -39,6 +41,7 @@
     font-weight: 500;
     color: $headingColor;
     line-height: 40px;
+    text-align: center;
   }
   p {
     color: $textColor;
@@ -56,6 +59,9 @@
 }
 .singleGrid {
   //border: 0.5px solid #000;
+  position: relative;
+  background: #f4f4f4;
+  padding: 4em 1.4em 1.6em 1.4em;
   span {
     font-size: 12px;
     line-height: 20px;
@@ -64,9 +70,12 @@
     font-weight: 500;
     font-size: 16px;
     line-height: 24px;
+    margin-bottom: 3em;
   }
 }
 .gridBtm {
+  position: absolute;
+  bottom: 1.6em;
   p {
     font-size: 12px;
     color: $headingColor;
@@ -79,12 +88,16 @@
     outline: none;
     background: transparent;
     border: 1px solid #213738;
+    color: #213738;
     height: 28px;
     //width: 100px;
     min-width: 100px;
     padding: 0 12px;
+    font-size: 12px;
+    font-weight: 400;
     @include flexRegular(row, center);
     transition: 0.2s ease-in;
+    background: #fff;
     &:hover {
       background: $lightGreen;
       border: 1px solid $lightGreen;

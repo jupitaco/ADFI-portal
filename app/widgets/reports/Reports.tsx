@@ -12,10 +12,6 @@ const Reports = () => {
               <h2>Access ADFI Reports</h2>
               <p>View and download comprehensive reports in Africa</p>
             </div>
-            <Link href="/caseStudies" className={style.reBtn}>
-              {" "}
-              View more
-            </Link>
           </div>
           <div className={style.grid}>
             <div className={style.singleGrid}>
@@ -119,6 +115,10 @@ const Reports = () => {
               </div>
             </div>
           </div>
+          <Link href="/caseStudies" className={style.reBtn}>
+            {" "}
+            View more
+          </Link>
         </div>
       </div>
     </>
