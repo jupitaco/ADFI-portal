@@ -194,7 +194,7 @@ const HeaderMobile = () => {
                   <AccordionTwo />
                 </li>
                 <li ref={link4}>
-                  <Link href="/about">Contact us</Link>
+                  <Link href="mailto:adfi@afdb.org">Contact us</Link>
                 </li>
               </ul>
             </div>
