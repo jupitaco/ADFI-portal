@@ -187,7 +187,7 @@ const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
                 textAnchor="middle"
                 className="text-xs font-medium text-emerald-700"
               >
-                {hoveredBar.value.toFixed(1)}
+                {formatLargeNumber(hoveredBar.value)}
               </text>
             </g>
           )}
