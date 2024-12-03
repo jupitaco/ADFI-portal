@@ -138,7 +138,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
       !tags.some((tag) => tag.title === result.title)
     ) {
       setTags([...tags, result]);
-      setLocations([...locations, result]);
+      setLocations([...locations, result.title]);
       setInputValue("");
       setResults([]);
     }

@@ -18,13 +18,13 @@ interface MultiregionChartProps {
 }
 
 const MainLineChart = ({
-  //chartData,
+  chartData,
   isLoading = false,
 }: MultiregionChartProps) => {
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
   //const [data, setData] = useState<RegionData[]>([]);
-  const [chartData, setChartData] = useState<RegionData[]>([]);
+  //const [chartData, setChartData] = useState<RegionData[]>([]);
   const [loading, setLoading] = useState(true);
   const [hoveredPoint, setHoveredPoint] = useState<{
     region: string;
@@ -91,7 +91,7 @@ const MainLineChart = ({
         }, 1000);
       });
       //setData(response);
-      setChartData(response);
+      // setChartData(response);
       setLoading(false);
     };
 
@@ -228,65 +228,57 @@ const MainLineChart = ({
                 />
 
                 {showLabels && (
-                  <div
-                    className="mt-4 "
-                    style={{
-                      right: innerWidth - 100,
-                      top: `${yScale(
-                        region.data[region.data.length - 1].value
-                      )}px`,
-                      transform: "translateY(-50%)",
-                    }}
-                  >
-                    <div
-                      className="relative inline-flex items-center justify-center px-4 py-2"
-                      style={{
-                        border: `1px solid ${region.color}`,
-                        backgroundColor: "white",
-                        minWidth: "50px",
-                      }}
-                    >
-                      <span
-                        className="text-sm font-medium"
-                        style={{ color: region.color }}
-                      >
-                        {region.region}uiu
-                      </span>
-                    </div>
-                  </div>
-                  // <g
-                  //   className="mt-4"
-                  //   transform={`translate(${innerWidth - 100}, ${yScale(
-                  //     region.data[region.data.length - 1].value
-                  //   )})`}
-                  // >
-                  //   <rect
-                  //     x={0}
-                  //     y={-15}
-                  //     width={50}
-                  //     height={30}
-                  //     fill="white"
-                  //     stroke={region.color}
-                  //     strokeWidth="1"
-                  //   />
-                  //   <text
-                  //     x={40}
-                  //     y={5}
-                  //     textAnchor="middle"
-                  //     fill={region.color}
-                  //     className="text-sm font-medium"
-                  //   >
-                  //     {region.region}
-                  //   </text>
-                  // </g>
                   // <div
-                  //   className="mt-4 border-r border-gray-300 text-xs text-gray-600 animate-fadeIn"
-                  //   // transform={`translate(${innerWidth - 100}, ${yScale(
-                  //   //   region.data[region.data.length - 1].value
-                  //   // )})`}
+                  //   className="mt-4 "
+                  //   style={{
+                  //     right: innerWidth - 100,
+                  //     top: `${yScale(
+                  //       region.data[region.data.length - 1].value
+                  //     )}px`,
+                  //     transform: "translateY(-50%)",
+                  //   }}
                   // >
-                  //   {region.region}
+                  //   <div
+                  //     className="relative inline-flex items-center justify-center px-4 py-2"
+                  //     style={{
+                  //       border: `1px solid ${region.color}`,
+                  //       backgroundColor: "white",
+                  //       minWidth: "50px",
+                  //     }}
+                  //   >
+                  //     <span
+                  //       className="text-sm font-medium"
+                  //       style={{ color: region.color }}
+                  //     >
+                  //       {region.region}
+                  //     </span>
+                  //   </div>
                   // </div>
+                  <g
+                    className="mt-4"
+                    transform={`translate(${innerWidth - 100}, ${yScale(
+                      region.data[region.data.length - 1].value
+                    )})`}
+                  >
+                    <rect
+                      x={0}
+                      y={-15}
+                      width={80}
+                      height={30}
+                      fill="white"
+                      stroke={region.color}
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={40}
+                      y={5}
+                      textAnchor="middle"
+                      fill={region.color}
+                      className="text-sm font-medium"
+                    >
+                      {region.region}
+                    </text>
+                  </g>
                 )}
 
                 {/* Hover points */}
