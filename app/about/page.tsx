@@ -21,7 +21,11 @@ export default function page() {
             African continent.{' '}
           </p>
 
-          <Button className='bg-secColor'>Explore more on ADFI</Button>
+          <Button className='bg-secColor'>
+            <a href='https://www.adfi.org/about-us/overview'>
+              Explore more on ADFI
+            </a>
+          </Button>
         </article>
         <figure className='flex-1'>
           <Image src={allImages.abouthero} alt='' className='!w-full !h-full' />
@@ -157,7 +161,9 @@ export default function page() {
           </figure>
 
           <Button className='bg-secColor'>
-            Read more on our Funding Partners
+            <a href='https://www.adfi.org/about-us/our-partners'>
+              Read more on our Funding Partners
+            </a>
           </Button>
         </article>
       </section>
