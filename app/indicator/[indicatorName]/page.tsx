@@ -4,33 +4,21 @@ import style from "./Indicator.module.scss";
 import SearchMultiTagInput from "./MultiSearch";
 import { CircularProgress } from "@mui/material";
 import { useParams } from "next/navigation";
-import {
-  capitalizeFirstLetter,
-  convertFieldName,
-  convertLinkUrl,
-} from "@/app/utils/format";
-
+import { capitalizeFirstLetter, convertLinkUrl } from "@/app/utils/format";
 import Share from "./share.svg";
 import Info from "./info.svg";
 import Image from "next/image";
-import LineMain from "@/app/charts/LineMain";
-import LineChartMain from "@/app/components/charts/LineChartMain";
-import MapOne from "@/app/components/charts/MapOne";
 import MapMain from "@/app/charts/MapMain";
-import AfricaTrendChart from "./charts/CustomLine";
-import MultiContinentChart from "./charts/MainLineChart";
-import AfricanCountriesChart from "./charts/MainBarChart";
-import AfricaMap from "./charts/MainMap";
-
-import Chart from "./Chart.svg";
+import MainLineChart from "./charts/MainLineChart";
+import MainBarChart from "./charts/MainBarChart";
+// import Chart from "./Chart.svg";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "@/app/utils/requestMethods";
-import ContinentYearDisplay from "./IndiDisplay";
+// import ContinentYearDisplay from "./IndiDisplay";
 import { AnimatePresence } from "framer-motion";
 import Details from "./modals/Details";
 import ShareModal from "./modals/Share";
 import Table from "./charts/Table";
-//import ClMap from "./charts/ChloroplethOne";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -59,12 +47,12 @@ const SingleIndicator = () => {
     "Search and compare indicators across Africa, between countries, and more"
   );
   const [location, setLocation] = useState<any>("Nigeria");
+  const [locations, setLocations] = useState(["Nigeria"]);
+  const [fetchResults, setFetchResults] = useState<any[]>([]);
   const [currentChart, setCurrentChart] = useState<string>("line");
   const [currentModal, setCurrentModal] = useState<string>("none");
   const [isLoading, setIsLoading] = useState(false);
-  const [currentField, setCurrentField] = useState("");
   const [indicatorInfo, setIndicatorInfo] = useState<any>();
-  //const [data, setData] = useState<any>([]);
   const [chartData, setChartData] = useState<RegionData[]>([]);
   const param = useParams()?.indicatorName.toString();
   const currentIndicator = capitalizeFirstLetter(convertLinkUrl(param));
@@ -79,31 +67,189 @@ const SingleIndicator = () => {
     }
   });
   //
-
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  const indicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
-  const fetchAllPages = async (path: string): Promise<any[]> => {
-    let results: any = [];
-    let nextUrl = `${path}&page[limit]=999`;
 
-    while (nextUrl) {
-      const response = await fetch(nextUrl);
-      const data: any = await response.json();
-      results = [...results, ...data.data];
-      nextUrl = data.links?.next?.href;
-    }
-    //console.log("results", results);
-    return results;
-  };
+  // const indicatorsMultiple = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${locationsFormat}&filter[title][operator]=IN`;
+  const indicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
 
   const indicatorQuery = useQuery({
     queryKey: ["singleIndicator"],
     queryFn: async () =>
-      await fetchAllPages(indicatorEndpoint).then((res: any) => {
-        return res;
+      await publicRequest.get(indicatorEndpoint).then((res: any) => {
+        return res?.data;
       }),
   });
+  //console.log("indicatorQuery", indicatorQuery?.data?.data); to get initial data
 
+  // Query for additional locations
+  const additionalIndicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${
+    locations[locations.length - 1]
+  }&filter[title][operator]=CONTAINS`;
+  const { data: additionalData } = useQuery({
+    queryKey: ["multipleIndicators", locations[locations.length - 1]],
+    queryFn: async () => {
+      const response = await fetch(additionalIndicatorEndpoint);
+      const data = await response.json();
+      return data.data;
+    },
+    enabled: locations.length > 1, // Only run when locations array has items
+    // onSettled: (data:any, error:any) => {
+    //   if (!error) {
+    //     setFetchResults(prev => [...prev, ...data]);
+    //   }
+    // }
+  });
+  //console.log("err", error);
+
+  useEffect(() => {
+    if (additionalData) {
+      setFetchResults((prev) => [...prev, additionalData]);
+    }
+  }, [additionalData]);
+
+  // Initialize results with initial data when it's available
+  useEffect(() => {
+    if (indicatorQuery.data) {
+      setFetchResults((prev) => [...prev, indicatorQuery.data?.data]);
+      // setFetchResults(additionalData)
+    }
+  }, [indicatorQuery.data]);
+
+  // const attributesArray =
+  //   fetchResults.length > 0
+  //     ? fetchResults.map((item: any) => item.attributes)
+  //     : null;
+
+  // const attributesArray =
+  //   fetchResults.length > 0
+  //     ? fetchResults.flat().map((item: any) => item.attributes)
+  //     : null;
+
+  const attributesArray = fetchResults.map((array) =>
+    array.map((item: { attributes: any }) => item.attributes)
+  );
+
+  // console.log("Query fetch res >>>?", fetchResults);
+  // console.log("Query>>>?", attributesArray);
+
+  useEffect(() => {
+    const regionalData =
+      attributesArray &&
+      attributesArray.map((arrayItem) =>
+        arrayItem
+          ?.filter((item: any) => {
+            const words = item.title.split(/[\s-]+/);
+            // Check if any location in locations array matches
+            return locations.some(
+              (location) => words[0] === location && words.length > 1
+            );
+          })
+          .sort((a: any, b: any) => {
+            const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
+            const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
+            return yearA - yearB;
+          })
+      );
+
+    //console.log("regionalData", regionalData);
+
+    //Process data to handle missing values
+    const processedData =
+      regionalData &&
+      regionalData.map((array) =>
+        array?.slice(0, -1).map((item: any, index: any) => {
+          // Get year from title
+          const year = item.title.split(/[\s-]+/).pop() || "";
+
+          // Get country name by removing year and any numbers
+          const countryName = item.title
+            .split(/[\s-]+/)
+            .filter((word: string) => isNaN(Number(word)))
+            .join(" ");
+
+          const fieldName = `field_${param}`;
+          let value = parseFloat(item ? item[fieldName] : 0);
+
+          if (!value && index > 0) {
+            value = array[index - 1]?.[`field_${param}`];
+          }
+
+          return {
+            year,
+            countryName,
+            value,
+          };
+        })
+      );
+    //processed
+    //console.log("processedData", processedData);
+    if (attributesArray && processedData) {
+      // Convert single object to array and ensure processedData matches DataPoint type
+      // const formattedData: RegionData[] = [
+      //   {
+      //     region: location,
+      //     color: "#047857",
+      //     data: processedData.map((item: any) => ({
+      //       year: Number(item.year),
+      //       value: Number(item.value) || 0,
+      //     })),
+      //   },
+      // ];
+      // processedData.map((item: any) => {
+      //   // console.log("value type:", typeof item.value, "value:", item.value);
+      //   return item;
+      // });
+      //setChartData(formattedData); // Wrap in array since RegionData[] is expected
+      // })),
+
+      const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
+
+      // const formattedData: RegionData[] = processedData?.map(
+      //   (array, arrayIndex) => {
+      //     // Get country name from first item in array
+      //     const countryName = array[0]?.countryName;
+
+      //     // Get random color from colors array
+      //     const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+      //     // Format data array with year and value
+      //     const data = array.map((item: any) => ({
+      //       year: parseInt(item.year),
+      //       value: item.value,
+      //     }));
+
+      //     return {
+      //       region: countryName,
+      //       color: randomColor,
+      //       data: data,
+      //     };
+      //   }
+      // );
+      const formattedData = processedData?.map((array, arrayIndex) => {
+        // Get country name from first item in array
+        const countryName = array[0]?.countryName;
+
+        // Get color based on array index
+        const color = colors[arrayIndex % colors.length];
+
+        // Format data array with year and value
+        const data = array.map((item: any) => ({
+          year: parseInt(item.year),
+          value: item.value,
+        }));
+
+        return {
+          region: countryName,
+          color: color,
+          data: data,
+        };
+      });
+      setChartData(formattedData);
+      console.log("formattedData", formattedData);
+    }
+  }, [indicatorQuery?.data, fetchResults]);
+
+  // Indicator Info
   const infoEndpoint = `jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${currentIndicator.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
   const indicatorInfoQuery = useQuery({
     queryKey: ["indicatorInfo"],
@@ -112,95 +258,14 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  console.log(
-    "indicatorInfoQuery",
-    indicatorInfoQuery?.data?.data[0]?.attributes
-  );
+  // console.log(
+  //   "indicatorInfoQuery",
+  //   indicatorInfoQuery?.data?.data[0]?.attributes
+  // );
 
   useEffect(() => {
     setIndicatorInfo(indicatorInfoQuery?.data?.data[0]?.attributes);
   }, [indicatorInfoQuery?.data]);
-
-  const attributesArray = indicatorQuery
-    ? indicatorQuery?.data?.map((item: any) => item.attributes)
-    : "";
-  // console.log("Query>>>?", attributesArray);
-
-  const filterRegionData = (data: any[], region: string) => {
-    return data
-      .filter((item) => {
-        const words = item.title.split(/[\s-]+/);
-        return words[0] === region && words.length > 1;
-      })
-      .sort((a, b) => {
-        const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
-        const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
-        return yearA - yearB;
-      });
-  };
-  //console.log("processedData", processedData);
-
-  useEffect(() => {
-    const regionData = attributesArray
-      ? filterRegionData(attributesArray, location)
-      : "";
-    //console.log("regionData", regionData);
-
-    // Filter for continent data and sort by year
-    const continentData = attributesArray
-      ?.filter((item: any) => {
-        const words = item.title.split(/[\s-]+/);
-        return words[0] === location && words.length > 1;
-      })
-      .sort((a: any, b: any) => {
-        const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
-        const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
-        return yearA - yearB;
-      });
-
-    //console.log("cont data", continentData);
-
-    // Process data to handle missing amounts
-    const processedData = continentData
-      ?.slice(0, -1)
-      .map((item: any, index: any) => {
-        const year = item.title.split(/[\s-]+/).pop() || "";
-        const fieldName = `field_${param}`;
-        let value = parseFloat(item ? item[fieldName] : 0);
-
-        // If value is missing, get from previous year
-        if (!value && index > 0) {
-          value = continentData[index - 1].attributes?.[`field_${param}`];
-        }
-
-        return {
-          year,
-          value,
-        };
-      });
-
-    if (attributesArray && processedData) {
-      // Convert single object to array and ensure processedData matches DataPoint type
-      const formattedData: RegionData = {
-        region: location,
-        color: "#047857",
-        data: processedData.map((item: any) => ({
-          year: Number(item.year),
-          value: Number(item.value) || 0,
-        })),
-      };
-      processedData.map((item: any) => {
-        console.log("value type:", typeof item.value, "value:", item.value);
-        return item;
-      });
-
-      setChartData([formattedData]); // Wrap in array since RegionData[] is expected
-      console.log("chartData", formattedData?.data);
-      // processedData.map((item: any) => ({
-
-      // })),
-    }
-  }, [indicatorQuery?.data, location]);
   const handleClose = () => {
     setCurrentModal("none");
   };
@@ -227,12 +292,6 @@ const SingleIndicator = () => {
         )}
       </AnimatePresence>
       <div className={style.container}>
-        {/* {isLoading?.priority1 ? ( */}
-        {/* <div className={style.loadingBx}>
-          <CircularProgress color="inherit" size="50px" />
-          <p className="mt-4">Data Loading...</p>
-        </div> */}
-        {/* ) : ( */}
         <div className={style.content}>
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
@@ -240,6 +299,8 @@ const SingleIndicator = () => {
                 currentCountry={currentIndicator}
                 tags={tags}
                 setTags={setTags}
+                locations={locations}
+                setLocations={setLocations}
                 placeText={placeText}
                 setPlaceText={setPlaceText}
               />
@@ -260,91 +321,98 @@ const SingleIndicator = () => {
           </div>
           <div className="flex mt-6 relative">
             <div className={style.info}>
-              <div className={style.chartsBox}>
-                <div className={style.chartsTop}>
-                  <div className={style.chartsTabs}>
-                    <div
-                      onClick={() => setCurrentChart("line")}
-                      className={`
+              {isLoading ? (
+                <div className={style.loadingBx}>
+                  <CircularProgress color="inherit" size="50px" />
+                  <p className="mt-4">Data Loading...</p>
+                </div>
+              ) : (
+                <div className={style.chartsBox}>
+                  <div className={style.chartsTop}>
+                    <div className={style.chartsTabs}>
+                      <div
+                        onClick={() => setCurrentChart("line")}
+                        className={`
                       ${
                         currentChart === "line"
                           ? style.chartsTab + " " + style.tabActive
                           : style.chartsTab
                       } }`}
-                    >
-                      <p>Line chart</p>
-                    </div>
-                    <div
-                      onClick={() => setCurrentChart("bar")}
-                      className={`
+                      >
+                        <p>Line chart</p>
+                      </div>
+                      <div
+                        onClick={() => setCurrentChart("bar")}
+                        className={`
                     ${
                       currentChart === "bar"
                         ? style.chartsTab + " " + style.tabActive
                         : style.chartsTab
                     } }`}
-                    >
-                      <p>Bar chart</p>
-                    </div>
+                      >
+                        <p>Bar chart</p>
+                      </div>
 
-                    <div
-                      onClick={() => setCurrentChart("map")}
-                      className={`
+                      <div
+                        onClick={() => setCurrentChart("map")}
+                        className={`
                     ${
                       currentChart === "map"
                         ? style.chartsTab + " " + style.tabActive
                         : style.chartsTab
                     } }`}
-                    >
-                      <p>Map</p>
-                    </div>
-                    <div
-                      onClick={() => setCurrentChart("table")}
-                      className={`
+                      >
+                        <p>Map</p>
+                      </div>
+                      <div
+                        onClick={() => setCurrentChart("table")}
+                        className={`
                   ${
                     currentChart === "table"
                       ? style.chartsTab + " " + style.tabActive
                       : style.chartsTab
                   } }`}
-                    >
-                      <p>View as Table</p>
+                      >
+                        <p>View as Table</p>
+                      </div>
+                    </div>
+                    <div className={style.chartsBtns}>
+                      <button onClick={() => setCurrentModal("Share")}>
+                        <Image src={Share} alt="share" />
+                        Share
+                      </button>
+                      <button onClick={() => setCurrentModal("Details")}>
+                        <Image src={Info} alt="share" />
+                        Details
+                      </button>
                     </div>
                   </div>
-                  <div className={style.chartsBtns}>
-                    <button onClick={() => setCurrentModal("Share")}>
-                      <Image src={Share} alt="share" />
-                      Share
-                    </button>
-                    <button onClick={() => setCurrentModal("Details")}>
-                      <Image src={Info} alt="share" />
-                      Details
-                    </button>
-                  </div>
-                </div>
-                <div className={style.chartContainer}>
-                  {/* <LineChartMain />
+                  <div className={style.chartContainer}>
+                    {/* <LineChartMain />
                   <MapMain /> */}
 
-                  {currentChart === "line" && chartData && (
-                    <MultiContinentChart
-                      chartData={chartData}
-                      isLoading={isLoading}
-                    />
-                  )}
-                  {currentChart === "bar" && chartData && (
-                    <AfricanCountriesChart chartData={chartData} />
-                  )}
-                  {currentChart === "map" && <MapMain />}
-                  {/* {currentChart === "map" && (
+                    {currentChart === "line" && chartData && (
+                      <MainLineChart
+                        chartData={chartData}
+                        isLoading={isLoading}
+                      />
+                    )}
+                    {currentChart === "bar" && chartData && (
+                      <MainBarChart chartData={chartData} />
+                    )}
+                    {currentChart === "map" && <MapMain />}
+                    {/* {currentChart === "map" && (
                     <ClMap
                       data={[{ id: "NGA", value: 1.7, name: "Nigeria" }]}
                     />
                   )} */}
-                  {currentChart === "table" && chartData && (
-                    <Table chartData={chartData} location={location} />
-                  )}
+                    {/* {currentChart === "table" && chartData && (
+                      <Table chartData={chartData} location={location} />
+                    )} */}
+                  </div>
+                  <div className={style.chartsBottom}></div>
                 </div>
-                <div className={style.chartsBottom}></div>
-              </div>
+              )}
               {/* <div className={style.tableContainer}>
                 <div className={style.titleSm}>
                   <div>
