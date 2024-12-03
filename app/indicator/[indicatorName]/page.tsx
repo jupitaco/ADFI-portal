@@ -18,9 +18,9 @@ import LineChartMain from "@/app/components/charts/LineChartMain";
 import MapOne from "@/app/components/charts/MapOne";
 import MapMain from "@/app/charts/MapMain";
 import AfricaTrendChart from "./charts/CustomLine";
-import MultiContinentChart from "./charts/Mt";
-import AfricanCountriesChart from "./charts/BarOne";
-import AfricaMap from "./charts/MapOne";
+import MultiContinentChart from "./charts/MainLineChart";
+import AfricanCountriesChart from "./charts/MainBarChart";
+import AfricaMap from "./charts/MainMap";
 
 import Chart from "./Chart.svg";
 import { useQuery } from "@tanstack/react-query";
@@ -30,6 +30,7 @@ import { AnimatePresence } from "framer-motion";
 import Details from "./modals/Details";
 import ShareModal from "./modals/Share";
 import Table from "./charts/Table";
+//import ClMap from "./charts/ChloroplethOne";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -92,7 +93,6 @@ const SingleIndicator = () => {
       nextUrl = data.links?.next?.href;
     }
     //console.log("results", results);
-
     return results;
   };
 
@@ -104,7 +104,7 @@ const SingleIndicator = () => {
       }),
   });
 
-  const infoEndpoint = `https://adfiportal.online/jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${currentIndicator.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
+  const infoEndpoint = `jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${currentIndicator.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
   const indicatorInfoQuery = useQuery({
     queryKey: ["indicatorInfo"],
     queryFn: async () =>
@@ -121,15 +121,10 @@ const SingleIndicator = () => {
     setIndicatorInfo(indicatorInfoQuery?.data?.data[0]?.attributes);
   }, [indicatorInfoQuery?.data]);
 
-  //console.log("Query>>", indicatorQuery.data);
-  // indicatorQuery &&
-  //   indicatorQuery?.data?.forEach((item: any) => {
-  //     console.log("Query>>>?", item.attributes?.title);
-  //   });
   const attributesArray = indicatorQuery
     ? indicatorQuery?.data?.map((item: any) => item.attributes)
     : "";
-  console.log("Query>>>?", attributesArray);
+  // console.log("Query>>>?", attributesArray);
 
   const filterRegionData = (data: any[], region: string) => {
     return data
@@ -143,7 +138,6 @@ const SingleIndicator = () => {
         return yearA - yearB;
       });
   };
-
   //console.log("processedData", processedData);
 
   useEffect(() => {
@@ -174,7 +168,7 @@ const SingleIndicator = () => {
         const fieldName = `field_${param}`;
         let value = parseFloat(item ? item[fieldName] : 0);
 
-        // If amount is missing, get from previous year
+        // If value is missing, get from previous year
         if (!value && index > 0) {
           value = continentData[index - 1].attributes?.[`field_${param}`];
         }
@@ -222,8 +216,11 @@ const SingleIndicator = () => {
           />
         ) : currentModal === "Share" ? (
           <ShareModal
+            currentChart={currentChart}
+            chartData={chartData}
             currentIndicator={currentIndicator}
             handleClose={handleClose}
+            location={location}
           />
         ) : (
           ""
@@ -240,7 +237,7 @@ const SingleIndicator = () => {
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
               <SearchMultiTagInput
-                currentIndicator={currentIndicator}
+                currentCountry={currentIndicator}
                 tags={tags}
                 setTags={setTags}
                 placeText={placeText}
@@ -337,6 +334,11 @@ const SingleIndicator = () => {
                     <AfricanCountriesChart chartData={chartData} />
                   )}
                   {currentChart === "map" && <MapMain />}
+                  {/* {currentChart === "map" && (
+                    <ClMap
+                      data={[{ id: "NGA", value: 1.7, name: "Nigeria" }]}
+                    />
+                  )} */}
                   {currentChart === "table" && chartData && (
                     <Table chartData={chartData} location={location} />
                   )}

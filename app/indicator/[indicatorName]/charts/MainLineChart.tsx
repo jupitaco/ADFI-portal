@@ -17,13 +17,14 @@ interface MultiregionChartProps {
   isLoading?: boolean;
 }
 
-const MultiregionChart = ({
-  chartData,
+const MainLineChart = ({
+  //chartData,
   isLoading = false,
 }: MultiregionChartProps) => {
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
   //const [data, setData] = useState<RegionData[]>([]);
+  const [chartData, setChartData] = useState<RegionData[]>([]);
   const [loading, setLoading] = useState(true);
   const [hoveredPoint, setHoveredPoint] = useState<{
     region: string;
@@ -45,7 +46,7 @@ const MultiregionChart = ({
         setTimeout(() => {
           resolve([
             {
-              region: "AFRICA",
+              region: "WEST-AFRICA",
               color: "#047857",
               data: [
                 { year: 2010, value: 1.2 },
@@ -65,10 +66,32 @@ const MultiregionChart = ({
                 { year: 2024, value: 7.5 },
               ],
             },
+            {
+              region: "EAST-AFRICA",
+              color: "#0369a1",
+              data: [
+                { year: 2010, value: 2 },
+                { year: 2011, value: 2 },
+                { year: 2012, value: 5 },
+                { year: 2013, value: 5 },
+                { year: 2014, value: 5 },
+                { year: 2015, value: 8 },
+                { year: 2016, value: 3.8 },
+                { year: 2017, value: 5.0 },
+                { year: 2018, value: 5.0 },
+                { year: 2019, value: 5.0 },
+                { year: 2020, value: 2 },
+                { year: 2021, value: 2 },
+                { year: 2022, value: 3.2 },
+                { year: 2023, value: 0.5 },
+                { year: 2024, value: 5 },
+              ],
+            },
           ]);
         }, 1000);
       });
       //setData(response);
+      setChartData(response);
       setLoading(false);
     };
 
@@ -205,31 +228,65 @@ const MultiregionChart = ({
                 />
 
                 {showLabels && (
-                  <g
-                    className="mt-4"
-                    transform={`translate(${innerWidth - 100}, ${yScale(
-                      region.data[region.data.length - 1].value
-                    )})`}
+                  <div
+                    className="mt-4 "
+                    style={{
+                      right: innerWidth - 100,
+                      top: `${yScale(
+                        region.data[region.data.length - 1].value
+                      )}px`,
+                      transform: "translateY(-50%)",
+                    }}
                   >
-                    <rect
-                      x={0}
-                      y={-15}
-                      width={80}
-                      height={30}
-                      fill="white"
-                      stroke={region.color}
-                      strokeWidth="1"
-                    />
-                    <text
-                      x={40}
-                      y={5}
-                      textAnchor="middle"
-                      fill={region.color}
-                      className="text-sm font-medium"
+                    <div
+                      className="relative inline-flex items-center justify-center px-4 py-2"
+                      style={{
+                        border: `1px solid ${region.color}`,
+                        backgroundColor: "white",
+                        minWidth: "50px",
+                      }}
                     >
-                      {region.region}
-                    </text>
-                  </g>
+                      <span
+                        className="text-sm font-medium"
+                        style={{ color: region.color }}
+                      >
+                        {region.region}uiu
+                      </span>
+                    </div>
+                  </div>
+                  // <g
+                  //   className="mt-4"
+                  //   transform={`translate(${innerWidth - 100}, ${yScale(
+                  //     region.data[region.data.length - 1].value
+                  //   )})`}
+                  // >
+                  //   <rect
+                  //     x={0}
+                  //     y={-15}
+                  //     width={50}
+                  //     height={30}
+                  //     fill="white"
+                  //     stroke={region.color}
+                  //     strokeWidth="1"
+                  //   />
+                  //   <text
+                  //     x={40}
+                  //     y={5}
+                  //     textAnchor="middle"
+                  //     fill={region.color}
+                  //     className="text-sm font-medium"
+                  //   >
+                  //     {region.region}
+                  //   </text>
+                  // </g>
+                  // <div
+                  //   className="mt-4 border-r border-gray-300 text-xs text-gray-600 animate-fadeIn"
+                  //   // transform={`translate(${innerWidth - 100}, ${yScale(
+                  //   //   region.data[region.data.length - 1].value
+                  //   // )})`}
+                  // >
+                  //   {region.region}
+                  // </div>
                 )}
 
                 {/* Hover points */}
@@ -302,4 +359,4 @@ const MultiregionChart = ({
   );
 };
 
-export default MultiregionChart;
+export default MainLineChart;

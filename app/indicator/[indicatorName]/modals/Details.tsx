@@ -75,7 +75,10 @@ const Details = (props: any) => {
             {/* <p>ID: </p> */}
             <p>Source: {props?.indicatorInfo?.field_dir_source}</p>
             <p>License: {props?.indicatorInfo?.field_license}</p>
-            <p>Aggregation method: {props?.indicatorInfo?.field_aggregation}</p>
+            <p>
+              Aggregation method:{" "}
+              {props?.indicatorInfo?.field_regional_aggregrational_me}
+            </p>
             {/* <p>Development reference: </p>
             <p>General comments:</p> */}
             <p>
@@ -86,7 +89,10 @@ const Details = (props: any) => {
               Long definition: {props?.indicatorInfo?.field_long_definition}
             </p>
             <p>Periodicity: {props?.indicatorInfo?.field_periodicity}</p>
-            {/* <p>Statistical concept and methodology:</p> */}
+            <p>
+              Statistical concept and methodology:{" "}
+              {props?.indicatorInfo?.field_methodology}
+            </p>
             {/* <p>Topic</p> */}
           </div>
         </motion.div>

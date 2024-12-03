@@ -64,3 +64,23 @@
     margin-bottom: 0.8em;
   }
 }
+
+.shareContent {
+  //border: 1px solid #000;
+  width: 90%;
+  margin: auto;
+}
+
+.shareChart {
+  background: #f9f9f9;
+  margin-top: 2em;
+  position: relative;
+  z-index: 10;
+  img {
+    position: absolute;
+    top: -1em;
+    right: 1em;
+    width: 89px;
+    height: 32px;
+  }
+}

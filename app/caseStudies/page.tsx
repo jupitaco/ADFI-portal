@@ -13,6 +13,7 @@ import Dropdown from "./Dropdown";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "../utils/requestMethods";
 import { format } from "date-fns";
+import { Link } from "lucide-react";
 
 const CaseStudies = () => {
   //const [results, setResults] = useState<any>([]);
@@ -69,6 +70,24 @@ const CaseStudies = () => {
     console.log("index", currentIndex);
   };
 
+  const handleDownload = async () => {
+    try {
+      const response = await fetch(
+        "https://adfiportal.online/sites/default/files/2024-11/african_economic_outlook_aeo_2024_0.pdf"
+      );
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "african_economic_outlook_2024.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Download failed:", error);
+    }
+  };
   return (
     <>
       <div className={style.container}>
@@ -207,8 +226,20 @@ const CaseStudies = () => {
                       : report?.attributes?.title}
                   </h3>
                   <div className={style.reBtns}>
-                    <button className={style.viewBtn}>View</button>
-                    <button className={style.downloadBtn}>
+                    <button className={style.viewBtn}>
+                      <a
+                        href="https://adfiportal.online/sites/default/files/2024-11/african_economic_outlook_aeo_2024_0.pdf"
+                        download="african_economic_outlook_2024.pdf"
+                      >
+                        View
+                      </a>
+                    </button>
+                    <button
+                      className={style.downloadBtn}
+                      onClick={handleDownload}
+                    >
+                      {/* countries and regions should be calculated */}
+
                       <svg
                         width="14"
                         height="14"
@@ -223,7 +254,12 @@ const CaseStudies = () => {
                           fill="#213738"
                         />
                       </svg>
-                      Download
+                      <a
+                        href="https://adfiportal.online/sites/default/files/2024-11/african_economic_outlook_aeo_2024_0.pdf"
+                        download="african_economic_outlook_2024.pdf"
+                      >
+                        Download
+                      </a>
                     </button>
                   </div>
                 </div>

@@ -92,13 +92,13 @@ const SingleCountry = () => {
   const countryMain = `${currentCountry.replaceAll("_", " ")} `;
   const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
 
-  const countryYear = `${currentCountry.replaceAll("_", " ")} 2023`;
-  const countryYear01 = `${currentCountry.replaceAll("_", " ")} 2022`;
-  const countryYear21 = `${currentCountry.replaceAll("_", " ")} 2021`;
-  const countryYear20 = `${currentCountry.replaceAll("_", " ")} 2020`;
-  const secondCountryYear = `${secondCountry?.replaceAll("_", " ")} 2023`;
-  const secondCountryYear01 = `${secondCountry?.replaceAll("_", " ")} 2022`;
-  const secondCountryYear21 = `${secondCountry?.replaceAll("_", " ")} 2021`;
+  // const countryYear = `${currentCountry.replaceAll("_", " ")} 2023`;
+  // const countryYear01 = `${currentCountry.replaceAll("_", " ")} 2022`;
+  // const countryYear21 = `${currentCountry.replaceAll("_", " ")} 2021`;
+  // const countryYear20 = `${currentCountry.replaceAll("_", " ")} 2020`;
+  // const secondCountryYear = `${secondCountry?.replaceAll("_", " ")} 2023`;
+  // const secondCountryYear01 = `${secondCountry?.replaceAll("_", " ")} 2022`;
+  // const secondCountryYear21 = `${secondCountry?.replaceAll("_", " ")} 2021`;
 
   // //
   const socialQuery = useQuery({
@@ -521,7 +521,7 @@ const SingleCountry = () => {
                     {countryOneTitle}
                     {secondCountry !== "" ? ", " + secondCountry : ""}
                   </h2>
-                  <p>Data availability: 98 / 104 metrics available (94.23%)</p>
+                  {/* <p>Data availability: 98 / 104 metrics available (94.23%)</p> */}
                 </div>
                 <Link
                   href="https://www.adfi.org/news-resources/projects"

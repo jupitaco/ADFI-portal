@@ -8,7 +8,7 @@ import { cleanAndUniqueTitles } from "@/app/utils/format";
 import { useRouter } from "next/navigation";
 
 interface SearchResult {
-  type: "indicator" | "country";
+  type: "country" | "indicator";
   title: string;
 }
 
@@ -22,7 +22,7 @@ interface JsonApiResponse {
 }
 
 interface Props {
-  currentIndicator: string;
+  currentCountry: string;
   placeText: string;
   setPlaceText: React.Dispatch<React.SetStateAction<string>>;
   tags: SearchResult[];
@@ -44,9 +44,10 @@ const useDebounce = <T,>(value: T, delay: number): T => {
 
   return debouncedValue;
 };
+//
 
 const SearchMultiTagInput: React.FC<Props> = ({
-  currentIndicator,
+  currentCountry,
   placeText,
   setPlaceText,
   tags,
@@ -56,33 +57,37 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const [inputValue, setInputValue] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const TAG_LIMIT = 2;
+  const TAG_LIMIT = 5;
 
   // Set default tag on component mount
   useEffect(() => {
-    if (currentIndicator) {
+    if (currentCountry) {
       setTags([
         {
-          type: "indicator",
-          title: currentIndicator,
+          type: "country",
+          title: currentCountry,
         },
       ]);
     }
-  }, [currentIndicator]);
+  }, [currentCountry]);
 
+  // func
   // Debounce the search query
   const debouncedQuery = useDebounce(inputValue, 400);
 
-  const indicatorsEndpoint =
-    "/jsonapi/node/indicators_and_metrics?page[limit]=999";
+  const countriesEndpoint = "/jsonapi/node/all_countries?page[limit]=999";
+  // const indicatorsEndpoint =
+  //   "/jsonapi/node/indicators_and_metrics?page[limit]=999";
 
-  const indicatorsQuery = useQuery({
-    queryKey: ["indicators"],
+  const countriesQuery = useQuery({
+    queryKey: ["countries"],
     queryFn: async () =>
-      await publicRequest.get(indicatorsEndpoint).then((res: any) => {
+      await publicRequest.get(countriesEndpoint).then((res: any) => {
         return res?.data;
       }),
   });
+  //console.log("countriesQuery", countriesQuery);
+
   //console.log("indicatorsQuery", indicatorsQuery);
 
   // Memoize the fetch function
@@ -95,10 +100,12 @@ const SearchMultiTagInput: React.FC<Props> = ({
       console.log("searchQuery", inputValue);
 
       try {
-        const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
+        const countriesData: JsonApiResponse = await countriesQuery?.data;
+        //const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
 
         const combinedResults: SearchResult[] = [
-          ...cleanAndUniqueTitles(indicatorsData, "indicator"),
+          ...cleanAndUniqueTitles(countriesData, "country"),
+          // ...cleanAndUniqueTitles(indicatorsData, "indicator"),
         ]
           .filter((item) =>
             item.title.toLowerCase().includes(inputValue.toLowerCase())
@@ -113,7 +120,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
         setIsLoading(false);
       }
     },
-    [indicatorsQuery?.data]
+    [countriesQuery?.data]
   );
 
   // Effect that triggers on debounced query changes
@@ -134,16 +141,16 @@ const SearchMultiTagInput: React.FC<Props> = ({
 
   const removeTag = (indexToRemove: number) => {
     // If removing default country tag, replace it immediately
-    if (indexToRemove === 0 && tags[0]?.title === currentIndicator) {
-      setTags([{ type: "country", title: currentIndicator }, ...tags.slice(1)]);
-      return;
-    }
+    // if (indexToRemove === 0 && tags[0]?.title === currentCountry) {
+    //   setTags([{ type: "country", title: currentCountry }, ...tags.slice(1)]);
+    //   return;
+    // }
     setTags(tags.filter((_, index) => index !== indexToRemove));
   };
 
   const clearAll = () => {
     // Reset to just the default country tag
-    setTags([{ type: "country", title: currentIndicator }]);
+    setTags([{ type: "country", title: currentCountry }]);
     setInputValue("");
     setResults([]);
   };
@@ -151,110 +158,111 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
   };
+
   const router = useRouter();
+
   return (
     <>
       <div>
-        {/* {tags.length < TAG_LIMIT && ( */}
-        <div className={style.searchBox}>
-          <div className={style.groupTags}>
-            {tags.map((tag, index) => (
-              <div key={index} className={style.groupTag}>
-                <span>{tag.title}</span>
-                {/* Only show remove button if it's not the default country tag */}
-
-                {!(tag.title === currentIndicator) ? (
-                  <button
-                    onClick={() => removeTag(index)}
-                    className={`rounded-full p-0.5 
+        {tags.length < TAG_LIMIT && (
+          <div className={style.searchBox}>
+            <div className={style.groupTags}>
+              {tags.map((tag, index) => (
+                <div key={index} className={style.groupTag}>
+                  <span>{tag.title}</span>
+                  {/* Only show remove button if it's not the default country tag */}
+                  {!(index === 0 && tag.title === currentCountry) ? (
+                    <button
+                      onClick={() => removeTag(index)}
+                      className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
-                  >
-                    <X size={11} />
-                  </button>
+                    >
+                      <X size={11} />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => router.back()} // go back to home
+                      className={`rounded-full p-0.5 
+                  ${style.tagBtn}`}
+                    >
+                      <X size={11} />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+            <input
+              type="text"
+              value={inputValue}
+              onChange={handleInputChange}
+              onFocus={() => setPlaceText("")}
+              placeholder={placeText}
+            />
+            {tags.length > 1 && (
+              <div className={style.clearTag} onClick={clearAll}>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="10" cy="10" r="10" fill="#F0F0F0" />
+                  <g clipPath="url(#clip0_3495_6659)">
+                    <path
+                      d="M13.125 6.875L6.875 13.125"
+                      stroke="#525252"
+                      stroke-width="1.04167"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M6.875 6.875L13.125 13.125"
+                      stroke="#525252"
+                      stroke-width="1.04167"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_3495_6659">
+                      <rect
+                        width="12.5"
+                        height="12.5"
+                        fill="white"
+                        transform="translate(3.75 3.75)"
+                      />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+            )}
+            {inputValue && (
+              <div className={style.searchDrop}>
+                {countriesQuery.isLoading ? (
+                  <div className="p-2">Loading...</div>
+                ) : results.length > 0 ? (
+                  <>
+                    {results.map((result, index) => (
+                      <div
+                        key={`${result.type}-${result.title}-${index}`}
+                        className={style.result}
+                        onClick={() => addTag(result)}
+                      >
+                        <p>{result.title}</p>
+                        <div className={style.resTag}>
+                          <p>{result.type}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </>
                 ) : (
-                  <button
-                    onClick={() => router.push("/")}
-                    className={`rounded-full p-0.5 
-                  ${style.tagBtn}`}
-                  >
-                    <X size={11} />
-                  </button>
+                  <div className="p-2">No results found</div>
                 )}
               </div>
-            ))}
+            )}
           </div>
-          <input
-            type="text"
-            value={inputValue}
-            onChange={handleInputChange}
-            onFocus={() => setPlaceText("")}
-            //placeholder={placeText}
-          />
-          {tags.length > 1 && (
-            <div className={style.clearTag} onClick={clearAll}>
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle cx="10" cy="10" r="10" fill="#F0F0F0" />
-                <g clipPath="url(#clip0_3495_6659)">
-                  <path
-                    d="M13.125 6.875L6.875 13.125"
-                    stroke="#525252"
-                    stroke-width="1.04167"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M6.875 6.875L13.125 13.125"
-                    stroke="#525252"
-                    stroke-width="1.04167"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </g>
-                <defs>
-                  <clipPath id="clip0_3495_6659">
-                    <rect
-                      width="12.5"
-                      height="12.5"
-                      fill="white"
-                      transform="translate(3.75 3.75)"
-                    />
-                  </clipPath>
-                </defs>
-              </svg>
-            </div>
-          )}
-          {inputValue && (
-            <div className={style.searchDrop}>
-              {indicatorsQuery.isLoading ? (
-                <div className="p-2">Loading...</div>
-              ) : results.length > 0 ? (
-                <>
-                  {results.map((result, index) => (
-                    <div
-                      key={`${result.type}-${result.title}-${index}`}
-                      className={style.result}
-                      onClick={() => addTag(result)}
-                    >
-                      <p>{result.title}</p>
-                      <div className={style.resTag}>
-                        <p>{result.type}</p>
-                      </div>
-                    </div>
-                  ))}
-                </>
-              ) : (
-                <div className="p-2">No results found</div>
-              )}
-            </div>
-          )}
-        </div>
-        {/* )} */}
+        )}
       </div>
     </>
   );

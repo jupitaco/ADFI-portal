@@ -4,6 +4,12 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 import Close from "./close.svg";
+import MultiContinentChart from "./MtSmall";
+import AfricanCountriesChart from "./BarSmall";
+import MapMain from "@/app/charts/MapMain";
+import Table from "../charts/Table";
+
+import Logo from "./logo.png";
 
 const overlayFunc = {
   hidden: {
@@ -71,6 +77,28 @@ const Share = (props: any) => {
             <h3>Share chart as a widget</h3>
             <Image onClick={props?.handleClose} src={Close} alt="close" />
           </div>
+          <div className={style.shareContent}>
+            <div className={style.shareChart}>
+              {/* <Image src={Logo} alt="logo" /> */}
+              {props?.currentChart === "line" && props?.chartData && (
+                <MultiContinentChart
+                  chartData={props?.chartData}
+                  isLoading={false}
+                />
+              )}
+              {props?.currentChart === "bar" && props?.chartData && (
+                <AfricanCountriesChart chartData={props?.chartData} />
+              )}
+              {props?.currentChart === "map" && <MapMain />}
+              {props?.currentChart === "table" && props?.chartData && (
+                <Table
+                  chartData={props?.chartData}
+                  location={props?.location}
+                />
+              )}
+            </div>
+          </div>
+          <div className={style.shareBox}></div>
         </motion.div>
       </div>
     </>
