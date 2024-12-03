@@ -2,23 +2,25 @@ import { formatLargeNumber } from "@/app/utils/format";
 import React, { useState, useEffect } from "react";
 
 interface BarData {
-  year: number;
+  country: string;
   value: number;
+  color: string;
 }
 interface DataPoint {
-  year: number;
+  country: string;
   value: number;
+  color: string;
 }
 interface RegionData {
   region: string;
   color: string;
   data: DataPoint[];
 }
-interface MultiregionChartProps {
-  chartData: RegionData[];
-}
+// interface MultiregionChartProps {
+//   chartData: RegionData[];
+// }
 
-const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
+const AfricanCountriesChart = ({ chartData }: any) => {
   const [hoveredBar, setHoveredBar] = useState<BarData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -30,7 +32,11 @@ const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
   const innerHeight = height - margin.top - margin.bottom;
 
   // Data
-  const data: DataPoint[] = chartData?.[0]?.data;
+  const data: DataPoint[] = chartData;
+  //
+  console.log("data", data);
+
+  //
 
   useEffect(() => {
     // Simulate data loading for animation
@@ -88,7 +94,7 @@ const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
 
           {/* Bars */}
           {data.map((d, i) => (
-            <g key={d.year}>
+            <g key={d.country}>
               {/* <rect
                 x={i * (barWidth + barSpacing)}
                 y={innerHeight}
@@ -126,7 +132,9 @@ const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
                 style={{
                   transitionDelay: `${i * 100}ms`,
                   transform:
-                    hoveredBar?.year === d.year ? "scaleY(1.02)" : "scaleY(1)",
+                    hoveredBar?.country === d.country
+                      ? "scaleY(1.02)"
+                      : "scaleY(1)",
                   transformOrigin: "bottom",
                 }}
                 onMouseEnter={() => setHoveredBar(d)}
@@ -144,7 +152,7 @@ const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
                   animationFillMode: "forwards",
                 }}
               >
-                {d.year}
+                {d.country}
               </text>
             </g>
           ))}
@@ -154,7 +162,7 @@ const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
             <g
               transform={`translate(
                 ${
-                  data.findIndex((d) => d.year === hoveredBar.year) *
+                  data.findIndex((d) => d.country === hoveredBar.country) *
                     (barWidth + barSpacing) +
                   barWidth / 2
                 }, 
@@ -179,7 +187,7 @@ const AfricanCountriesChart = ({ chartData }: MultiregionChartProps) => {
                 textAnchor="middle"
                 className="text-xs text-gray-600"
               >
-                {hoveredBar.year}
+                {hoveredBar.country}
               </text>
               <text
                 x={0}

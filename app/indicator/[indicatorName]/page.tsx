@@ -54,6 +54,7 @@ const SingleIndicator = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [indicatorInfo, setIndicatorInfo] = useState<any>();
   const [chartData, setChartData] = useState<RegionData[]>([]);
+  const [barChartData, setBarChartData] = useState<any>([]);
   const param = useParams()?.indicatorName.toString();
   const currentIndicator = capitalizeFirstLetter(convertLinkUrl(param));
   const sideBar = document.getElementById("sideBar");
@@ -246,6 +247,21 @@ const SingleIndicator = () => {
       });
       setChartData(formattedData);
       console.log("formattedData", formattedData);
+
+      const barChartDataRe = processedData?.map((array) => {
+        // Get country name from first item
+        const countryName = array[0]?.countryName;
+
+        // Get most recent entry (last item in array)
+        const mostRecentData = array[array.length - 1];
+
+        return {
+          country: countryName,
+          value: mostRecentData?.value,
+          color: colors[processedData.indexOf(array) % colors.length],
+        };
+      });
+      setBarChartData(barChartDataRe);
     }
   }, [indicatorQuery?.data, fetchResults]);
 
@@ -398,7 +414,7 @@ const SingleIndicator = () => {
                       />
                     )}
                     {currentChart === "bar" && chartData && (
-                      <MainBarChart chartData={chartData} />
+                      <MainBarChart chartData={barChartData} />
                     )}
                     {currentChart === "map" && <MapMain />}
                     {/* {currentChart === "map" && (
