@@ -9,9 +9,28 @@ import fpartner7 from '@/public/images/fpartner7.png';
 import digital from '@/public/images/digital.png';
 import product from '@/public/images/product.png';
 import policy from '@/public/images/policy.png';
+import overviewHero from '@/public/images/overview-hero.png';
+import datafaq1 from '@/public/images/datafaq1.png';
+import datafaq2 from '@/public/images/datafaq2.png';
+import datafaq3 from '@/public/images/datafaq3.png';
+import datafaq4 from '@/public/images/datafaq4.png';
+import datafaq5 from '@/public/images/datafaq5.png';
+import datafaq6 from '@/public/images/datafaq6.png';
+import datafaq7 from '@/public/images/datafaq7.png';
+import datafaq8 from '@/public/images/datafaq8.png';
+import datafaq9 from '@/public/images/datafaq9.png';
+import datafaq10 from '@/public/images/datafaq10.png';
+import datafaq11 from '@/public/images/datafaq11.png';
+import datafaq12 from '@/public/images/datafaq12.png';
+import datafaq13 from '@/public/images/datafaq13.png';
+import datafaq14 from '@/public/images/datafaq14.png';
+import datafaq15 from '@/public/images/datafaq15.png';
+import datafaq16 from '@/public/images/datafaq16.png';
+import datafaq17 from '@/public/images/datafaq17.png';
 
 export const allImages = {
   digital,
+  overviewHero,
   policy,
   product,
   abouthero,
@@ -22,4 +41,21 @@ export const allImages = {
   fpartner5,
   fpartner6,
   fpartner7,
+  datafaq1,
+  datafaq2,
+  datafaq3,
+  datafaq4,
+  datafaq5,
+  datafaq6,
+  datafaq7,
+  datafaq8,
+  datafaq9,
+  datafaq10,
+  datafaq11,
+  datafaq12,
+  datafaq13,
+  datafaq14,
+  datafaq15,
+  datafaq16,
+  datafaq17,
 };
