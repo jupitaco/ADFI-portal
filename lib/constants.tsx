@@ -9,7 +9,7 @@ export const sourceDBData = [
     question: 'The World Bank, Global Findex Database',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq1} alt='' />
         </figure>
         <p className='mt-10'>
@@ -53,7 +53,7 @@ export const sourceDBData = [
     question: 'GSMA, Mobile connectivity index',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure  my-5'>
           <Image src={allImages.datafaq2} alt='' />
         </figure>
         <p className='mt-10'>
@@ -109,7 +109,7 @@ export const sourceDBData = [
     question: 'The World Bank, Development Indicators Database',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq3} alt='' />
         </figure>
         <p className='mt-10'>
@@ -140,7 +140,7 @@ export const sourceDBData = [
     question: 'The World Economic Forum, Global Competitiveness Index',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq4} alt='' />
         </figure>
         <p className='mt-10'>
@@ -168,7 +168,7 @@ export const sourceDBData = [
     question: 'Atlantic Council, Central Bank Digital Currency Tracker',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq5} alt='' />
         </figure>
         <p className='mt-10'>
@@ -197,7 +197,7 @@ export const sourceDBData = [
     question: 'The International Monetary Fund, Financial Access Survey (FAS)',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq6} alt='' />
         </figure>
         <p className='mt-10'>
@@ -229,7 +229,7 @@ export const sourceDBData = [
     question: 'GSMA, Mobile Money Deployment Tracker',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq7} alt='' />
         </figure>
         <p className='mt-10'>
@@ -268,7 +268,7 @@ export const sourceDBData = [
     question: 'The World Bank, Identification For Development',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq8} alt='' />
         </figure>
         <p className='mt-10'>
@@ -304,7 +304,7 @@ export const sourceDBData = [
     question: 'The World Bank, Identification For Development',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq9} alt='' />
         </figure>
         <p className='mt-10'>
@@ -335,7 +335,7 @@ export const sourceDBData = [
     question: 'The World Bank, Jobs',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq3} alt='' />
         </figure>
         <p className='mt-10'>
@@ -368,7 +368,7 @@ export const sourceDBData = [
     question: 'The World Bank, Poverty And Inequality Platform',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq10} alt='' />
         </figure>
         <p className='mt-10'>
@@ -400,7 +400,7 @@ export const sourceDBData = [
     question: 'GSMA, Mobile Money Regulatory Index',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq11} alt='' />
         </figure>
         <p className='mt-10'>
@@ -429,7 +429,7 @@ export const sourceDBData = [
     question: 'The World Bank, Global Fintech-Enabling Regulations Database',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq12} alt='' />
         </figure>
         <p className='mt-10'>
@@ -458,7 +458,7 @@ export const sourceDBData = [
     question: 'African Development Bank, African Information Highway',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq13} alt='' />
         </figure>
         <p className='mt-10'>
@@ -502,7 +502,7 @@ export const sourceDBData = [
     question: 'GSMA, Mobile Money Prevalence Index',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq14} alt='' />
         </figure>
         <p className='mt-10'>
@@ -518,7 +518,7 @@ export const sourceDBData = [
           that one component cannot be compensated by movement in another, and
           is calculated as follows:
         </p>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={formula} alt='' />
         </figure>
       </>
@@ -529,7 +529,7 @@ export const sourceDBData = [
     question: 'SME Finance Forum, MSME Finance Gap Database',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq15} alt='' />
         </figure>
         <p className='mt-10'>
@@ -578,7 +578,7 @@ export const sourceDBData = [
     question: 'The World Bank, Education Statistics',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq16} alt='' />
         </figure>
         <p className='mt-10'>
@@ -608,7 +608,7 @@ export const sourceDBData = [
     question: 'The World Bank, Health Nutrition And Population',
     answer: (
       <>
-        <figure className='w-4/12 mx-auto my-5'>
+        <figure className='faqFigure my-5'>
           <Image src={allImages.datafaq17} alt='' />
         </figure>
         <p className='mt-10'>
