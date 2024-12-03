@@ -11,7 +11,7 @@ const config: Config = {
     extend: {
       container: {
         center: true,
-        padding: '1.8rem',
+        padding: '5rem',
         screens: {
           '2xl': '1400px',
         },
