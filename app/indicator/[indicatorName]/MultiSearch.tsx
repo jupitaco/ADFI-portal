@@ -22,6 +22,8 @@ interface JsonApiResponse {
 }
 
 interface Props {
+  locations: any;
+  setLocations: React.Dispatch<React.SetStateAction<string[]>>;
   currentCountry: string;
   placeText: string;
   setPlaceText: React.Dispatch<React.SetStateAction<string>>;
@@ -52,6 +54,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
   setPlaceText,
   tags,
   setTags,
+  locations,
+  setLocations,
 }) => {
   //const [tags, setTags] = useState<SearchResult[]>([]);
   const [inputValue, setInputValue] = useState("");
@@ -134,6 +138,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
       !tags.some((tag) => tag.title === result.title)
     ) {
       setTags([...tags, result]);
+      setLocations([...locations, result]);
       setInputValue("");
       setResults([]);
     }
