@@ -11,7 +11,7 @@ const config: Config = {
     extend: {
       container: {
         center: true,
-        padding: '1.8rem',
+        padding: '5rem',
         screens: {
           '2xl': '1400px',
         },
@@ -22,6 +22,7 @@ const config: Config = {
           100: '#F3F4F6',
           150: '#F9F9F9',
           200: '#F4F4F4',
+          250: '#FAFAFA',
         },
         pryColor: '#213738',
         secColor: '#DE7D1E',
