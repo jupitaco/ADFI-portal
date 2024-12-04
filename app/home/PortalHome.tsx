@@ -59,6 +59,7 @@ const PortalHome = () => {
   const [focusOn, setFocusOn] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [results, setResults] = useState<SearchResult[]>([]);
+  const [countriesList, setCountriesList] = useState<any>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   // ui
@@ -160,6 +161,57 @@ const PortalHome = () => {
   useEffect(() => {
     fetchResults(debouncedQuery);
   }, [debouncedQuery, fetchResults]);
+
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const allCountriesEndpoint = `${baseUrl}jsonapi/node/all_countries`;
+  const fetchAllPages = async (path: string): Promise<any[]> => {
+    let results: any = [];
+    let nextUrl = `${path}?page[limit]=999`;
+
+    while (nextUrl) {
+      const response = await fetch(nextUrl);
+      const data: any = await response.json();
+      results = [...results, ...data.data];
+      nextUrl = data.links?.next?.href;
+    }
+    //console.log("results", results);
+
+    return results;
+  };
+
+  const allCountriesQuery = useQuery({
+    queryKey: ["allCountries"],
+    queryFn: async () =>
+      await fetchAllPages(countriesEndpoint).then((res: any) => {
+        return res;
+      }),
+  });
+  console.log("countriesQuery", countriesQuery.data);
+
+  const fetchAllAndCleanCountries = async () => {
+    try {
+      setIsLoading(true);
+      const data = countriesQuery?.data && countriesQuery.data;
+      console.log("data", data);
+
+      const cleanedTitles = data
+        .map((item: any) => item.attributes.title.trim())
+        .filter(
+          (value: any, index: any, self: any) => self.indexOf(value) === index
+        )
+        .sort();
+
+      setCountriesList(cleanedTitles);
+    } catch (error) {
+      console.error("Error fetching titles:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAllAndCleanCountries();
+  }, [countriesQuery?.data]);
 
   return (
     <>
