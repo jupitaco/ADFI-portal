@@ -12,7 +12,23 @@ const config: Config = {
       zIndex: {
         "60": "60", // Add custom z-index if needed
       },
+      container: {
+        center: true,
+        padding: "5rem",
+        screens: {
+          "2xl": "1400px",
+        },
+      },
       colors: {
+        grayish: {
+          DEFAULT: "#525252",
+          100: "#F3F4F6",
+          150: "#F9F9F9",
+          200: "#F4F4F4",
+          250: "#FAFAFA",
+        },
+        pryColor: "#213738",
+        secColor: "#DE7D1E",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

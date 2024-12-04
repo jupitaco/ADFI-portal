@@ -1,10 +1,10 @@
-import React, { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import React, { useState } from 'react';
+import { Plus, Minus } from 'lucide-react';
 
 interface CountryData {
   id: string;
   name: string;
-  status: "Yes" | "No" | "No data";
+  status: 'Yes' | 'No' | 'No data';
   d: string; // SVG path data
 }
 
@@ -15,46 +15,46 @@ const AfricaMap = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "Yes":
-        return "#367347";
-      case "No":
-        return "#A52A2A";
+      case 'Yes':
+        return '#367347';
+      case 'No':
+        return '#A52A2A';
       default:
-        return "#E5E7EB";
+        return '#E5E7EB';
     }
   };
 
   // Sample country data - replace with actual path data for African countries
   const countries: CountryData[] = [
     {
-      id: "DZ",
-      name: "ALGERIA",
-      status: "Yes",
-      d: "M... ", // Add actual SVG path data for Algeria
+      id: 'DZ',
+      name: 'ALGERIA',
+      status: 'Yes',
+      d: 'M... ', // Add actual SVG path data for Algeria
     },
     {
-      id: "NG",
-      name: "NIGERIA",
-      status: "No",
-      d: "M... ", // Add actual SVG path data for Nigeria
+      id: 'NG',
+      name: 'NIGERIA',
+      status: 'No',
+      d: 'M... ', // Add actual SVG path data for Nigeria
     },
     {
-      id: "SD",
-      name: "SUDAN",
-      status: "No",
-      d: "M... ", // Add actual SVG path data for Sudan
+      id: 'SD',
+      name: 'SUDAN',
+      status: 'No',
+      d: 'M... ', // Add actual SVG path data for Sudan
     },
     {
-      id: "KE",
-      name: "KENYA",
-      status: "No",
-      d: "M... ", // Add actual SVG path data for Kenya
+      id: 'KE',
+      name: 'KENYA',
+      status: 'No',
+      d: 'M... ', // Add actual SVG path data for Kenya
     },
     {
-      id: "AO",
-      name: "ANGOLA",
-      status: "Yes",
-      d: "M... ", // Add actual SVG path data for Angola
+      id: 'AO',
+      name: 'ANGOLA',
+      status: 'Yes',
+      d: 'M... ', // Add actual SVG path data for Angola
     },
   ];
 
@@ -67,36 +67,36 @@ const AfricaMap = () => {
   };
 
   return (
-    <div className="relative bg-white p-8">
+    <div className='relative bg-white p-8'>
       {/* Map title */}
-      <div className="mb-4 text-gray-600">Map zoom</div>
+      <div className='mb-4 text-gray-600'>Map zoom</div>
 
       {/* Zoom controls */}
-      <div className="flex gap-2 mb-4">
+      <div className='flex gap-2 mb-4'>
         <button
           onClick={handleZoomIn}
-          className="bg-emerald-700 text-white p-2 rounded hover:bg-emerald-800 transition-colors"
+          className='bg-emerald-700 text-white p-2 rounded hover:bg-emerald-800 transition-colors'
         >
           <Plus size={20} />
         </button>
         <button
           onClick={handleZoomOut}
-          className="bg-gray-300 text-gray-700 p-2 rounded hover:bg-gray-400 transition-colors"
+          className='bg-gray-300 text-gray-700 p-2 rounded hover:bg-gray-400 transition-colors'
         >
           <Minus size={20} />
         </button>
       </div>
 
       {/* Map container */}
-      <div className="relative">
+      <div className='relative'>
         <svg
           //viewBox="0 0 1000 1000"
-          viewBox="0 0 800 300"
-          className="w-full h-auto"
+          viewBox='0 0 800 300'
+          className='w-full h-auto'
           style={{
             transform: `scale(${zoom})`,
-            transformOrigin: "center",
-            transition: "transform 0.3s ease-out",
+            transformOrigin: 'center',
+            transition: 'transform 0.3s ease-out',
           }}
         >
           {/* Map paths */}
@@ -105,9 +105,9 @@ const AfricaMap = () => {
               key={country.id}
               d={country.d}
               fill={getStatusColor(country.status)}
-              stroke="white"
-              strokeWidth="1"
-              className="transition-colors duration-200 cursor-pointer hover:opacity-90"
+              stroke='white'
+              strokeWidth='1'
+              className='transition-colors duration-200 cursor-pointer hover:opacity-90'
               onMouseEnter={(e) => {
                 setHoveredCountry(country.id);
                 const rect = e.currentTarget.getBoundingClientRect();
@@ -122,20 +122,20 @@ const AfricaMap = () => {
         </svg>
 
         {/* Legend */}
-        <div className="absolute top-4 right-4 bg-white p-4 rounded-lg shadow-sm">
-          <div className="text-sm font-medium mb-2">Legend</div>
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-emerald-700"></div>
-              <span className="text-sm">Yes</span>
+        <div className='absolute top-4 right-4 bg-white p-4 rounded-lg shadow-sm'>
+          <div className='text-sm font-medium mb-2'>Legend</div>
+          <div className='space-y-2'>
+            <div className='flex items-center gap-2'>
+              <div className='w-4 h-4 bg-emerald-700'></div>
+              <span className='text-sm'>Yes</span>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-red-800"></div>
-              <span className="text-sm">No</span>
+            <div className='flex items-center gap-2'>
+              <div className='w-4 h-4 bg-red-800'></div>
+              <span className='text-sm'>No</span>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-gray-200"></div>
-              <span className="text-sm">No data</span>
+            <div className='flex items-center gap-2'>
+              <div className='w-4 h-4 bg-gray-200'></div>
+              <span className='text-sm'>No data</span>
             </div>
           </div>
         </div>
@@ -143,17 +143,17 @@ const AfricaMap = () => {
         {/* Tooltip */}
         {hoveredCountry && (
           <div
-            className="absolute bg-white px-4 py-2 rounded-lg shadow-lg text-sm pointer-events-none animate-fadeIn"
+            className='absolute bg-white px-4 py-2 rounded-lg shadow-lg text-sm pointer-events-none animate-fadeIn'
             style={{
               left: `${position.x}px`,
               top: `${position.y - 60}px`,
-              transform: "translateX(-50%)",
+              transform: 'translateX(-50%)',
             }}
           >
-            <div className="font-medium">
+            <div className='font-medium'>
               {countries.find((c) => c.id === hoveredCountry)?.name} (2022)
             </div>
-            <div className="text-emerald-700">
+            <div className='text-emerald-700'>
               {countries.find((c) => c.id === hoveredCountry)?.status}
             </div>
           </div>

@@ -39,7 +39,7 @@ const Header = () => {
   const moreLinks = [
     {
       name: "DFI Data Overview",
-      path: "/",
+      path: "/data-overview",
     },
     {
       name: "Case Studies & Reports",
@@ -135,7 +135,7 @@ const Header = () => {
                   </svg>
                   {showMore && (
                     <div
-                      className={`${style.dropDownMore} 
+                      className={`${style.dropDownMore}
                       animate__animated animate__fadeIn animate__faster`}
                       // {style.dropDownMore}
                     >
@@ -212,7 +212,7 @@ const Header = () => {
                   </svg>
                   {showLangs && (
                     <div
-                      className={`${style.dropDownLang} 
+                      className={`${style.dropDownLang}
                       animate__animated animate__fadeIn animate__faster`}
                       // {style.dropDownMore}
                     >
@@ -239,10 +239,10 @@ const Header = () => {
                   onClick={() => setShowModal(true)}
                 >
                   <a
-                  // href="mailto:adfi@afdb.org"
-                  // rel="noopener noreferrer"
-                  // aria-current={pathname === "/contact" ? "page" : undefined}
-                  //passHref
+                    href="mailto:adfi@afdb.org"
+                    rel="noopener noreferrer"
+                    aria-current={pathname === "/contact" ? "page" : undefined}
+                    //passHref
                   >
                     Contact us
                   </a>
