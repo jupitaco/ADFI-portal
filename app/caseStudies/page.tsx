@@ -13,7 +13,6 @@ import Dropdown from "./Dropdown";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "../utils/requestMethods";
 import { format } from "date-fns";
-import { Link } from "lucide-react";
 
 const CaseStudies = () => {
   //const [results, setResults] = useState<any>([]);

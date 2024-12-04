@@ -59,7 +59,9 @@ const PortalHome = () => {
   const [focusOn, setFocusOn] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [results, setResults] = useState<SearchResult[]>([]);
+  const [countriesList, setCountriesList] = useState<any>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [reports, setReports] = useState<any>();
 
   // ui
   const customSlider = useRef<Slider | null>(null);
@@ -161,13 +163,79 @@ const PortalHome = () => {
     fetchResults(debouncedQuery);
   }, [debouncedQuery, fetchResults]);
 
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const allCountriesEndpoint = `${baseUrl}jsonapi/node/all_countries`;
+  const fetchAllPages = async (path: string): Promise<any[]> => {
+    let results: any = [];
+    let nextUrl = `${path}?page[limit]=999`;
+
+    while (nextUrl) {
+      const response = await fetch(nextUrl);
+      const data: any = await response.json();
+      results = [...results, ...data.data];
+      nextUrl = data.links?.next?.href;
+    }
+    //console.log("results", results);
+
+    return results;
+  };
+
+  const allCountriesQuery = useQuery({
+    queryKey: ["allCountries"],
+    queryFn: async () =>
+      await fetchAllPages(allCountriesEndpoint).then((res: any) => {
+        return res;
+      }),
+  });
+  //console.log("countriesQuery u", allCountriesQuery.data);
+
+  const fetchAllAndCleanCountries = async () => {
+    try {
+      setIsLoading(true);
+      const data = countriesQuery?.data && countriesQuery.data;
+      console.log("data", data);
+
+      const cleanedTitles = data
+        .map((item: any) => item.attributes.title.trim())
+        .filter(
+          (value: any, index: any, self: any) => self.indexOf(value) === index
+        )
+        .sort();
+
+      setCountriesList(cleanedTitles);
+    } catch (error) {
+      console.error("Error fetching titles:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAllAndCleanCountries();
+  }, [countriesQuery?.data]);
+
+  const reportsQuery = useQuery({
+    queryKey: ["caseStudies"],
+    queryFn: async () =>
+      await publicRequest
+        .get(`jsonapi/node/database_reports`)
+        .then((res: any) => {
+          return res;
+        }),
+  });
+  console.log("reports", reportsQuery);
+
+  useEffect(() => {
+    setReports(reportsQuery?.data?.data?.data);
+  }, [reportsQuery?.data]);
+
   return (
     <>
       <div className={style.container}>
         <div className={style.content}>
-          <div className={style.imgBg}>
+          {/* <div className={style.imgBg}>
             <Image src={Lines} alt="lines" />
-          </div>
+          </div> */}
           <div className={style.explore}>
             {/* <SearchBox /> */}
             <div className={style.exploreTop}>
@@ -264,18 +332,21 @@ const PortalHome = () => {
                   </div>
                   <div className={style.boxBody}>
                     <ul className={style.countries}>
-                      <li>Algeria</li>
-                      <li>Angola</li>
-                      <li>Benin</li>
-                      <li>Botswana</li>
-                      <li>Burkina Faso</li>
-                      <li>Burundi</li>
-                      <li>Cape Verde</li>
-                      <li>Cameroon</li>
-                      <li>Central African Republic</li>
-                      <li>Chad</li>
-                      <li>Comoros</li>
-                      <li>Cote d'Ivoire</li>
+                      {allCountriesQuery?.isLoading && (
+                        <div className="flex items-center">Loading...</div>
+                      )}
+                      {allCountriesQuery?.data &&
+                        allCountriesQuery.data.map((result: any) => (
+                          <li key={result?.attributes?.title}>
+                            <Link
+                              href={`/country/${cleanUrlPath(
+                                result?.attributes?.title
+                              )}`}
+                            >
+                              {result?.attributes?.title}
+                            </Link>
+                          </li>
+                        ))}
                     </ul>
                   </div>
                 </div>
@@ -363,16 +434,16 @@ const PortalHome = () => {
                   </div>
                 </div>
 
-                <div className={style.boxBtn}>
+                <Link href="/indicators" className={style.boxBtn}>
                   <button>See data</button>
-                </div>
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </div>
       <Posts />
-      <Reports />
+      <Reports data={reports} />
     </>
   );
 };
