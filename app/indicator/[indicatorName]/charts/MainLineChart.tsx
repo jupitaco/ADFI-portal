@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
 import { formatLargeNumber } from "@/app/utils/format";
 
+import style from "../Indicator.module.scss";
+
 interface DataPoint {
   year: number;
   value: number;
@@ -152,202 +154,209 @@ const MainLineChart = ({
   );
 
   return (
-    <div className="relative bg-white">
-      <div className="absolute right-4 top-0 flex items-center gap-2">
-        <Switch
-          checked={showLabels}
-          onCheckedChange={setShowLabels}
-          className="bg-gray-200"
-          style={{
-            backgroundColor: "#367347",
-          }}
-        />
-        <span style={{ color: "#213738" }} className="text-xs">
-          Chart labels
-        </span>
-      </div>
+    <>
+      <div className={style.chartContainer}>
+        <div className="relative bg-white">
+          <div className="absolute right-4 top-0 flex items-center gap-2">
+            <Switch
+              checked={showLabels}
+              onCheckedChange={setShowLabels}
+              className="bg-gray-200"
+              style={{
+                backgroundColor: "#367347",
+              }}
+            />
+            <span style={{ color: "#213738" }} className="text-xs">
+              Chart labels
+            </span>
+          </div>
 
-      <div className="ml-8 mb-4 text-xs text-gray-600">Value</div>
+          <div className="ml-8 mb-4 text-xs text-gray-600">Value</div>
 
-      <svg width={width} height={height} className="overflow-visible">
-        <g transform={`translate(${margin.left}, ${margin.top})`}>
-          {/* Grid lines */}
-          {yGridLines.map((value, i) => (
-            <g key={i}>
-              <line
-                x1={0}
-                y1={yScale(value)}
-                x2={innerWidth}
-                y2={yScale(value)}
-                stroke="#e5e7eb"
-                strokeDasharray="2,2"
-              />
-              <text
-                x={-10}
-                y={yScale(value)}
-                textAnchor="end"
-                alignmentBaseline="middle"
-                className="text-xs text-gray-600 animate-fadeIn"
-              >
-                {formatLargeNumber(value)}
-              </text>
-            </g>
-          ))}
-
-          {xGridLines.map((year) => (
-            <g key={year}>
-              <text
-                x={xScale(year)}
-                y={innerHeight + 30}
-                textAnchor="middle"
-                className="text-xs text-gray-600 animate-fadeIn"
-              >
-                {year}
-              </text>
-            </g>
-          ))}
-
-          {/* Trend lines */}
-          {chartData.map((region) => {
-            const pathLength = 1000;
-            return (
-              <g key={region.region}>
-                <path
-                  d={generatePathD(region.data)}
-                  fill="none"
-                  stroke={region.color}
-                  strokeWidth="2"
-                  strokeDasharray="8, 4, 1, 4"
-                  style={{
-                    strokeDasharray: isAnimating
-                      ? `${pathLength}`
-                      : "8, 4, 1, 4",
-                    strokeDashoffset: isAnimating ? pathLength : 0,
-                    transition: "stroke-dashoffset 2s ease-in-out",
-                  }}
-                />
-
-                {showLabels && (
-                  // <div
-                  //   className="mt-4 "
-                  //   style={{
-                  //     right: innerWidth - 100,
-                  //     top: `${yScale(
-                  //       region.data[region.data.length - 1].value
-                  //     )}px`,
-                  //     transform: "translateY(-50%)",
-                  //   }}
-                  // >
-                  //   <div
-                  //     className="relative inline-flex items-center justify-center px-4 py-2"
-                  //     style={{
-                  //       border: `1px solid ${region.color}`,
-                  //       backgroundColor: "white",
-                  //       minWidth: "50px",
-                  //     }}
-                  //   >
-                  //     <span
-                  //       className="text-sm font-medium"
-                  //       style={{ color: region.color }}
-                  //     >
-                  //       {region.region}
-                  //     </span>
-                  //   </div>
-                  // </div>
-                  <g
-                    className="mt-4"
-                    transform={`translate(${innerWidth - 100}, ${yScale(
-                      region.data[region.data.length - 1].value
-                    )})`}
-                  >
-                    <rect
-                      x={0}
-                      y={-15}
-                      width={80}
-                      height={30}
-                      fill="white"
-                      stroke={region.color}
-                      strokeWidth="1"
-                    />
-                    <text
-                      x={40}
-                      y={5}
-                      textAnchor="middle"
-                      fill={region.color}
-                      className="text-sm font-medium"
-                    >
-                      {region.region}
-                    </text>
-                  </g>
-                )}
-
-                {/* Hover points */}
-                {region.data.map((point) => (
-                  <circle
-                    key={`${point.year}-${point.value}`}
-                    cx={xScale(point.year)}
-                    cy={yScale(point.value)}
-                    r="6"
-                    fill="transparent"
-                    stroke="transparent"
-                    className="cursor-pointer"
-                    onMouseEnter={() =>
-                      setHoveredPoint({
-                        region: region.region,
-                        point,
-                        color: region.color,
-                        x: xScale(point.year),
-                        y: yScale(point.value),
-                      })
-                    }
-                    onMouseLeave={() => setHoveredPoint(null)}
+          <svg width={width} height={height} className="overflow-visible">
+            <g transform={`translate(${margin.left}, ${margin.top})`}>
+              {/* Grid lines */}
+              {yGridLines.map((value, i) => (
+                <g key={i}>
+                  <line
+                    x1={0}
+                    y1={yScale(value)}
+                    x2={innerWidth}
+                    y2={yScale(value)}
+                    stroke="#e5e7eb"
+                    strokeDasharray="2,2"
                   />
-                ))}
-              </g>
-            );
-          })}
+                  <text
+                    x={-10}
+                    y={yScale(value)}
+                    textAnchor="end"
+                    alignmentBaseline="middle"
+                    className="text-xs text-gray-600 animate-fadeIn"
+                  >
+                    {formatLargeNumber(value)}
+                  </text>
+                </g>
+              ))}
 
-          {/* Hover tooltip */}
-          {hoveredPoint && (
-            <g
-              transform={`translate(${hoveredPoint.x}, ${hoveredPoint.y - 20})`}
-              className="z-10"
-            >
-              <rect
-                x={-60}
-                y={-40}
-                width={120}
-                height={50}
-                fill="white"
-                stroke="#e5e7eb"
-                strokeWidth="1"
-                rx="4"
-              />
-              <text
-                x={0}
-                y={-20}
-                textAnchor="middle"
-                className="text-xs text-gray-500"
-                style={{ fontWeight: "300" }}
-              >
-                {hoveredPoint.region} ({hoveredPoint.point.year})
-              </text>
-              <text
-                x={0}
-                y={1}
-                textAnchor="middle"
-                className="text-sm font-medium"
-                fill={hoveredPoint.color}
-              >
-                {hoveredPoint.point.value > 1e6
-                  ? formatLargeNumber(hoveredPoint.point.value)
-                  : hoveredPoint.point.value.toFixed(1)}
-              </text>
+              {xGridLines.map((year) => (
+                <g key={year}>
+                  <text
+                    x={xScale(year)}
+                    y={innerHeight + 30}
+                    textAnchor="middle"
+                    className="text-xs text-gray-600 animate-fadeIn"
+                  >
+                    {year}
+                  </text>
+                </g>
+              ))}
+
+              {/* Trend lines */}
+              {chartData.map((region) => {
+                const pathLength = 1000;
+                return (
+                  <g key={region.region}>
+                    <path
+                      d={generatePathD(region.data)}
+                      fill="none"
+                      stroke={region.color}
+                      strokeWidth="2"
+                      strokeDasharray="8, 4, 1, 4"
+                      style={{
+                        strokeDasharray: isAnimating
+                          ? `${pathLength}`
+                          : "8, 4, 1, 4",
+                        strokeDashoffset: isAnimating ? pathLength : 0,
+                        transition: "stroke-dashoffset 2s ease-in-out",
+                      }}
+                    />
+
+                    {showLabels && (
+                      // <div
+                      //   className="mt-4 "
+                      //   style={{
+                      //     right: innerWidth - 100,
+                      //     top: `${yScale(
+                      //       region.data[region.data.length - 1].value
+                      //     )}px`,
+                      //     transform: "translateY(-50%)",
+                      //   }}
+                      // >
+                      //   <div
+                      //     className="relative inline-flex items-center justify-center px-4 py-2"
+                      //     style={{
+                      //       border: `1px solid ${region.color}`,
+                      //       backgroundColor: "white",
+                      //       minWidth: "50px",
+                      //     }}
+                      //   >
+                      //     <span
+                      //       className="text-sm font-medium"
+                      //       style={{ color: region.color }}
+                      //     >
+                      //       {region.region}
+                      //     </span>
+                      //   </div>
+                      // </div>
+                      <g
+                        className="mt-4"
+                        transform={`translate(${innerWidth - 100}, ${yScale(
+                          region.data[region.data.length - 1].value
+                        )})`}
+                      >
+                        <rect
+                          x={0}
+                          y={-15}
+                          width={80}
+                          height={30}
+                          fill="white"
+                          stroke={region.color}
+                          strokeWidth="1"
+                        />
+                        <text
+                          x={40}
+                          y={5}
+                          textAnchor="middle"
+                          fill={region.color}
+                          className="text-sm font-medium"
+                        >
+                          {region.region}
+                        </text>
+                      </g>
+                    )}
+
+                    {/* Hover points */}
+                    {region.data.map((point) => (
+                      <circle
+                        key={`${point.year}-${point.value}`}
+                        cx={xScale(point.year)}
+                        cy={yScale(point.value)}
+                        r="6"
+                        fill="transparent"
+                        stroke="transparent"
+                        className="cursor-pointer"
+                        onMouseEnter={() =>
+                          setHoveredPoint({
+                            region: region.region,
+                            point,
+                            color: region.color,
+                            x: xScale(point.year),
+                            y: yScale(point.value),
+                          })
+                        }
+                        onMouseLeave={() => setHoveredPoint(null)}
+                      />
+                    ))}
+                  </g>
+                );
+              })}
+
+              {/* Hover tooltip */}
+              {hoveredPoint && (
+                <g
+                  transform={`translate(${hoveredPoint.x}, ${
+                    hoveredPoint.y - 20
+                  })`}
+                  className="z-10"
+                >
+                  <rect
+                    x={-60}
+                    y={-40}
+                    width={120}
+                    height={50}
+                    fill="white"
+                    stroke="#e5e7eb"
+                    strokeWidth="1"
+                    rx="4"
+                  />
+                  <text
+                    x={0}
+                    y={-20}
+                    textAnchor="middle"
+                    className="text-xs text-gray-500"
+                    style={{ fontWeight: "300" }}
+                  >
+                    {hoveredPoint.region} ({hoveredPoint.point.year})
+                  </text>
+                  <text
+                    x={0}
+                    y={1}
+                    textAnchor="middle"
+                    className="text-sm font-medium"
+                    fill={hoveredPoint.color}
+                  >
+                    {hoveredPoint.point.value > 1e6
+                      ? formatLargeNumber(hoveredPoint.point.value)
+                      : hoveredPoint.point.value.toFixed(1)}
+                  </text>
+                </g>
+              )}
             </g>
-          )}
-        </g>
-      </svg>
-    </div>
+          </svg>
+        </div>
+      </div>
+      <div className={style.chartsBottom}></div>
+    </>
   );
 };
 
