@@ -1,4 +1,5 @@
 import abouthero from '@/public/images/about-hero.png';
+import metricshero from '@/public/images/metricsHero.png';
 import fpartner1 from '@/public/images/fpartner1.png';
 import fpartner2 from '@/public/images/fpartner2.png';
 import fpartner3 from '@/public/images/fpartner3.png';
@@ -30,6 +31,7 @@ import datafaq17 from '@/public/images/datafaq17.png';
 
 export const allImages = {
   digital,
+  metricshero,
   overviewHero,
   policy,
   product,

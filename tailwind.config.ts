@@ -26,6 +26,7 @@ const config: Config = {
         },
         pryColor: '#213738',
         secColor: '#DE7D1E',
+        darkGreen: '#367347',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

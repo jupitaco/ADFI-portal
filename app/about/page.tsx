@@ -22,7 +22,11 @@ export default function page() {
           </p>
 
           <Button className='bg-secColor'>
-            <a href='https://www.adfi.org/about-us/overview'>
+            <a
+              href='https://www.adfi.org/about-us/overview'
+              target='_blank'
+              rel='no referrer'
+            >
               Explore more on ADFI
             </a>
           </Button>
@@ -161,7 +165,11 @@ export default function page() {
           </figure>
 
           <Button className='bg-secColor'>
-            <a href='https://www.adfi.org/about-us/our-partners'>
+            <a
+              href='https://www.adfi.org/about-us/our-partners'
+              target='_blank'
+              rel='no referrer'
+            >
               Read more on our Funding Partners
             </a>
           </Button>

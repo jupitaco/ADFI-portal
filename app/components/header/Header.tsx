@@ -50,6 +50,10 @@ const Header = () => {
       name: 'How-to Guide',
       path: '/',
     },
+    {
+      name: 'Metrics Directory',
+      path: '/metrics',
+    },
   ];
 
   const languages = [
