@@ -5,17 +5,15 @@ import style from "./Subscribe.module.scss";
 
 const SubscribeForm = ({ status, message, onValidated }: any) => {
   const [email, setEmail] = useState<any>("");
-
-  const inputHandler = (event: any) => {
-    setEmail(event.target.value);
-  };
+  const [name, setName] = useState<any>("");
 
   const handleSubmit = (event: any) => {
     event.preventDefault();
     const isFormValidated = onValidated({ EMAIL: email });
     // On success return true
     console.log("success!");
-
+    setName("");
+    setEmail("");
     return email && email.indexOf("@") > -1 && isFormValidated;
   };
 
@@ -36,13 +34,19 @@ const SubscribeForm = ({ status, message, onValidated }: any) => {
   return (
     <>
       <form onSubmit={handleSubmit} className={style.subFields}>
-        <input type="text" placeholder="Name" required />
+        <input
+          type="text"
+          placeholder="Name"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
         <input
           required
           type="email"
           placeholder="Email"
           value={email}
-          onChange={inputHandler}
+          onChange={(e) => setEmail(e.target.value)}
         />
         <button disabled={status === "sending"}>
           {status === "sending" ? (

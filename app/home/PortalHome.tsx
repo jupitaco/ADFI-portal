@@ -61,6 +61,7 @@ const PortalHome = () => {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [countriesList, setCountriesList] = useState<any>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [reports, setReports] = useState<any>();
 
   // ui
   const customSlider = useRef<Slider | null>(null);
@@ -182,11 +183,11 @@ const PortalHome = () => {
   const allCountriesQuery = useQuery({
     queryKey: ["allCountries"],
     queryFn: async () =>
-      await fetchAllPages(countriesEndpoint).then((res: any) => {
+      await fetchAllPages(allCountriesEndpoint).then((res: any) => {
         return res;
       }),
   });
-  console.log("countriesQuery", countriesQuery.data);
+  //console.log("countriesQuery u", allCountriesQuery.data);
 
   const fetchAllAndCleanCountries = async () => {
     try {
@@ -213,13 +214,28 @@ const PortalHome = () => {
     fetchAllAndCleanCountries();
   }, [countriesQuery?.data]);
 
+  const reportsQuery = useQuery({
+    queryKey: ["caseStudies"],
+    queryFn: async () =>
+      await publicRequest
+        .get(`jsonapi/node/database_reports`)
+        .then((res: any) => {
+          return res;
+        }),
+  });
+  console.log("reports", reportsQuery);
+
+  useEffect(() => {
+    setReports(reportsQuery?.data?.data?.data);
+  }, [reportsQuery?.data]);
+
   return (
     <>
       <div className={style.container}>
         <div className={style.content}>
-          <div className={style.imgBg}>
+          {/* <div className={style.imgBg}>
             <Image src={Lines} alt="lines" />
-          </div>
+          </div> */}
           <div className={style.explore}>
             {/* <SearchBox /> */}
             <div className={style.exploreTop}>
@@ -316,18 +332,21 @@ const PortalHome = () => {
                   </div>
                   <div className={style.boxBody}>
                     <ul className={style.countries}>
-                      <li>Algeria</li>
-                      <li>Angola</li>
-                      <li>Benin</li>
-                      <li>Botswana</li>
-                      <li>Burkina Faso</li>
-                      <li>Burundi</li>
-                      <li>Cape Verde</li>
-                      <li>Cameroon</li>
-                      <li>Central African Republic</li>
-                      <li>Chad</li>
-                      <li>Comoros</li>
-                      <li>Cote d'Ivoire</li>
+                      {allCountriesQuery?.isLoading && (
+                        <div className="flex items-center">Loading...</div>
+                      )}
+                      {allCountriesQuery?.data &&
+                        allCountriesQuery.data.map((result: any) => (
+                          <li key={result?.attributes?.title}>
+                            <Link
+                              href={`/country/${cleanUrlPath(
+                                result?.attributes?.title
+                              )}`}
+                            >
+                              {result?.attributes?.title}
+                            </Link>
+                          </li>
+                        ))}
                     </ul>
                   </div>
                 </div>
@@ -415,16 +434,16 @@ const PortalHome = () => {
                   </div>
                 </div>
 
-                <div className={style.boxBtn}>
+                <Link href="/indicators" className={style.boxBtn}>
                   <button>See data</button>
-                </div>
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </div>
       <Posts />
-      <Reports />
+      <Reports data={reports} />
     </>
   );
 };
