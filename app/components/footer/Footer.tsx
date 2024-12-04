@@ -51,10 +51,10 @@ const Footer = () => {
       name: "Our Funding Partners",
       path: "https://www.adfi.org/about-us/our-partners",
     },
-    {
-      name: "FAQs",
-      path: "/faqs",
-    },
+    // {
+    //   name: "FAQs",
+    //   path: "/faqs",
+    // },
     {
       name: "How-to Guide",
       path: "/#",
@@ -97,7 +97,7 @@ const Footer = () => {
     },
     {
       name: "About ADFI",
-      path: "/",
+      path: "/about",
     },
     {
       name: "DFI Data Overview",
@@ -164,6 +164,7 @@ const Footer = () => {
             </h2>
             <a
               href="mailto:adfi@afdb.org"
+              target="_blank"
               rel="noopener noreferrer"
               className="underline"
             >
@@ -176,7 +177,9 @@ const Footer = () => {
               <ul className="mt-3">
                 {aboutLinks.map((link) => (
                   <li key={link.path}>
-                    <Link href={link.path}>{link.name}</Link>
+                    <a target="_blank" href={link.path}>
+                      {link.name}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -186,7 +189,9 @@ const Footer = () => {
               <ul className="mt-3">
                 {workLinks.map((link) => (
                   <li key={link.path}>
-                    <Link href={link.path}>{link.name}</Link>
+                    <a target="_blank" href={link.path}>
+                      {link.name}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -206,7 +211,9 @@ const Footer = () => {
               <ul className="mt-3">
                 {newsLinks.map((link) => (
                   <li key={link.path}>
-                    <Link href={link.path}>{link.name}</Link>
+                    <a target="_blank" href={link.path}>
+                      {link.name}
+                    </a>
                   </li>
                 ))}
               </ul>
