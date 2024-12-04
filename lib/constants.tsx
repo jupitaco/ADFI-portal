@@ -2739,4 +2739,321 @@ export const finServData = [
       </>
     ),
   },
+  {
+    id: 14,
+    question: 'Data Protection',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Consumers using digital financial services often
+            have to provide personal information. They also create transactional
+            data that indicates their financial well being and behaviour. This
+            is sensitive information that could be misused. Data protection
+            legislation prevents the misuse of this data and empowers consumers
+            with rights over their data.
+          </li>
+          <li>
+            <b>Calculation:</b> This information is compiled by the World Bank
+            Group for the purpose of the platform. A country is registered as
+            having Data Protection regulation where they have laws and
+            regulations which are relevant to the security and transmission of
+            data.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This data is current to July 2021.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              The Global Fintech-Enabling Regulations Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 15,
+    question: 'Eligibility Of Non-banks To Offer E-money/Mobile Money Services',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Regulation that allows non-banks to offer
+            e-money/mobile money services can stimulate competition and
+            innovation in financial services. This is significant as non-banks
+            are catalytic to digital financial inclusion.
+          </li>
+          <li>
+            <b>Calculation:</b> The GSMA uses the following criteria to arrive
+            at an index score: <br />
+            1. A score of 0 is given where Non-banks including MNOs are not
+            eligible to issue e-money/offer mobile money services at all
+            <br /> 2. A score of 20 is given where Non-banks are eligible to
+            issue e-money/ mobile money(MM) services, but MNOs are prohibited
+            from doing so. Alternatively MNOs are eligible to provide MM
+            services, but no other non-bank is
+            <br />
+            3. A score of 40 is given where Non-banks (including MNOs) are NOT
+            eligible to issue e-money/ mobile money services EXCEPT by acquiring
+            or establishing a lower-tiered prudentially regulated institution
+            where the MNO owns the customer relationship with the mobile money
+            account holders
+            <br />
+            4. A score of 60 is given where Non-banks (including MNOs) are NOT
+            eligible to issue e-money directly or obtain regulatory
+            authorisation to offer mobile money services EXCEPT in
+            partnership/in conjunction with a prudentially regulated institution
+            or MNO who owns the customer relationship with the mobile money
+            account holders.
+            <br />
+            5. A score of 100 is given where Non-banks (including MNOs) are
+            eligible to issue e-money/ mobile money services directly or through
+            a subsidiary (which is proportionately regulated), with the
+            involvement of a bank or similar institution as custodian of
+            customer funds.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The Eligibility of non-banks to offer e-money/mobile
+            money services is weighted 40% in the broader Authorisation
+            dimension of the Mobile Money Regulatory Index.
+          </li>
+          <li>
+            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Mobile Money Regulatory Index
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 16,
+    question: 'KYC Requirements',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Know-Your-Customer (KYC) requirements are
+            important to the integrity of the financial system. They are the
+            processes that verify and validate who the customer is. These
+            processes help prevent financial crimes like money laundering. On
+            the other hand, KYC requirements can often prevent marginalised
+            groups from accessing financial services like in a case where an
+            individual doesn’t have sufficient identification. Flexible KYC
+            requirements based on client risk are desirable.
+          </li>
+          <li>
+            <b>Calculation:</b> The GSMA uses the following criteria to arrive
+            at an index score: <br />
+            1. A score of 0 is given where requirements for verification of
+            information extend beyond a form of identification and a mobile
+            number
+            <br />
+            2. A score of 30 is given where anonymous or unregistered accounts
+            are permitted
+            <br />
+            3. A score of 80 is given where an ID and/or mobile number must be
+            presented; any additional requested information need not be verified
+            <br /> 4. A score of 100 is given where the regulation allows
+            operators flexibility in setting the minimum KYC requirements,
+            subject to some regulatory review or approval or according to
+            regulations providing risk-based KYC tiers
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The KYC Requirements indicator is weighted 6% in the
+            overall Mobile Money Regulatory Index and is part of a broader KYC
+            dimension.
+          </li>
+          <li>
+            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Mobile Money Regulatory Index
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 17,
+    question: 'Cybersecurity Regulation',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> While digital payments are driving financial
+            inclusion across the continent, it is opening up the opportunity for
+            cybercrime. Those with lower levels of digital literacy are more
+            susceptible.
+          </li>
+          <li>
+            <b>Calculation:</b> This information is compiled by the World Bank
+            Group for the purpose of the platform and monitors the existence of
+            regulations or rules related to cyber-security. This may include
+            legal acts related to cybercrime, regulations against money
+            laundering or even national strategies for securing cyberspace.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This data is current to July 2021.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              The Global Fintech-Enabling Regulations Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 18,
+    question: 'Financial Inclusion Strategy',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> A financial inclusion strategy demonstrates
+            intentionality toward meeting financial inclusion targets,
+            increasing access and improving quality of financial services
+            particularly for underbanked groups.
+          </li>
+          <li>
+            <b>Calculation:</b> The GSMA uses criteria to arrive at an index
+            score. The criteria are as follows:
+            <br />
+            1. 50 points are awarded if the country has or has had in place a
+            written national financial inclusion policy/strategy.
+            <br /> 2. A further 25 points are awarded if the written national
+            financial inclusion/policy has or has had at some point a specific
+            mobile element.
+            <br /> 3. A further 25 points are awarded if the written national
+            financial inclusion/policy has or has had at some point targets to
+            address the gender gap. If the gender gap in financial access is
+            less than 9%, according to World Bank Findex survey data, the points
+            are awarded.
+            <br /> 4. If a country has no written financial inclusion
+            policy/strategy but more than 95% of the adult population has an
+            account (according to World Bank Findex survey data), 100 points are
+            awarded.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The Financial Inclusion Strategy indicator is weighted
+            1% in the overall Mobile Money Regulatory Index.
+          </li>
+          <li>
+            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Mobile Money Regulatory Index
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 19,
+    question: 'Retail CBDC Research and Feasibility',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Central Bank Digital Currencies (CBDC) could
+            improve digital financial inclusion by providing consumers with a
+            digital equivalent to cash at no cost and with few barriers to
+            access. A retail CBDC could strengthen the payments ecosystem by
+            increasing the speed, convenience and affordability of domestic
+            payments and international remittances. African countries are at
+            different stages of using or exploring the feasibility of a CBDC.
+            This metric indicates what stage a country is in.
+          </li>
+          <li>
+            <b>Calculation:</b> This information is compiled by the World Bank
+            Fintech Coordination Group. A country is classified as: ‘No
+            Legislation’ (i.e. inactive); research; pilot; development, and;
+            launch.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> 34 countries in Sub-Saharan Africa are not engaged in
+            understanding the feasibility of them as of July 2021.
+          </li>
+          <li>
+            <b>Sources:</b> Atlantic Council Central Bank Digital Currency
+            Tracker
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 20,
+    question: 'Innovation Facilitators',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The rapid pace of innovation in financial service
+            can result in a gap between the appropriateness of financial service
+            regulation and products and services in the market. Regulation that
+            does not facilitate innovation could stifle access and financial
+            inclusion. This metric identifies whether a country hosts
+            ‘Innovation Facilitators’. These facilitators can be used by
+            regulators to assess the appropriateness of their regulatory
+            framework by supporting and observing fintech innovators in a
+            controlled environment.
+          </li>
+          <li>
+            <b>Calculation:</b> This information is compiled by the World Bank
+            Fintech Coordination Group. The platform accounts for three main
+            types of innovation facilitators: innovation hubs; regulatory
+            sandboxes, and; regulatory accelerators (or Regtech labs).
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> As of July 2021, nine Sub-Saharan African countries
+            have innovation facilitators.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              The Global Fintech-Enabling Regulations Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
 ];
