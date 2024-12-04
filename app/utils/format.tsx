@@ -130,6 +130,7 @@ export const cleanString = (str: string): string => {
 export const cleanUrlPath = (url: string): string => {
   return url
     .replace(/%20/g, "-")
+    .replace(/%/g, "_")
     .replace(/\s+/g, "-")
     .replace(/%[0-9A-F]{2}/gi, "_")
     .replace(/-+/g, "_")
