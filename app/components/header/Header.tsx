@@ -8,11 +8,14 @@ import adfiLogo from "./assets/adfiLogo.svg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import HeaderMobile from "./HeaderMobile";
+import { AnimatePresence } from "framer-motion";
+import ContactUs from "../contactUs/ContactUs";
 
 const Header = () => {
   const pathname = usePathname();
   const [showMore, setShowMore] = useState(false);
   const [showLangs, setShowLangs] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
   const links = [
     {
@@ -74,8 +77,15 @@ const Header = () => {
     setShowLangs((prev) => !prev);
   };
 
+  const handleClose = () => {
+    setShowModal(false);
+  };
+
   return (
     <>
+      <AnimatePresence mode="wait">
+        {showModal && <ContactUs handleClose={handleClose} />}
+      </AnimatePresence>
       <header className={style.container}>
         <div className={style.content}>
           <div className={style.navLinks}>
@@ -224,12 +234,15 @@ const Header = () => {
                     </div>
                   )}
                 </li>
-                <li>
+                <li
+                  className="cursor-pointer"
+                  onClick={() => setShowModal(true)}
+                >
                   <a
-                    href="mailto:adfi@afdb.org"
-                    rel="noopener noreferrer"
-                    aria-current={pathname === "/contact" ? "page" : undefined}
-                    //passHref
+                  // href="mailto:adfi@afdb.org"
+                  // rel="noopener noreferrer"
+                  // aria-current={pathname === "/contact" ? "page" : undefined}
+                  //passHref
                   >
                     Contact us
                   </a>

@@ -16,7 +16,7 @@ import MapMain from "@/app/charts/MapMain";
 import MainLineChart from "./charts/MainLineChart";
 import SampleLineChart from "./charts/SampleLineChart";
 import MainBarChart from "./charts/MainBarChart";
-// import Chart from "./Chart.svg";
+import Chart from "./Chart.svg";
 // import ContinentYearDisplay from "./IndiDisplay";
 import SliderOne from "./SliderOne";
 import SliderTwo from "./SliderTwo";
@@ -76,7 +76,82 @@ const SingleIndicator = () => {
     }
   });
   //
+
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+
+  const regionEndpoint = `${baseUrl}jsonapi/node/countries_regions`;
+  const fetchAllPages = async (path: string): Promise<any[]> => {
+    let results: any = [];
+    let nextUrl = `${path}?page[limit]=999`;
+
+    while (nextUrl) {
+      const response = await fetch(nextUrl);
+      const data: any = await response.json();
+      results = [...results, ...data.data];
+      nextUrl = data.links?.next?.href;
+    }
+    //console.log("results", results);
+
+    return results;
+  };
+
+  const regionsQuery = useQuery({
+    queryKey: ["africa"],
+    queryFn: async () =>
+      await fetchAllPages(regionEndpoint).then((res: any) => {
+        return res;
+      }),
+  });
+  console.log("regionsQuery", regionsQuery?.data);
+
+  const normalizeTitle = (title: string) => title.split("-")[0]; // Remove year suffix
+
+  // Remove duplicates based on normalized title
+  const uniqueTitles = Array.from(
+    new Map(
+      regionsQuery?.data?.map((item: any) => [
+        normalizeTitle(item.attributes.title),
+        item,
+      ])
+    ).values()
+  );
+
+  console.log("unique", uniqueTitles);
+
+  const totalFigure = regionsQuery?.data?.reduce(
+    (total: any, item: any) => total + item.attributes[`field_${param}`],
+    0
+  );
+
+  console.log("totalFigure", totalFigure);
+
+  // const extractedData = regionsQuery?.data?.map((item:any) => ({
+  //   [`field_${param}`]: item.attributes[`field_${param}`],
+  // }));
+
+  // const rgAttributesArray = regionsQuery?.data?.map((array: any) =>
+  //   array?.map((item: { attributes: any }) => item.attributes)
+  // );
+
+  // const rgData =
+  //   rgAttributesArray &&
+  //   rgAttributesArray.map((arrayItem: any) =>
+  //     arrayItem
+  //       ?.filter((item: any) => {
+  //         const words = item.title.split(/[\s-]+/);
+  //         // Check if any location in locations array matches
+  //         // return locations.some(
+  //         //   (location) => words[0] === location && words.length > 1
+  //         // );
+  //       })
+  //       .sort((a: any, b: any) => {
+  //         const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
+  //         const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
+  //         return yearA - yearB;
+  //       })
+  //   );
+
+  //console.log("rgData", rgData);
 
   // const indicatorsMultiple = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${locationsFormat}&filter[title][operator]=IN`;
   const indicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
@@ -391,7 +466,7 @@ const SingleIndicator = () => {
                   )}
                 </div>
               )}
-              {/* <div className={style.tableContainer}>
+              <div className={style.tableContainer}>
                 <div className={style.titleSm}>
                   <div>
                     <h2>Selected countries and their data</h2>
@@ -509,11 +584,11 @@ const SingleIndicator = () => {
                     </p>
 
                     <div className={style.chart}>
-                      <Image src={Chart} alt="chart" />
+                      {/* <Image src={Chart} alt="chart" /> */}
                     </div>
                   </div>
                 </div>
-              </div> */}
+              </div>
             </div>
             <div className={style.sideBar} id="sideBar">
               <div className={style.downloadBox}>

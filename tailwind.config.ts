@@ -9,6 +9,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      zIndex: {
+        "60": "60", // Add custom z-index if needed
+      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
