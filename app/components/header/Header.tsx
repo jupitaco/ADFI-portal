@@ -39,7 +39,7 @@ const Header = () => {
   const moreLinks = [
     {
       name: "DFI Data Overview",
-      path: "/",
+      path: "/data-overview",
     },
     {
       name: "Case Studies & Reports",

@@ -104,11 +104,11 @@ const Footer = () => {
     },
     {
       name: "DFI Data Overview",
-      path: "/",
+      path: "/data-overview",
     },
     {
       name: "Metrics Directory",
-      path: "/",
+      path: "/metrics",
     },
     {
       name: "Case Studies and Reports",
