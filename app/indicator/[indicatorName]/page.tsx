@@ -6,7 +6,7 @@ import { CircularProgress } from "@mui/material";
 import { useParams } from "next/navigation";
 import { capitalizeFirstLetter, convertLinkUrl } from "@/app/utils/format";
 import { useQuery } from "@tanstack/react-query";
-import { publicRequest } from "@/app/utils/requestMethods";
+import { customPublicRequest, publicRequest } from "@/app/utils/requestMethods";
 import { AnimatePresence } from "framer-motion";
 
 import Share from "./share.svg";
@@ -86,7 +86,7 @@ const SingleIndicator = () => {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
   // const indicatorsMultiple = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${locationsFormat}&filter[title][operator]=IN`;
-  const indicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
+  const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
 
   const indicatorQuery = useQuery({
     queryKey: ["singleIndicator"],
@@ -95,7 +95,7 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  //console.log("indicatorQuery", indicatorQuery?.data?.data);
+  console.log("indicatorQuery >", indicatorQuery);
   //to get initial data
 
   // Query for additional locations
@@ -104,6 +104,7 @@ const SingleIndicator = () => {
   }&filter[title][operator]=CONTAINS`;
   const { data: additionalData } = useQuery({
     queryKey: ["multipleIndicators", locations[locations.length - 1]],
+
     queryFn: async () => {
       const response = await fetch(additionalIndicatorEndpoint);
       const data = await response.json();
@@ -261,6 +262,17 @@ const SingleIndicator = () => {
   };
 
   // data for tables
+  const tableEndpoint =
+    "drupalconnection/adfiportal.online/jsonapi/node/countries_regions";
+
+  const tableQuery = useQuery({
+    queryKey: ["tableData"],
+    queryFn: async () =>
+      await customPublicRequest(tableEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  console.log("tableData", tableQuery?.data);
 
   return (
     <>
