@@ -93,7 +93,7 @@ const Share = (props: any) => {
               {props?.currentChart === "table" && props?.chartData && (
                 <Table
                   chartData={props?.chartData}
-                  location={props?.location}
+                  // location={props?.location}
                 />
               )}
             </div>
