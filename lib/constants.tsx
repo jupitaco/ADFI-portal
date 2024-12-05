@@ -1,7 +1,30 @@
 import { allImages } from '@/public/images/allImages';
 import Image from 'next/image';
 import formula from '@/public/images/formula.png';
-import { IndexCal } from '@/public/svgs/Exportsvgs';
+import {
+  AtmCalc,
+  BankCalc,
+  CheapestCalc,
+  CoverageCalc,
+  ElectricityCalc,
+  GeoCalc,
+  GeoGDP,
+  GeoPop,
+  IndexCal,
+  InsuranceCalc,
+  InternetCalc,
+  LiteracyCalc,
+  MobileCalc,
+  MobileMoneyCalc,
+  MobileTransCalc,
+  MoneyAgentCalc,
+  NumPolicyCalc,
+  SMEDepoCalc,
+  SMELoanCalc,
+  SubCalc,
+  UnregisteredCalc,
+  ValCalc,
+} from '@/public/svgs/Exportsvgs';
 
 export const sourceDBData = [
   {
@@ -741,6 +764,2293 @@ export const dataToLookFor = [
             Therefore, it is important to understand how this data is collected
             and, if estimates are used, what the methods and assumptions are
             that underpin those estimates.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const DemographicsData = [
+  {
+    id: 1,
+    question: 'Population Size',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> A large or growing population can put strain on a
+            country’s resources and infrastructure. However, it also indicates
+            an attractive potential market for financial service providers.
+          </li>
+          <li>
+            <b>Calculation:</b> Total population is based on the de facto
+            definition of population, which counts all residents regardless of
+            legal status or citizenship.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+          <li>
+            <b>Notes:</b> Population estimates are usually based on national
+            population censuses. However, the World Bank notes that census data
+            in developing countries can be outdated or incomplete. Current
+            population estimates for developing countries that lack (i) reliable
+            recent census data, and (ii) pre- and post-census estimates for
+            countries with census data, are provided by the United Nations
+            Population Division and other agencies. Where census data is
+            outdated, projections are made using assumptions of mortality,
+            fertility, and migration by age and sex based on the UN Population
+            Division's World Population Prospects database.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question: 'Rural population (% of total population)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b>Rural populations are less likely to have access to
+            basic infrastructure and services, and are more likely to
+            participate in the agriculture sector. Rural communities typically
+            have lower population densities and less spending power than urban
+            communities. Financial service providers often have to tailor their
+            products and distribution models to service this segment
+            profitability.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b>{' '}
+            <span>
+              {' '}
+              <GeoCalc />
+            </span>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+          <li>
+            <b>Notes:</b> This measure is approximated as the mid-year non-urban
+            population estimate which relies on calculations for total
+            population and urban populations. The urban population is calculated
+            using World Bank population estimates and urban ratios from the
+            United Nations World Urbanisation Prospects.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 3,
+    question: 'Population, female (% of total population)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b>Women usually face higher rates of exclusion from
+            the formal economy, from public services, and from private services.
+            Understanding the share of the population that is female is critical
+            to gender-intentional analysis and policy design.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b>{' '}
+            <span>
+              {' '}
+              <GeoPop />
+            </span>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+          <li>
+            <b>Female population:</b> Based on the de facto definition of
+            population, which counts all female residents regardless of legal
+            status or citizenship.
+          </li>
+          <li>
+            <b>Notes:</b> The World Bank estimates this data based on a weighted
+            average and using United Nations Population Division's World
+            Population Prospects: 2019 Revision estimates of age/sex
+            distributions.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 4,
+    question: 'GDP Per Capita',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview:</b>GDP per capita is an indicator of average standards
+            of living, individual income, and a country’s relative economic well
+            being. People in countries with a higher GDP per capita are more
+            likely to be able to afford to pay for financial services, and more
+            likely to demand a wider variety of financial services.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b>{' '}
+            <span>
+              {' '}
+              <GeoGDP />
+            </span>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> GDP is the sum of the gross value added by all
+            resident producers in the economy plus any product taxes and minus
+            any subsidies not included in the value of the products. Population
+            estimates are explained in the following metric. Data for this
+            indicator is expressed in current U.S. dollars.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 5,
+    question: 'Employment in agriculture (% of total employment)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview:</b>The agriculture sector is a critical source of
+            employment in Africa. The sector is largely female smallholder
+            farmers who are often financially excluded but need financial
+            services to improve resilience and expand their operations.
+          </li>
+          <li>
+            <b>Calculation:</b> The metric is a modelled International Labour
+            Organization’s (ILO) estimate. Estimates are calculated using
+            nationally representative labour force surveys. Other sources such
+            as population censuses and nationally reported estimates are used
+            when no survey data are available.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The ILO classification of economic activity is based
+            on industry as opposed to occupation. The result being that all the
+            employees of a firm are jointly classified, regardless of their
+            occupation.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const electricityData = [
+  {
+    id: 1,
+    question: 'Access to Electricity (% of population)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Electricity is needed to power devices and run key
+            infrastructure of financial institutions’ distribution networks,
+            like branches.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b>{' '}
+            <span>
+              {' '}
+              <ElectricityCalc />
+            </span>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+          <li>
+            <b>Notes:</b> The World Bank draws electrification data from various
+            sources. This includes data from nationally representative household
+            surveys (including national censuses). These are supplemented with
+            national surveys such as Demographic and Health Surveys (DHS) and
+            Living Standards Measurement Surveys (LSMS) and data from government
+            agencies such as ministries of energy and utilities. There are 42
+            countries with no data where the weighted regional average was used
+            as an estimate.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const literacyData = [
+  {
+    id: 1,
+    question: 'Literacy rate as a % of population',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b>To access financial services independently, people
+            need to be able to read, understand and respond to the services
+            offered to them. Literacy rates measure the ability of people to
+            read and write basic statements.
+          </li>
+
+          <li className='flex items-center'>
+            <b>Calculation:</b>{' '}
+            <span>
+              {' '}
+              <LiteracyCalc />
+            </span>
+          </li>
+          <li>
+            <b>Notes:</b> Literacy statistics for most countries cover the
+            population ages 15 and older, but some include younger ages or are
+            confined to age ranges that tend to inflate literacy rates.
+            Generally, literacy also encompasses numeracy, the ability to make
+            simple arithmetic calculations. Data on literacy are compiled by the
+            UNESCO Institute for Statistics based on national censuses and
+            household surveys and, for countries without recent literacy data,
+            using the Global Age-Specific Literacy Projection Model (GALP).
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question:
+      'Can use a mobile money account without help from anyone, including a mobile money agent (% age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b>Digital Financial Service uptake is impacted by the
+            degree to which people are willing and able to use them. This
+            indicates the share of the population who are financially and
+            digitally literate enough to use digital financial services
+            independently.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b> The percentage of respondents who report that
+            they can use a mobile money account without help.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+          <li>
+            <b>Notes:</b> This is a new metric included in the 2021 Findex
+            release.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 3,
+    question: 'Digital Skills among active population (1-7)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Digital skills are a critical enabler of Digital
+            Financial Inclusion. The extent to which an economy is digitally
+            skilled and the type of digital skills they possess determine the
+            type of products and services which are appropriate for that market.
+          </li>
+          <li>
+            <b>Calculation:</b> The metric is taken from the WEF’s Executive
+            Opinion survey: “In your country, to what extent does the active
+            population possess sufficient digital skills (e.g. computer skills,
+            basic coding, digital reading)? (e.g. computer skills, basic coding,
+            digital reading), where 1 = not all and 7 = to a great extent.”
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The Executive Opinion Survey asks business executives
+            a variety of questions to capture data that is missing on a global
+            scale. The 2019 survey had just shy of 13,000 respondents from 134
+            countries. The average response rate varies from a maximum of around
+            352 in Angola to a minimum of around 33 in Gabon. A country’s score
+            for a question is an average of the responses, where values outside
+            of a 90% confidence interval are corrected.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 4,
+    question: '% of adults who are financially literate',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview:</b> An understanding of basic financial concepts is a
+            precursor to informed consumer decision making across the financial
+            services landscape, including saving, investing and borrowing.
+            Financial literacy empowers people with the ability to manage their
+            finances.
+          </li>
+          <li>
+            <b>Calculation:</b> A person is considered financially literate when
+            they correctly answer at least three out of the four financial
+            concepts described below. These concepts are based on Risk
+            Diversification, Inflation, Numeracy(Interest) and Compound interest
+            respectively and were chosen based on their simplicity.
+            <br />
+            1. “Suppose you have some money. Is it safer to put your money into
+            one business or investment, or to put your money into multiple
+            businesses or investments?”
+            <br />
+            2. “Suppose over the next 10 years the prices of the things you buy
+            double. If your income also doubles, will you be able to buy less
+            than you can buy today, the same as you can buy today, or more than
+            you can buy today? ”
+            <br />
+            3. “Suppose you need to borrow 100 US dollars. Which is the lower
+            amount to pay back: 105 US dollars or 100 US dollars plus three
+            percent?”
+            <br />
+            4. “Suppose you put money in the bank for two years and the bank
+            agrees to add 15 percent per year to your account. Will the bank add
+            more money to your account the second year than it did the first
+            year, or will it add the same amount of money both years?”
+            <br />
+            5. “Suppose you had 100 US dollars in a savings account and the bank
+            adds 10 percent per year to the account. How much money would you
+            have in the account after five years if you did not remove any money
+            from the account?“
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b>The survey was last conducted in 2014. None of the
+            surveyed economies had a financial literacy rate of 100%, with the
+            most financialised economies- The United States of America and The
+            United Kingdom having rates of 57% and 67% respectively. The poorest
+            performing economy was the Republic of Yemen at 13% adults who are
+            financially literate.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const identityData = [
+  {
+    id: 1,
+    question: 'Unregistered Population',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> This measure looks at the share of the population
+            without some proof of legal identity. Verifiable identification is
+            often required in customer due diligence processes during customer
+            onboarding. Without a required form of identification, a person
+            cannot access financial services.
+          </li>
+          <li>
+            <b>Calculation:</b> Total population is based on the de facto
+            definition of population, which counts all residents regardless of
+            legal status or citizenship.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b>{' '}
+            <span>
+              {' '}
+              <UnregisteredCalc />
+            </span>
+          </li>
+          <li>
+            <b>Notes:</b> ID4D uses a “cut-off age” in their methodology. This
+            data point looks at the unregistered population of and above the
+            cut-off age which is either the national age to acquire an ID or the
+            voting age. As far as possible, ID4D uses direct administrative data
+            for the country’s registered population. When no direct
+            administrative data is available, the most recent voter registration
+            data is used as a proxy indicator. The values for total population
+            (denominator) are drawn from the 2018 population estimates from the
+            UN World Population Prospects (2017 edition).
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question: 'Digitised ID System',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Digital ID systems can help improve access to
+            identity services and verifiable identity by reducing the need for
+            physical documentation and streamlining customer due diligence
+            processes.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b> This is a binary variable where 1 indicates that
+            a country has a digitised ID system and 0 indicates that a country
+            does not have a digitised ID system.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+          <li>
+            <b>Notes:</b> A digitized ID system uses technology for “data
+            capture, validation, storage, and transfer; credential management;
+            and identity verification and authentication.” This metric is
+            derived from a review of government sources where available. This is
+            supplemented by country experts, media reports, and research
+            reports.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 3,
+    question: 'Fingerprint and/or Iris Biometrics Collected',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Biometric systems can verify identity using
+            fingerprints, retina or even your voice. These systems are accurate
+            and efficient, however can be costly. Biometric systems enable
+            identity verification without the need for physical documents.
+          </li>
+          <li>
+            <b>Calculation:</b> This is a binary variable where 1 indicates that
+            fingerprint and/or iris biometrics and 0 indicates that fingerprint
+            or iris biometrics are not collected.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This metric is derived from a review of government
+            sources where available. This is supplemented by country experts,
+            media reports, and research reports.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const internetAccessData = [
+  {
+    id: 1,
+    question: 'Access to the Internet',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> This measures the percentage of households with
+            internet access through either fixed or mobile networks. It
+            indicates the ability of individuals to access internet-enabled
+            services, like digital financial services. This could be through
+            mobile networks, fibre lines, or other internet sources.
+          </li>
+
+          <li>
+            <div className='flex items-center gap-4'>
+              <b>Calculation:</b>{' '}
+              <span>
+                {' '}
+                <InternetCalc />
+              </span>
+            </div>
+          </li>
+          <li>
+            <b>Notes:</b> This measure relies on household surveys. Due to the
+            cost of complexity of these surveys, ITU often employs forecasts and
+            assumes that future trends tend to mirror past trends. This number
+            could also be inflated: if one member of a household has internet
+            access then the entire household is considered to have internet
+            access.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question: '3G Coverage (% of population)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Mobile network coverage is expanding in Africa and
+            providing more communities with reliable access to the internet.
+            This indicator measures the percentage of a country’s population
+            that live within an area covered by a 3G mobile phone signal. This
+            allows people to use internet-enabled mobile services, like digital
+            financial services.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b>{' '}
+            <span>
+              {' '}
+              <CoverageCalc />
+            </span>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+          <li>
+            <b>Notes:</b> ITU collects this data from national
+            telecommunications operators. For most countries it is aggregated at
+            the national level by telecommunication/ICT regulators and
+            Ministries. A urban and rural disaggregation is based on some
+            notable assumptions and calculations as most countries do not
+            collect data on this split. Firstly, it assumes that all urban
+            populations are covered by a mobile signal. It then uses World Bank
+            population estimates to estimate the rural population with mobile
+            coverage by subtracting the urban population estimate from the total
+            estimated population with mobile coverage.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 3,
+    question:
+      'Data-only mobile-broadband basket (2GB) as a % of monthly GNI per capita',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> This metric looks at the minimum cost required for
+            a consumer to purchase data that allows access to digital services.
+            The UN Broadband Commission set an affordability target of below 2%
+            of monthly GNI per capita for entry-level broadband services.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b>{' '}
+            <span>
+              {' '}
+              <MobileCalc />
+            </span>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The ITU compiles this data from national and third
+            party sources but details rules for data collection to support
+            standardisation. For example, the calculation requires a minimum
+            broadband connection speed of 256 kbit/s (3G or above). The rules
+            are also subject to change. Notably, the calculation changed from
+            2021 onward, increasing the bundle threshold from 1.5GB to 2GB
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 4,
+    question: 'Average Mobile Download Speed (index, 0-100)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> This measures the ability of a person to
+            effectively use online services. The faster the internet speed
+            (upload and download), the faster requests and services can be
+            delivered. This is measured in Megabytes per Second (Mbps)
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b> Mbps is Normalised using the min-max method. See
+            GSMA for more information.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The GSMA Connectivity Index draws their network
+            performance data (upload and download speeds, latency) from Ookla’s
+            Speedtest Intelligence. Ookla uses crowdsourcing to compile its
+            dataset, aggregating performance based on millions of individuals
+            taking internet speed tests on the Ookla platform.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const deviceAccessData = [
+  {
+    id: 3,
+    question: 'Mobile cellular subscriptions (per 100 people)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Access to a mobile device is fundamental to
+            accessing digital financial services. Mobile cellular subscriptions
+            is not a direct measure of device access or ownership but provides
+            an indication of the level of mobile connectivity. It measures the
+            number of subscriptions to public mobile services that offer voice
+            communication. Importantly, the number of subscriptions does not
+            equate to the number of users.
+          </li>
+          <li>
+            <div className='flex items-center'>
+              <b>Calculation:</b>{' '}
+              <span>
+                {' '}
+                <SubCalc />
+              </span>
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> ITU collects this information through surveys aimed at
+            collecting administrative data from government agencies and national
+            statistics offices. Subscriptions include both postpaid and prepaid.
+            It excludes trunked radio, radio-paging machine subscriptions and
+            data-only subscriptions. Residential and business subscriptions are
+            included.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 1,
+    question: 'Own a mobile phone (% age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Mobile devices are a foundational channel for
+            accessing digital financial services through USSD, web browsers or
+            applications. The success of mobile money highlights the importance
+            of mobile devices for financial inclusion in Africa.
+          </li>
+          <li>
+            <b>Calculation:</b> This is the percentage of surveyed respondents
+            in that country who report owning a mobile phone.
+          </li>
+
+          <li>
+            <b>Notes:</b> Prior to the 2021 iteration of the Global Findex
+            Database, the most comparable metric was named “Access to a mobile
+            phone (% age 15+)”.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 4,
+    question:
+      'Reason for not having a mobile money account: do not have their own mobile phone (% without an account, age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Mobile money, and the mobile devices these
+            services are accessed through, are the backbone to financial
+            inclusion across Africa. This metric shows the extent to which not
+            having a mobile phone is a barrier to the uptake of mobile money.
+          </li>
+          <li className='flex items-center'>
+            <b>Calculation:</b> Among respondents who report having no mobile
+            money account, the percentage who report not having a mobile money
+            account because they do not have their own mobile phone.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This metric was included in the Global Findex Database
+            for the first time in 2021.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question:
+      'Cost of Cheapest Internet-enabled Device (% of monthly GDP per capita)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> This metric looks at the minimum cost required for
+            a consumer to purchase a device that allows access to digital
+            services. The average consumer in a country with a lower value faces
+            lower barriers to accessing devices and the digital financial
+            services that these devices enable.
+          </li>
+          <li>
+            <div className='flex items-center gap-4'>
+              <b>Calculation:</b>{' '}
+              <span>
+                {' '}
+                <CheapestCalc />
+              </span>
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+          <li>
+            <b>Notes:</b> The price is sourced from Tarifica pricing data. It
+            looks at the prices of devices sold by mobile operators or
+            retailers, excluding the price of second-hand devices or those sold
+            in informal markets. GDP per capita is an average measure.
+            Interpretation of this metric should consider the income
+            distribution of a country.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Development Indicators Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const financialServiceData = [
+  {
+    id: 1,
+    question: 'Number of ATMs per 100,000 adults',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The number of ATMs per 100,000 adults has been
+            endorsed by the G20 as one of their financial indicators. G20
+            categorises this metric as a measure of access to physical points of
+            service. A larger ATM network supports access to cash-in, cash-out
+            and other services offered by traditional financial service
+            providers such as banks.
+          </li>
+          <li>
+            <div className='flex items-center'>
+              <b>Calculation:</b>{' '}
+              <span>
+                {' '}
+                <AtmCalc />
+              </span>
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The ATMs of all financial institutions in the
+            reporting jurisdiction are included in the total number of ATMs.
+            ATMs are defined as electromechanical devices which enable customers
+            of financial institutions to withdraw cash, inquire on their
+            balances, deposit funds, transfer funds and obtain information on
+            their bank accounts through the use of an electronic card issued by
+            their financial institution.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund{' '}
+            </span>{' '}
+            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question: 'Number of commercial bank branches per 100,000 adults',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The number of commercial bank branches per 100,000
+            adults has been endorsed by the G20 as one of their financial
+            indicators. G20 categorises this metric as a measure of access to
+            physical points of service.A larger ATM network supports access to a
+            wide variety of services offered by traditional financial service
+            providers such as banks.
+          </li>
+          <li>
+            <div className='flex items-center'>
+              <b>Calculation:</b>{' '}
+              <span>
+                {' '}
+                <BankCalc />
+              </span>
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This refers to all financial institutions in-country
+            which are not incorporated as subsidiaries and are physically
+            separated from the main offices. Branches typically provide a wide
+            range of services such as cash withdrawals, account deposits ,
+            financial advice, safe deposit box rentals and currency exchange.
+            Units without human staff which exclusively provide automated
+            services or computer terminals are classified as branches.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund{' '}
+            </span>{' '}
+            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 3,
+    question:
+      'Number of registered mobile money agent outlets per 100,000 adults',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The number of registered mobile money agent
+            outlets per 100,000 adults is endorsed by the G20 as one of their
+            financial indicators. G20 categorises this metric as a measure of
+            access to physical points of service. Agent networks have been
+            critical to the success of mobile money by providing a low-cost and
+            flexible means of reaching consumers.
+          </li>
+          <li>
+            <div className='flex items-center'>
+              <b>Calculation:</b>{' '}
+              <span>
+                {' '}
+                <MobileMoneyCalc />
+              </span>
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This metric is inclusive of all mobile money service
+            providers that operate within the country. The metric does not
+            reveal differences in the density of agents in rural and urban
+            areas, which may create differences in access for populations in
+            these areas.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund{' '}
+            </span>{' '}
+            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 4,
+    question: 'Mobile money agent outlets: active per 100,000 adults',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> This metric refers to the number of registered
+            mobile money agent outlets who are active in the country. Mobile
+            money agents are commercially incentivized. Changes in the economics
+            of a mobile money network can cause changes in mobile money agent
+            participation in the network. This metric should be interpreted in
+            conjunction with the number of registered mobile money agents.
+          </li>
+          <li>
+            <div className='flex items-center'>
+              <b>Calculation:</b>{' '}
+              <span>
+                {' '}
+                <MoneyAgentCalc />
+              </span>
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This metric is inclusive of all mobile money service
+            providers that operate within the country. The metric does not
+            reveal differences in the density of agents in rural and urban
+            areas, which may create differences in access for populations in
+            these areas.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund{' '}
+            </span>{' '}
+            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const availabilityServiceData = [
+  {
+    id: 1,
+    question: 'Number of Mobile Money Products Available',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Mobile money is considered to be a catalytic
+            facilitator of digital financial inclusion and financial
+            empowerment. The number of mobile money products available in a
+            country give an indication of the potential and limitations to
+            greater financial inclusion.
+          </li>
+          <li>
+            <b>Calculation:</b> This metric is a count of the available mobile
+            money products in a country.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The metric considers 12 different mobile money
+            products: domestic P2P transfers; bill payments; P2G payments; G2P
+            payments; other bulk payments; airtime top-up; merchant payments;
+            international remittances; sending international remittances;
+            receiving international remittances; cash-in; cash-out.
+          </li>
+          <li>
+            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Mobile Money Deployment Tracker
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question: 'Number of Fintech Startups',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> FinTechs can design and deliver innovative
+            financial services and stimulate competition in the financial
+            services sector. They can also strengthen the offerings of existing
+            financial service providers through partnerships. Innovative
+            tech-enabled offerings and enhanced competition can strengthen
+            digital financial inclusion.
+          </li>
+          <li>
+            <b>Calculation:</b> This metric is a count of the number of FinTech
+            startups in a country. Fintech startups are classified by the sector
+            they operate in. A single fintech can operate in multiple sectors.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The inclusion and exclusion of a business is
+            undertaken on a case-by-case basis. This includes considering
+            whether the business is defined as a start-up and whether financial
+            technology is the core operation of the business.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>Disrupt Africa</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              {' '}
+              Finnovating For Africa Report
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const uptakeData = [
+  {
+    id: 1,
+    question: 'Account (% Age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The proportion of adults in the country who own an
+            account is endorsed by the G20 as one of their financial indicators.
+            An account with a financial service provider allows consumers to
+            safely deposit money and transact digitally.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of respondents who report having
+            an account by themselves or together with someone else at a bank or
+            another type of financial institution, or report using a mobile
+            money service in the past year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> Prior to the 2021 Global Findex, this metric was named
+            “Account ownership (% age 15+)”. The G20 financial inclusion
+            indicators still subscribe to this naming. This metric should be
+            interpreted alongside the metric ‘Active Account (% age 15+)’.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question: 'Active Account (% Age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The proportion of adults in the country with an
+            active account is endorsed by the G20 as one of their financial
+            indicators. This metric can reveal whether account penetration
+            results in benefits for consumers - consumers not using their
+            accounts may stop doing so due to costs, a lack of perceived value,
+            or some other barrier.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of adults who report making at
+            least one deposit or withdrawal from their account in the past 12
+            months. This activity could take place using a mobile money service,
+            a bank or an account at another type of financial institution.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This metric should be interpreted alongside the metric
+            ‘Account (% age 15+)’.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 3,
+    question: 'Mobile Money Account (% Age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Mobile money is defined by the FAS as a
+            pay-as-you-go digital medium of exchange and store of value. A
+            mobile money account is a critical entry-point for digital financial
+            inclusion in Africa by providing access to transactional and
+            deposit-holding services. This type of financial service is offered
+            through mobile network operators or other partners.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of respondents who report
+            personally using a mobile money service to make payments, buy
+            things, or to send or receive money in the past year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The metric includes respondents who reported
+            personally using services included in the GSM Association’s Mobile
+            Money for the Unbanked (GSMA MMU) database to pay bills or to send
+            or receive money in the past year. The data also include an
+            additional 2 percent of respondents in 2021 who reported receiving
+            wages, government transfers, a public sector pension, or payments
+            for agricultural products through a mobile phone in the past year.
+            Unlike the definition of having an account at a financial
+            institution, the definition of mobile money account does not include
+            the payment of utility bills or school fees through a mobile phone
+            because the phrasing of the possible answers create ambiguity about
+            whether those payments were made using a mobile money account or an
+            over-the-counter service.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 4,
+    question:
+      'SME Deposit Accounts (As a % of Non-financial Corporation Borrowers)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Small and Medium Enterprises (SMEs) are a key
+            source of economic activity in Africa. Financial services can
+            strengthen the productivity, resilience and competitiveness of SMEs
+            which can stimulate economic growth and employment. This metric
+            measures the proportion of deposit accounts owned by SMEs.
+          </li>
+          <li>
+            <div className='flex items-center gap-3'>
+              <b>Calculation:</b>
+              <SMEDepoCalc />
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> SMEs are defined according to the local context. Where
+            no local definition exists, the definition by the International
+            Financial Corporation (IFC) is used. Interpretation of this metric
+            should consider differences in the definition of SMEs, differences
+            in the size of the SME sectors between countries. Deposit accounts
+            are the total number of checking, demand, saving, and time deposit
+            accounts, owned by resident non-financial corporations and
+            individuals in the household sector.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 5,
+    question:
+      'SME Loan Accounts (As a % of Non-financial Corporation Borrowers)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> SMEs with access to credit are more likely to
+            withstand economic downturns and invest in growing their operations.
+            This metric measures the proportion of loan accounts owned by SMEs.
+            Loan accounts in this context include non-financial corporations
+            (public and private) as well as individuals who have obtained credit
+            from the reporting institutions.
+          </li>
+          <li>
+            <div className='flex items-center gap-3'>
+              <b>Calculation:</b>
+              <SMELoanCalc />
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> SMEs are defined according to the local context. Where
+            no local definition exists, the definition by the International
+            Financial Corporation (IFC) is employed. Interpretation of this
+            metric should consider differences in the definition of SMEs,
+            differences in the size of the SME sectors between countries.
+            Overdraft accounts are included as a loan account.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund
+            </span>{' '}
+            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
+
+export const finServData = [
+  {
+    id: 1,
+    question: 'Mobile Money Transactions Per 100,000 Adults',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> This metric indicates the volume of mobile money
+            transactions conducted in a country and makes this comparable with
+            other countries by rebasing it using the population. Higher values
+            could be driven by greater uptake of mobile money, a greater
+            intensity of mobile money use, or a combination of the two. The
+            metric has been endorsed by the G20 as one of their financial
+            indicators.
+          </li>
+          <li>
+            <div className='flex items-center gap-3'>
+              <b>Calculation:</b>
+              <MobileTransCalc />
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> Mobile money is defined as financial payments or
+            transfers to a third party using a mobile money account via a mobile
+            phone, including P2P transfers, bill payments, merchant payments and
+            international remittances. Traditional banking products delivered
+            through a mobile phone are not included in this metric. The FAS
+            defines adults as individuals 15 years or older.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund
+            </span>{' '}
+            ●{' '}
+            <span style={{ color: '#397DC1' }}> Financial Access Survey </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    question: 'Value of Mobile Money Transactions (% of GDP)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> This metric indicates the value of mobile money
+            transactions conducted in a country and makes this comparable with
+            other countries by rebasing it using national GDP. Higher values
+            could be driven by greater uptake of mobile money, a greater
+            intensity of mobile money use, or a combination of the two.
+          </li>
+          <li>
+            <div className='flex items-center gap-3'>
+              <b>Calculation:</b>
+              <ValCalc />
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> Mobile money is defined as financial payments or
+            transfers to a third party using a mobile money account via a mobile
+            phone, including P2P transfers, bill payments, merchant payments and
+            international remittances. Traditional banking products delivered
+            through a mobile phone are not included in this metric. The FAS
+            defines adults as individuals 15 years or older.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund
+            </span>{' '}
+            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 3,
+    question: 'Saved Any Money (% Age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Savings provide consumers with finances that can
+            be accessed to pursue economic opportunities or overcome economic
+            hardship. This metric indicates the addressable market for digital
+            products targeted at people saving money.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of respondents who report
+            personally saving or setting aside any money for any reason and
+            using any mode of saving in the past year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> Prior to the 2021 iteration of the Global Findex
+            Database, this metric was named “Saved any money in the past year(%
+            age 15+)”
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 4,
+    question: 'Saved at a financial institution (% age15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Savings provide consumers with finances that can
+            be accessed to pursue economic opportunities or overcome economic
+            hardship. This metric indicates the serviceable market for digital
+            products targeted at people saving money. Saving at financial
+            institutions can be safer than saving in cash, and can provide
+            consumers with interest. The proportion of adults who saved their
+            money at financial institutions is endorsed by the G20 as one of
+            their financial indicators. G20 categorises this metric as a measure
+            of the usage of financial services.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of respondents who report saving
+            or setting aside any money at a bank or another type of financial
+            institution in the past year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b>
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 5,
+    question:
+      'Saved at a financial institution or using a mobile money account (% age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> A notable proportion of households in Africa do
+            not use traditional financial institutions which can make it
+            difficult to save or borrow to manage shocks and prepare for the
+            future. Given the prolific uptake of mobile money, this can be an
+            important channel for individuals to save and, in some cases, earn
+            interest. This metric shows the level of saving through formal
+            channels.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of respondents who report saving
+            or setting aside any money at a bank or another type of financial
+            institution or using a mobile money account to save in the past
+            year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This is a new metric included in the 2021 data
+            release. Previously the Findex did not account for saving by using a
+            mobile money account.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 6,
+    question: 'Number of life insurance policies per 1,000 adults',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Consumers may demand a wider variety of financial
+            products as economies mature and financial inclusion deepens. This
+            metric refers to insurance policies whose payment is contingent upon
+            the death of the insured or maturity of the investment in the case
+            of endowment insurance. This metric indicates the maturity of
+            financial inclusion in a country.
+          </li>
+          <li>
+            <div className='flex items-center gap-3'>
+              <b>Calculation:</b> <InsuranceCalc />
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> Life insurance policies include underwriting
+            annuities, investment and risk products (e.g. whole life insurance
+            or unit-linked insurance), and personal accident policies
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund
+            </span>{' '}
+            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 7,
+    question: 'Number of non-life insurance policies per 1,000 adults',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Consumers may demand a wider variety of financial
+            products as economies mature and financial inclusion deepens. This
+            metric refers to insurance policies which cover the insured against
+            various types of loss or damage. This metric indicates the maturity
+            of financial inclusion in a country.
+          </li>
+          <li>
+            <div className='flex items-center gap-3'>
+              <b>Calculation:</b> <NumPolicyCalc />
+            </div>
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> Loss or damage suffered by the insured may be due to
+            accidents, fires, property loss and health-related expenses among
+            many others.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>
+              International Monetary Fund
+            </span>{' '}
+            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 7,
+    question: 'Made or Received A Digital Payment (% Age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Payments is a foundational financial service and
+            area where digitisation has led to significant value for consumers
+            as highlighted by the success of the mobile money ecosystem. This
+            metric indicates the penetration of digital financial services
+            within the country's adult population and is the key metric for
+            evaluating the usage of digital financial services.
+          </li>
+          <li>
+            <b>Calculation:</b> This measures the percentage of respondents who
+            report using: mobile money, a debit or credit card, or a mobile
+            phone to make a payment; the internet to pay bills or to buy
+            something online or in a store in the past year; paying bills,
+            sending or receiving remittances, receiving payments for
+            agricultural products; receiving government transfers, receiving
+            wages, or receiving a public sector pension directly from or into a
+            financial institution account or through a mobile money account. A
+            payment must have been conducted in the past year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> Prior to the 2021 iteration of the Global Findex, this
+            metric was named “Made or received digital payments in the past year
+            (% age 15+)”. The country profiles of this site disaggregates this
+            metric by gender, and income.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 8,
+    question:
+      'Received Government Payments: Through A [Channel] (% Payment Recipients, Age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The number of people that receive a government
+            payment through mobile phone gives an indication of the
+            sophistication of the government's digital finance systems.
+          </li>
+          <li>
+            <b>Calculation:</b> Survey respondents who report personally
+            receiving payments from the government (government transfers, public
+            sector pension, or public sector wages) in the past year. This
+            includes payments for wages for public sector employees, social
+            security.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The country analysis section of this platform
+            disaggregates this metric by gender, geography and age. In addition,
+            the method through which the government payment was made is
+            indicated. This includes through a mobile phone, into an account, in
+            cash only, to a card and into a financial institution account.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 9,
+    question:
+      'Received Payments for Agricultural Products: Through A [Channel] (% Payment Recipients, Age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The agricultural sector is core to Africa’s
+            economy and the livelihoods of the majority of Africans. The
+            adoption of digital financial services in the agricultural sector
+            would have a significant impact on inclusion in Africa. The title of
+            this metric is templatized where [channel] indicates which channel
+            was used when receiving payments for an agricultural product - cash
+            only, to an account, through a mobile phone, into a financial
+            institution account and into an account. These are each different
+            metrics in the source data. This indicates whether digital payments
+            are more or less common in the agricultural sector.
+          </li>
+          <li>
+            <b>Calculation:</b> Among respondents who report personally
+            receiving money from any source for the sale of agricultural
+            products, crops, produce, or livestock in the past year, the
+            percentage who report receiving this money through a mobile phone.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The metric is an indicator of the payment channel
+            preferences of people making payments for agricultural products. It
+            does not reveal how these preferences may differ for lower and high
+            value payments, or different consumer segments.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 10,
+    question:
+      'Sent or received domestic remittances: through a [channel] (% of senders and recipients, age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Remittances are a critical source of income for
+            many people in low income countries. Greater inclusion in digital
+            financial services can improve the speed, ease and cost of
+            remittances. The title of this metric is templatized where [channel]
+            indicates which channel was used when sending or receiving domestic
+            remittances - money transfer service, an account, in person and in
+            cash only and delivered in person and in cash only. These are each
+            different metrics in the source data. This indicates preferences for
+            digital and other channels used in domestic remittances.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of adult survey respondents who
+            report personally sending or receiving any money to relatives or
+            friends living in the same country, in a different area to
+            themselves.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The metric is an indicator of the payment channel
+            preferences for people sending remittances. It does not reveal how
+            these preferences may differ for lower and high value payments, or
+            different consumer segments.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 11,
+    question: 'Borrowed any money (% age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Credit provides consumers with access to resources
+            that allow them to pursue economic opportunities and overcome
+            economic hardships. Consumers can access credit from informal and
+            formal sources. This metric indicates the demand for credit that is
+            being met by formal or informal sources.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of respondents who report
+            borrowing any money (by themselves or together with someone else)
+            for any reason and from any source in the past year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> Prior to the 2021 iteration of the Global Findex
+            Database, this metric was named “Borrowed any money in the past
+            year(% age 15+)”
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 12,
+    question: 'Borrowed from a Financial Institution (% Age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Credit provides consumers with access to resources
+            that allow them to pursue economic opportunities and overcome
+            economic hardships. Credit from the formal sector is often cheaper
+            and provides consumers with greater protection and recourse. This
+            metric indicates the demand for credit that is being met by formal
+            sources. These consumers could have their credit demands delivered
+            by formal sources through digital channels.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of respondents who report
+            borrowing any money from a bank or another type of financial
+            institution or using a credit card in the past year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b>
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 13,
+    question:
+      'Borrowed any money from a formal financial institution or using a mobile money account (% age 15+)',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> A notable proportion of households in Africa do
+            not use traditional financial institutions which can make it
+            difficult to save or borrow to manage shocks and prepare for the
+            future. Given the prolific uptake of mobile money, this can be an
+            important channel for individuals to borrow money. This metric shows
+            the level of borrowing through formal channels.
+          </li>
+          <li>
+            <b>Calculation:</b> The percentage of respondents who report
+            borrowing any money from a bank or another type of financial
+            institution, or using a credit card, or using a mobile money account
+            in the past year.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This is a new metric included in the 2021 data
+            release. Previously the Findex did not account for borrowing through
+            a mobile money account.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 14,
+    question: 'Data Protection',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Consumers using digital financial services often
+            have to provide personal information. They also create transactional
+            data that indicates their financial well being and behaviour. This
+            is sensitive information that could be misused. Data protection
+            legislation prevents the misuse of this data and empowers consumers
+            with rights over their data.
+          </li>
+          <li>
+            <b>Calculation:</b> This information is compiled by the World Bank
+            Group for the purpose of the platform. A country is registered as
+            having Data Protection regulation where they have laws and
+            regulations which are relevant to the security and transmission of
+            data.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This data is current to July 2021.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              The Global Fintech-Enabling Regulations Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 15,
+    question: 'Eligibility Of Non-banks To Offer E-money/Mobile Money Services',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Regulation that allows non-banks to offer
+            e-money/mobile money services can stimulate competition and
+            innovation in financial services. This is significant as non-banks
+            are catalytic to digital financial inclusion.
+          </li>
+          <li>
+            <b>Calculation:</b> The GSMA uses the following criteria to arrive
+            at an index score: <br />
+            1. A score of 0 is given where Non-banks including MNOs are not
+            eligible to issue e-money/offer mobile money services at all
+            <br /> 2. A score of 20 is given where Non-banks are eligible to
+            issue e-money/ mobile money(MM) services, but MNOs are prohibited
+            from doing so. Alternatively MNOs are eligible to provide MM
+            services, but no other non-bank is
+            <br />
+            3. A score of 40 is given where Non-banks (including MNOs) are NOT
+            eligible to issue e-money/ mobile money services EXCEPT by acquiring
+            or establishing a lower-tiered prudentially regulated institution
+            where the MNO owns the customer relationship with the mobile money
+            account holders
+            <br />
+            4. A score of 60 is given where Non-banks (including MNOs) are NOT
+            eligible to issue e-money directly or obtain regulatory
+            authorisation to offer mobile money services EXCEPT in
+            partnership/in conjunction with a prudentially regulated institution
+            or MNO who owns the customer relationship with the mobile money
+            account holders.
+            <br />
+            5. A score of 100 is given where Non-banks (including MNOs) are
+            eligible to issue e-money/ mobile money services directly or through
+            a subsidiary (which is proportionately regulated), with the
+            involvement of a bank or similar institution as custodian of
+            customer funds.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The Eligibility of non-banks to offer e-money/mobile
+            money services is weighted 40% in the broader Authorisation
+            dimension of the Mobile Money Regulatory Index.
+          </li>
+          <li>
+            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Mobile Money Regulatory Index
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 16,
+    question: 'KYC Requirements',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Know-Your-Customer (KYC) requirements are
+            important to the integrity of the financial system. They are the
+            processes that verify and validate who the customer is. These
+            processes help prevent financial crimes like money laundering. On
+            the other hand, KYC requirements can often prevent marginalised
+            groups from accessing financial services like in a case where an
+            individual doesn’t have sufficient identification. Flexible KYC
+            requirements based on client risk are desirable.
+          </li>
+          <li>
+            <b>Calculation:</b> The GSMA uses the following criteria to arrive
+            at an index score: <br />
+            1. A score of 0 is given where requirements for verification of
+            information extend beyond a form of identification and a mobile
+            number
+            <br />
+            2. A score of 30 is given where anonymous or unregistered accounts
+            are permitted
+            <br />
+            3. A score of 80 is given where an ID and/or mobile number must be
+            presented; any additional requested information need not be verified
+            <br /> 4. A score of 100 is given where the regulation allows
+            operators flexibility in setting the minimum KYC requirements,
+            subject to some regulatory review or approval or according to
+            regulations providing risk-based KYC tiers
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The KYC Requirements indicator is weighted 6% in the
+            overall Mobile Money Regulatory Index and is part of a broader KYC
+            dimension.
+          </li>
+          <li>
+            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Mobile Money Regulatory Index
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 17,
+    question: 'Cybersecurity Regulation',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> While digital payments are driving financial
+            inclusion across the continent, it is opening up the opportunity for
+            cybercrime. Those with lower levels of digital literacy are more
+            susceptible.
+          </li>
+          <li>
+            <b>Calculation:</b> This information is compiled by the World Bank
+            Group for the purpose of the platform and monitors the existence of
+            regulations or rules related to cyber-security. This may include
+            legal acts related to cybercrime, regulations against money
+            laundering or even national strategies for securing cyberspace.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> This data is current to July 2021.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              The Global Fintech-Enabling Regulations Database
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 18,
+    question: 'Financial Inclusion Strategy',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> A financial inclusion strategy demonstrates
+            intentionality toward meeting financial inclusion targets,
+            increasing access and improving quality of financial services
+            particularly for underbanked groups.
+          </li>
+          <li>
+            <b>Calculation:</b> The GSMA uses criteria to arrive at an index
+            score. The criteria are as follows:
+            <br />
+            1. 50 points are awarded if the country has or has had in place a
+            written national financial inclusion policy/strategy.
+            <br /> 2. A further 25 points are awarded if the written national
+            financial inclusion/policy has or has had at some point a specific
+            mobile element.
+            <br /> 3. A further 25 points are awarded if the written national
+            financial inclusion/policy has or has had at some point targets to
+            address the gender gap. If the gender gap in financial access is
+            less than 9%, according to World Bank Findex survey data, the points
+            are awarded.
+            <br /> 4. If a country has no written financial inclusion
+            policy/strategy but more than 95% of the adult population has an
+            account (according to World Bank Findex survey data), 100 points are
+            awarded.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> The Financial Inclusion Strategy indicator is weighted
+            1% in the overall Mobile Money Regulatory Index.
+          </li>
+          <li>
+            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              Mobile Money Regulatory Index
+            </span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 19,
+    question: 'Retail CBDC Research and Feasibility',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> Central Bank Digital Currencies (CBDC) could
+            improve digital financial inclusion by providing consumers with a
+            digital equivalent to cash at no cost and with few barriers to
+            access. A retail CBDC could strengthen the payments ecosystem by
+            increasing the speed, convenience and affordability of domestic
+            payments and international remittances. African countries are at
+            different stages of using or exploring the feasibility of a CBDC.
+            This metric indicates what stage a country is in.
+          </li>
+          <li>
+            <b>Calculation:</b> This information is compiled by the World Bank
+            Fintech Coordination Group. A country is classified as: ‘No
+            Legislation’ (i.e. inactive); research; pilot; development, and;
+            launch.
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> 34 countries in Sub-Saharan Africa are not engaged in
+            understanding the feasibility of them as of July 2021.
+          </li>
+          <li>
+            <b>Sources:</b> Atlantic Council Central Bank Digital Currency
+            Tracker
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 20,
+    question: 'Innovation Facilitators',
+    answer: (
+      <>
+        <ul className='list-disc pl-5 space-y-4 mt-3'>
+          <li>
+            <b>Overview: </b> The rapid pace of innovation in financial service
+            can result in a gap between the appropriateness of financial service
+            regulation and products and services in the market. Regulation that
+            does not facilitate innovation could stifle access and financial
+            inclusion. This metric identifies whether a country hosts
+            ‘Innovation Facilitators’. These facilitators can be used by
+            regulators to assess the appropriateness of their regulatory
+            framework by supporting and observing fintech innovators in a
+            controlled environment.
+          </li>
+          <li>
+            <b>Calculation:</b> This information is compiled by the World Bank
+            Fintech Coordination Group. The platform accounts for three main
+            types of innovation facilitators: innovation hubs; regulatory
+            sandboxes, and; regulatory accelerators (or Regtech labs).
+          </li>
+          <li>
+            <b>Country Availability:</b> 22 (50%)
+          </li>
+
+          <li>
+            <b>Notes:</b> As of July 2021, nine Sub-Saharan African countries
+            have innovation facilitators.
+          </li>
+          <li>
+            <b>Sources:</b>{' '}
+            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
+            <span style={{ color: '#397DC1' }}>
+              The Global Fintech-Enabling Regulations Database
+            </span>
           </li>
         </ul>
       </>

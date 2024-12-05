@@ -27,10 +27,13 @@ const config: Config = {
           200: "#F4F4F4",
           250: "#FAFAFA",
         },
-        pryColor: "#213738",
-        secColor: "#DE7D1E",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+ 
+        pryColor: '#213738',
+        secColor: '#DE7D1E',
+        darkGreen: '#367347',
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+ 
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
