@@ -207,10 +207,11 @@ const CaseStudies = () => {
                   <div className={style.date}>
                     {/* <p>{formatDate(report?.attributes?.created)}</p> */}
                     <p>
-                      {format(
-                        new Date(report?.attributes?.field_publication_date),
-                        "dd MMM yyyy"
-                      )}
+                      {report?.attributes?.field_publication_date &&
+                        format(
+                          new Date(report.attributes.field_publication_date),
+                          "dd MMM yyyy"
+                        )}
                     </p>
                   </div>
                   <div className={style.imgBox}>
