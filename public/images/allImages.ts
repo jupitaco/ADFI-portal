@@ -11,6 +11,7 @@ import digital from '@/public/images/digital.png';
 import product from '@/public/images/product.png';
 import policy from '@/public/images/policy.png';
 import overviewHero from '@/public/images/overview-hero.png';
+import guideHero from '@/public/images/guideHero.png';
 import datafaq1 from '@/public/images/datafaq1.png';
 import datafaq2 from '@/public/images/datafaq2.png';
 import datafaq3 from '@/public/images/datafaq3.png';
@@ -28,9 +29,20 @@ import datafaq14 from '@/public/images/datafaq14.png';
 import datafaq15 from '@/public/images/datafaq15.png';
 import datafaq16 from '@/public/images/datafaq16.png';
 import datafaq17 from '@/public/images/datafaq17.png';
+import guidechart1 from '@/public/images/guidechart1.png';
+import guidechart2 from '@/public/images/guidechart2.png';
+import guidechart3 from '@/public/images/guidechart3.png';
+import search from '@/public/images/Search.png';
+import Download from '@/public/images/Download.png';
 
 export const allImages = {
   digital,
+  Download,
+  search,
+  guidechart1,
+  guidechart2,
+  guidechart3,
+  guideHero,
   metricshero,
   overviewHero,
   policy,
