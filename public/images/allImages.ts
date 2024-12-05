@@ -32,7 +32,7 @@ import datafaq17 from '@/public/images/datafaq17.png';
 import guidechart1 from '@/public/images/guidechart1.png';
 import guidechart2 from '@/public/images/guidechart2.png';
 import guidechart3 from '@/public/images/guidechart3.png';
-import search from '@/public/images/search.png';
+import search from '@/public/images/Search.png';
 import Download from '@/public/images/Download.png';
 
 export const allImages = {
