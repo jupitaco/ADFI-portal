@@ -4,8 +4,6 @@ import Link from "next/link";
 import { format } from "date-fns";
 
 const Reports = ({ data }: any) => {
-  console.log("ddd", data);
-
   return (
     <>
       <div className={style.container}>

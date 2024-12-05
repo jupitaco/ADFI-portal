@@ -36,7 +36,7 @@ const Table = ({ chartData, location }: MultiregionChartProps) => {
               <p>{item.year}</p>
             </div>
             <div className={style.chartTableValue}>
-              <p>{formatLargeNumber(item.value)}</p>
+              <p>{formatLargeNumber(item?.value)}</p>
             </div>
           </div>
         ))}

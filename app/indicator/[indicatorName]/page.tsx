@@ -374,7 +374,7 @@ const SingleIndicator = () => {
                 </h2>
                 <p>
                   {indicatorInfo
-                    ? indicatorInfo.field_long_definition.substr(0, 200)
+                    ? indicatorInfo.field_long_definition?.substr(0, 200)
                     : ""}
                 </p>
               </div>

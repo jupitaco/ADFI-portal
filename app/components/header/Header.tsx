@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import style from "./Header.module.scss";
 import Image from "next/image";
 
@@ -10,12 +10,19 @@ import { usePathname } from "next/navigation";
 import HeaderMobile from "./HeaderMobile";
 import { AnimatePresence } from "framer-motion";
 import ContactUs from "../contactUs/ContactUs";
+import { useQuery } from "@tanstack/react-query";
+import { publicRequest } from "@/app/utils/requestMethods";
+import { cleanAndUniqueTitles, cleanUrlPath } from "@/app/utils/format";
 
 const Header = () => {
   const pathname = usePathname();
   const [showMore, setShowMore] = useState(false);
   const [showLangs, setShowLangs] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const [results, setResults] = useState<SearchResult[]>([]);
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
   const links = [
     {
@@ -80,6 +87,120 @@ const Header = () => {
   const handleClose = () => {
     setShowModal(false);
   };
+
+  interface SearchResult {
+    type: "country" | "indicator";
+    title: string;
+  }
+
+  interface JsonApiResponse {
+    data: Array<{
+      attributes: {
+        title: string;
+        field_metric_input_short_definit: string;
+        type: string;
+      };
+    }>;
+  }
+
+  const useDebounce = <T,>(value: T, delay: number): T => {
+    const [debouncedValue, setDebouncedValue] = useState<T>(value);
+
+    useEffect(() => {
+      const handler = setTimeout(() => {
+        setDebouncedValue(value);
+      }, delay);
+
+      return () => {
+        clearTimeout(handler);
+      };
+    }, [value, delay]);
+
+    return debouncedValue;
+  };
+
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  //const endpoint = `jsonapi/node/database_reports`;
+  const countriesEndpoint = `${baseUrl}/jsonapi/node/all_countries?page[limit]=999`;
+  const indicatorsEndpoint = `${baseUrl}/jsonapi/node/indicators_and_metrics?page[limit]=999`;
+
+  const fetchAllPages = async (path: string): Promise<any[]> => {
+    let results: any = [];
+    let nextUrl = `${path}?page[limit]=999`;
+
+    while (nextUrl) {
+      const response = await fetch(nextUrl);
+      const data: any = await response.json();
+      results = [...results, ...data.data];
+      nextUrl = data.links?.next?.href;
+    }
+    //console.log("results ><", results);
+
+    return results;
+  };
+
+  const countriesQuery = useQuery({
+    queryKey: ["h_countries"],
+    queryFn: async () =>
+      await publicRequest(`jsonapi/node/all_countries?page[limit]=999`).then(
+        (res: any) => {
+          return res?.data;
+        }
+      ),
+  });
+  //console.log("country Query", countriesQuery?.data);
+
+  const indicatorsQuery = useQuery({
+    queryKey: ["h_indicators"],
+    queryFn: async () =>
+      await publicRequest(
+        `jsonapi/node/indicators_and_metrics?page[limit]=999`
+      ).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  //console.log("indi Query ?", indicatorsQuery?.data);
+
+  // Debounce the search query
+  const debouncedQuery = useDebounce(searchQuery, 400);
+
+  // Memoize the fetch function
+  const fetchResults = useCallback(
+    async (searchQuery: string) => {
+      if (!searchQuery) {
+        setResults([]);
+        return;
+      }
+      // console.log("searchQuery", searchQuery);
+
+      try {
+        const countriesData: JsonApiResponse = await countriesQuery?.data;
+        const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
+
+        const combinedResults: SearchResult[] = [
+          ...cleanAndUniqueTitles(countriesData, "country"),
+          ...cleanAndUniqueTitles(indicatorsData, "indicator"),
+        ]
+          .filter((item) =>
+            item.title.toLowerCase().includes(searchQuery.toLowerCase())
+          )
+          .sort((a, b) => a.title.localeCompare(b.title));
+        //console.log("combinedResults", combinedResults);
+
+        setResults(combinedResults);
+      } catch (error) {
+        console.error("Error fetching search results:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [countriesQuery?.data, indicatorsQuery?.data]
+  );
+
+  // Effect that triggers on debounced query changes
+  useEffect(() => {
+    fetchResults(debouncedQuery);
+  }, [debouncedQuery, fetchResults]);
 
   return (
     <>
@@ -183,7 +304,47 @@ const Header = () => {
                   </clipPath>
                 </defs>
               </svg>
-              <input type="text" placeholder="Search..." aria-label="Search" />
+              <input
+                type="text"
+                placeholder="Search..."
+                aria-label="Search"
+                onChange={(e) => setSearchQuery(e.target.value)}
+                style={{ fontWeight: "300" }}
+              />
+              {searchQuery && (
+                <div className={style.searchDrop}>
+                  {countriesQuery.isLoading || indicatorsQuery.isLoading ? (
+                    <div className="p-2 text-black">Loading...</div>
+                  ) : results.length > 0 ? (
+                    <>
+                      {results.map((result, index) => (
+                        <Link
+                          href={
+                            result.type === "country"
+                              ? `/country/${cleanUrlPath(result.title)}`
+                              : `/indicator/${encodeURIComponent(
+                                  cleanUrlPath(result.title)
+                                )}`
+                          }
+                          key={`${result.type}-${result.title}-${index}`}
+                          className={style.result}
+                        >
+                          <p style={{ color: "#000", fontWeight: "300" }}>
+                            {result.title}
+                          </p>
+                          <div className={style.resTag}>
+                            <p>{result.type}</p>
+                          </div>
+                        </Link>
+                      ))}
+                    </>
+                  ) : results.length === 0 ? (
+                    <div className="p-2" style={{ color: "#000" }}>
+                      No results found
+                    </div>
+                  ) : null}
+                </div>
+              )}
             </div>
             <nav aria-label="More Navigation">
               <ul className="flex">
