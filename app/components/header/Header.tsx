@@ -58,7 +58,11 @@ const Header = () => {
     // },
     {
       name: "How-to Guide",
-      path: "/",
+      path: "/how-to-guide",
+    },
+    {
+      name: "Metrics Directory",
+      path: "/metrics",
     },
   ];
 
@@ -256,7 +260,7 @@ const Header = () => {
                   </svg>
                   {showMore && (
                     <div
-                      className={`${style.dropDownMore} 
+                      className={`${style.dropDownMore}
                       animate__animated animate__fadeIn animate__faster`}
                       // {style.dropDownMore}
                     >
@@ -373,7 +377,7 @@ const Header = () => {
                   </svg>
                   {showLangs && (
                     <div
-                      className={`${style.dropDownLang} 
+                      className={`${style.dropDownLang}
                       animate__animated animate__fadeIn animate__faster`}
                       // {style.dropDownMore}
                     >
