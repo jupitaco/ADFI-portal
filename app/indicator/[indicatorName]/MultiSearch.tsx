@@ -61,7 +61,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const [inputValue, setInputValue] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const TAG_LIMIT = 5;
+  const TAG_LIMIT = 4;
 
   // Set default tag on component mount
   useEffect(() => {
@@ -151,6 +151,9 @@ const SearchMultiTagInput: React.FC<Props> = ({
     //   return;
     // }
     setTags(tags.filter((_, index) => index !== indexToRemove));
+    setLocations(
+      locations.filter((_: any, index: any) => index !== indexToRemove)
+    );
   };
 
   const clearAll = () => {

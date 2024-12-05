@@ -11,6 +11,7 @@ import Footer from "./components/footer/Footer";
 import Subscribe from "./components/subscriptionBox/Subscribe";
 
 import { ReactQueryProvider } from "./utils/queryProvider";
+import { IndicatorContextProvider } from "./context/IndicatorContext";
 
 export const metadata: Metadata = {
   title: "ADFI Portal",
@@ -27,10 +28,12 @@ export default function RootLayout({
     <html lang="en">
       <ReactQueryProvider>
         <body>
-          <Header />
-          {children}
-          <Subscribe />
-          <Footer />
+          <IndicatorContextProvider>
+            <Header />
+            {children}
+            <Subscribe />
+            <Footer />
+          </IndicatorContextProvider>
         </body>
       </ReactQueryProvider>
     </html>

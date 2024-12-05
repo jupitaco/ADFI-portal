@@ -225,6 +225,12 @@
   }
 }
 
+.loader {
+  height: 400px;
+  @include flexRegular(row, center);
+  text-align: center;
+}
+
 .downloadLinks {
   @include flexRegular(row, flex-start);
   margin-top: 1em;
@@ -328,7 +334,13 @@
 .chartTable {
   //margin-left: 1.5em;
   width: 55%;
+  padding: 1em 0;
   //border: 1px solid #dee5ed;
+}
+.chartTableMulti {
+  border: 1px solid #dee5ed;
+  width: 100%;
+  padding: 1em 0;
 }
 
 .chartTableTop {
@@ -350,13 +362,48 @@
     }
   }
 }
+.tableTopM {
+  margin-left: 1.5em;
+  @include gridRegular(0.6%);
+  grid-template-columns: repeat(5, 16%);
+  border-bottom: 1px solid #525252;
+  padding-bottom: 0.8em;
+  p {
+    color: #333333;
+    font-weight: 500;
+    font-size: 0.8em;
+    &:nth-child(1) {
+      width: 30%;
+    }
+    &:nth-child(2) {
+      width: 70%;
+
+      text-align: center;
+    }
+  }
+}
 
 .chartTableItemS {
   padding-left: 1.5em;
   @include flexRegular(row, space-between);
+
+  &::nth-child(even) {
+    background-color: #f7f7f7;
+  }
+}
+.tableItemM {
+  padding-left: 1.5em;
+  @include gridRegular(0.6%);
+  grid-template-columns: repeat(5, 16%);
+
+  &::nth-child(even) {
+    background-color: #f7f7f7;
+  }
 }
 .chartTableItem,
-.chartTableValue {
+.chartTableValue,
+.chartTableItemM,
+.chartTableValueM {
   padding: 0.85em 0;
   p {
     font-size: 0.76em;
@@ -367,10 +414,20 @@
   width: 30%;
   border-right: 1px solid #525252;
 }
+.chartTableItemM {
+  // width: 30%;
+  border-right: 1px solid #525252;
+}
 .chartTableValue {
   width: 70%;
   //border: 1px solid #000;
   text-align: center;
+}
+.chartTableValueM {
+  // width: 70%;
+  //border: 1px solid #000;
+  // text-align: center;
+  padding: 1em;
 }
 .tableContainer {
   margin-top: 4em;
