@@ -137,11 +137,7 @@ const MainLineChart = ({
   };
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center h-96">
-        Loading chart data...
-      </div>
-    );
+    return <div className={style.loader}>Loading chart data...</div>;
   }
 
   const yGridLines = Array.from(
@@ -206,7 +202,7 @@ const MainLineChart = ({
                     textAnchor="middle"
                     className="text-xs text-gray-600 animate-fadeIn"
                   >
-                    {year}
+                    {year ? year : ""}
                   </text>
                 </g>
               ))}
@@ -231,7 +227,7 @@ const MainLineChart = ({
                       }}
                     />
 
-                    {showLabels && (
+                    {showLabels && region?.region && (
                       // <div
                       //   className="mt-4 "
                       //   style={{
@@ -261,7 +257,7 @@ const MainLineChart = ({
                       <g
                         className="mt-4"
                         transform={`translate(${innerWidth - 100}, ${yScale(
-                          region.data[region.data.length - 1].value
+                          region?.data[region?.data?.length - 1]?.value
                         )})`}
                       >
                         <rect
@@ -343,11 +339,11 @@ const MainLineChart = ({
                     y={1}
                     textAnchor="middle"
                     className="text-sm font-medium"
-                    fill={hoveredPoint.color}
+                    fill={hoveredPoint?.color}
                   >
-                    {hoveredPoint.point.value > 1e6
-                      ? formatLargeNumber(hoveredPoint.point.value)
-                      : hoveredPoint.point.value.toFixed(1)}
+                    {hoveredPoint?.point?.value > 1e6
+                      ? formatLargeNumber(hoveredPoint?.point?.value)
+                      : hoveredPoint?.point?.value?.toFixed(1)}
                   </text>
                 </g>
               )}

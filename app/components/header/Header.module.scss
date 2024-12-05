@@ -96,6 +96,8 @@
     border: 1px solid #fff;
     background: transparent;
     height: 36px;
+    font-size: 14px;
+    font-weight: 300;
 
     min-width: 223px;
     &::placeholder {
@@ -123,6 +125,42 @@
   p {
     margin-bottom: 3vh;
   }
+}
+
+.searchDrop {
+  color: #000 !important;
+  font-weight: 300 !important;
+  z-index: 1;
+  width: 95%;
+  width: 600px;
+  top: 5em;
+  //left: 16px;
+  right: 1em;
+  max-width: 700px;
+  max-height: 300px;
+  overflow-y: scroll;
+  position: absolute;
+  background: #fff;
+  box-shadow: 0px 0px 12px 0px #00000014;
+  padding: 1em 1em;
+}
+.result {
+  border-radius: 8px;
+  padding: 0.7em 0.5em;
+  @include flexRegular(row, space-between);
+  transition: 0.2s ease-in;
+  &:hover {
+    background: #f3f4f6;
+    cursor: pointer;
+  }
+}
+.resTag {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  border-radius: 0.25rem;
+  padding: 0 0.5rem;
+  color: #166534;
+  background: #dcfce7;
 }
 
 @media (max-width: 1290px) {

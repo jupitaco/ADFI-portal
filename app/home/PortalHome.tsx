@@ -4,7 +4,7 @@ import Slider from "react-slick";
 
 //import MapOne from "../components/charts/MapOne";
 import style from "./PortalHome.module.scss";
-import Lines from "./assets/lines.svg";
+//import Lines from "./assets/lines.svg";
 import Image from "next/image";
 import Reports from "../widgets/reports/Reports";
 
@@ -17,8 +17,12 @@ import Posts from "../widgets/posts/Posts";
 import SearchBox from "./SearchBox";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { publicRequest } from "../utils/requestMethods";
-import { cleanAndUniqueTitles, cleanUrlPath } from "../utils/format";
+import { customPublicRequest, publicRequest } from "../utils/requestMethods";
+import {
+  cleanAndUniqueTitles,
+  cleanUrlPath,
+  convertFieldName,
+} from "../utils/format";
 
 const useDebounce = <T,>(value: T, delay: number): T => {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -181,38 +185,38 @@ const PortalHome = () => {
   };
 
   const allCountriesQuery = useQuery({
-    queryKey: ["allCountries"],
+    queryKey: ["a_countries"],
     queryFn: async () =>
       await fetchAllPages(allCountriesEndpoint).then((res: any) => {
         return res;
       }),
   });
-  //console.log("countriesQuery u", allCountriesQuery.data);
+  console.log("country ><> Query", allCountriesQuery.data);
 
-  const fetchAllAndCleanCountries = async () => {
-    try {
-      setIsLoading(true);
-      const data = countriesQuery?.data && countriesQuery.data;
-      console.log("data", data);
+  // const fetchAllAndCleanCountries = async () => {
+  //   try {
+  //     setIsLoading(true);
+  //     const data = countriesQuery?.data && countriesQuery.data;
+  //     console.log("data", data);
 
-      const cleanedTitles = data
-        .map((item: any) => item.attributes.title.trim())
-        .filter(
-          (value: any, index: any, self: any) => self.indexOf(value) === index
-        )
-        .sort();
+  //     const cleanedTitles = data
+  //       .map((item: any) => item.attributes.title.trim())
+  //       .filter(
+  //         (value: any, index: any, self: any) => self.indexOf(value) === index
+  //       )
+  //       .sort();
 
-      setCountriesList(cleanedTitles);
-    } catch (error) {
-      console.error("Error fetching titles:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  //     setCountriesList(cleanedTitles);
+  //   } catch (error) {
+  //     console.error("Error fetching titles:", error);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
-  useEffect(() => {
-    fetchAllAndCleanCountries();
-  }, [countriesQuery?.data]);
+  // useEffect(() => {
+  //   fetchAllAndCleanCountries();
+  // }, [countriesQuery?.data]);
 
   const reportsQuery = useQuery({
     queryKey: ["caseStudies"],
@@ -228,6 +232,19 @@ const PortalHome = () => {
   useEffect(() => {
     setReports(reportsQuery?.data?.data?.data);
   }, [reportsQuery?.data]);
+
+  const allIndicatorsQuery = useQuery({
+    queryKey: ["a_indicators"],
+    queryFn: async () =>
+      await customPublicRequest
+        .get(
+          `drupalconnection/indicators/fetch-first-indicators?title="Algeria"`
+        )
+        .then((res: any) => {
+          return res;
+        }),
+  });
+  console.log("all indicators", allIndicatorsQuery?.data?.data);
 
   return (
     <>
@@ -333,7 +350,7 @@ const PortalHome = () => {
                   <div className={style.boxBody}>
                     <ul className={style.countries}>
                       {allCountriesQuery?.isLoading && (
-                        <div className="flex items-center">Loading...</div>
+                        <div className={style.loader}>Loading...</div>
                       )}
                       {allCountriesQuery?.data &&
                         allCountriesQuery.data.map((result: any) => (
@@ -362,17 +379,21 @@ const PortalHome = () => {
                   </div>
                   <div className={style.boxBody}>
                     <ul className={style.sources}>
-                      <li>Population size</li>
-                      <li>Mobile money regulatory index</li>
-                      <li>Population size, Male</li>
-                      <li>Access to electricity (% of population)</li>
-                      <li>Financial Inclusion Rate, Female</li>
-                      <li>Financial inclusion strategy</li>
-                      <li>GDP per capita (constant 2015 US$)</li>
-                      <li>Measure of data connectivity</li>
-                      <li>Total number of active agents</li>
-                      <li>GDP</li>
-                      <li>Population size, Female</li>
+                      {/* <li>Population size</li> */}
+                      {allIndicatorsQuery?.isLoading && (
+                        <div className={style.loader}>Loading...</div>
+                      )}
+                      {allIndicatorsQuery?.data?.data &&
+                        Object.entries(allIndicatorsQuery.data.data).map(
+                          ([key, value]) => (
+                            <li key={key}>
+                              <Link href={`/indicator/${cleanUrlPath(key)}`}>
+                                {convertFieldName(key)}
+                              </Link>
+                              {/* {key} */}
+                            </li>
+                          )
+                        )}
                     </ul>
                   </div>
                 </div>

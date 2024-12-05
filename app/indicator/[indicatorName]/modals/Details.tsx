@@ -73,26 +73,40 @@ const Details = (props: any) => {
           <div className={style.detailsContent}>
             <p>{props?.indicatorInfo?.field_long_definition}</p>
             {/* <p>ID: </p> */}
-            <p>Source: {props?.indicatorInfo?.field_dir_source}</p>
-            <p>License: {props?.indicatorInfo?.field_license}</p>
-            <p>
-              Aggregation method:{" "}
-              {props?.indicatorInfo?.field_regional_aggregrational_me}
-            </p>
+            {props?.indicatorInfo?.field_dir_source && (
+              <p>Source: {props?.indicatorInfo?.field_dir_source}</p>
+            )}
+            {props?.indicatorInfo?.field_license && (
+              <p>License: {props?.indicatorInfo?.field_license}</p>
+            )}
+            {props?.indicatorInfo?.field_regional_aggregrational_me && (
+              <p>
+                Aggregation method:{" "}
+                {props?.indicatorInfo?.field_regional_aggregrational_me}
+              </p>
+            )}
             {/* <p>Development reference: </p>
             <p>General comments:</p> */}
-            <p>
-              Limitations and expectations:{" "}
-              {props?.indicatorInfo?.field_limitations}
-            </p>
-            <p>
-              Long definition: {props?.indicatorInfo?.field_long_definition}
-            </p>
-            <p>Periodicity: {props?.indicatorInfo?.field_periodicity}</p>
-            <p>
-              Statistical concept and methodology:{" "}
-              {props?.indicatorInfo?.field_methodology}
-            </p>
+            {props?.indicatorInfo?.field_limitations && (
+              <p>
+                Limitations and expectations:{" "}
+                {props?.indicatorInfo?.field_limitations}
+              </p>
+            )}
+            {props?.indicatorInfo?.field_long_definition && (
+              <p>
+                Long definition: {props?.indicatorInfo?.field_long_definition}
+              </p>
+            )}
+            {props?.indicatorInfo?.field_periodicity && (
+              <p>Periodicity: {props?.indicatorInfo?.field_periodicity}</p>
+            )}
+            {props?.indicatorInfo?.field_methodology && (
+              <p>
+                Statistical concept and methodology:{" "}
+                {props?.indicatorInfo?.field_methodology}
+              </p>
+            )}
             {/* <p>Topic</p> */}
           </div>
         </motion.div>

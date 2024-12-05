@@ -1,11 +1,13 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { use, useContext, useEffect, useState } from "react";
 import style from "./Indicators.module.scss";
 import Link from "next/link";
 import { cleanUrlPath, convertFieldName } from "../utils/format";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "../utils/requestMethods";
 import { CircularProgress } from "@mui/material";
+import { IndicatorContext } from "../context/IndicatorContext";
+import { useRouter } from "next/navigation";
 
 const Indicators = () => {
   useEffect(() => {
@@ -18,8 +20,11 @@ const Indicators = () => {
     scrollToTop();
   }, []);
 
+  const router = useRouter();
+
   const [currentView, setCurrentView] = useState("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
 
   const socialQuery = useQuery({
     queryKey: ["socio_economic_overview"],
@@ -92,6 +97,13 @@ const Indicators = () => {
   });
   const msmeData = msmeQuery?.data ? msmeQuery?.data[0] : {};
 
+  const indicatorSelect = (indicator: any) => {
+    setIndicatorState({
+      ...indicatorState,
+      title: convertFieldName(indicator),
+    });
+    router.push("/indicator/" + cleanUrlPath(convertFieldName(indicator)));
+  };
   return (
     <div className={style.container}>
       {digitalQuery.isLoading ? (
@@ -187,13 +199,16 @@ const Indicators = () => {
                   {Object.entries(socialData)
                     .slice(1)
                     .map(([key]: any) => (
-                      <Link
-                        href={`/indicator/${cleanUrlPath(
-                          convertFieldName(key)
-                        )}`}
-                      >
+                      // <Link
+                      //   href={`/indicator/${cleanUrlPath(
+                      //     convertFieldName(key)
+                      //   )}`}
+                      // >
+                      //   <p>{convertFieldName(key)}</p>
+                      // </Link>
+                      <div onClick={() => indicatorSelect(key)}>
                         <p>{convertFieldName(key)}</p>
-                      </Link>
+                      </div>
                     ))}
                 </div>
               </div>

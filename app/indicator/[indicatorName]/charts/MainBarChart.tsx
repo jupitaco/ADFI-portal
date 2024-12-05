@@ -34,7 +34,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
   // Data
   const data: DataPoint[] = chartData;
   //
-  console.log("data", data);
+  //console.log("data", data);
 
   //
 
@@ -87,7 +87,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
                   animationFillMode: "forwards",
                 }}
               >
-                {formatLargeNumber(tick)}
+                {tick && formatLargeNumber(tick)}
               </text>
             </g>
           ))}
@@ -195,7 +195,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
                 textAnchor="middle"
                 className="text-xs font-medium text-emerald-700"
               >
-                {formatLargeNumber(hoveredBar.value)}
+                {hoveredBar?.value && formatLargeNumber(hoveredBar?.value)}
               </text>
             </g>
           )}

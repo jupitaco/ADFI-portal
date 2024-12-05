@@ -237,6 +237,12 @@
   }
 }
 
+.loader {
+  height: 400px;
+  @include flexRegular(row, center);
+  text-align: center;
+}
+
 @media (max-width: 1290px) {
   .content {
     width: 94%;
