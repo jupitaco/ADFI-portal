@@ -318,7 +318,7 @@ export default function page() {
             to integrate data into reports or presentations.
           </p>
 
-          <figure className='w-8/12 mx-auto my-5'>
+          <figure className='w-3/12 mx-auto my-5'>
             <Image src={allImages.Download} alt='' />
           </figure>
 
