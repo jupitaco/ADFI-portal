@@ -309,7 +309,7 @@ export default function page() {
             </li>
           </ul>
         </article>
-        <article id='Downloads' className='mt-10'>
+        <article id='Downloading' className='mt-10'>
           <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold mb-2'>
             Downloads
           </h3>
@@ -372,8 +372,6 @@ export default function page() {
               Dynamic Updates: Embedded charts automatically update as new data
               becomes available.
             </li>
-
-            <li></li>
           </ul>
         </article>
       </section>
