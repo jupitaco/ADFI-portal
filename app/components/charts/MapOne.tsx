@@ -5,6 +5,8 @@ import data from "@/app/utils/data/africanCodes.json";
 import countries from "@/app/utils/data/world_countries.json";
 import africanCountryCodes from "@/app/utils/data/africanCodes.json";
 
+import style from "./Charts.module.scss";
+
 const MapOne = (props: any) => {
   const [tooltipContent, setTooltipContent] = useState("");
   function getAfricanCountries(geojsonData: any) {
@@ -39,35 +41,36 @@ const MapOne = (props: any) => {
   //     </div>
   //   );
   // Custom label rendering function
-  const customLabel = (feature: any) => {
-    const countryName = feature.properties.name;
-    const value = feature.value || 0; // Assume value is part of feature; adjust as necessary
-    return (
-      <div style={labelStyle}>
-        <strong>{countryName}</strong>
-        <p>Value: {value.toLocaleString()}</p>
-      </div>
-    );
-  };
+  // const customLabel = (feature: any) => {
+  //   const countryName = feature.properties.name;
+  //   const value = feature.value || 0; // Assume value is part of feature; adjust as necessary
+  //   return (
+  //     <div style={labelStyle}>
+  //       <strong>{countryName}</strong>
+  //       <p>Value: {value.toLocaleString()}</p>
+  //     </div>
+  //   );
+  // };
 
   // Styling for the label
-  const labelStyle: React.CSSProperties = {
-    backgroundColor: "#f0f0f0",
-    border: "11px solid #ccc",
-    borderRadius: "10px",
-    padding: "5px 10px",
-    boxShadow: "0 2px 5px rgba(0, 0, 0, 0.2)",
-    fontSize: "12px",
-    color: "#333",
-    maxWidth: "100px",
-    textAlign: "center",
-  };
+  // const labelStyle: React.CSSProperties = {
+  //   backgroundColor: "#f0f0f0",
+  //   border: "11px solid #ccc",
+  //   borderRadius: "10px",
+  //   padding: "5px 10px",
+  //   boxShadow: "0 2px 5px rgba(0, 0, 0, 0.2)",
+  //   fontSize: "12px",
+  //   color: "#333",
+  //   maxWidth: "100px",
+  //   textAlign: "center",
+  // };
 
   return (
     <>
       <ResponsiveChoroplethCanvas
         data={data}
-        features={africanCountries?.features}
+        features={allCountriesGeoJSON?.features}
+        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
         //colors="RdBu"
         colors="BuGn"
         domain={[0, 1000000]}
@@ -84,6 +87,7 @@ const MapOne = (props: any) => {
         borderWidth={0.3}
         //borderColor="transparent"
         borderColor="#999999"
+        isInteractive={true}
         legends={[
           {
             anchor: "right",
@@ -108,18 +112,48 @@ const MapOne = (props: any) => {
             ],
           },
         ]}
+        // legends={[
+        //   {
+        //     anchor: "bottom-left",
+        //     direction: "column",
+        //     justify: true,
+        //     translateX: 20,
+        //     translateY: -100,
+        //     itemsSpacing: 0,
+        //     itemWidth: 94,
+        //     itemHeight: 18,
+        //     itemDirection: "left-to-right",
+        //     itemTextColor: "#444444",
+        //     itemOpacity: 0.85,
+        //     symbolSize: 18,
+        //     effects: [
+        //       {
+        //         on: "hover",
+        //         style: {
+        //           itemTextColor: "#000000",
+        //           itemOpacity: 1,
+        //         },
+        //       },
+        //     ],
+        //   },
+        // ]}
       />
+      <div className={style.zTxt}>
+        <p>Map zoom</p>
+      </div>
 
       <div
         style={{
           display: "flex",
-          gap: "10px",
-          marginTop: "20px",
-          background: "#fff",
         }}
+        className={style.zoomBtns}
       >
-        <button onClick={increaseScale}>+</button>
-        <button onClick={decreaseScale}>-</button>
+        <button className={style.plus} onClick={increaseScale}>
+          +
+        </button>
+        <button className={style.minus} onClick={decreaseScale}>
+          -
+        </button>
       </div>
     </>
   );
