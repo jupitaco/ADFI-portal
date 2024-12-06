@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import MapOne from "../components/charts/MapOne";
 import style from "./Charts.module.scss";
+import Map22 from "../components/charts/Map22";
 
 const MapMain = () => {
   const [translation, setTranslation] = useState<[number, number]>([0.3, 0.55]); // Initial translate values
