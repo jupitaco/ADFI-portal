@@ -389,6 +389,7 @@ const SingleIndicator = () => {
           return res;
         }),
   });
+  console.log("allIndicators", allIndicatorsQuery?.data);
 
   return (
     <>

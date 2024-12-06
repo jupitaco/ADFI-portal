@@ -116,29 +116,29 @@ const MainLineChart = ({
 
   const minYear = Math.min(...allYears);
   const maxYear = Math.max(...allYears);
-  // const minValue = Math.min(...allValues);
-  // const maxValue = Math.max(...allValues);
+  const minValue = Math.min(...allValues);
+  const maxValue = Math.max(...allValues);
   // const minValue = Math.floor(Math.min(...allValues) / 10000000) * 10000000;
   // const maxValue = Math.ceil(Math.max(...allValues) / 10000000) * 10000000;
 
-  const maxVal = Math.max(...allValues);
-  const minVal = Math.min(...allValues);
+  // const maxVal = Math.max(...allValues);
+  // const minVal = Math.min(...allValues);
 
-  let step, minValue, maxValue;
+  // let step, minValue, maxValue;
 
-  if (maxVal > 10000000) {
-    step = 10000000;
-    minValue = Math.floor(minVal / 10000000) * 10000000;
-    maxValue = Math.ceil(maxVal / 10000000) * 10000000;
-  } else if (maxVal > 10000) {
-    step = 10000;
-    minValue = Math.floor(minVal / 10000) * 10000;
-    maxValue = Math.ceil(maxVal / 10000) * 10000;
-  } else {
-    step = 10;
-    minValue = Math.floor(minVal / 10) * 10;
-    maxValue = Math.ceil(maxVal / 10) * 10;
-  }
+  // if (maxVal > 10000000) {
+  //   step = 10000000;
+  //   minValue = Math.floor(minVal / 10000000) * 10000000;
+  //   maxValue = Math.ceil(maxVal / 10000000) * 10000000;
+  // } else if (maxVal > 10000) {
+  //   step = 10000;
+  //   minValue = Math.floor(minVal / 10000) * 10000;
+  //   maxValue = Math.ceil(maxVal / 10000) * 10000;
+  // } else {
+  //   step = 10;
+  //   minValue = Math.floor(minVal / 10) * 10;
+  //   maxValue = Math.ceil(maxVal / 10) * 10;
+  // }
 
   const xScale = (x: number) => {
     const paddingFactor = 0.98;
@@ -161,14 +161,14 @@ const MainLineChart = ({
     return <div className={style.loader}>Loading chart data...</div>;
   }
 
-  const yGridLines = [];
-  for (let i = minValue; i <= maxValue; i += step) {
-    yGridLines.push(i);
-  }
-  // const yGridLines = Array.from(
-  //   { length: 8 },
-  //   (_, i) => minValue + i * ((maxValue - minValue) / 7)
-  // );
+  // const yGridLines = [];
+  // for (let i = minValue; i <= maxValue; i += step) {
+  //   yGridLines.push(i);
+  // }
+  const yGridLines = Array.from(
+    { length: 8 },
+    (_, i) => minValue + i * ((maxValue - minValue) / 7)
+  );
   const xGridLines = Array.from(
     { length: 8 },
     (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 7)
