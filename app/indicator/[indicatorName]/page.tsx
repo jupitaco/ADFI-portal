@@ -274,6 +274,19 @@ const SingleIndicator = () => {
   });
   console.log("tableData", tableQuery?.data);
 
+  // data for map
+  const mapEndpoint =
+    "drupalconnection/adfiportal.online/jsonapi/node/countries_regions";
+
+  // const mapQuery = useQuery({
+  //   queryKey: ["mapData"],
+  //   queryFn: async () =>
+  //     await customPublicRequest(mapEndpoint).then((res: any) => {
+  //       return res?.data;
+  //     }),
+  // });
+  // console.log("mapData", mapQuery?.data);
+
   return (
     <>
       <AnimatePresence mode="wait">
