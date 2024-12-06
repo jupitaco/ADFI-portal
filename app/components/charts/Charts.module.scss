@@ -48,3 +48,24 @@
     background: #9fa5a5;
   }
 }
+
+.tooltip {
+  position: relative;
+  margin-bottom: -3em;
+  //border: 1px solid #000;
+}
+.toolTxt {
+  position: absolute;
+  top: 1.3em;
+  text-align: center;
+  width: 100%;
+  p {
+    font-size: 11px;
+    color: #525252;
+  }
+  h3 {
+    font-size: 14px;
+    color: #367347;
+    font-weight: 500;
+  }
+}

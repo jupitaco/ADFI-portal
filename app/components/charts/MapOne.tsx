@@ -4,8 +4,12 @@ import { ResponsiveChoroplethCanvas } from "@nivo/geo";
 import data from "@/app/utils/data/africanCodes.json";
 import countries from "@/app/utils/data/world_countries.json";
 import africanCountryCodes from "@/app/utils/data/africanCodes.json";
+//import sampleJSON from "@/app/utils/data/saample.json";
+import toolImg from "./tool.svg";
 
 import style from "./Charts.module.scss";
+import Image from "next/image";
+import { formatLargeNumber } from "@/app/utils/format";
 
 const MapOne = (props: any) => {
   const [tooltipContent, setTooltipContent] = useState("");
@@ -34,12 +38,12 @@ const MapOne = (props: any) => {
     setProjectionScale((prevScale) => Math.max(25, prevScale - 25)); // Prevents scale from going below 5
   };
 
-  //   const customLabel = (feature: any) => (
-  //     <div style={labelStyle}>
-  //       <strong>{feature.properties.name}</strong>
-  //       <p>Value: {feature.value?.toLocaleString()}</p>
-  //     </div>
-  //   );
+  // const customLabel = (feature: any) => (
+  //   <div style={labelStyle}>
+  //     <strong>{(feature as any)?.properties?.name}</strong>
+  //     {feature?.value && <p>Value:{(feature as any)?.value}</p>}
+  //   </div>
+  // );
   // Custom label rendering function
   // const customLabel = (feature: any) => {
   //   const countryName = feature.properties.name;
@@ -52,18 +56,18 @@ const MapOne = (props: any) => {
   //   );
   // };
 
-  // Styling for the label
-  // const labelStyle: React.CSSProperties = {
-  //   backgroundColor: "#f0f0f0",
-  //   border: "11px solid #ccc",
-  //   borderRadius: "10px",
-  //   padding: "5px 10px",
-  //   boxShadow: "0 2px 5px rgba(0, 0, 0, 0.2)",
-  //   fontSize: "12px",
-  //   color: "#333",
-  //   maxWidth: "100px",
-  //   textAlign: "center",
-  // };
+  //Styling for the label
+  const labelStyle: React.CSSProperties = {
+    backgroundColor: "#f0f0f0",
+    border: "11px solid #ccc",
+    borderRadius: "10px",
+    padding: "5px 10px",
+    boxShadow: "0 2px 5px rgba(0, 0, 0, 0.2)",
+    fontSize: "12px",
+    color: "#333",
+    maxWidth: "100px",
+    textAlign: "center",
+  };
 
   return (
     <>
@@ -112,31 +116,23 @@ const MapOne = (props: any) => {
             ],
           },
         ]}
-        // legends={[
-        //   {
-        //     anchor: "bottom-left",
-        //     direction: "column",
-        //     justify: true,
-        //     translateX: 20,
-        //     translateY: -100,
-        //     itemsSpacing: 0,
-        //     itemWidth: 94,
-        //     itemHeight: 18,
-        //     itemDirection: "left-to-right",
-        //     itemTextColor: "#444444",
-        //     itemOpacity: 0.85,
-        //     symbolSize: 18,
-        //     effects: [
-        //       {
-        //         on: "hover",
-        //         style: {
-        //           itemTextColor: "#000000",
-        //           itemOpacity: 1,
-        //         },
-        //       },
-        //     ],
-        //   },
-        // ]}
+        //tooltip={customLabel}
+        tooltip={({ feature }) => {
+          console.log("feeee", feature);
+          return (
+            <div className={style.tooltip}>
+              <div className={style.toolImage}>
+                <Image src={toolImg} alt="label" />
+              </div>
+              <div className={style.toolTxt}>
+                <p> {(feature as any)?.properties?.name}</p>
+                {feature.value && (
+                  <h3> {formatLargeNumber((feature as any)?.value)}</h3>
+                )}
+              </div>
+            </div>
+          );
+        }}
       />
       <div className={style.zTxt}>
         <p>Map zoom</p>
