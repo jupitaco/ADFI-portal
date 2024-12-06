@@ -11,7 +11,7 @@ import {
   convertLinkUrl,
   formatNumber,
 } from "@/app/utils/format";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "@/app/utils/requestMethods";
 import { AnimatePresence } from "framer-motion";
 
@@ -36,6 +36,7 @@ import DataTableSingle from "./DataTableSingle";
 import DataTableMain from "./DataTableMain";
 import { Line, LineChart, YAxis } from "recharts";
 import Link from "next/link";
+import { set } from "date-fns";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -72,6 +73,7 @@ const SingleIndicator = () => {
   const [indicatorInfo, setIndicatorInfo] = useState<any>();
   const [chartData, setChartData] = useState<RegionData[]>([]);
   const [barChartData, setBarChartData] = useState<any>([]);
+  const [mapData, setMapData] = useState<any>([]);
   const param = useParams()?.indicatorName.toString();
   const currentIndicator = capitalizeFirstLetter(convertLinkUrl(param));
   const sideBar = document.getElementById("sideBar");
@@ -105,7 +107,7 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  console.log("indicatorQuery >", indicatorQuery);
+  //console.log("indicatorQuery >", indicatorQuery);
   //to get initial data
 
   // Query for additional locations
@@ -127,7 +129,7 @@ const SingleIndicator = () => {
     //   }
     // }
   });
-  console.log("additionalData", fetchResults);
+  //console.log("additionalData", fetchResults);
 
   useEffect(() => {
     if (additionalData) {
@@ -178,7 +180,7 @@ const SingleIndicator = () => {
         // })
       );
 
-    console.log("regionalData", regionalData);
+    //console.log("regionalData", regionalData);
 
     //Process data to handle missing values
     const processedData =
@@ -233,7 +235,7 @@ const SingleIndicator = () => {
         };
       });
       setChartData(formattedData);
-      console.log("formattedData", formattedData);
+      //console.log("formattedData", formattedData);
 
       const barChartDataRe = processedData?.map((array) => {
         // Get country name from first item
@@ -282,7 +284,7 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  console.log("tableData", tableQuery?.data?.data);
+  //console.log("tableData", tableQuery?.data?.data);
   const tableData = tableQuery?.data?.data ? tableQuery?.data?.data : "";
 
   type Attributes = {
@@ -363,20 +365,45 @@ const SingleIndicator = () => {
   const fieldKey = `field_${param}`;
   const processedFields = processFields(tableData, fieldKey);
 
-  console.log("proc", processedFields);
+  //console.log("proc", processedFields);
 
   // data for map
-  const mapEndpoint =
-    "drupalconnection/adfiportal.online/jsonapi/node/countries_regions";
+  const mapEndpoint = "/drupalconnection/polygon-geojson/enriched/filter";
 
+  const mapObj = {
+    countryNames: locations,
+    year: "2023",
+    title: param,
+  };
   // const mapQuery = useQuery({
   //   queryKey: ["mapData"],
   //   queryFn: async () =>
-  //     await customPublicRequest(mapEndpoint).then((res: any) => {
+  //     await customPublicRequest.post(mapEndpoint).then((res: any) => {
   //       return res?.data;
   //     }),
   // });
   // console.log("mapData", mapQuery?.data);
+
+  const mapMutation = useMutation({
+    mutationFn: async () =>
+      customPublicRequest?.post(
+        `/drupalconnection/polygon-geojson/enriched/filter`,
+        mapObj
+      ),
+    onError: (err: any) => {
+      console.log("err", err);
+    },
+    onSuccess: (res: any) => {
+      //queryClient.invalidateQueries({ queryKey: ["userCourses"] });
+      console.log("res>>>1", res?.data);
+      setMapData(res?.data);
+    },
+  });
+
+  useEffect(() => {
+    mapMutation.mutate();
+    //set map data
+  }, [locations]);
 
   const allIndicatorsQuery = useQuery({
     queryKey: ["a_indicators"],
@@ -389,7 +416,7 @@ const SingleIndicator = () => {
           return res;
         }),
   });
-  console.log("allIndicators", allIndicatorsQuery?.data);
+  //console.log("allIndicators", allIndicatorsQuery?.data);
 
   return (
     <>
@@ -521,7 +548,9 @@ const SingleIndicator = () => {
                   {currentChart === "bar" && chartData && (
                     <MainBarChart chartData={barChartData} />
                   )}
-                  {currentChart === "map" && <MapMain />}
+                  {currentChart === "map" && mapData && (
+                    <MapMain mapData={mapData} />
+                  )}
 
                   {currentChart === "table" && chartData && (
                     <Table chartData={chartData} locations={locations} />
