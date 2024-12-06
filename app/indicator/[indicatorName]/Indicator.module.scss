@@ -213,11 +213,12 @@
   //border: 1px solid #000;
   //z-index: 1000;
   //top: 24.5em; // Adjust this value for desired spacing from top
-
-  margin-top: 5em;
-  top: 5em;
+  //left: 2em;
+  background: #fff;
+  margin-top: 6em;
+  top: 6em;
   height: 80vh;
-  right: 5em;
+  right: 3em;
   width: 25%;
   // Prevent sidebar from sticking to the very edge
   @media (max-height: 800px) {

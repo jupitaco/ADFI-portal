@@ -4,7 +4,13 @@ import style from "./Indicator.module.scss";
 import SearchMultiTagInput from "./MultiSearch";
 import { CircularProgress } from "@mui/material";
 import { useParams } from "next/navigation";
-import { capitalizeFirstLetter, convertLinkUrl } from "@/app/utils/format";
+import {
+  capitalizeFirstLetter,
+  cleanUrlPath,
+  convertFieldName,
+  convertLinkUrl,
+  formatNumber,
+} from "@/app/utils/format";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "@/app/utils/requestMethods";
 import { AnimatePresence } from "framer-motion";
@@ -26,6 +32,10 @@ import Details from "./modals/Details";
 import ShareModal from "./modals/Share";
 import Table from "./charts/Table";
 import { IndicatorContext } from "@/app/context/IndicatorContext";
+import DataTableSingle from "./DataTableSingle";
+import DataTableMain from "./DataTableMain";
+import { Line, LineChart, YAxis } from "recharts";
+import Link from "next/link";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -272,7 +282,88 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  console.log("tableData", tableQuery?.data);
+  console.log("tableData", tableQuery?.data?.data);
+  const tableData = tableQuery?.data?.data ? tableQuery?.data?.data : "";
+
+  type Attributes = {
+    [key: string]: any; // Allows any additional dynamic keys
+  };
+
+  type YearData = {
+    year: string;
+    attributes: Attributes;
+  };
+
+  type CountryData = {
+    [country: string]: YearData[];
+  };
+
+  type ProcessedField = {
+    fieldName: string;
+    recentYear: string | null;
+    recentValue: number;
+    historicalData: { year: string; value: number }[];
+  };
+
+  function processFields(
+    data: CountryData,
+    fieldKey: string
+  ): ProcessedField[] {
+    const excludedCountries = [
+      "East African",
+      "East Africa",
+      "Southern Africa",
+      "Africa",
+      "West Africa",
+      "Central Africa",
+    ];
+
+    return Object.entries(data)
+      .filter(([country]) => !excludedCountries.includes(country)) // Exclude specified countries
+      .map(([country, records]) => {
+        // Sort records by year in descending order
+        const sortedRecords = [...records].sort(
+          (a, b) => parseInt(b.year) - parseInt(a.year)
+        );
+
+        // Find the earliest available record with a valid value for the dynamic key
+        const earliestAvailableRecord = sortedRecords.find(
+          (record) =>
+            record.attributes?.[fieldKey] !== undefined &&
+            record.attributes?.[fieldKey] !== null
+        );
+
+        const recentYear = earliestAvailableRecord?.year || null;
+        const recentValue =
+          earliestAvailableRecord?.attributes?.[fieldKey] !== undefined &&
+          earliestAvailableRecord?.attributes?.[fieldKey] !== null
+            ? parseFloat(earliestAvailableRecord.attributes[fieldKey])
+            : 0;
+
+        // Extract historical data
+        const historicalData = records.map((record) => ({
+          year: record.year,
+          value:
+            record.attributes?.[fieldKey] !== undefined &&
+            record.attributes?.[fieldKey] !== null
+              ? parseFloat(record.attributes[fieldKey])
+              : 0,
+        }));
+
+        return {
+          fieldName: country,
+          recentYear,
+          recentValue,
+          historicalData,
+        };
+      });
+  }
+
+  // Pass the dynamic key
+  const fieldKey = `field_${param}`;
+  const processedFields = processFields(tableData, fieldKey);
+
+  console.log("proc", processedFields);
 
   // data for map
   const mapEndpoint =
@@ -286,6 +377,18 @@ const SingleIndicator = () => {
   //     }),
   // });
   // console.log("mapData", mapQuery?.data);
+
+  const allIndicatorsQuery = useQuery({
+    queryKey: ["a_indicators"],
+    queryFn: async () =>
+      await customPublicRequest
+        .get(
+          `drupalconnection/indicators/fetch-first-indicators?title="Algeria"`
+        )
+        .then((res: any) => {
+          return res;
+        }),
+  });
 
   return (
     <>
@@ -434,6 +537,10 @@ const SingleIndicator = () => {
                     </p>
                   </div>
                 </div>
+                {/* {tableQuery?.data && ( */}
+                {/* <DataTableSingle data={tableQuery?.data?.data} /> */}
+                {/* )} */}
+
                 <div className={style.table}>
                   <div className={style.tableTop}>
                     <p>Country</p>
@@ -441,114 +548,40 @@ const SingleIndicator = () => {
                     <p>Value</p>
                     <p>Trend</p>
                   </div>
-                  <div className={style.tableItem}>
-                    <p>Algeria</p>
 
-                    <p className="mr-8">2023</p>
-
-                    <p>
-                      <span>2 Million</span>
-                    </p>
-
-                    <div className={style.chart}>
-                      <Image src={Chart} alt="chart" />
-                    </div>
-                  </div>
-                  <div className={style.tableItem}>
-                    <p>Angola</p>
-
-                    <p className="mr-8">2023</p>
-
-                    <p>
-                      <span>2 Million</span>
-                    </p>
-
-                    <div className={style.chart}>
-                      <Image src={Chart} alt="chart" />
-                    </div>
-                  </div>
-                  <div className={style.tableItem}>
-                    <p>Benin</p>
-
-                    <p className="mr-8">2023</p>
-
-                    <p>
-                      <span>2 Million</span>
-                    </p>
-
-                    <div className={style.chart}>
-                      <Image src={Chart} alt="chart" />
-                    </div>
-                  </div>
-                  <div className={style.tableItem}>
-                    <p>Botswanna</p>
-
-                    <p className="mr-8">2023</p>
-
-                    <p>
-                      <span>2 Million</span>
-                    </p>
-
-                    <div className={style.chart}>
-                      <Image src={Chart} alt="chart" />
-                    </div>
-                  </div>
-                  <div className={style.tableItem}>
-                    <p>Burkina Faso</p>
-
-                    <p className="mr-8">2023</p>
-
-                    <p>
-                      <span>2 Million</span>
-                    </p>
-
-                    <div className={style.chart}>
-                      <Image src={Chart} alt="chart" />
-                    </div>
-                  </div>
-                  <div className={style.tableItem}>
-                    <p>Burundi</p>
-
-                    <p className="mr-8">2023</p>
-
-                    <p>
-                      <span>2 Million</span>
-                    </p>
-
-                    <div className={style.chart}>
-                      <Image src={Chart} alt="chart" />
-                    </div>
-                  </div>
-                  <div className={style.tableItem}>
-                    <p>Cape Verde</p>
-
-                    <p className="mr-8">2023</p>
-
-                    <p>
-                      <span>2 Million</span>
-                    </p>
-
-                    <div className={style.chart}>
-                      <Image src={Chart} alt="chart" />
-                    </div>
-                  </div>
-                  <div className={style.tableItem}>
-                    <p>Cameroun</p>
-
-                    <p className="mr-8">2023</p>
-
-                    <p>
-                      <span>2 Million</span>
-                    </p>
-
-                    <div className={style.chart}>
-                      {/* <Image src={Chart} alt="chart" /> */}
-                    </div>
-                  </div>
+                  {processedFields &&
+                    processedFields.map((field, index) => (
+                      <div className={style.tableItem} key={index}>
+                        <p>{convertFieldName(field.fieldName)}</p>
+                        <p>{field.recentYear || "N/A"}</p>
+                        <p>
+                          {" "}
+                          <span>{formatNumber(field.recentValue)}</span>
+                        </p>
+                        <div className={style.chart}>
+                          <LineChart
+                            width={100}
+                            height={91}
+                            data={field.historicalData}
+                          >
+                            <YAxis hide domain={["auto", "auto"]} />
+                            <Line
+                              type="natural"
+                              dataKey="value"
+                              stroke="#367347"
+                              dot={false}
+                            />
+                          </LineChart>
+                        </div>
+                      </div>
+                    ))}
                 </div>
               </div>
             </div>
-            <div className={style.sideBar} id="sideBar">
+            <div
+              className={style.sticky}
+              //id="sideBar"
+            >
               <div className={style.downloadBox}>
                 <div className="flex cursor-pointer">
                   <svg
@@ -634,16 +667,17 @@ const SingleIndicator = () => {
                 </p>
                 <ul>
                   <li>Population size</li>
-                  <li>GDP per capita (constant 2015 US$)</li>
-                  <li>Access to electricity (% of population)</li>
-                  <li>Measure of data connectivity</li>
-                  <li>Mobile money regulatory index</li>
-                  <li>Financial inclusion strategy</li>
-                  <li>Number of ATMs</li>
-                  <li>Total number of active agents</li>
-                  <li>Ownership of debit / credit cards</li>
-                  <li>Measure of data connectivity</li>
-                  <li>Number of POS machines</li>
+                  {allIndicatorsQuery?.data?.data &&
+                    Object.entries(allIndicatorsQuery.data.data)
+                      .slice(0, 10)
+                      .map(([key, value]) => (
+                        <li key={key}>
+                          <Link href={`/indicator/${cleanUrlPath(key)}`}>
+                            {convertFieldName(key)}
+                          </Link>
+                          {/* {key} */}
+                        </li>
+                      ))}
                 </ul>
               </div>
             </div>

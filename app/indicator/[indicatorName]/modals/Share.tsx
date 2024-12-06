@@ -5,7 +5,7 @@ import Image from "next/image";
 
 import Close from "./close.svg";
 import MultiContinentChart from "./MtSmall";
-import AfricanCountriesChart from "./BarSmall";
+import MainBarChart from "../charts/MainBarChart";
 import MapMain from "@/app/charts/MapMain";
 import Table from "../charts/Table";
 
@@ -87,15 +87,15 @@ const Share = (props: any) => {
                 />
               )}
               {props?.currentChart === "bar" && props?.chartData && (
-                <AfricanCountriesChart chartData={props?.chartData} />
+                <MainBarChart chartData={props?.chartData} />
               )}
               {props?.currentChart === "map" && <MapMain />}
-              {props?.currentChart === "table" && props?.chartData && (
+              {/* {props?.currentChart === "table" && props?.chartData && (
                 <Table
                   chartData={props?.chartData}
                   // location={props?.location}
                 />
-              )}
+              )} */}
             </div>
           </div>
           <div className={style.shareBox}></div>
