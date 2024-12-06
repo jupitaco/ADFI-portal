@@ -13,22 +13,24 @@ import { formatLargeNumber } from "@/app/utils/format";
 
 const MapOne = (props: any) => {
   const [tooltipContent, setTooltipContent] = useState("");
-  function getAfricanCountries(geojsonData: any) {
-    // List of ISO codes for African countries
+  // function getAfricanCountries(geojsonData: any) {
+  //   // List of ISO codes for African countries
 
-    // Filter the GeoJSON data by checking if the country's ISO code is in the list
-    return {
-      type: "FeatureCollection",
-      features: geojsonData.features.filter((country: { id: string }) =>
-        africanCountryCodes.includes(country.id)
-      ),
-    };
-  }
+  //   // Filter the GeoJSON data by checking if the country's ISO code is in the list
+  //   return {
+  //     type: "FeatureCollection",
+  //     features: geojsonData.features.filter((country: { id: string }) =>
+  //       africanCountryCodes.includes(country.id)
+  //     ),
+  //   };
+  // }
 
-  const allCountriesGeoJSON = countries;
-  const africanCountries = getAfricanCountries(allCountriesGeoJSON);
+  //const allCountriesGeoJSON = countries;
+  // const africanCountries = getAfricanCountries(allCountriesGeoJSON);
 
   const [projectionScale, setProjectionScale] = useState(326);
+
+  console.log("mapdata", props?.mapData);
 
   // Scale
   const increaseScale = () => {
@@ -38,46 +40,18 @@ const MapOne = (props: any) => {
     setProjectionScale((prevScale) => Math.max(25, prevScale - 25)); // Prevents scale from going below 5
   };
 
-  // const customLabel = (feature: any) => (
-  //   <div style={labelStyle}>
-  //     <strong>{(feature as any)?.properties?.name}</strong>
-  //     {feature?.value && <p>Value:{(feature as any)?.value}</p>}
-  //   </div>
-  // );
-  // Custom label rendering function
-  // const customLabel = (feature: any) => {
-  //   const countryName = feature.properties.name;
-  //   const value = feature.value || 0; // Assume value is part of feature; adjust as necessary
-  //   return (
-  //     <div style={labelStyle}>
-  //       <strong>{countryName}</strong>
-  //       <p>Value: {value.toLocaleString()}</p>
-  //     </div>
-  //   );
-  // };
-
-  //Styling for the label
-  const labelStyle: React.CSSProperties = {
-    backgroundColor: "#f0f0f0",
-    border: "11px solid #ccc",
-    borderRadius: "10px",
-    padding: "5px 10px",
-    boxShadow: "0 2px 5px rgba(0, 0, 0, 0.2)",
-    fontSize: "12px",
-    color: "#333",
-    maxWidth: "100px",
-    textAlign: "center",
-  };
+  const minValue = 5000000;
+  const maxValue = 100000000;
 
   return (
     <>
       <ResponsiveChoroplethCanvas
         data={data}
-        features={allCountriesGeoJSON?.features}
+        // features={allCountriesGeoJSON?.features}
+        features={props?.mapData?.features}
         margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
         //colors="RdBu"
         colors="BuGn"
-        domain={[0, 1000000]}
         unknownColor="#F0F0F0"
         label="properties.name"
         //label={customLabel}
@@ -92,6 +66,7 @@ const MapOne = (props: any) => {
         //borderColor="transparent"
         borderColor="#999999"
         isInteractive={true}
+        domain={[minValue, maxValue]}
         legends={[
           {
             anchor: "right",
@@ -105,6 +80,7 @@ const MapOne = (props: any) => {
             itemDirection: "left-to-right",
             itemOpacity: 0.85,
             symbolSize: 18,
+
             effects: [
               {
                 on: "hover",
@@ -114,6 +90,7 @@ const MapOne = (props: any) => {
                 },
               },
             ],
+            //range: [minValue, maxValue],
           },
         ]}
         //tooltip={customLabel}

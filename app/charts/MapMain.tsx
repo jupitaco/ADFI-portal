@@ -4,7 +4,7 @@ import MapOne from "../components/charts/MapOne";
 import style from "./Charts.module.scss";
 import Map22 from "../components/charts/Map22";
 
-const MapMain = () => {
+const MapMain = (props: any) => {
   const [translation, setTranslation] = useState<[number, number]>([0.3, 0.55]); // Initial translate values
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(
@@ -48,7 +48,7 @@ const MapMain = () => {
           userSelect: "none", // Prevent text selection during drag
         }}
       >
-        <MapOne translation={translation} />
+        <MapOne mapData={props.mapData} translation={translation} />
       </div>
     </>
   );
