@@ -51,9 +51,31 @@ const AfricanCountriesChart = ({ chartData }: any) => {
   const barWidth = (innerWidth / data.length) * 0.7;
   const barSpacing = (innerWidth / data.length) * 0.3;
 
+  // const maxVal = Math.ceil(Math.max(...data.map((d) => d.value)));
+  // const minVal = Math.ceil(Math.max(...data.map((d) => d.value)));
+
+  // let step, minValue, maxValue;
+
+  // if (maxVal > 10000000) {
+  //   step = 10000000;
+  //   minValue = Math.floor(minVal / 10000000) * 10000000;
+  //   maxValue = Math.ceil(maxVal / 10000000) * 10000000;
+  // } else if (maxVal > 10000) {
+  //   step = 10000;
+  //   minValue = Math.floor(minVal / 10000) * 10000;
+  //   maxValue = Math.ceil(maxVal / 10000) * 10000;
+  // } else {
+  //   step = 10;
+  //   minValue = Math.floor(minVal / 10) * 10;
+  //   maxValue = Math.ceil(maxVal / 10) * 10;
+  // }
+
   // Generate Y-axis ticks
   const yTicks = Array.from({ length: 8 }, (_, i) => (i * maxValue) / 7);
-
+  // const yTicks = [];
+  // for (let i = minValue; i <= maxValue; i += step) {
+  //   yTicks.push(i);
+  // }
   return (
     <div className="relative bg-white ">
       <div className="ml-8 mb-4 text-xs text-#525252">Value</div>

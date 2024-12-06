@@ -389,6 +389,7 @@ const SingleIndicator = () => {
           return res;
         }),
   });
+  console.log("allIndicators", allIndicatorsQuery?.data);
 
   return (
     <>
@@ -548,7 +549,12 @@ const SingleIndicator = () => {
                     <p>Value</p>
                     <p>Trend</p>
                   </div>
-
+                  {tableQuery?.isLoading && (
+                    <div className={style.loadingBx}>
+                      <CircularProgress color="inherit" size="50px" />
+                      <p className="mt-4">Data Loading...</p>
+                    </div>
+                  )}
                   {processedFields &&
                     processedFields.map((field, index) => (
                       <div className={style.tableItem} key={index}>
@@ -666,7 +672,7 @@ const SingleIndicator = () => {
                   Explore popular indicators
                 </p>
                 <ul>
-                  <li>Population size</li>
+                  {/* <li>Population size</li> */}
                   {allIndicatorsQuery?.data?.data &&
                     Object.entries(allIndicatorsQuery.data.data)
                       .slice(0, 10)
