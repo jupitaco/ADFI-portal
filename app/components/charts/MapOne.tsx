@@ -120,17 +120,18 @@ const MapOne = (props: any) => {
         tooltip={({ feature }) => {
           console.log("feeee", feature);
           return (
-            <div className={style.tooltip}>
-              <div className={style.toolImage}>
-                <Image src={toolImg} alt="label" />
-              </div>
-              <div className={style.toolTxt}>
-                <p> {(feature as any)?.properties?.name}</p>
-                {feature.value && (
+            feature?.value && (
+              <div className={style.tooltip}>
+                <div className={style.toolImage}>
+                  <Image src={toolImg} alt="label" />
+                </div>
+                <div className={style.toolTxt}>
+                  <p> {(feature as any)?.properties?.name}</p>
+
                   <h3> {formatLargeNumber((feature as any)?.value)}</h3>
-                )}
+                </div>
               </div>
-            </div>
+            )
           );
         }}
       />
