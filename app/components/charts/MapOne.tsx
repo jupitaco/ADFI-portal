@@ -41,7 +41,7 @@ const MapOne = (props: any) => {
   };
 
   const minValue = 5000000;
-  const maxValue = 100000000;
+  const maxValue = 300000000;
 
   return (
     <>

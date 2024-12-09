@@ -97,6 +97,18 @@ const SingleIndicator = () => {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
+  // africa fetch
+  const africaEndpoint = `drupalconnection/all-africa/sum-all-fields`;
+
+  const afQuery = useQuery({
+    queryKey: ["afIndicator"],
+    queryFn: async () =>
+      await customPublicRequest.get(africaEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  console.log("afIndicator >", afQuery);
+
   // const indicatorsMultiple = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${locationsFormat}&filter[title][operator]=IN`;
   const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
 
@@ -107,7 +119,7 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  //console.log("indicatorQuery >", indicatorQuery);
+  console.log("indicatorQuery >", indicatorQuery);
   //to get initial data
 
   // Query for additional locations
@@ -527,7 +539,11 @@ const SingleIndicator = () => {
                       </div>
                     </div>
                     <div className={style.chartsBtns}>
-                      <button onClick={() => setCurrentModal("Share")}>
+                      <button
+                        onClick={() =>
+                          currentChart === "line" && setCurrentModal("Share")
+                        }
+                      >
                         <Image src={Share} alt="share" />
                         Share
                       </button>

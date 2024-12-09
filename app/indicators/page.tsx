@@ -196,20 +196,21 @@ const Indicators = () => {
                 <div className={style.subTabs}></div>
 
                 <div className={style.indicators}>
-                  {Object.entries(socialData)
-                    .slice(1)
-                    .map(([key]: any) => (
-                      // <Link
-                      //   href={`/indicator/${cleanUrlPath(
-                      //     convertFieldName(key)
-                      //   )}`}
-                      // >
-                      //   <p>{convertFieldName(key)}</p>
-                      // </Link>
-                      <div onClick={() => indicatorSelect(key)}>
-                        <p>{convertFieldName(key)}</p>
-                      </div>
-                    ))}
+                  {socialData &&
+                    Object?.entries(socialData)
+                      .slice(1)
+                      .map(([key]: any) => (
+                        // <Link
+                        //   href={`/indicator/${cleanUrlPath(
+                        //     convertFieldName(key)
+                        //   )}`}
+                        // >
+                        //   <p>{convertFieldName(key)}</p>
+                        // </Link>
+                        <div onClick={() => indicatorSelect(key)}>
+                          <p>{convertFieldName(key)}</p>
+                        </div>
+                      ))}
                 </div>
               </div>
             )}
@@ -219,17 +220,18 @@ const Indicators = () => {
                 <div className={style.subTabs}></div>
 
                 <div className={style.indicators}>
-                  {Object.entries(digitalData)
-                    .slice(1)
-                    .map(([key]: any) => (
-                      <Link
-                        href={`/indicator/${cleanUrlPath(
-                          convertFieldName(key)
-                        )}`}
-                      >
-                        <p>{convertFieldName(key)}</p>
-                      </Link>
-                    ))}
+                  {digitalData &&
+                    Object.entries(digitalData)
+                      .slice(1)
+                      .map(([key]: any) => (
+                        <Link
+                          href={`/indicator/${cleanUrlPath(
+                            convertFieldName(key)
+                          )}`}
+                        >
+                          <p>{convertFieldName(key)}</p>
+                        </Link>
+                      ))}
                 </div>
               </div>
             )}
@@ -239,17 +241,18 @@ const Indicators = () => {
                 <div className={style.subTabs}></div>
 
                 <div className={style.indicators}>
-                  {Object.entries(financialData)
-                    .slice(1)
-                    .map(([key]: any) => (
-                      <Link
-                        href={`/indicator/${cleanUrlPath(
-                          convertFieldName(key)
-                        )}`}
-                      >
-                        <p>{convertFieldName(key)}</p>
-                      </Link>
-                    ))}
+                  {financialData &&
+                    Object.entries(financialData)
+                      .slice(1)
+                      .map(([key]: any) => (
+                        <Link
+                          href={`/indicator/${cleanUrlPath(
+                            convertFieldName(key)
+                          )}`}
+                        >
+                          <p>{convertFieldName(key)}</p>
+                        </Link>
+                      ))}
                 </div>
               </div>
             )}
@@ -259,17 +262,18 @@ const Indicators = () => {
                 <div className={style.subTabs}></div>
 
                 <div className={style.indicators}>
-                  {Object.entries(paymentData)
-                    .slice(1)
-                    .map(([key]: any) => (
-                      <Link
-                        href={`/indicator/${cleanUrlPath(
-                          convertFieldName(key)
-                        )}`}
-                      >
-                        <p>{convertFieldName(key)}</p>
-                      </Link>
-                    ))}
+                  {paymentData &&
+                    Object.entries(paymentData)
+                      .slice(1)
+                      .map(([key]: any) => (
+                        <Link
+                          href={`/indicator/${cleanUrlPath(
+                            convertFieldName(key)
+                          )}`}
+                        >
+                          <p>{convertFieldName(key)}</p>
+                        </Link>
+                      ))}
                 </div>
               </div>
             )}
@@ -278,17 +282,18 @@ const Indicators = () => {
                 <h4>Policy & Regulations</h4>
 
                 <div className={style.indicators}>
-                  {Object.entries(policyData)
-                    .slice(1)
-                    .map(([key]: any) => (
-                      <Link
-                        href={`/indicator/${cleanUrlPath(
-                          convertFieldName(key)
-                        )}`}
-                      >
-                        <p>{convertFieldName(key)}</p>
-                      </Link>
-                    ))}
+                  {policyData &&
+                    Object.entries(policyData)
+                      .slice(1)
+                      .map(([key]: any) => (
+                        <Link
+                          href={`/indicator/${cleanUrlPath(
+                            convertFieldName(key)
+                          )}`}
+                        >
+                          <p>{convertFieldName(key)}</p>
+                        </Link>
+                      ))}
                 </div>
               </div>
             )}
@@ -317,17 +322,18 @@ const Indicators = () => {
                 </div> */}
 
                 <div className={style.indicators}>
-                  {Object.entries(msmeData)
-                    .slice(1)
-                    .map(([key]: any) => (
-                      <Link
-                        href={`/indicator/${cleanUrlPath(
-                          convertFieldName(key)
-                        )}`}
-                      >
-                        <p>{convertFieldName(key)}</p>
-                      </Link>
-                    ))}
+                  {msmeData &&
+                    Object.entries(msmeData)
+                      .slice(1)
+                      .map(([key]: any) => (
+                        <Link
+                          href={`/indicator/${cleanUrlPath(
+                            convertFieldName(key)
+                          )}`}
+                        >
+                          <p>{convertFieldName(key)}</p>
+                        </Link>
+                      ))}
                 </div>
               </div>
             )}

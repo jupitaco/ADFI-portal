@@ -1,5 +1,5 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import style from "./Header.module.scss";
 import Image from "next/image";
 
@@ -60,10 +60,10 @@ const Header = () => {
       name: "How-to Guide",
       path: "/how-to-guide",
     },
-    {
-      name: "Metrics Directory",
-      path: "/metrics",
-    },
+    // {
+    //   name: "Metrics Directory",
+    //   path: "/metrics",
+    // },
   ];
 
   const languages = [
@@ -81,13 +81,48 @@ const Header = () => {
     },
   ];
 
+  // References for each dropdown button and its respective dropdown menu
+  const buttonRef1 = useRef<HTMLLIElement>(null);
+  const dropdownRef1 = useRef<HTMLDivElement>(null);
+  const buttonRef2 = useRef<HTMLLIElement>(null);
+  const dropdownRef2 = useRef<HTMLDivElement>(null);
+
+  // Toggle dropdown visibility
   const handleMoreToggle = () => {
     setShowMore((prev) => !prev);
   };
+
   const handleLangToggle = () => {
     setShowLangs((prev) => !prev);
   };
 
+  // Close dropdowns when clicking outside of them
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      buttonRef1.current &&
+      !buttonRef1.current.contains(event.target as Node) &&
+      dropdownRef1.current &&
+      !dropdownRef1.current.contains(event.target as Node)
+    ) {
+      setShowMore(false);
+    }
+    if (
+      buttonRef2.current &&
+      !buttonRef2.current.contains(event.target as Node) &&
+      dropdownRef2.current &&
+      !dropdownRef2.current.contains(event.target as Node)
+    ) {
+      setShowLangs(false);
+    }
+  };
+
+  // Add event listener when the component mounts
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
   const handleClose = () => {
     setShowModal(false);
   };
@@ -237,9 +272,10 @@ const Header = () => {
                 ))}
                 <li
                   className="flex items-center cursor-pointer"
-                  // onMouseEnter={handleMoreToggle}
-                  // onMouseLeave={handleMoreToggle}
                   onClick={handleMoreToggle}
+                  ref={buttonRef1}
+
+                  //onClick={toggleDropdown}
                 >
                   More
                   <svg
@@ -260,6 +296,7 @@ const Header = () => {
                   </svg>
                   {showMore && (
                     <div
+                      ref={dropdownRef1}
                       className={`${style.dropDownMore}
                       animate__animated animate__fadeIn animate__faster`}
                       // {style.dropDownMore}
@@ -357,6 +394,7 @@ const Header = () => {
                   // onMouseEnter={handleLangToggle}
                   //onMouseLeave={handleLangToggle}
                   onClick={handleLangToggle}
+                  ref={buttonRef2}
                 >
                   English
                   <svg
@@ -377,6 +415,7 @@ const Header = () => {
                   </svg>
                   {showLangs && (
                     <div
+                      ref={dropdownRef2}
                       className={`${style.dropDownLang}
                       animate__animated animate__fadeIn animate__faster`}
                       // {style.dropDownMore}

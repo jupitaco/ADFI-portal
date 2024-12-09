@@ -17,7 +17,7 @@
 .modal,
 .modal2 {
   position: fixed;
-  top: 10vh;
+  top: 6.5vh;
   overflow: auto;
   padding: 2em;
   max-height: 85vh;
@@ -68,12 +68,14 @@
 .shareContent {
   //border: 1px solid #000;
   width: 90%;
-  margin: auto;
+  margin: 0.5em 1em 0 1em;
+  background: #f9f9f9;
+  padding: 0.4em;
 }
 
 .shareChart {
   background: #f9f9f9;
-  margin-top: 2em;
+  margin-top: 1em;
   position: relative;
   z-index: 10;
   img {
@@ -83,4 +85,29 @@
     width: 89px;
     height: 32px;
   }
+}
+.shareTop {
+  @include flexRegular(row, space-between);
+  margin-top: 1em;
+}
+.embedTxt {
+  color: #525252;
+  font-size: 0.85em;
+  font-weight: 300;
+}
+.copy {
+  cursor: pointer;
+  @include flexRegular(row, flex-start);
+  color: #367347;
+  svg {
+    margin-right: 5px;
+  }
+}
+.embedBx {
+  margin-top: 0.5em;
+  border: 1px solid #dee5ed;
+  padding: 0.5em 1em;
+  font-size: 0.9em;
+  color: #576262;
+  font-weight: 300;
 }

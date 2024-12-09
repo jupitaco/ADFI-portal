@@ -191,7 +191,7 @@ const PortalHome = () => {
         return res;
       }),
   });
-  console.log("country ><> Query", allCountriesQuery.data);
+  //console.log("country ><> Query", allCountriesQuery.data);
 
   // const fetchAllAndCleanCountries = async () => {
   //   try {
@@ -221,8 +221,9 @@ const PortalHome = () => {
   const reportsQuery = useQuery({
     queryKey: ["caseStudies"],
     queryFn: async () =>
-      await publicRequest
-        .get(`jsonapi/node/database_reports`)
+      await customPublicRequest
+        // .get(`jsonapi/node/database_reports`)
+        .get(`drupalconnection/reports/fetch-all`)
         .then((res: any) => {
           return res;
         }),
@@ -230,7 +231,7 @@ const PortalHome = () => {
   console.log("reports", reportsQuery);
 
   useEffect(() => {
-    setReports(reportsQuery?.data?.data?.data);
+    setReports(reportsQuery?.data?.data);
   }, [reportsQuery?.data]);
 
   const allIndicatorsQuery = useQuery({
@@ -244,7 +245,7 @@ const PortalHome = () => {
           return res;
         }),
   });
-  console.log("all indicators", allIndicatorsQuery?.data?.data);
+  //console.log("all indicators", allIndicatorsQuery?.data?.data);
 
   return (
     <>

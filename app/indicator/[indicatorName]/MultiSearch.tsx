@@ -172,105 +172,105 @@ const SearchMultiTagInput: React.FC<Props> = ({
   return (
     <>
       <div>
-        {tags.length < TAG_LIMIT && (
-          <div className={style.searchBox}>
-            <div className={style.groupTags}>
-              {tags.map((tag, index) => (
-                <div key={index} className={style.groupTag}>
-                  <span>{tag.title}</span>
-                  {/* Only show remove button if it's not the default country tag */}
-                  {!(index === 0 && tag.title === currentCountry) ? (
-                    <button
-                      onClick={() => removeTag(index)}
-                      className={`rounded-full p-0.5 
+        {/* {tags.length < TAG_LIMIT && ( */}
+        <div className={style.searchBox}>
+          <div className={style.groupTags}>
+            {tags.map((tag, index) => (
+              <div key={index} className={style.groupTag}>
+                <span>{tag.title}</span>
+                {/* Only show remove button if it's not the default country tag */}
+                {!(index === 0 && tag.title === currentCountry) ? (
+                  <button
+                    onClick={() => removeTag(index)}
+                    className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
-                    >
-                      <X size={11} />
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => router.back()} // go back to home
-                      className={`rounded-full p-0.5 
-                  ${style.tagBtn}`}
-                    >
-                      <X size={11} />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-            <input
-              type="text"
-              value={inputValue}
-              onChange={handleInputChange}
-              onFocus={() => setPlaceText("")}
-              placeholder={placeText}
-            />
-            {tags.length > 1 && (
-              <div className={style.clearTag} onClick={clearAll}>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <circle cx="10" cy="10" r="10" fill="#F0F0F0" />
-                  <g clipPath="url(#clip0_3495_6659)">
-                    <path
-                      d="M13.125 6.875L6.875 13.125"
-                      stroke="#525252"
-                      stroke-width="1.04167"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M6.875 6.875L13.125 13.125"
-                      stroke="#525252"
-                      stroke-width="1.04167"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </g>
-                  <defs>
-                    <clipPath id="clip0_3495_6659">
-                      <rect
-                        width="12.5"
-                        height="12.5"
-                        fill="white"
-                        transform="translate(3.75 3.75)"
-                      />
-                    </clipPath>
-                  </defs>
-                </svg>
-              </div>
-            )}
-            {inputValue && (
-              <div className={style.searchDrop}>
-                {countriesQuery.isLoading ? (
-                  <div className="p-2">Loading...</div>
-                ) : results.length > 0 ? (
-                  <>
-                    {results.map((result, index) => (
-                      <div
-                        key={`${result.type}-${result.title}-${index}`}
-                        className={style.result}
-                        onClick={() => addTag(result)}
-                      >
-                        <p>{result.title}</p>
-                        <div className={style.resTag}>
-                          <p>{result.type}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </>
+                  >
+                    <X size={11} />
+                  </button>
                 ) : (
-                  <div className="p-2">No results found</div>
+                  <button
+                    onClick={() => router.back()} // go back to home
+                    className={`rounded-full p-0.5 
+                  ${style.tagBtn}`}
+                  >
+                    <X size={11} />
+                  </button>
                 )}
               </div>
-            )}
+            ))}
           </div>
-        )}
+          <input
+            type="text"
+            value={inputValue}
+            onChange={handleInputChange}
+            onFocus={() => setPlaceText("")}
+            placeholder={placeText}
+          />
+          {tags.length > 1 && (
+            <div className={style.clearTag} onClick={clearAll}>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="10" cy="10" r="10" fill="#F0F0F0" />
+                <g clipPath="url(#clip0_3495_6659)">
+                  <path
+                    d="M13.125 6.875L6.875 13.125"
+                    stroke="#525252"
+                    stroke-width="1.04167"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M6.875 6.875L13.125 13.125"
+                    stroke="#525252"
+                    stroke-width="1.04167"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_3495_6659">
+                    <rect
+                      width="12.5"
+                      height="12.5"
+                      fill="white"
+                      transform="translate(3.75 3.75)"
+                    />
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+          )}
+          {inputValue && (
+            <div className={style.searchDrop}>
+              {countriesQuery.isLoading ? (
+                <div className="p-2">Loading...</div>
+              ) : results.length > 0 ? (
+                <>
+                  {results.map((result, index) => (
+                    <div
+                      key={`${result.type}-${result.title}-${index}`}
+                      className={style.result}
+                      onClick={() => addTag(result)}
+                    >
+                      <p>{result.title}</p>
+                      <div className={style.resTag}>
+                        <p>{result.type}</p>
+                      </div>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <div className="p-2">No results found</div>
+              )}
+            </div>
+          )}
+        </div>
+        {/* )} */}
       </div>
     </>
   );
