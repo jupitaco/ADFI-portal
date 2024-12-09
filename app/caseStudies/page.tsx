@@ -1,40 +1,38 @@
 "use client";
-
 import React, { useEffect, useState } from "react";
 import style from "@/app/Generic.module.scss";
 import Image from "next/image";
 
 import heroImg from "./assets/case.png";
-//import Re1 from "./assets/re1.png";
 import Empty from "./assets/empty.png";
-//import Re2 from "./assets/re2.png";
-import { SelectFilter } from "./FilterSelect";
+//import { SelectFilter } from "./FilterSelect";
 import Dropdown from "./Dropdown";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import { format } from "date-fns";
-import Link from "next/link";
+//import Link from "next/link";
 
 const CaseStudies = () => {
   //const [results, setResults] = useState<any>([]);
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  const endpoint = `${baseUrl}jsonapi/node/database_reports`;
+  //const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  //const endpoint = `${baseUrl}jsonapi/node/database_reports`;
+  // const fetchAllPages = async (path: string): Promise<any[]> => {
+  //   let results: any = [];
+  //   let nextUrl = `${path}?page[limit]=999`;
+
+  //   while (nextUrl) {
+  //     const response = await fetch(nextUrl);
+  //     const data: any = await response.json();
+  //     results = [...results, ...data.data];
+  //     nextUrl = data.links?.next?.href;
+  //   }
+  //   //console.log("results", results);
+  //   return results;
+  // };
+
+  const filter = "/and-filter?";
   const endpoint2 = `drupalconnection/reports/fetch-all`;
-  const fetchAllPages = async (path: string): Promise<any[]> => {
-    let results: any = [];
-    let nextUrl = `${path}?page[limit]=999`;
-
-    while (nextUrl) {
-      const response = await fetch(nextUrl);
-      const data: any = await response.json();
-      results = [...results, ...data.data];
-      nextUrl = data.links?.next?.href;
-    }
-    //console.log("results", results);
-
-    return results;
-  };
 
   const reportsQuery = useQuery({
     queryKey: ["caseStudies"],
@@ -48,8 +46,6 @@ const CaseStudies = () => {
   });
   //console.log("case studies", reportsQuery?.data);
 
-  //https://adfi-app-379b4af0e830.herokuapp.com/drupalconnection/reports/fetch-all
-
   const reportsData = reportsQuery?.data
     ? Object.values(reportsQuery?.data)
     : [];
@@ -57,11 +53,9 @@ const CaseStudies = () => {
   const [results, setResults] = useState<any>();
 
   useEffect(() => {
-    //reportsData && setResults(reportsData);
     reportsQuery?.data && setResults(reportsData.slice(0, ITEMS_PER_LOAD));
-
-    console.log("reportsData", reportsData);
-    console.log("results", results);
+    // console.log("reportsData", reportsData);
+    // console.log("results", results);
   }, [reportsQuery?.data]);
 
   const [currentIndex, setCurrentIndex] = useState(ITEMS_PER_LOAD);
@@ -78,33 +72,10 @@ const CaseStudies = () => {
     console.log("index", currentIndex);
   };
 
-  const siteUrl = "https://adfiportal.online";
-  // const handleDownload = async (link: string) => {};
-  // const handleDownload = (
-  //   event: React.MouseEvent<HTMLButtonElement>,
-  //   link: string
-  // ) => {
-  //   event.preventDefault();
-  //   //alert(link);
-  //   // Create an anchor element to trigger the download
-  //   const anchor = document.createElement("a");
-  //   anchor.href = siteUrl + link;
+  //const siteUrl = "https://adfiportal.online";
+  const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
 
-  //   // Extract the file name from the URL for the `download` attribute
-  //   const fileName = link.split("/").pop() || "download.pdf";
-
-  //   anchor.download = fileName; // Set the file name for the downloaded file
-  //   document.body.appendChild(anchor);
-  //   anchor.click();
-  //   document.body.removeChild(anchor);
-  // };
-  const handleDownload = (
-    event: React.MouseEvent<HTMLButtonElement>,
-    siteUrl: string,
-    fileUrl: string
-  ) => {
-    event.preventDefault(); // Prevent default button action
-
+  const handleDownload = (siteUrl: string, fileUrl: string) => {
     if (!fileUrl) return; // If no URL is provided, stop execution
 
     const fullUrl = `${siteUrl}${fileUrl}`; // Combine siteUrl and fileUrl
@@ -117,6 +88,12 @@ const CaseStudies = () => {
     anchor.click();
     document.body.removeChild(anchor);
   };
+
+  const handleDownload2 = (fileUrl: string) => {
+    const fullUrl = `${siteUrl}${fileUrl}`;
+    window.open(fullUrl, "_blank");
+  };
+
   return (
     <>
       <div className={style.container}>
@@ -245,7 +222,19 @@ const CaseStudies = () => {
                     </p>
                   </div>
                   <div className={style.imgBox}>
-                    <Image src={Empty} alt="report" />
+                    <Image
+                      width={100}
+                      height={100}
+                      src={
+                        report?.attributes?.field_image?.attributes?.uri?.url
+                          ? siteUrl +
+                            report?.attributes?.field_image?.attributes?.uri
+                              ?.url
+                          : Empty
+                      }
+                      alt="report"
+                    />
+                    {/* <Image src={Empty} alt="report" /> */}
                     <div className={style.reTag}>
                       <p>{report?.attributes?.field_type || "Reports"}</p>
                     </div>
@@ -264,9 +253,6 @@ const CaseStudies = () => {
                             siteUrl +
                             report?.attributes?.field_d?.attributes?.uri.url
                           }
-                          download={
-                            report?.attributes?.field_d?.attributes?.filename
-                          }
                         >
                           View
                         </a>
@@ -274,13 +260,16 @@ const CaseStudies = () => {
                       <button
                         className={style.downloadBtn}
                         type="button"
-                        onClick={(event) =>
-                          handleDownload(
-                            event,
-                            siteUrl, // Pass siteUrl dynamically
-                            report?.attributes?.field_d?.attributes?.uri.url ||
-                              "" // Use dynamic URL here
-                          )
+                        onClick={
+                          () =>
+                            handleDownload(
+                              siteUrl,
+                              report?.attributes?.field_d?.attributes?.uri.url
+                            )
+                          // handleDownload2(
+                          //   //siteUrl, // Pass siteUrl dynamically
+                          //   report?.attributes?.field_d?.attributes?.uri.url
+                          // )
                         }
                       >
                         Download

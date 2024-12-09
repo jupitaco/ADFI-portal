@@ -203,11 +203,21 @@ const Countries = () => {
                 <div className={style.regions}>
                   <h4>Regions</h4>
 
-                  <p>Central Africa</p>
-                  <p>Eastern Africa</p>
-                  <p>Northern Africa</p>
-                  <p>Southern Africa</p>
-                  <p>Western Africa</p>
+                  <Link href="/country/central_africa">
+                    <p>Central Africa</p>
+                  </Link>
+                  <Link href="/country/eastern_africa">
+                    <p>Eastern Africa</p>
+                  </Link>
+                  <Link href="/country/northern_africa">
+                    <p>Northern Africa</p>
+                  </Link>
+                  <Link href="/country/southern_africa">
+                    <p>Southern Africa</p>
+                  </Link>
+                  <Link href="/country/western_africa">
+                    <p>Western Africa</p>
+                  </Link>
                 </div>
               </>
             ) : (

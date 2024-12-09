@@ -518,7 +518,7 @@ const SingleCountry = () => {
               <div className={style.title}>
                 <div>
                   <h2>
-                    {countryOneTitle}
+                    {convertFieldName(countryOneTitle)}
                     {secondCountry !== "" ? ", " + secondCountry : ""}
                   </h2>
                   {/* <p>Data availability: 98 / 104 metrics available (94.23%)</p> */}

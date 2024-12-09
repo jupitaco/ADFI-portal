@@ -97,6 +97,18 @@ const SingleIndicator = () => {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
+  // africa fetch
+  const africaEndpoint = `jsonapi/node/countries_regions`;
+
+  const afQuery = useQuery({
+    queryKey: ["afIndicator"],
+    queryFn: async () =>
+      await publicRequest.get(africaEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  console.log("afIndicator >", afQuery);
+
   // const indicatorsMultiple = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${locationsFormat}&filter[title][operator]=IN`;
   const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
 

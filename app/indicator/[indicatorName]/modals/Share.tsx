@@ -98,7 +98,11 @@ const Share = (props: any) => {
               )} */}
             </div>
           </div>
-          <div className={style.shareBox}></div>
+          <div className={style.shareBox}>
+            <div className={style.shareTop}>
+              <p>Embed code</p>
+            </div>
+          </div>
         </motion.div>
       </div>
     </>
