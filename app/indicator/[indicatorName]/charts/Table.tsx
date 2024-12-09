@@ -41,29 +41,6 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
             {/* <p>{locations[0]?.toUpperCase()}</p> */}
           </div>
 
-          {/* {Object.entries(groupedByYear).map(([year, values]) => (
-              <div key={year}>
-                <p>
-                  <strong>{year}:</strong>
-                </p>
-                {values?.map((value: any, index: any) => (
-                  <p key={index}>&nbsp;&nbsp;{value}</p>
-                ))}
-              </div>
-            ))} */}
-
-          {/* <div  className={style.tableItemM}>
-              <div className={style.chartTableItemM}>
-                <p>{item?.year}</p>
-              </div>
-              
-                <div className={style.chartTableValueM}>
-                  {/* <p>{item?.value && formatLargeNumber(item?.value)}</p> */}
-          {/* <p>{val}</p> */}
-          {/* </div> */}
-
-          {/* </div> */}
-
           {Object.entries(groupedByYear).map(([year, values]: any) => (
             <div className={style.tableItemM}>
               <div className={style.chartTableItemM}>
@@ -81,7 +58,8 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
         <div className={style.chartTable}>
           <div className={style.chartTableTop}>
             <p>Year</p>
-            <p>{locations[0]?.toUpperCase()}</p>
+            {/* <p>{locations[0]?.toUpperCase()}</p> */}
+            <p>Africa</p>
           </div>
 
           {chartData[0]?.data?.map((item: any, index: any) => (

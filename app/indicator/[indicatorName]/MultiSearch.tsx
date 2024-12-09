@@ -61,7 +61,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const [inputValue, setInputValue] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const TAG_LIMIT = 4;
+  const TAG_LIMIT = 6;
 
   // Set default tag on component mount
   useEffect(() => {

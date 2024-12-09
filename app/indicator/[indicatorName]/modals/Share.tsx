@@ -84,7 +84,8 @@ const Share = (props: any) => {
                 style={{
                   textAlign: "center",
                   fontSize: ".85rem",
-                  color: "black",
+                  color: "#367347",
+                  fontWeight: "500",
                 }}
               >
                 {props?.currentIndicator}
