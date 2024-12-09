@@ -33,9 +33,9 @@ const MultiregionChart = ({
     y: number;
   } | null>(null);
 
-  const width = 600;
-  const height = 400;
-  const margin = { top: 40, right: 120, bottom: 40, left: 70 };
+  const width = 670;
+  const height = 380;
+  const margin = { top: 40, right: 180, bottom: 40, left: 80 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -129,7 +129,7 @@ const MultiregionChart = ({
   );
 
   return (
-    <div className="relative bg-white">
+    <div className="relative ">
       {/* <div className="absolute right-4 top-0 flex items-center gap-2">
         <Switch
           checked={showLabels}

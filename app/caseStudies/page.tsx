@@ -72,27 +72,59 @@ const CaseStudies = () => {
     console.log("index", currentIndex);
   };
 
-  //const siteUrl = "https://adfiportal.online";
-  const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
+  const siteUrl = "https://adfiportal.online";
+  //const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
 
-  const handleDownload = (siteUrl: string, fileUrl: string) => {
+  const handleDownload = (fileUrl: string) => {
     if (!fileUrl) return; // If no URL is provided, stop execution
 
     const fullUrl = `${siteUrl}${fileUrl}`; // Combine siteUrl and fileUrl
 
-    const anchor = document.createElement("a");
-    anchor.href = fullUrl;
-    anchor.download = fileUrl.split("/").pop() || "download.pdf"; // Ensure the file is downloaded with a proper name
+    // const anchor = document.createElement("a");
+    // anchor.href = fullUrl;
+    // anchor.download = fileUrl.split("/").pop() || "download.pdf"; // Ensure the file is downloaded with a proper name
 
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
+    // document.body.appendChild(anchor);
+    // anchor.click();
+    // document.body.removeChild(anchor);
+
+    // Create a hidden anchor element
+    const link = document.createElement("a");
+    link.href = `${fullUrl}`;
+    link.setAttribute("download", ""); // Forces download
+    link.style.display = "none";
+    document.body.appendChild(link);
+
+    // Trigger click and cleanup
+    link.click();
+    document.body.removeChild(link);
   };
 
-  const handleDownload2 = (fileUrl: string) => {
-    const fullUrl = `${siteUrl}${fileUrl}`;
-    window.open(fullUrl, "_blank");
-  };
+  // const handleDownload = async (fileUrl: string) => {
+  //   try {
+  //     const fullUrl = `${siteUrl}${fileUrl}`;
+
+  //     // Fetch the file
+  //     const response = await fetch(fullUrl);
+  //     const blob = await response.blob();
+
+  //     // Create download link
+  //     const downloadUrl = window.URL.createObjectURL(blob);
+  //     const link = document.createElement("a");
+  //     link.href = downloadUrl;
+  //     link.download = fileUrl.split("/").pop() || "document.pdf"; // Gets filename from URL or uses default
+
+  //     // Trigger download
+  //     document.body.appendChild(link);
+  //     link.click();
+
+  //     // Cleanup
+  //     document.body.removeChild(link);
+  //     window.URL.revokeObjectURL(downloadUrl);
+  //   } catch (error) {
+  //     console.error("Download failed:", error);
+  //   }
+  // };
 
   return (
     <>
@@ -260,16 +292,14 @@ const CaseStudies = () => {
                       <button
                         className={style.downloadBtn}
                         type="button"
-                        onClick={
-                          () =>
-                            handleDownload(
-                              siteUrl,
-                              report?.attributes?.field_d?.attributes?.uri.url
-                            )
-                          // handleDownload2(
-                          //   //siteUrl, // Pass siteUrl dynamically
+                        onClick={() =>
+                          // handleDownload(
+                          //   siteUrl,
                           //   report?.attributes?.field_d?.attributes?.uri.url
                           // )
+                          handleDownload(
+                            report?.attributes?.field_d?.attributes?.uri.url
+                          )
                         }
                       >
                         Download
