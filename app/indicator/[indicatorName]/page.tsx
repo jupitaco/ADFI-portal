@@ -43,7 +43,12 @@ import {
   exportToPNG,
   exportToXML,
 } from "@/app/utils/exports";
-import { exportAsExcel, exportAsPNG, exportAsXML } from "../exports";
+import {
+  exportAsCSV,
+  exportAsExcel,
+  exportAsPNG,
+  exportAsXML,
+} from "../exports";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -825,7 +830,7 @@ const SingleIndicator = () => {
                   </p>
                 </div>
                 <div className={style.downloadLinks}>
-                  <p onClick={() => chartData && exportToCSV(chartData)}>CSV</p>
+                  <p onClick={() => chartData && exportAsCSV(chartData)}>CSV</p>
                   <svg
                     width="5"
                     height="4"
