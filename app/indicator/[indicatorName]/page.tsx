@@ -603,6 +603,7 @@ const SingleIndicator = () => {
             currentIndicator={currentIndicator}
             handleClose={handleClose}
             location={location}
+            param={param}
           />
         ) : (
           ""

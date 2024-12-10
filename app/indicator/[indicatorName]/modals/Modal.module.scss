@@ -86,6 +86,11 @@
     height: 32px;
   }
 }
+.logoI {
+  position: absolute;
+  // right: 3em;
+  z-index: 10;
+}
 .shareTop {
   @include flexRegular(row, space-between);
   margin-top: 1em;
@@ -97,6 +102,7 @@
 }
 .copy {
   cursor: pointer;
+  position: relative;
   @include flexRegular(row, flex-start);
   color: #367347;
   svg {
@@ -107,7 +113,41 @@
   margin-top: 0.5em;
   border: 1px solid #dee5ed;
   padding: 0.5em 1em;
-  font-size: 0.9em;
+  font-size: 0.85em;
   color: #576262;
   font-weight: 300;
+}
+
+.shareSocial {
+  margin-top: 1em;
+  @include flexRegular(row, space-between);
+  // border: 1px solid #dee5ed;
+}
+.icons {
+  @include flexRegular(row, flex-start);
+
+  img {
+    margin-right: 0.5em;
+  }
+}
+
+.copied,
+.copied2 {
+  background: #f7f7f7;
+  //width: 45px;
+  height: 24px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 300;
+  @include flexRegular(row, center);
+  padding: 0.1em 0.2em;
+}
+.copied {
+  position: absolute;
+  right: 10em;
+  //margin-right: 1em;
+}
+.copied2 {
+  margin-left: 1em;
+  margin-top: -5px;
 }

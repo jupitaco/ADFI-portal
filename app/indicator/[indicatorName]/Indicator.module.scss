@@ -366,7 +366,7 @@
 .tableTopM {
   margin-left: 1.5em;
   @include gridRegular(0.6%);
-  grid-template-columns: repeat(5, 16%);
+  grid-template-columns: repeat(6, 16%);
   border-bottom: 1px solid #525252;
   padding-bottom: 0.8em;
   p {
@@ -395,7 +395,7 @@
 .tableItemM {
   padding-left: 1.5em;
   @include gridRegular(0.6%);
-  grid-template-columns: repeat(5, 16%);
+  grid-template-columns: repeat(6, 16%);
 
   &::nth-child(even) {
     background-color: #f7f7f7;

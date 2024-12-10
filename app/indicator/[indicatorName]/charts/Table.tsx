@@ -31,7 +31,7 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
 
   return (
     <>
-      {locations?.length > 1 ? (
+      {locations?.length >= 1 ? (
         <div className={style.chartTableMulti}>
           <div className={style.tableTopM}>
             <p>Year</p>
