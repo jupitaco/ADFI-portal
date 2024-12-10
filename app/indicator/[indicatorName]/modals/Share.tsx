@@ -1,15 +1,25 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import style from "./Modal.module.scss";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
 import Close from "./close.svg";
 import MultiContinentChart from "./MtSmall";
-import MainBarChart from "../charts/MainBarChart";
-import MapMain from "@/app/charts/MapMain";
-import Table from "../charts/Table";
+// import MainBarChart from "../charts/MainBarChart";
+// import MapMain from "@/app/charts/MapMain";
+// import Table from "../charts/Table";
 
-import Logo from "./logo.png";
+import In from "./in.svg";
+import x from "./x.svg";
+import Facebook from "./facebook.svg";
+
+import {
+  FacebookShareButton,
+  TwitterShareButton,
+  LinkedinShareButton,
+} from "react-share";
+
+import LogoC from "./logo.png";
 
 const overlayFunc = {
   hidden: {
@@ -52,7 +62,51 @@ const modalFunc = {
   },
 };
 
+//const iframe = `<iframe src="https://adfi.vercel.app/share/widget?end=2023&indicators=MobilemoneL&locations=NG-GH&name_desc=false&skipRedirection=true&start=1960&view=chart" width="450" height="300" ></iframe>`;
+
 const Share = (props: any) => {
+  const [copy1, setCopy1] = useState(false);
+  const [copy2, setCopy2] = useState(false);
+  const [iframeCode, setIframeCode] = useState<any>("");
+  const copyToClipboard = async (text: string): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(text);
+      console.log("Text copied to clipboard:", text);
+
+      return true;
+    } catch (error) {
+      console.error("Failed to copy text to clipboard:", error);
+
+      return false;
+    }
+  };
+
+  const handleCopy = (copyType: any) => {
+    if (copyType === "copy1") {
+      copyToClipboard(iframeCode);
+      setCopy1(true);
+      setTimeout(() => {
+        setCopy1(false);
+      }, 3000);
+    }
+    if (copyType === "copy2") {
+      copyToClipboard(`https://adfi.vercel.app/indicator/${props?.param}`);
+      setCopy2(true);
+      setTimeout(() => {
+        setCopy1(false);
+      }, 3000);
+    }
+  };
+
+  const generateIframe = () => {
+    const baseUrl = "https://adfi.vercel.app/indicator"; // Replace with your hosted app URL
+
+    const iframe = `<iframe src="${baseUrl}?indicator=${props?.currentIndicator}+region=${props?.location}"width="200" height="200" style="border:none;"></iframe>`;
+    setIframeCode(iframe);
+  };
+  useEffect(() => {
+    generateIframe();
+  }, []);
   return (
     <>
       <div className={style.container}>
@@ -79,7 +133,6 @@ const Share = (props: any) => {
           </div>
           <div className={style.shareContent}>
             <div className={style.shareChart}>
-              {/* <Image src={Logo} alt="logo" /> */}
               <p
                 style={{
                   textAlign: "center",
@@ -90,6 +143,7 @@ const Share = (props: any) => {
               >
                 {props?.currentIndicator}
               </p>
+
               {props?.currentChart === "line" && props?.chartData && (
                 <MultiContinentChart
                   chartData={props?.chartData}
@@ -108,10 +162,14 @@ const Share = (props: any) => {
               )} */}
             </div>
           </div>
+
           <div className={style.shareBox}>
             <div className={style.shareTop}>
               <p className={style.embedTxt}>Embed code</p>
-              <div className={style.copy}>
+              <div
+                className={style.copy}
+                onClick={() => iframeCode && handleCopy("copy1")}
+              >
                 <svg
                   width="17"
                   height="17"
@@ -133,15 +191,64 @@ const Share = (props: any) => {
                   />
                 </svg>
 
-                <p>Copy code</p>
+                <p className="text-xs">Copy code</p>
               </div>
+              {copy1 && <div className={style.copied}>Copied</div>}
             </div>
-            <div className={style.embedBx}>
-              {`<iframe
-                src="https://adfi.org/share/widget?end=2023&indicators=MobilemoneL&locations=NG-GH&name_desc=false&skipRedirection=true&start=1960&view=chart"
-                width="450"
-                height="300"
-              ></iframe>`}
+            <div className={style.embedBx}>{iframeCode}</div>
+            <div className={style.shareSocial}>
+              <div className="flex cursor-pointer">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="mr-2"
+                >
+                  <g clip-path="url(#clip0_5767_14930)">
+                    <path
+                      d="M7.69418 5.06802C8.07325 5.249 8.40335 5.51831 8.65675 5.85332C8.91015 6.18833 9.07945 6.57927 9.15043 6.99328C9.22142 7.40729 9.19201 7.8323 9.06468 8.23259C8.93735 8.63288 8.71581 8.99677 8.41868 9.29368L5.79368 11.9187C5.3014 12.411 4.63371 12.6875 3.93752 12.6875C3.24132 12.6875 2.57364 12.411 2.08135 11.9187C1.58906 11.4264 1.3125 10.7587 1.3125 10.0625C1.3125 9.36632 1.58906 8.69864 2.08135 8.20635L3.10627 7.18143M10.8938 6.8186L11.9187 5.79368C12.411 5.3014 12.6875 4.63371 12.6875 3.93752C12.6875 3.24132 12.411 2.57364 11.9187 2.08135C11.4264 1.58906 10.7587 1.3125 10.0625 1.3125C9.36632 1.3125 8.69864 1.58906 8.20635 2.08135L5.58135 4.70635C5.28422 5.00327 5.06269 5.36716 4.93536 5.76745C4.80802 6.16774 4.77862 6.59274 4.8496 7.00675C4.92058 7.42076 5.08989 7.8117 5.34329 8.14671C5.59669 8.48172 5.92678 8.75103 6.30585 8.93202"
+                      stroke="#213738"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_5767_14930">
+                      <rect width="14" height="14" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+
+                <p
+                  className="text-xs text-pryColor cursor-pointer"
+                  onClick={() => handleCopy("copy2")}
+                >
+                  Copy link to share chart
+                </p>
+                {copy2 && <div className={style.copied2}>Copied</div>}
+              </div>
+              <div className={style.icons}>
+                <LinkedinShareButton
+                  url={`https://adfi.vercel.app/indicator/${props?.param}`}
+                >
+                  <Image src={In} alt="linkedIn" width={20} height={20} />
+                </LinkedinShareButton>
+
+                <TwitterShareButton
+                  //title={shareTxt}
+                  url={`https://adfi.vercel.app/indicator/${props?.param}`}
+                >
+                  <Image src={x} alt="x" width={20} height={20} />
+                </TwitterShareButton>
+                <FacebookShareButton
+                  //title={shareTxt}
+                  url={`https://adfi.vercel.app/indicator/${props?.param}`}
+                >
+                  <Image src={Facebook} alt="Facebook" width={20} height={20} />
+                </FacebookShareButton>
+              </div>
             </div>
           </div>
         </motion.div>
