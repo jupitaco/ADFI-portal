@@ -87,7 +87,9 @@ const SingleIndicator = () => {
   const [barChartData, setBarChartData] = useState<any>([]);
   const [mapData, setMapData] = useState<any>([]);
   const param = useParams()?.indicatorName.toString();
-  const currentIndicator = capitalizeFirstLetter(convertLinkUrl(param));
+  const currentIndicator = capitalizeFirstLetter(
+    convertLinkUrl(convertFieldName(param))
+  );
   const sideBar = document.getElementById("sideBar");
 
   const [indicatorState] = useContext<any>(IndicatorContext);
@@ -131,14 +133,15 @@ const SingleIndicator = () => {
   //const afData = afQuery?.data && transformData(afQuery?.data);
 
   //const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
-  // const indicatorQuery = useQuery({
-  //   queryKey: ["singleIndicator"],
-  //   queryFn: async () =>
-  //     await publicRequest.get(indicatorEndpoint).then((res: any) => {
-  //       return res?.data;
-  //     }),
-  // });
-  //console.log("indicatorQuery >", indicatorQuery);
+  const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS&fields[node--countries_regions]=title`;
+  const indicatorQuery = useQuery({
+    queryKey: ["singleIndicator"],
+    queryFn: async () =>
+      await publicRequest.get(indicatorEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  console.log("indicatorQuery >", indicatorQuery);
   //to get initial data
 
   const latestLocation = locations?.at(-1) ?? "";
@@ -425,7 +428,7 @@ const SingleIndicator = () => {
   }, [fetchResults, locations]);
 
   // Indicator Info
-  const infoEndpoint = `jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${IndicatorTitle.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
+  const infoEndpoint = `jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${currentIndicator.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
   const indicatorInfoQuery = useQuery({
     queryKey: ["indicatorInfo"],
     queryFn: async () =>
@@ -733,6 +736,10 @@ const SingleIndicator = () => {
                         chartData={chartData}
                         isLoading={isLoading}
                       />
+                      // <SampleLineChart
+                      //   chartData={chartData}
+                      //   isLoading={isLoading}
+                      // />
                     )}
 
                   {currentChart === "bar" && chartData && (

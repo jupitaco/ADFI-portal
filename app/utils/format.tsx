@@ -22,7 +22,7 @@ export function formatNumber(value: string | number): string {
 export const formatLargeNumber = (num: number): string => {
   const toNum = Number(num);
   if (toNum >= 1e9) {
-    return (toNum / 1e9)?.toFixed(1) + "B";
+    return (toNum / 1e9)?.toFixed(2) + "B";
   } else if (toNum >= 1e6) {
     return (toNum / 1e6)?.toFixed(1) + "M";
   } else if (toNum >= 1e3) {
@@ -152,6 +152,7 @@ export function convertFieldName(machineName: string): string {
       // .replace(/05/g, ",") // Replace 05 with comma
       .replace(/399/g, "15") // Replace 399 with 15
       .replace(/799/g, "+") // Replace 799 with +
+      .replace(/%2C/g, ",") // Replace %2c with ,
 
       .replace(/_/g, " ")
   ); // Replace underscores with spaces

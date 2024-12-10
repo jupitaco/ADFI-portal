@@ -35,7 +35,7 @@ const Indicators = () => {
           return res?.data;
         }),
   });
-  console.log("socialQuery", socialQuery?.data);
+  //console.log("socialQuery", socialQuery?.data);
   const socialData = socialQuery?.data ? socialQuery?.data[0] : {};
 
   const digitalQuery = useQuery({
