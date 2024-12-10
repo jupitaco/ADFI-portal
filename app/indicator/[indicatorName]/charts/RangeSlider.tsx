@@ -12,7 +12,7 @@ const YearRangeSlider = ({ formattedData, onYearRangeChange }: any) => {
   const years = React.useMemo(() => {
     if (!formattedData || formattedData.length === 0) return [];
     const allYears = formattedData
-      .flatMap((item: any) => item.data.map((d: any) => d.year))
+      .flatMap((item: any) => item?.data?.map((d: any) => d.year))
       .filter(
         (year: any, index: number, self: any) => self.indexOf(year) === index
       )

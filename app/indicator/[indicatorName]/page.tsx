@@ -90,7 +90,6 @@ const SingleIndicator = () => {
   const currentIndicator = capitalizeFirstLetter(
     convertLinkUrl(convertFieldName(param))
   );
-  const sideBar = document.getElementById("sideBar");
 
   const [indicatorState] = useContext<any>(IndicatorContext);
   const IndicatorTitle = indicatorState?.title;
@@ -98,15 +97,18 @@ const SingleIndicator = () => {
   //console.log("indicator context??", indicatorState);
 
   //console.log("currentIndicator", currentIndicator);
+  useEffect(() => {
+    const sideBar = document.getElementById("sideBar");
+    window.addEventListener("scroll", function () {
+      let scrollTop = window.scrollX || document.documentElement.scrollTop;
+      if (scrollTop > 350) {
+        sideBar?.classList.add(style.sticky);
+      } else {
+        sideBar?.classList.remove(style.sticky);
+      }
+    });
+  }, []);
 
-  window.addEventListener("scroll", function () {
-    let scrollTop = window.scrollX || document.documentElement.scrollTop;
-    if (scrollTop > 350) {
-      sideBar?.classList.add(style.sticky);
-    } else {
-      sideBar?.classList.remove(style.sticky);
-    }
-  });
   //
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
@@ -141,7 +143,7 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  console.log("indicatorQuery >", indicatorQuery);
+  //console.log("indicatorQuery >", indicatorQuery);
   //to get initial data
 
   const latestLocation = locations?.at(-1) ?? "";
@@ -225,41 +227,49 @@ const SingleIndicator = () => {
           data: yearValuePairs.slice(0, -3),
         }));
       };
-      const formattedData = transformData();
-      console.log("formattedData >>>>", formattedData);
+      const formattedData: any = transformData();
+      console.log("formattedData >>>>", formattedData[0]?.data);
       setChartData(formattedData);
 
-      const barTransform = () => {
-        const fieldName = `field_${param}`;
+      // Return the region, value for the dynamic field, and the color
+      // const transformBarData = (data: any, region = "Africa") => {
+      //   const mostRecentData = data.at(-1);
 
-        // Get the most recent year by sorting the keys and picking the last one
-        const mostRecentYear = Math.max(
-          ...Object.keys(afQuery.data).map(Number)
-        );
+      //   return {
+      //     year: mostRecentData?.year, // Most recent year
+      //     region , // Default region or provided region
+      //     value: mostRecentData?.value, // Value from the most recent year
+      //     otherData: data, // Original data
+      //   };
+      // };
+      //const barData = transformBarData(formattedData[0]?.data);
 
-        // Get the most recent data
-        const mostRecentData = afQuery.data[mostRecentYear];
+      // const transformedData = formattedData[0]?.data?.map((array: any) => {
+      //   // Get most recent entry (last item in array)
+      //   //const mostRecentData = array[array.length - 1];
+      //   const mostRecentData = array.at(-1);
+      //   return {
+      //     year: mostRecentData?.year, // Most recent year
+      //     region: "Africa", // Default region or provided region
+      //     value: mostRecentData?.value, // Value from the most recent year
+      //     otherData: formattedData[0]?.data, // Original data
+      //   };
+      // });
 
-        // Safeguard: Check if the field exists in the most recent data
-        if (!mostRecentData || !mostRecentData.hasOwnProperty(fieldName)) {
-          console.error(
-            `Error: The field "${fieldName}" does not exist in data for the year ${mostRecentYear}`
-          );
-          return null; // or return a default value if necessary
-        }
+      const transformedData = (data: any, region = "Africa") => {
+        const mostRecentData = data.at(-1);
 
-        // Return the region, value for the dynamic field, and the color
-        return {
-          region: "Africa",
-          value: mostRecentData[fieldName], // Using the dynamic field name
-          color:
-            colors[
-              Object.keys(afQuery.data).indexOf(mostRecentYear.toString()) %
-                colors.length
-            ],
-        };
+        return [
+          {
+            year: mostRecentData?.year, // Most recent year
+            region: "Africa", // Default region or provided region
+            value: mostRecentData?.value, // Value from the most recent year
+            otherData: formattedData[0]?.data, // Original data
+          },
+        ];
       };
-      const barData = barTransform();
+
+      const barData = transformedData(formattedData[0]?.data);
       console.log("barData >>>>", barData);
       setBarChartData(barData);
     }
@@ -312,9 +322,9 @@ const SingleIndicator = () => {
               const countryName = match[1].trim().replace(/-/g, ""); // Remove dashes and trim whitespace
               const year = match[2]; // Extracted 4-digit year
 
-              console.log("Processing item:", item.title);
-              console.log("Extracted countryName:", countryName);
-              console.log("Extracted year:", year);
+              // console.log("Processing item:", item.title);
+              // console.log("Extracted countryName:", countryName);
+              // console.log("Extracted year:", year);
 
               // Check if countryName matches any location (case-insensitive)
               //const matchesLocation = locations.some(
@@ -322,14 +332,14 @@ const SingleIndicator = () => {
               //     countryName.toLowerCase() === location.toLowerCase()
               // );
               const matchesLocation = locations.some((location: any) => {
-                console.log("Comparing:", countryName, "with", location);
+                //console.log("Comparing:", countryName, "with", location);
                 return (
                   countryName.toLowerCase().trim() ===
                   location.toLowerCase().trim()
                 );
               });
 
-              console.log("Does it match a location?", matchesLocation);
+              //console.log("Does it match a location?", matchesLocation);
 
               // Return true if it matches a location and has a valid year
               return matchesLocation && year;
@@ -417,12 +427,18 @@ const SingleIndicator = () => {
         // Get most recent entry (last item in array)
         const mostRecentData = array[array.length - 1];
 
+        console.log("array <>", array);
+
         return {
           country: countryName,
           value: mostRecentData?.value,
           color: colors[processedData.indexOf(array) % colors.length],
+          otherData: array,
         };
       });
+
+      console.log("barChartDataRe >", barChartDataRe);
+
       setBarChartData(barChartDataRe);
     }
   }, [fetchResults, locations]);
@@ -665,9 +681,7 @@ const SingleIndicator = () => {
                         <p>Line chart</p>
                       </div>
                       <div
-                        onClick={() =>
-                          locations?.length >= 1 && setCurrentChart("bar")
-                        }
+                        onClick={() => setCurrentChart("bar")}
                         className={`
                     ${
                       currentChart === "bar"
@@ -679,9 +693,7 @@ const SingleIndicator = () => {
                       </div>
 
                       <div
-                        onClick={() =>
-                          locations?.length >= 1 && setCurrentChart("map")
-                        }
+                        onClick={() => setCurrentChart("map")}
                         className={`
                     ${
                       currentChart === "map"
@@ -692,9 +704,7 @@ const SingleIndicator = () => {
                         <p>Map</p>
                       </div>
                       <div
-                        onClick={() =>
-                          locations?.length >= 1 && setCurrentChart("table")
-                        }
+                        onClick={() => setCurrentChart("table")}
                         className={`
                   ${
                     currentChart === "table"
