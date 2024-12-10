@@ -26,7 +26,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const [filteredData, setFilteredData] = useState<RegionData[]>(chartData);
 
   //const [data, setData] = useState<RegionData[]>([]);
-  //const [chartData, setChartData] = useState<RegionData[]>([]);
+
   const [loading, setLoading] = useState(false);
   const [hoveredPoint, setHoveredPoint] = useState<{
     region: string;
@@ -42,62 +42,10 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     const response = await new Promise<RegionData[]>((resolve) => {
-  //       setTimeout(() => {
-  //         resolve([
-  //           {
-  //             region: "WEST-AFRICA",
-  //             color: "#047857",
-  //             data: [
-  //               { year: 2010, value: 1.2 },
-  //               { year: 2011, value: 1.2 },
-  //               { year: 2012, value: 1.5 },
-  //               { year: 2013, value: 2.5 },
-  //               { year: 2014, value: 2.5 },
-  //               { year: 2015, value: 3.8 },
-  //               { year: 2016, value: 3.8 },
-  //               { year: 2017, value: 5.0 },
-  //               { year: 2018, value: 5.0 },
-  //               { year: 2019, value: 5.0 },
-  //               { year: 2020, value: 6.2 },
-  //               { year: 2021, value: 6.2 },
-  //               { year: 2022, value: 6.2 },
-  //               { year: 2023, value: 7.0 },
-  //               { year: 2024, value: 7.5 },
-  //             ],
-  //           },
-  //           {
-  //             region: "EAST-AFRICA",
-  //             color: "#0369a1",
-  //             data: [
-  //               { year: 2010, value: 2 },
-  //               { year: 2011, value: 2 },
-  //               { year: 2012, value: 5 },
-  //               { year: 2013, value: 5 },
-  //               { year: 2014, value: 5 },
-  //               { year: 2015, value: 8 },
-  //               { year: 2016, value: 3.8 },
-  //               { year: 2017, value: 5.0 },
-  //               { year: 2018, value: 5.0 },
-  //               { year: 2019, value: 5.0 },
-  //               { year: 2020, value: 2 },
-  //               { year: 2021, value: 2 },
-  //               { year: 2022, value: 3.2 },
-  //               { year: 2023, value: 0.5 },
-  //               { year: 2024, value: 5 },
-  //             ],
-  //           },
-  //         ]);
-  //       }, 1000);
-  //     });
-  //     //setData(response);
-  //     // setChartData(response);
-  //   };
-
-  //   fetchData();
-  // }, []);
+  useEffect(() => {
+    setFilteredData(chartData);
+    // filtered
+  }, [chartData]);
 
   useEffect(() => {
     if (chartData.length > 0) {
@@ -108,8 +56,10 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   }, [chartData]);
 
   // Fixed data processing
-  const allYears = chartData.flatMap((d) => d.data.map((point) => point.year));
-  const allValues = chartData.flatMap((d) =>
+  const allYears = filteredData.flatMap((d) =>
+    d.data.map((point) => point.year)
+  );
+  const allValues = filteredData.flatMap((d) =>
     d.data.map((point) => point.value)
   );
 
