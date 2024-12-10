@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
 import { formatLargeNumber } from "@/app/utils/format";
+import YearRangeSlider from "./RangeSlider";
 
 import style from "../Indicator.module.scss";
 
@@ -22,6 +23,8 @@ interface MultiregionChartProps {
 const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
+  const [filteredData, setFilteredData] = useState<RegionData[]>(chartData);
+
   //const [data, setData] = useState<RegionData[]>([]);
   //const [chartData, setChartData] = useState<RegionData[]>([]);
   const [loading, setLoading] = useState(false);
@@ -39,62 +42,62 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const response = await new Promise<RegionData[]>((resolve) => {
-        setTimeout(() => {
-          resolve([
-            {
-              region: "WEST-AFRICA",
-              color: "#047857",
-              data: [
-                { year: 2010, value: 1.2 },
-                { year: 2011, value: 1.2 },
-                { year: 2012, value: 1.5 },
-                { year: 2013, value: 2.5 },
-                { year: 2014, value: 2.5 },
-                { year: 2015, value: 3.8 },
-                { year: 2016, value: 3.8 },
-                { year: 2017, value: 5.0 },
-                { year: 2018, value: 5.0 },
-                { year: 2019, value: 5.0 },
-                { year: 2020, value: 6.2 },
-                { year: 2021, value: 6.2 },
-                { year: 2022, value: 6.2 },
-                { year: 2023, value: 7.0 },
-                { year: 2024, value: 7.5 },
-              ],
-            },
-            {
-              region: "EAST-AFRICA",
-              color: "#0369a1",
-              data: [
-                { year: 2010, value: 2 },
-                { year: 2011, value: 2 },
-                { year: 2012, value: 5 },
-                { year: 2013, value: 5 },
-                { year: 2014, value: 5 },
-                { year: 2015, value: 8 },
-                { year: 2016, value: 3.8 },
-                { year: 2017, value: 5.0 },
-                { year: 2018, value: 5.0 },
-                { year: 2019, value: 5.0 },
-                { year: 2020, value: 2 },
-                { year: 2021, value: 2 },
-                { year: 2022, value: 3.2 },
-                { year: 2023, value: 0.5 },
-                { year: 2024, value: 5 },
-              ],
-            },
-          ]);
-        }, 1000);
-      });
-      //setData(response);
-      // setChartData(response);
-    };
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     const response = await new Promise<RegionData[]>((resolve) => {
+  //       setTimeout(() => {
+  //         resolve([
+  //           {
+  //             region: "WEST-AFRICA",
+  //             color: "#047857",
+  //             data: [
+  //               { year: 2010, value: 1.2 },
+  //               { year: 2011, value: 1.2 },
+  //               { year: 2012, value: 1.5 },
+  //               { year: 2013, value: 2.5 },
+  //               { year: 2014, value: 2.5 },
+  //               { year: 2015, value: 3.8 },
+  //               { year: 2016, value: 3.8 },
+  //               { year: 2017, value: 5.0 },
+  //               { year: 2018, value: 5.0 },
+  //               { year: 2019, value: 5.0 },
+  //               { year: 2020, value: 6.2 },
+  //               { year: 2021, value: 6.2 },
+  //               { year: 2022, value: 6.2 },
+  //               { year: 2023, value: 7.0 },
+  //               { year: 2024, value: 7.5 },
+  //             ],
+  //           },
+  //           {
+  //             region: "EAST-AFRICA",
+  //             color: "#0369a1",
+  //             data: [
+  //               { year: 2010, value: 2 },
+  //               { year: 2011, value: 2 },
+  //               { year: 2012, value: 5 },
+  //               { year: 2013, value: 5 },
+  //               { year: 2014, value: 5 },
+  //               { year: 2015, value: 8 },
+  //               { year: 2016, value: 3.8 },
+  //               { year: 2017, value: 5.0 },
+  //               { year: 2018, value: 5.0 },
+  //               { year: 2019, value: 5.0 },
+  //               { year: 2020, value: 2 },
+  //               { year: 2021, value: 2 },
+  //               { year: 2022, value: 3.2 },
+  //               { year: 2023, value: 0.5 },
+  //               { year: 2024, value: 5 },
+  //             ],
+  //           },
+  //         ]);
+  //       }, 1000);
+  //     });
+  //     //setData(response);
+  //     // setChartData(response);
+  //   };
 
-    fetchData();
-  }, []);
+  //   fetchData();
+  // }, []);
 
   useEffect(() => {
     if (chartData.length > 0) {
@@ -112,10 +115,10 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
   const minYear = Math.min(...allYears);
   const maxYear = Math.max(...allYears);
-  const minValue = Math.min(...allValues);
-  const maxValue = Math.max(...allValues);
-  // const minValue = Math.floor(Math.min(...allValues) / 10000000) * 10000000;
-  // const maxValue = Math.ceil(Math.max(...allValues) / 10000000) * 10000000;
+  // const minValue = Math.min(...allValues);
+  // const maxValue = Math.max(...allValues);
+  const minValue = Math.floor(Math.min(...allValues) / 10000000) * 10000000;
+  const maxValue = Math.ceil(Math.max(...allValues) / 10000000) * 10000000;
 
   // const maxVal = Math.max(...allValues);
   // const minVal = Math.min(...allValues);
@@ -169,6 +172,10 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     { length: 8 },
     (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 7)
   );
+
+  const handleYearRangeChange = (data: RegionData[]) => {
+    setFilteredData(data);
+  };
 
   return (
     <>
@@ -244,7 +251,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                             ? `${pathLength}`
                             : "8, 4, 1, 4",
                           strokeDashoffset: isAnimating ? pathLength : 0,
-                          transition: "stroke-dashoffset 2s ease-in-out",
+                          //transition: "stroke-dashoffset 2s ease-in-out",
                         }}
                       />
 
@@ -350,7 +357,12 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
           )}
         </div>
       </div>
-      <div className={style.chartsBottom}></div>
+      <div className={style.chartsBottom}>
+        <YearRangeSlider
+          formattedData={chartData}
+          onYearRangeChange={handleYearRangeChange}
+        />
+      </div>
     </>
   );
 };
