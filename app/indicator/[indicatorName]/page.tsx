@@ -91,7 +91,7 @@ const SingleIndicator = () => {
   const currentIndicator = capitalizeFirstLetter(
     convertLinkUrl(convertFieldName(param))
   );
-  console.log("param", param);
+  //console.log("param", param);
 
   const [indicatorState] = useContext<any>(IndicatorContext);
   //const IndicatorTitle = indicatorState?.title;
@@ -100,7 +100,7 @@ const SingleIndicator = () => {
       ? localStorage.getItem("currentIndicator")
       : " ";
 
-  console.log("indicator context??", indicatorState);
+  //console.log("indicator context??", indicatorState);
 
   //console.log("currentIndicator", currentIndicator);
   useEffect(() => {
@@ -190,8 +190,8 @@ const SingleIndicator = () => {
           )
         : "Empty"
     );
-    console.log("real", individualQuery?.data); // processed data alternative
-  }, [individualQuery?.data]);
+    console.log("real", indiResult); // processed data alternative
+  }, [individualQuery?.data, indiResult]);
 
   // africa fetch
   const africaEndpoint = `drupalconnection/all-africa/sum-all-fields`;
@@ -217,7 +217,7 @@ const SingleIndicator = () => {
   //to get initial data
 
   const latestLocation = locations?.at(-1) ?? "";
-  console.log("latestLocation", latestLocation);
+  //console.log("latestLocation", latestLocation);
 
   const encodedLocation = encodeURIComponent(latestLocation).replace(
     /%20/g,
