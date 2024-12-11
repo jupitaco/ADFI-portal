@@ -90,7 +90,7 @@ const SubForm = ({
                   {status === "sending" ? (
                     <CircularProgress color="inherit" size={20} />
                   ) : (
-                    "Subscribe to Newsletter"
+                    "Subscribe to our Newsletter"
                   )}
                 </button>
               </div>

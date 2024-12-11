@@ -31,7 +31,7 @@ export const IndicatorContextProvider: React.FC<
 
   useEffect(() => {
     window.localStorage.setItem("selectedIndicator", indicatorState?.title);
-  }, [indicatorState.title]);
+  }, [indicatorState]);
 
   return (
     <IndicatorContext.Provider value={[indicatorState, setIndicatorState]}>

@@ -195,11 +195,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
             <g
               transform={`translate(
                 ${
-                  data.findIndex(
-                    (d) =>
-                      d.country === hoveredBar.country ||
-                      d.region === hoveredBar.region
-                  ) *
+                  data.findIndex((d) => d.country === hoveredBar.country) *
                     (barWidth + barSpacing) +
                   barWidth / 2
                 }, 

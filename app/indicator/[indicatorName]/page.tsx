@@ -86,15 +86,21 @@ const SingleIndicator = () => {
   const [chartData, setChartData] = useState<RegionData[]>([]);
   const [barChartData, setBarChartData] = useState<any>([]);
   const [mapData, setMapData] = useState<any>([]);
-  const param = useParams()?.indicatorName.toString();
+  const [indiResult, setIndiResult] = useState<any>();
+  const param = convertFieldName(useParams()?.indicatorName.toString());
   const currentIndicator = capitalizeFirstLetter(
     convertLinkUrl(convertFieldName(param))
   );
+  console.log("param", param);
 
   const [indicatorState] = useContext<any>(IndicatorContext);
-  const IndicatorTitle = indicatorState?.title;
+  //const IndicatorTitle = indicatorState?.title;
+  const IndicatorTitle =
+    typeof window !== "undefined"
+      ? localStorage.getItem("currentIndicator")
+      : " ";
 
-  //console.log("indicator context??", indicatorState);
+  console.log("indicator context??", indicatorState);
 
   //console.log("currentIndicator", currentIndicator);
   useEffect(() => {
@@ -112,10 +118,83 @@ const SingleIndicator = () => {
   //
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  const individualEndpoint = `drupalconnection/indicators/all-groups/search/process-data?keyword=${IndicatorTitle}&title=Nigeria`;
+
+  // individual fetch
+  const individualQuery = useQuery({
+    queryKey: ["indivIndicator"],
+    queryFn: async () =>
+      await customPublicRequest.get(individualEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  console.log("indivIndicator >", individualQuery?.data);
+
+  interface YearData2 {
+    [year: string]: string;
+  }
+
+  interface CategoryData {
+    years: YearData2;
+  }
+
+  interface InputData {
+    [category: string]: CategoryData;
+  }
+
+  interface TransformedData {
+    year: number;
+    countryName: string;
+    value: number | null;
+  }
+
+  function normalizeKeyword(keyword: string): string {
+    return keyword.trim().replace(",", "");
+  }
+  function transformKeywordData(
+    data: InputData,
+    keyword: string,
+    latestLocation: string
+  ): TransformedData[] {
+    if (!individualQuery?.data) return [];
+    // Check if keyword exists in data
+    const normalizedKeyword = normalizeKeyword(keyword);
+    console.log("norm keyword", normalizedKeyword);
+
+    // Check if normalized keyword exists in data
+    if (!(normalizedKeyword in data)) {
+      throw new Error(`Keyword "${normalizedKeyword}" not found in data`);
+    }
+
+    const yearData = data[normalizedKeyword].years;
+
+    return (
+      Object.entries(yearData)
+        // Filter out empty values
+        .filter(([_, value]) => value !== "")
+        .map(([year, value]) => ({
+          year: parseInt(year),
+          countryName: latestLocation,
+          value: parseFloat(value) || null,
+        }))
+    );
+  }
+
+  useEffect(() => {
+    setIndiResult(
+      individualQuery?.data
+        ? transformKeywordData(
+            individualQuery?.data,
+            IndicatorTitle!.toLowerCase(),
+            "Africa"
+          )
+        : "Empty"
+    );
+    console.log("real", individualQuery?.data); // processed data alternative
+  }, [individualQuery?.data]);
 
   // africa fetch
   const africaEndpoint = `drupalconnection/all-africa/sum-all-fields`;
-
   const afQuery = useQuery({
     queryKey: ["afIndicator"],
     queryFn: async () =>
@@ -125,40 +204,29 @@ const SingleIndicator = () => {
   });
   //console.log("afIndicator >", afQuery?.data);
 
-  // const transformData = (data: any) => {
-  //   return Object.entries(data).map(([year, yearData]: any) => ({
-  //     year: parseInt(year),
-  //     regionName: "Africa",
-  //     value: yearData[`field_${param}`],
-  //   }));
-  // };
-  //const afData = afQuery?.data && transformData(afQuery?.data);
-
   //const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
-  const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS&fields[node--countries_regions]=title`;
-  const indicatorQuery = useQuery({
-    queryKey: ["singleIndicator"],
-    queryFn: async () =>
-      await publicRequest.get(indicatorEndpoint).then((res: any) => {
-        return res?.data;
-      }),
-  });
+  //const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS&fields[node--countries_regions]=title`;
+  // const indicatorQuery = useQuery({
+  //   queryKey: ["singleIndicator"],
+  //   queryFn: async () =>
+  //     await publicRequest.get(indicatorEndpoint).then((res: any) => {
+  //       return res?.data;
+  //     }),
+  // });
   //console.log("indicatorQuery >", indicatorQuery);
   //to get initial data
 
   const latestLocation = locations?.at(-1) ?? "";
+  console.log("latestLocation", latestLocation);
+
   const encodedLocation = encodeURIComponent(latestLocation).replace(
     /%20/g,
     " "
   );
 
   // Query for additional locations
-  // const additionalIndicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${
-  //   locations[locations.length - 1]
-  // }&filter[title][operator]=CONTAINS`;
   const additionalIndicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${encodedLocation}&filter[title][operator]=CONTAINS`;
   const { data: additionalData } = useQuery({
-    //queryKey: ["multipleIndicators", locations[locations.length - 1]],
     queryKey: ["multipleIndicators", locations],
     queryFn: async () => {
       const response = await fetch(additionalIndicatorEndpoint);
@@ -189,7 +257,7 @@ const SingleIndicator = () => {
   // }, [indicatorQuery.data]);
   // Initialize results with initial (africa) data when it's available
   useEffect(() => {
-    if (afQuery?.data) {
+    if (afQuery?.data && individualQuery?.data) {
       const colors: string[] = [
         "#367347",
         "#DE7D1E",
@@ -201,34 +269,34 @@ const SingleIndicator = () => {
       const transformData = () => {
         const regions: string[] = ["Africa"];
 
-        const fieldName = `field_${param}`;
+        //const fieldName = `field_${param}`;
 
         // First transform the data into year-value pairs
-        const yearValuePairs = Object.entries(afQuery.data).map(
-          ([year, yearData]) => {
-            const yearDataObj = yearData as { [key: string]: any };
-            if (!(fieldName in yearDataObj)) {
-              throw new Error(
-                `Field "${fieldName}" not found in data for year ${year}`
-              );
-            }
+        // const yearValuePairs = Object.entries(afQuery.data).map(
+        //   ([year, yearData]) => {
+        //     const yearDataObj = yearData as { [key: string]: any };
+        //     if (!(fieldName in yearDataObj)) {
+        //       throw new Error(
+        //         `Field "${fieldName}" not found in data for year ${year}`
+        //       );
+        //     }
 
-            return {
-              year: parseInt(year),
-              value: yearDataObj[fieldName],
-            };
-          }
-        );
+        //     return {
+        //       year: parseInt(year),
+        //       value: yearDataObj[fieldName],
+        //     };
+        //   }
+        // );
 
         // Then create the final format for each region
         return regions.map((region, index) => ({
           region: region,
           color: colors[index % colors.length],
-          data: yearValuePairs.slice(0, -3),
+          data: indiResult ? indiResult.slice(0, -3) : [],
         }));
       };
       const formattedData: any = transformData();
-      console.log("formattedData >>>>", formattedData[0]?.data);
+      //console.log("formattedData >>>>", formattedData[0]?.data);
       setChartData(formattedData);
 
       // Return the region, value for the dynamic field, and the color
@@ -270,7 +338,7 @@ const SingleIndicator = () => {
       };
 
       const barData = transformedData(formattedData[0]?.data);
-      console.log("barData >>>>", barData);
+      //console.log("barData >>>>", barData);
       setBarChartData(barData);
     }
     //console.log("tf is chartData", chartData);
@@ -358,7 +426,7 @@ const SingleIndicator = () => {
           })
       );
 
-    console.log("regionalData", regionalData);
+    //console.log("regionalData", regionalData);
 
     //Process data to handle missing values
     const processedData =
@@ -392,7 +460,7 @@ const SingleIndicator = () => {
         })
       );
     //processed
-    console.log("processedData", processedData);
+    //console.log("processedData", processedData);
     if (attributesArray && processedData) {
       const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
 
@@ -418,7 +486,7 @@ const SingleIndicator = () => {
         };
       });
       setChartData(formattedData);
-      //console.log("formattedData", formattedData);
+      console.log("formattedData", formattedData);
 
       const barChartDataRe = processedData?.map((array) => {
         // Get country name from first item
@@ -427,7 +495,7 @@ const SingleIndicator = () => {
         // Get most recent entry (last item in array)
         const mostRecentData = array[array.length - 1];
 
-        console.log("array <>", array);
+        //console.log("array <>", array);
 
         return {
           country: countryName,
@@ -437,7 +505,7 @@ const SingleIndicator = () => {
         };
       });
 
-      console.log("barChartDataRe >", barChartDataRe);
+      //console.log("barChartDataRe >", barChartDataRe);
 
       setBarChartData(barChartDataRe);
     }
