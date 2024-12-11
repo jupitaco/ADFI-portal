@@ -2,9 +2,13 @@
 import React, { use, useContext, useEffect, useState } from "react";
 import style from "./Indicators.module.scss";
 import Link from "next/link";
-import { cleanUrlPath, convertFieldName } from "../utils/format";
+import {
+  capitalizeFirstLetter,
+  cleanUrlPath,
+  convertFieldName,
+} from "../utils/format";
 import { useQuery } from "@tanstack/react-query";
-import { publicRequest } from "../utils/requestMethods";
+import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import { CircularProgress } from "@mui/material";
 import { IndicatorContext } from "../context/IndicatorContext";
 import { useRouter } from "next/navigation";
@@ -24,7 +28,12 @@ const Indicators = () => {
 
   const [currentView, setCurrentView] = useState("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  //const [results, setResults] = useState<any>([]);
+
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
+  typeof window !== "undefined"
+    ? localStorage.removeItem("selectedIndicator")
+    : null;
 
   const socialQuery = useQuery({
     queryKey: ["socio_economic_overview"],
@@ -99,11 +108,28 @@ const Indicators = () => {
 
   const indicatorSelect = (indicator: any) => {
     setIndicatorState({
-      ...indicatorState,
+      //...indicatorState,
       title: convertFieldName(indicator),
     });
+    localStorage.setItem("currentIndicator", convertFieldName(indicator));
     router.push("/indicator/" + cleanUrlPath(convertFieldName(indicator)));
   };
+
+  const searchIndicatorQuery = useQuery({
+    queryKey: ["payment", searchQuery.length >= 3],
+    queryFn: async () =>
+      await customPublicRequest
+        .get(
+          `drupalconnection/indicators/all-groups/search/process-data?keyword=${searchQuery}&title=Africa`
+        )
+        .then((res: any) => {
+          return res?.data;
+        }),
+  });
+
+  // searchQuery.length >= 3 &&
+  //   console.log("searchIndicatorQuery", searchIndicatorQuery?.data);
+
   return (
     <div className={style.container}>
       {digitalQuery.isLoading ? (
@@ -189,118 +215,103 @@ const Indicators = () => {
               </div>
             </div>
           </div>
-          <div className={style.indicatorsContent}>
-            {(currentView === "All" || currentView === "Socio-economic") && (
-              <div className={style.indicatorGroup}>
-                <h4>Socio-Economic Overview</h4>
-                <div className={style.subTabs}></div>
+          {searchQuery.length < 3 ? (
+            <div className={style.indicatorsContent}>
+              {(currentView === "All" || currentView === "Socio-economic") && (
+                <div className={style.indicatorGroup}>
+                  <h4>Socio-Economic Overview</h4>
+                  <div className={style.subTabs}></div>
 
-                <div className={style.indicators}>
-                  {socialData &&
-                    Object?.entries(socialData)
-                      .slice(1)
-                      .map(([key]: any) => (
-                        // <Link
-                        //   href={`/indicator/${cleanUrlPath(
-                        //     convertFieldName(key)
-                        //   )}`}
-                        // >
-                        //   <p>{convertFieldName(key)}</p>
-                        // </Link>
-                        <div onClick={() => indicatorSelect(key)}>
-                          <p>{convertFieldName(key)}</p>
-                        </div>
-                      ))}
+                  <div className={style.indicators}>
+                    {socialData &&
+                      Object?.entries(socialData)
+                        .slice(1)
+                        .map(([key]: any) => (
+                          // <Link
+                          //   href={`/indicator/${cleanUrlPath(
+                          //     convertFieldName(key)
+                          //   )}`}
+                          // >
+                          //   <p>{convertFieldName(key)}</p>
+                          // </Link>
+                          <div key={key} onClick={() => indicatorSelect(key)}>
+                            <p>{convertFieldName(key)}</p>
+                          </div>
+                        ))}
+                  </div>
                 </div>
-              </div>
-            )}
-            {(currentView === "All" || currentView === "Digital") && (
-              <div className={style.indicatorGroup}>
-                <h4>Digital Infrastructure</h4>
-                <div className={style.subTabs}></div>
+              )}
+              {(currentView === "All" || currentView === "Digital") && (
+                <div className={style.indicatorGroup}>
+                  <h4>Digital Infrastructure</h4>
+                  <div className={style.subTabs}></div>
 
-                <div className={style.indicators}>
-                  {digitalData &&
-                    Object.entries(digitalData)
-                      .slice(1)
-                      .map(([key]: any) => (
-                        <Link
-                          href={`/indicator/${cleanUrlPath(
-                            convertFieldName(key)
-                          )}`}
-                        >
-                          <p>{convertFieldName(key)}</p>
-                        </Link>
-                      ))}
+                  <div className={style.indicators}>
+                    {digitalData &&
+                      Object.entries(digitalData)
+                        .slice(1)
+                        .map(([key]: any) => (
+                          <div key={key} onClick={() => indicatorSelect(key)}>
+                            <p>{convertFieldName(key)}</p>
+                          </div>
+                        ))}
+                  </div>
                 </div>
-              </div>
-            )}
-            {(currentView === "All" || currentView === "Financial") && (
-              <div className={style.indicatorGroup}>
-                <h4>Financial Inclusion</h4>
-                <div className={style.subTabs}></div>
+              )}
+              {(currentView === "All" || currentView === "Financial") && (
+                <div className={style.indicatorGroup}>
+                  <h4>Financial Inclusion</h4>
+                  <div className={style.subTabs}></div>
 
-                <div className={style.indicators}>
-                  {financialData &&
-                    Object.entries(financialData)
-                      .slice(1)
-                      .map(([key]: any) => (
-                        <Link
-                          href={`/indicator/${cleanUrlPath(
-                            convertFieldName(key)
-                          )}`}
-                        >
-                          <p>{convertFieldName(key)}</p>
-                        </Link>
-                      ))}
+                  <div className={style.indicators}>
+                    {financialData &&
+                      Object.entries(financialData)
+                        .slice(1)
+                        .map(([key]: any) => (
+                          <div key={key} onClick={() => indicatorSelect(key)}>
+                            <p>{convertFieldName(key)}</p>
+                          </div>
+                        ))}
+                  </div>
                 </div>
-              </div>
-            )}
-            {(currentView === "All" || currentView === "Payments") && (
-              <div className={style.indicatorGroup}>
-                <h4>Payments</h4>
-                <div className={style.subTabs}></div>
+              )}
+              {(currentView === "All" || currentView === "Payments") && (
+                <div className={style.indicatorGroup}>
+                  <h4>Payments</h4>
+                  <div className={style.subTabs}></div>
 
-                <div className={style.indicators}>
-                  {paymentData &&
-                    Object.entries(paymentData)
-                      .slice(1)
-                      .map(([key]: any) => (
-                        <Link
-                          href={`/indicator/${cleanUrlPath(
-                            convertFieldName(key)
-                          )}`}
-                        >
-                          <p>{convertFieldName(key)}</p>
-                        </Link>
-                      ))}
+                  <div className={style.indicators}>
+                    {paymentData &&
+                      Object.entries(paymentData)
+                        .slice(1)
+                        .map(([key]: any) => (
+                          <div key={key} onClick={() => indicatorSelect(key)}>
+                            <p>{convertFieldName(key)}</p>
+                          </div>
+                        ))}
+                  </div>
                 </div>
-              </div>
-            )}
-            {(currentView === "All" || currentView === "Policy") && (
-              <div className={style.indicatorGroup}>
-                <h4>Policy & Regulations</h4>
+              )}
+              {(currentView === "All" || currentView === "Policy") && (
+                <div className={style.indicatorGroup}>
+                  <h4>Policy & Regulations</h4>
 
-                <div className={style.indicators}>
-                  {policyData &&
-                    Object.entries(policyData)
-                      .slice(1)
-                      .map(([key]: any) => (
-                        <Link
-                          href={`/indicator/${cleanUrlPath(
-                            convertFieldName(key)
-                          )}`}
-                        >
-                          <p>{convertFieldName(key)}</p>
-                        </Link>
-                      ))}
+                  <div className={style.indicators}>
+                    {policyData &&
+                      Object.entries(policyData)
+                        .slice(1)
+                        .map(([key]: any) => (
+                          <div key={key} onClick={() => indicatorSelect(key)}>
+                            <p>{convertFieldName(key)}</p>
+                          </div>
+                        ))}
+                  </div>
                 </div>
-              </div>
-            )}
-            {(currentView === "All" || currentView === "Development") && (
-              <div className={style.indicatorGroup}>
-                <h4>MSME Development</h4>
-                {/* <div className={style.subTabs}>
+              )}
+              {(currentView === "All" || currentView === "Development") && (
+                <div className={style.indicatorGroup}>
+                  <h4>MSME Development</h4>
+                  {/* <div className={style.subTabs}>
                   <div
                     className={style.subTab + " " + style.subTabActive}
                     //onClick={() => setCurrentView("Socio-economic")}
@@ -321,23 +332,37 @@ const Indicators = () => {
                   </div>
                 </div> */}
 
-                <div className={style.indicators}>
-                  {msmeData &&
-                    Object.entries(msmeData)
-                      .slice(1)
-                      .map(([key]: any) => (
-                        <Link
-                          href={`/indicator/${cleanUrlPath(
-                            convertFieldName(key)
-                          )}`}
-                        >
-                          <p>{convertFieldName(key)}</p>
-                        </Link>
-                      ))}
+                  <div className={style.indicators}>
+                    {msmeData &&
+                      Object.entries(msmeData)
+                        .slice(1)
+                        .map(([key]: any) => (
+                          <div key={key} onClick={() => indicatorSelect(key)}>
+                            <p>{convertFieldName(key)}</p>
+                          </div>
+                        ))}
+                  </div>
                 </div>
+              )}
+            </div>
+          ) : (
+            <div className={style.indicatorGroup}>
+              <div className={style.indicators}>
+                {searchIndicatorQuery?.data &&
+                Object.keys(searchIndicatorQuery?.data).length !== 0 ? (
+                  Object.entries(searchIndicatorQuery?.data).map(
+                    ([key]: any) => (
+                      <div key={key} onClick={() => indicatorSelect(key)}>
+                        <p>{capitalizeFirstLetter(convertFieldName(key))}</p>
+                      </div>
+                    )
+                  )
+                ) : (
+                  <p>No results found</p>
+                )}
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       )}
     </div>

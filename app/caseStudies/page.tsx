@@ -10,37 +10,47 @@ import Dropdown from "./Dropdown";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import { format } from "date-fns";
+import Link from "next/link";
 //import Link from "next/link";
 
 const CaseStudies = () => {
-  //const [results, setResults] = useState<any>([]);
+  const [currentDrop, setCurrentDrop] = useState<string>("");
+  const [actualDrop, setActualDrop] = useState<string>("");
+  const [currentOption, setCurrentOption] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [type, setType] = useState("");
+  const [publisher, setPublisher] = useState("");
+  const [sector, setSector] = useState("");
+  const [dateRange, setDateRange] = useState("");
+  const [filterEndpoint, setFilterEndpoint] = useState("");
 
-  //const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  //const endpoint = `${baseUrl}jsonapi/node/database_reports`;
-  // const fetchAllPages = async (path: string): Promise<any[]> => {
-  //   let results: any = [];
-  //   let nextUrl = `${path}?page[limit]=999`;
+  const endpoint = `drupalconnection/reports/fetch-all`;
 
-  //   while (nextUrl) {
-  //     const response = await fetch(nextUrl);
-  //     const data: any = await response.json();
-  //     results = [...results, ...data.data];
-  //     nextUrl = data.links?.next?.href;
-  //   }
-  //   //console.log("results", results);
-  //   return results;
-  // };
+  useEffect(() => {
+    if (actualDrop === "Type") {
+      setCurrentOption(type);
+    } else if (actualDrop === "Publisher") {
+      setCurrentOption(publisher);
+    } else if (actualDrop === "Sector") {
+      setCurrentOption(sector);
+    } else if (actualDrop === "Date Range") {
+      setCurrentOption(dateRange);
+    }
+    console.log("currrent drop", actualDrop);
+  }, [type, publisher, sector, dateRange, actualDrop]);
 
-  const filter = "/and-filter?";
-  const endpoint2 = `drupalconnection/reports/fetch-all`;
+  useEffect(() => {
+    setFilterEndpoint(
+      `drupalconnection/reports/fetch-all/and-filter?field_${actualDrop.toLowerCase()}=
+  ${currentOption.trim().toLowerCase()}`
+    );
+  }, [actualDrop, currentOption]);
+  //const filterEndpoint = ``;
 
   const reportsQuery = useQuery({
     queryKey: ["caseStudies"],
     queryFn: async () =>
-      // await fetchAllPages(endpoint).then((res: any) => {
-      //   return res;
-      // }),
-      await customPublicRequest.get(endpoint2).then((res: any) => {
+      await customPublicRequest.get(endpoint).then((res: any) => {
         return res.data;
       }),
   });
@@ -58,6 +68,23 @@ const CaseStudies = () => {
     // console.log("results", results);
   }, [reportsQuery?.data]);
 
+  // filter query
+
+  const filterQuery = useQuery({
+    queryKey: ["caseStudiesFilter", currentOption, actualDrop],
+    queryFn: async () =>
+      await customPublicRequest.get(filterEndpoint).then((res: any) => {
+        return res.data;
+      }),
+  });
+  filterQuery?.data && console.log("case studies filter", filterQuery?.data);
+  const filterData = filterQuery?.data ? Object.values(filterQuery?.data) : [];
+  // useEffect(() => {
+  //   if (actualDrop) {
+  //     filterQuery?.data && setResults(filterData.slice(0, ITEMS_PER_LOAD));
+  //   }
+  // }, [filterQuery?.data, actualDrop, currentOption]);
+
   const [currentIndex, setCurrentIndex] = useState(ITEMS_PER_LOAD);
   const loadMore = () => {
     // Calculate the next index
@@ -72,9 +99,7 @@ const CaseStudies = () => {
     console.log("index", currentIndex);
   };
 
-  const siteUrl = "https://adfiportal.online";
-  //const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
-
+  const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
   const handleDownload = (fileUrl: string) => {
     if (!fileUrl) return; // If no URL is provided, stop execution
 
@@ -100,32 +125,6 @@ const CaseStudies = () => {
     document.body.removeChild(link);
   };
 
-  // const handleDownload = async (fileUrl: string) => {
-  //   try {
-  //     const fullUrl = `${siteUrl}${fileUrl}`;
-
-  //     // Fetch the file
-  //     const response = await fetch(fullUrl);
-  //     const blob = await response.blob();
-
-  //     // Create download link
-  //     const downloadUrl = window.URL.createObjectURL(blob);
-  //     const link = document.createElement("a");
-  //     link.href = downloadUrl;
-  //     link.download = fileUrl.split("/").pop() || "document.pdf"; // Gets filename from URL or uses default
-
-  //     // Trigger download
-  //     document.body.appendChild(link);
-  //     link.click();
-
-  //     // Cleanup
-  //     document.body.removeChild(link);
-  //     window.URL.revokeObjectURL(downloadUrl);
-  //   } catch (error) {
-  //     console.error("Download failed:", error);
-  //   }
-  // };
-
   return (
     <>
       <div className={style.container}>
@@ -136,7 +135,17 @@ const CaseStudies = () => {
                 <h2>Case studies & reports</h2>
                 <p>
                   All reports, guides, case studies for all country profiles and
-                  their authors are found here.
+                  their authors are found
+                  <span>
+                    <a
+                      target="_blank"
+                      href="https://www.adfi.org/news-resources/publications"
+                    >
+                      {" "}
+                      here
+                    </a>
+                  </span>
+                  .
                 </p>
               </div>
             </div>
@@ -148,16 +157,25 @@ const CaseStudies = () => {
         <div className={style.content}>
           <div className={style.filters}>
             <div className={style.filtersBox}>
-              {/* <SelectFilter /> */}
               <div className={style.filter}>
                 <Dropdown
                   value="Type"
                   options={["Reports", "Case Studies", "Guides"]}
                   content="Regular"
+                  option={type}
+                  setOption={setType}
+                  currentDrop={currentDrop}
+                  setCurrentDrop={setCurrentDrop}
+                  setActualDrop={setActualDrop}
                 />
               </div>
               <div className={style.filter}>
                 <Dropdown
+                  option={publisher}
+                  setOption={setPublisher}
+                  currentDrop={currentDrop}
+                  setCurrentDrop={setCurrentDrop}
+                  setActualDrop={setActualDrop}
                   value="Publisher"
                   options={[
                     "AFDB",
@@ -175,6 +193,11 @@ const CaseStudies = () => {
               </div>
               <div className={style.filter}>
                 <Dropdown
+                  option={sector}
+                  setOption={setSector}
+                  currentDrop={currentDrop}
+                  setCurrentDrop={setCurrentDrop}
+                  setActualDrop={setActualDrop}
                   value="Sector"
                   options={[
                     "Digital Financial Infrastructure",
@@ -187,6 +210,11 @@ const CaseStudies = () => {
               </div>
               <div className={style.filter}>
                 <Dropdown
+                  option={dateRange}
+                  setOption={setDateRange}
+                  currentDrop={currentDrop}
+                  setCurrentDrop={setCurrentDrop}
+                  setActualDrop={setActualDrop}
                   value="Date range"
                   options={[
                     "This month",
@@ -225,8 +253,8 @@ const CaseStudies = () => {
               <input
                 type="text"
                 placeholder="Search "
-                // value={searchQuery}
-                // onChange={(e) => setSearchQuery(e.target.value)}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
           </div>

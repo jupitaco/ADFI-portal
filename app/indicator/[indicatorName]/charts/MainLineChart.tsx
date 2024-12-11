@@ -65,13 +65,12 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
   const minYear = Math.min(...allYears);
   const maxYear = Math.max(...allYears);
+
   // const minValue = Math.min(...allValues);
   // const maxValue = Math.max(...allValues);
-  const minValue = Math.floor(Math.min(...allValues) / 10000000) * 10000000;
-  const maxValue = Math.ceil(Math.max(...allValues) / 10000000) * 10000000;
 
-  // const maxVal = Math.max(...allValues);
-  // const minVal = Math.min(...allValues);
+  const minValue = Math.floor(Math.min(...allValues) / 10) * 10;
+  const maxValue = Math.ceil(Math.max(...allValues) / 10) * 10;
 
   // let step, minValue, maxValue;
 

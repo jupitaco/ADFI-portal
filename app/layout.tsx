@@ -27,14 +27,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <ReactQueryProvider>
-        <body>
-          <IndicatorContextProvider>
+        <IndicatorContextProvider>
+          <body>
             <Header />
             {children}
             <Subscribe />
             <Footer />
-          </IndicatorContextProvider>
-        </body>
+          </body>
+        </IndicatorContextProvider>
       </ReactQueryProvider>
     </html>
   );

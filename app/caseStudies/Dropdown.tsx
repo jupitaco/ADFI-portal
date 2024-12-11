@@ -8,18 +8,44 @@ interface DropdownProps {
   value: string;
   content: string;
   options: Array<string>;
+  option: string;
+  setOption: (option: string) => void;
+  currentDrop: string;
+  setCurrentDrop: (option: string) => void;
+  setActualDrop: (option: string) => void;
 }
 
-const Dropdown = ({ value, content, options }: DropdownProps) => {
-  const [open, setOpen] = useState(false);
+const Dropdown = ({
+  value,
+  content,
+  options,
+  option,
+  setOption,
+  currentDrop,
+  setCurrentDrop,
+  setActualDrop,
+}: DropdownProps) => {
+  // const [open, setOpen] = useState(false);
+
+  //console.log("option", option);
+
+  const handleDrop = () => {
+    if (currentDrop === value) {
+      setCurrentDrop("");
+      setActualDrop(value);
+    } else {
+      setCurrentDrop(value);
+    }
+  };
+
   return (
     <>
       <div className={style.container}>
-        <div className={style.trigger} onClick={() => setOpen(!open)}>
-          <p>{value}</p>
+        <div className={style.trigger} onClick={handleDrop}>
+          <p>{option || value}</p>
           <Image src={drop} alt="drop" />
         </div>
-        {open && (
+        {currentDrop === value && (
           <div
             className={
               content === "Regular"
@@ -27,7 +53,7 @@ const Dropdown = ({ value, content, options }: DropdownProps) => {
                 : style.dropContentMulti
             }
           >
-            {content === "Multi" && (
+            {/* {content === "Multi" && (
               <div className={style.searchBox}>
                 <svg
                   width="16"
@@ -57,9 +83,17 @@ const Dropdown = ({ value, content, options }: DropdownProps) => {
                   // onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
-            )}
+            )} */}
             {options.map((option) => (
-              <div className={style.dropItem}>{option}</div>
+              <div
+                onClick={() => {
+                  setOption(option);
+                  handleDrop();
+                }}
+                className={style.dropItem}
+              >
+                {option}
+              </div>
             ))}
           </div>
         )}

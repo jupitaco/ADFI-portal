@@ -1,21 +1,24 @@
 import { formatLargeNumber } from "@/app/utils/format";
 import React, { useState, useEffect } from "react";
+import YearRangeSlider from "./RangeSlider";
+
+import style from "../Indicator.module.scss";
 
 interface BarData {
   country: string;
+  region: string;
   value: number;
-  color: string;
+  color: string | null;
+  otherData: any;
 }
 interface DataPoint {
   country: string;
-  value: number;
-  color: string;
-}
-interface RegionData {
   region: string;
-  color: string;
-  data: DataPoint[];
+  value: number;
+  color: string | null;
+  otherData: any;
 }
+
 // interface MultiregionChartProps {
 //   chartData: RegionData[];
 // }
@@ -23,6 +26,7 @@ interface RegionData {
 const AfricanCountriesChart = ({ chartData }: any) => {
   const [hoveredBar, setHoveredBar] = useState<BarData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [data, setData] = useState<DataPoint[]>(chartData);
 
   // Chart dimensions
   const width = 900;
@@ -31,12 +35,17 @@ const AfricanCountriesChart = ({ chartData }: any) => {
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
-  // Data
-  const data: DataPoint[] = chartData;
-  //
-  //console.log("data", data);
+  console.log("bar data >> ", chartData);
+
+  // const handleYearRangeChange = (data: DataPoint[]) => {
+  //   setData(data);
+  // };
 
   //
+  useEffect(() => {
+    setData(chartData);
+    // filtered
+  }, [chartData]);
 
   useEffect(() => {
     // Simulate data loading for animation
@@ -116,7 +125,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
 
           {/* Bars */}
           {data.map((d, i) => (
-            <g key={d.country}>
+            <g key={d.country || d.region}>
               {/* <rect
                 x={i * (barWidth + barSpacing)}
                 y={innerHeight}
@@ -154,7 +163,8 @@ const AfricanCountriesChart = ({ chartData }: any) => {
                 style={{
                   transitionDelay: `${i * 100}ms`,
                   transform:
-                    hoveredBar?.country === d.country
+                    hoveredBar?.country === d.country ||
+                    hoveredBar?.region === d.region
                       ? "scaleY(1.02)"
                       : "scaleY(1)",
                   transformOrigin: "bottom",
@@ -174,7 +184,8 @@ const AfricanCountriesChart = ({ chartData }: any) => {
                   animationFillMode: "forwards",
                 }}
               >
-                {d.country}
+                {d.country || d.region}
+                {chartData[0]?.year && ` (${chartData[0]?.year})`}
               </text>
             </g>
           ))}
@@ -209,7 +220,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
                 textAnchor="middle"
                 className="text-xs text-gray-600"
               >
-                {hoveredBar.country}
+                {hoveredBar.country || hoveredBar.region}
               </text>
               <text
                 x={0}
@@ -223,6 +234,12 @@ const AfricanCountriesChart = ({ chartData }: any) => {
           )}
         </g>
       </svg>
+      <div className={style.chartsBottom}>
+        {/* <YearRangeSlider
+          formattedData={chartData}
+          onYearRangeChange={handleYearRangeChange}
+        /> */}
+      </div>
 
       {/* Add required styles */}
       <style jsx>{`

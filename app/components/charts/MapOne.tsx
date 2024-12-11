@@ -30,7 +30,7 @@ const MapOne = (props: any) => {
 
   const [projectionScale, setProjectionScale] = useState(326);
 
-  console.log("mapdata", props?.mapData);
+  //console.log("mapdata", props?.mapData);
 
   // Scale
   const increaseScale = () => {
@@ -40,7 +40,7 @@ const MapOne = (props: any) => {
     setProjectionScale((prevScale) => Math.max(25, prevScale - 25)); // Prevents scale from going below 5
   };
 
-  const minValue = 5000000;
+  const minValue = 5000;
   const maxValue = 300000000;
 
   return (
