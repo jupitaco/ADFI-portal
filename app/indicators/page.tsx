@@ -120,7 +120,7 @@ const Indicators = () => {
     queryFn: async () =>
       await customPublicRequest
         .get(
-          `drupalconnection/indicators/all-groups/search/process-data?keyword=${searchQuery}&title=Africa`
+          `/drupalconnection/indicators/all-groups/search/former/process-data?keyword=${searchQuery}&title=Africa`
         )
         .then((res: any) => {
           return res?.data;
