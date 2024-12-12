@@ -47,6 +47,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     // filtered
   }, [chartData]);
 
+  //console.log("chart data", chartData);
+
   useEffect(() => {
     if (chartData.length > 0) {
       setIsAnimating(true);
@@ -145,7 +147,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
           </div>
 
           <div className="ml-8 mb-4 text-xs text-gray-600">Value</div>
-          {yGridLines && xGridLines && (
+          {yGridLines && xGridLines ? (
             <svg width={width} height={height} className="overflow-visible">
               <g transform={`translate(${margin.left}, ${margin.top})`}>
                 {/* Grid lines */}
@@ -170,6 +172,11 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                     </text>
                   </g>
                 ))}
+                {yGridLines.length === 0 && (
+                  <div className={style.noData}>
+                    <p>No data</p>
+                  </div>
+                )}
 
                 {xGridLines.map((year) => (
                   <g key={year}>
@@ -297,12 +304,16 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                     >
                       {hoveredPoint?.point?.value > 1e6
                         ? formatLargeNumber(hoveredPoint?.point?.value)
-                        : hoveredPoint.point.value.toFixed(1)}
+                        : hoveredPoint?.point?.value?.toFixed(1)}
                     </text>
                   </g>
                 )}
               </g>
             </svg>
+          ) : (
+            <div className={style.noData}>
+              <p>No data</p>
+            </div>
           )}
         </div>
       </div>

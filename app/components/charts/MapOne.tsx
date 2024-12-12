@@ -40,8 +40,8 @@ const MapOne = (props: any) => {
     setProjectionScale((prevScale) => Math.max(25, prevScale - 25)); // Prevents scale from going below 5
   };
 
-  const minValue = 5000;
-  const maxValue = 300000000;
+  const minValue = 500;
+  const maxValue = 30000000;
 
   return (
     <>
@@ -95,7 +95,7 @@ const MapOne = (props: any) => {
         ]}
         //tooltip={customLabel}
         tooltip={({ feature }) => {
-          console.log("feeee", feature);
+          // console.log("feeee", feature);
           return (
             feature?.value && (
               <div className={style.tooltip}>
