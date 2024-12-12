@@ -99,7 +99,8 @@ const CaseStudies = () => {
     console.log("index", currentIndex);
   };
 
-  const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
+  //const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
+  const siteUrl: any = "https://adfiportal.online";
   const handleDownload = (fileUrl: string) => {
     if (!fileUrl) return; // If no URL is provided, stop execution
 
@@ -317,22 +318,30 @@ const CaseStudies = () => {
                           View report
                         </a>
                       </button>
-                      <button
-                        className={style.downloadBtn}
-                        type="button"
-                        onClick={() =>
-                          // handleDownload(
-                          //   siteUrl,
-                          //   report?.attributes?.field_d?.attributes?.uri.url
-                          // )
-                          handleDownload(
-                            report?.attributes?.field_d?.attributes?.uri.url
-                          )
+                      <a
+                        target="_blank"
+                        href={
+                          siteUrl +
+                          report?.attributes?.field_d?.attributes?.uri.url
                         }
                       >
-                        <Image className="mr-1" src={download} alt="download" />
-                        Download
-                      </button>
+                        <button
+                          className={style.downloadBtn}
+                          type="button"
+                          // onClick={() =>
+                          //   handleDownload(
+                          //     report?.attributes?.field_d?.attributes?.uri.url
+                          //   )
+                          // }
+                        >
+                          <Image
+                            className="mr-1"
+                            src={download}
+                            alt="download"
+                          />
+                          Download
+                        </button>{" "}
+                      </a>
                     </div>
                   )}
                 </div>

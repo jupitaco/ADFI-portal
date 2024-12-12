@@ -64,7 +64,7 @@ const SubscribeForm = ({ status, message, onValidated }: any) => {
           ></div>
         )}
         {status === "success" && (
-          <p className="mt-2 ">You've been Subscribed !</p>
+          <p className="mt-2"> You have successfully subscribed</p>
         )}
       </div>
     </>
