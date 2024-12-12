@@ -465,7 +465,7 @@ const PortalHome = () => {
         </div>
       </div>
       <Posts />
-      <Reports data={reports} />
+      <Reports data={reports} isLoading={reportsQuery?.isLoading} />
     </>
   );
 };

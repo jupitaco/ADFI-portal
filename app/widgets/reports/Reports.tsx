@@ -2,10 +2,18 @@ import React from "react";
 import style from "./Reports.module.scss";
 import Link from "next/link";
 import { format } from "date-fns";
+import Image from "next/image";
 
-const Reports = ({ data }: any) => {
+import Empty from "./empty.png";
+import download from "./download.svg";
+
+const Reports = ({ data, isLoading }: any) => {
   const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
-  console.log("data", data);
+  //console.log("data", data);
+
+  const handleDownload = (link: string) => {
+    //do something
+  };
 
   return (
     <>
@@ -17,8 +25,9 @@ const Reports = ({ data }: any) => {
               <p>View and download comprehensive reports in Africa</p>
             </div>
           </div>
+
           <div className={style.grid}>
-            {data &&
+            {/* {data &&
               data.slice(3, 7).map((result: any) => (
                 <div className={style.singleGrid}>
                   <span>
@@ -67,7 +76,7 @@ const Reports = ({ data }: any) => {
                     </div>
                   )}
                 </div>
-              ))}
+              ))} */}
             {/* <div className={style.singleGrid}>
               <span>25 Sep 2023</span>
               <h3>Accountability Report 2023: G7 Part...</h3>
@@ -144,6 +153,86 @@ const Reports = ({ data }: any) => {
               </div>
             </div> */}
           </div>
+
+          {isLoading ? (
+            <div className={style.reports}>
+              <div className={style.skeleton}></div>
+              <div className={style.skeleton}></div>
+              <div className={style.skeleton}></div>
+              <div className={style.skeleton}></div>
+            </div>
+          ) : (
+            <div className={style.reports}>
+              {data?.slice(3, 7)?.map((report: any, index: any) => (
+                <div className={style.report} key={index}>
+                  <div className={style.date}>
+                    <p>
+                      {report?.attributes?.field_publication_date &&
+                        format(
+                          new Date(report.attributes.field_publication_date),
+                          "dd MMM yyyy"
+                        )}
+                    </p>
+                  </div>
+                  <div className={style.imgBox}>
+                    <Image
+                      width={100}
+                      height={100}
+                      src={
+                        report?.attributes?.field_image?.attributes?.uri?.url
+                          ? siteUrl +
+                            report?.attributes?.field_image?.attributes?.uri
+                              ?.url
+                          : Empty
+                      }
+                      alt="report"
+                    />
+                    {/* <Image src={Empty} alt="report" /> */}
+                    <div className={style.reTag}>
+                      <p>{report?.attributes?.field_type || "Reports"}</p>
+                    </div>
+                  </div>
+                  <h3>
+                    {report?.attributes?.title.length > 40
+                      ? report?.attributes?.title?.substr(0, 28) + "..."
+                      : report?.attributes?.title}
+                  </h3>
+                  {report?.attributes?.field_d?.attributes?.uri.url && (
+                    <div className={style.reBtns}>
+                      <button className={style.viewBtn}>
+                        <a
+                          target="_blank"
+                          href={
+                            siteUrl +
+                            report?.attributes?.field_d?.attributes?.uri.url
+                          }
+                        >
+                          View report
+                        </a>
+                      </button>
+                      <button
+                        className={style.downloadBtn}
+                        type="button"
+                        onClick={() =>
+                          // handleDownload(
+                          //   siteUrl,
+                          //   report?.attributes?.field_d?.attributes?.uri.url
+                          // )
+                          handleDownload(
+                            report?.attributes?.field_d?.attributes?.uri.url
+                          )
+                        }
+                      >
+                        <Image className="mr-1" src={download} alt="download" />
+                        Download
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
           <Link href="/caseStudies" className={style.reBtn}>
             {" "}
             View more

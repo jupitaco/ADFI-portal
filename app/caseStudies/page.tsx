@@ -11,7 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import { format } from "date-fns";
 import Link from "next/link";
-//import Link from "next/link";
+import download from "./assets/download.svg";
 
 const CaseStudies = () => {
   const [currentDrop, setCurrentDrop] = useState<string>("");
@@ -300,8 +300,8 @@ const CaseStudies = () => {
                     </div>
                   </div>
                   <h3>
-                    {report?.attributes?.title.length > 42
-                      ? report?.attributes?.title?.substr(0, 42) + "..."
+                    {report?.attributes?.title.length > 30
+                      ? report?.attributes?.title?.substr(0, 30) + "..."
                       : report?.attributes?.title}
                   </h3>
                   {report?.attributes?.field_d?.attributes?.uri.url && (
@@ -314,7 +314,7 @@ const CaseStudies = () => {
                             report?.attributes?.field_d?.attributes?.uri.url
                           }
                         >
-                          View
+                          View report
                         </a>
                       </button>
                       <button
@@ -330,6 +330,7 @@ const CaseStudies = () => {
                           )
                         }
                       >
+                        <Image className="mr-1" src={download} alt="download" />
                         Download
                       </button>
                     </div>
