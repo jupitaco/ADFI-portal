@@ -10,6 +10,7 @@ import {
   convertFieldName,
   convertLinkUrl,
   formatNumber,
+  reverseConvertedFieldnames,
 } from "@/app/utils/format";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "@/app/utils/requestMethods";
@@ -20,35 +21,28 @@ import Info from "./info.svg";
 import Image from "next/image";
 import MapMain from "@/app/charts/MapMain";
 import MainLineChart from "./charts/MainLineChart";
-import SampleLineChart from "./charts/SampleLineChart";
+//import SampleLineChart from "./charts/SampleLineChart";
 import MainBarChart from "./charts/MainBarChart";
-import Chart from "./Chart.svg";
-// import ContinentYearDisplay from "./IndiDisplay";
-import SliderOne from "./SliderOne";
-import SliderTwo from "./SliderTwo";
-import SliderThree from "./SliderThree";
+// import Chart from "./Chart.svg";
+// // import ContinentYearDisplay from "./IndiDisplay";
+// import SliderOne from "./SliderOne";
+// import SliderTwo from "./SliderTwo";
+// import SliderThree from "./SliderThree";
 
 import Details from "./modals/Details";
 import ShareModal from "./modals/Share";
 import Table from "./charts/Table";
-import { IndicatorContext } from "@/app/context/IndicatorContext";
-import DataTableSingle from "./DataTableSingle";
-import DataTableMain from "./DataTableMain";
+
 import { Line, LineChart, YAxis } from "recharts";
 import Link from "next/link";
-import { set } from "date-fns";
-import {
-  exportToCSV,
-  exportToExcel,
-  exportToPNG,
-  exportToXML,
-} from "@/app/utils/exports";
+
 import {
   exportAsCSV,
   exportAsExcel,
   exportAsPNG,
   exportAsXML,
 } from "../exports";
+import { logTrace } from "@/app/utils/logger";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -91,18 +85,14 @@ const SingleIndicator = () => {
   const currentIndicator = capitalizeFirstLetter(
     convertLinkUrl(convertFieldName(param))
   );
-  //console.log("param", param);
 
-  const [indicatorState] = useContext<any>(IndicatorContext);
   //const IndicatorTitle = indicatorState?.title;
   const IndicatorTitle =
     typeof window !== "undefined"
       ? localStorage.getItem("currentIndicator")
       : " ";
+  console.log("IndicatorTitle", IndicatorTitle);
 
-  //console.log("indicator context??", indicatorState);
-
-  //console.log("currentIndicator", currentIndicator);
   useEffect(() => {
     const sideBar = document.getElementById("sideBar");
     window.addEventListener("scroll", function () {
@@ -115,10 +105,8 @@ const SingleIndicator = () => {
     });
   }, []);
 
-  //
-
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  const individualEndpoint = `drupalconnection/indicators/all-groups/search/process-data?keyword=${IndicatorTitle}&title=Nigeria`;
+  //const individualEndpoint = `drupalconnection/indicators/all-groups/search/process-data?keyword=${IndicatorTitle}&title=Africa`;
+  const individualEndpoint = `/drupalconnection/indicators/all-groups/search/africa/process-data?keyword=${IndicatorTitle}`;
 
   // individual fetch
   const individualQuery = useQuery({
@@ -128,7 +116,7 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  console.log("indivIndicator >", individualQuery?.data);
+  //logTrace("indivIndicator >", individualQuery?.data);
 
   interface YearData2 {
     [year: string]: string;
@@ -148,28 +136,19 @@ const SingleIndicator = () => {
     value: number | null;
   }
 
-  function normalizeKeyword(keyword: string): string {
-    return keyword.trim().replace(",", "");
-  }
   function transformKeywordData(
     data: InputData,
     keyword: string,
     latestLocation: string
   ): TransformedData[] {
     if (!individualQuery?.data) return [];
-    // Check if keyword exists in data
-    const normalizedKeyword = normalizeKeyword(keyword);
-    console.log("norm keyword", normalizedKeyword);
 
-    // Check if normalized keyword exists in data
-    if (!(normalizedKeyword in data)) {
-      throw new Error(`Keyword "${normalizedKeyword}" not found in data`);
-    }
-
-    const yearData = data[normalizedKeyword].years;
+    // convert keyword back to drupal coded format
+    const convertedKeyword: string = reverseConvertedFieldnames(keyword);
+    const yearData = data[convertedKeyword]?.years;
 
     return (
-      Object.entries(yearData)
+      Object?.entries(yearData || {})
         // Filter out empty values
         .filter(([_, value]) => value !== "")
         .map(([year, value]) => ({
@@ -180,84 +159,81 @@ const SingleIndicator = () => {
     );
   }
 
-  useEffect(() => {
-    setIndiResult(
-      individualQuery?.data
-        ? transformKeywordData(
-            individualQuery?.data,
-            IndicatorTitle!.toLowerCase(),
-            "Africa"
-          )
-        : "Empty"
-    );
-    console.log("real", indiResult); // processed data alternative
-  }, [individualQuery?.data, indiResult]);
-
-  // africa fetch
-  const africaEndpoint = `drupalconnection/all-africa/sum-all-fields`;
-  const afQuery = useQuery({
-    queryKey: ["afIndicator"],
-    queryFn: async () =>
-      await customPublicRequest.get(africaEndpoint).then((res: any) => {
-        return res?.data;
-      }),
-  });
-  //console.log("afIndicator >", afQuery?.data);
-
-  //const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS`;
-  //const indicatorEndpoint = `jsonapi/node/countries_regions?filter[title][value]=${location}&filter[title][operator]=CONTAINS&fields[node--countries_regions]=title`;
-  // const indicatorQuery = useQuery({
-  //   queryKey: ["singleIndicator"],
-  //   queryFn: async () =>
-  //     await publicRequest.get(indicatorEndpoint).then((res: any) => {
-  //       return res?.data;
-  //     }),
-  // });
-  //console.log("indicatorQuery >", indicatorQuery);
-  //to get initial data
-
+  // Query for additional locations
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const latestLocation = locations?.at(-1) ?? "";
-  //console.log("latestLocation", latestLocation);
-
   const encodedLocation = encodeURIComponent(latestLocation).replace(
     /%20/g,
     " "
   );
+  //const additionalIndicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${encodedLocation}&filter[title][operator]=CONTAINS`;
+  const additionalEndpointInd = `drupalconnection/indicators/all-groups/search/process-data?keyword=${IndicatorTitle}&title=${encodedLocation}`;
 
-  // Query for additional locations
-  const additionalIndicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${encodedLocation}&filter[title][operator]=CONTAINS`;
-  const { data: additionalData } = useQuery({
+  // const { data: additionalData } = useQuery({
+  //   queryKey: ["multipleIndicators2", locations],
+  //   queryFn: async () => {
+  //     const response = await fetch(additionalIndicatorEndpoint);
+  //     const data = await response.json();
+  //     return data.data;
+  //   },
+  //   enabled: locations.length >= 1, // Only run when locations array has items
+  //   // onSettled: (data:any, error:any) => {
+  //   //   if (!error) {
+  //   //     setFetchResults(prev => [...prev, ...data]);
+  //   //   }
+  //   // }
+  // });
+  const additionalQuery = useQuery({
     queryKey: ["multipleIndicators", locations],
-    queryFn: async () => {
-      const response = await fetch(additionalIndicatorEndpoint);
-      const data = await response.json();
-      return data.data;
-    },
-    enabled: locations.length >= 1, // Only run when locations array has items
-    // onSettled: (data:any, error:any) => {
-    //   if (!error) {
-    //     setFetchResults(prev => [...prev, ...data]);
-    //   }
-    // }
+    queryFn: async () =>
+      await customPublicRequest(additionalEndpointInd).then((res: any) => {
+        return res?.data;
+      }),
   });
-  //console.log("additionalData", fetchResults);
 
   useEffect(() => {
-    if (additionalData) {
-      setFetchResults((prev) => [...prev, additionalData]);
-    }
-  }, [additionalData]);
+    if (additionalQuery?.data) {
+      //console.log("add1 >", additionalData);
+      //console.log("add2 >", additionalQuery?.data);
+      // console.log(
+      //   "structured",
+      //   transformKeywordData(
+      //     additionalQuery?.data,
+      //     IndicatorTitle?.toLowerCase() || "",
+      //     latestLocation
+      //   )
+      // );
+      const structuredData = transformKeywordData(
+        additionalQuery?.data,
+        IndicatorTitle?.toLowerCase() || "",
+        latestLocation
+      );
 
-  // Initialize results with initial data when it's available
-  //useEffect(() => {
-  //   if (indicatorQuery.data) {
-  //     setFetchResults((prev) => [...prev, indicatorQuery.data?.data]);
-  //     // setFetchResults(additionalData)
-  //   }
-  // }, [indicatorQuery.data]);
+      setFetchResults((prev) => [...prev, structuredData]);
+    }
+  }, [additionalQuery?.data]);
+
   // Initialize results with initial (africa) data when it's available
   useEffect(() => {
-    if (afQuery?.data && individualQuery?.data) {
+    if (individualQuery?.data) {
+      // console.log("indivIndicator >", individualQuery?.data);
+      // console.log("indi Title", IndicatorTitle?.toLowerCase());
+
+      // console.log(
+      //   "show",
+      //   transformKeywordData(
+      //     individualQuery?.data,
+      //     IndicatorTitle!.toLowerCase(),
+      //     "Africa"
+      //   )
+      // );
+      const res = transformKeywordData(
+        individualQuery && individualQuery?.data,
+        IndicatorTitle?.toLowerCase() || "",
+        "Africa"
+      );
+
+      setIndiResult(res);
       const colors: string[] = [
         "#367347",
         "#DE7D1E",
@@ -269,60 +245,16 @@ const SingleIndicator = () => {
       const transformData = () => {
         const regions: string[] = ["Africa"];
 
-        //const fieldName = `field_${param}`;
-
-        // First transform the data into year-value pairs
-        // const yearValuePairs = Object.entries(afQuery.data).map(
-        //   ([year, yearData]) => {
-        //     const yearDataObj = yearData as { [key: string]: any };
-        //     if (!(fieldName in yearDataObj)) {
-        //       throw new Error(
-        //         `Field "${fieldName}" not found in data for year ${year}`
-        //       );
-        //     }
-
-        //     return {
-        //       year: parseInt(year),
-        //       value: yearDataObj[fieldName],
-        //     };
-        //   }
-        // );
-
         // Then create the final format for each region
-        return regions.map((region, index) => ({
+        return regions?.map((region, index) => ({
           region: region,
           color: colors[index % colors.length],
-          data: indiResult ? indiResult.slice(0, -3) : [],
+          data: res ? res.slice(0, -1) : [],
         }));
       };
       const formattedData: any = transformData();
-      //console.log("formattedData >>>>", formattedData[0]?.data);
+      console.log("formattedData >>>>", formattedData);
       setChartData(formattedData);
-
-      // Return the region, value for the dynamic field, and the color
-      // const transformBarData = (data: any, region = "Africa") => {
-      //   const mostRecentData = data.at(-1);
-
-      //   return {
-      //     year: mostRecentData?.year, // Most recent year
-      //     region , // Default region or provided region
-      //     value: mostRecentData?.value, // Value from the most recent year
-      //     otherData: data, // Original data
-      //   };
-      // };
-      //const barData = transformBarData(formattedData[0]?.data);
-
-      // const transformedData = formattedData[0]?.data?.map((array: any) => {
-      //   // Get most recent entry (last item in array)
-      //   //const mostRecentData = array[array.length - 1];
-      //   const mostRecentData = array.at(-1);
-      //   return {
-      //     year: mostRecentData?.year, // Most recent year
-      //     region: "Africa", // Default region or provided region
-      //     value: mostRecentData?.value, // Value from the most recent year
-      //     otherData: formattedData[0]?.data, // Original data
-      //   };
-      // });
 
       const transformedData = (data: any, region = "Africa") => {
         const mostRecentData = data.at(-1);
@@ -341,130 +273,154 @@ const SingleIndicator = () => {
       //console.log("barData >>>>", barData);
       setBarChartData(barData);
     }
-    //console.log("tf is chartData", chartData);
-  }, [afQuery.data]);
+  }, [individualQuery?.data]);
 
-  //chart data
+  // const attributesArray = fetchResults.map((array) =>
+  //   array.map((item: { attributes: any }) => item.attributes)
+  // );
 
-  const attributesArray = fetchResults.map((array) =>
-    array.map((item: { attributes: any }) => item.attributes)
-  );
+  //useEffect(() => {
+  // const regionalData =
+  //   attributesArray &&
+  //   attributesArray.map((arrayItem) =>
+  //     arrayItem
+  //       ?.filter((item: any) => {
+  //         // Split country and year by first occurrence of a 4-digit number
+  //         const regex = /(.*?)(\d{4})$/;
+  //         const match = item.title.match(regex);
+
+  //         // If a match is found (country and year were separated correctly)
+  //         if (match) {
+  //           // Clean country name: trim whitespace and remove dashes
+  //           const countryName = match[1].trim().replace(/-/g, ""); // Remove dashes and trim whitespace
+  //           const year = match[2]; // Extracted 4-digit year
+
+  //           // console.log("Processing item:", item.title);
+  //           // console.log("Extracted countryName:", countryName);
+  //           // console.log("Extracted year:", year);
+
+  //           // Check if countryName matches any location (case-insensitive)
+  //           //const matchesLocation = locations.some(
+  //           //   (location: any) =>
+  //           //     countryName.toLowerCase() === location.toLowerCase()
+  //           // );
+  //           const matchesLocation = locations.some((location: any) => {
+  //             //console.log("Comparing:", countryName, "with", location);
+  //             return (
+  //               countryName.toLowerCase().trim() ===
+  //               location.toLowerCase().trim()
+  //             );
+  //           });
+
+  //           //console.log("Does it match a location?", matchesLocation);
+
+  //           // Return true if it matches a location and has a valid year
+  //           return matchesLocation && year;
+  //         }
+
+  //         // Return false if no match is found
+  //         return false;
+  //       })
+  //       .sort((a: any, b: any) => {
+  //         // Extract year using regex and sort
+  //         const regex = /(.*?)(\d{4})$/;
+  //         const yearA = parseInt(a.title.match(regex)?.[2] || "0");
+  //         const yearB = parseInt(b.title.match(regex)?.[2] || "0");
+
+  //         return yearA - yearB;
+  //       })
+  //   );
+
+  // console.log("regionalData > 1", regionalData);
+
+  //Process data to handle missing values
+  // const processedData =
+  //   regionalData &&
+  //   regionalData.map((array) =>
+  //     //array?.slice(0, -1).map((item: any, index: any) => {
+  //     array?.map((item: any, index: any) => {
+  //       // Get year from title
+  //       const year = item.title.split(/[\s-]+/).pop() || "";
+  //       //console.log("year", year);
+
+  //       // Get country name by removing year and any numbers
+  //       const countryName = item.title
+  //         .split(/[\s-]+/)
+  //         .filter((word: string) => isNaN(Number(word)))
+  //         .join(" ");
+  //       //console.log("countryName", countryName);
+
+  //       const fieldName = `field_${param}`;
+  //       let value = parseFloat(item ? item[fieldName] : 0);
+
+  //       if (!value && index > 0) {
+  //         value = array[index - 1]?.[`field_${param}`];
+  //       }
+
+  //       return {
+  //         year,
+  //         countryName,
+  //         value,
+  //       };
+  //     })
+  //   );
+  //processed
+  //console.log("processedData > 2", processedData);
+  //   if (attributesArray && processedData) {
+  //     const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
+
+  //     const formattedData = processedData?.map((array, arrayIndex) => {
+  //       // Get country name from first item in array
+  //       const countryName = array[0]?.countryName;
+
+  //       // Get color based on array index
+  //       const color = colors[arrayIndex % colors.length];
+
+  //       // Format data array with year and value
+  //       const data = array.map((item: any) => ({
+  //         year: parseInt(item.year),
+  //         value: item.value,
+  //       }));
+  //       //
+  //       // console.log("tf data", data);
+
+  //       return {
+  //         region: countryName,
+  //         color: color,
+  //         data: data,
+  //       };
+  //     });
+  //     setChartData(formattedData);
+  //     //console.log("formattedData", formattedData);
+
+  //     const barChartDataRe = processedData?.map((array) => {
+  //       // Get country name from first item
+  //       const countryName = array[0]?.countryName;
+
+  //       // Get most recent entry (last item in array)
+  //       const mostRecentData = array[array.length - 1];
+
+  //       //console.log("array <>", array);
+
+  //       return {
+  //         country: countryName,
+  //         value: mostRecentData?.value,
+  //         color: colors[processedData.indexOf(array) % colors.length],
+  //         otherData: array,
+  //       };
+  //     });
+
+  //     //console.log("barChartDataRe >", barChartDataRe);
+
+  //     setBarChartData(barChartDataRe);
+  //   }
+  // }, [fetchResults, locations]);
 
   useEffect(() => {
-    // const regionalData =
-    //   attributesArray &&
-    //   attributesArray.map((arrayItem) =>
-    //     arrayItem
-    //       ?.filter((item: any) => {
-    //         //const words = item.title.split(/[\s-]+/);
-    //         const words = item.title.split(/\s*-\s*/);
-
-    //         // Check if any location in locations array matches
-    //         return locations.some(
-    //           (location: any) => words[0] === location && words.length > 1
-    //         );
-    //       })
-    //       .sort((a: any, b: any) => {
-    //         const yearA = parseInt(a.title.split(/[\s-]+/).pop() || "0");
-    //         const yearB = parseInt(b.title.split(/[\s-]+/).pop() || "0");
-    //         // console.log("yearA", yearA);
-    //         // console.log("yearB", yearB);
-
-    //         return yearA - yearB;
-    //       })
-    //   );
-    //console.log("regionalData", regionalData);
-
-    const regionalData =
-      attributesArray &&
-      attributesArray.map((arrayItem) =>
-        arrayItem
-          ?.filter((item: any) => {
-            // Split country and year by first occurrence of a 4-digit number
-            const regex = /(.*?)(\d{4})$/;
-            const match = item.title.match(regex);
-
-            // If a match is found (country and year were separated correctly)
-            if (match) {
-              // Clean country name: trim whitespace and remove dashes
-              const countryName = match[1].trim().replace(/-/g, ""); // Remove dashes and trim whitespace
-              const year = match[2]; // Extracted 4-digit year
-
-              // console.log("Processing item:", item.title);
-              // console.log("Extracted countryName:", countryName);
-              // console.log("Extracted year:", year);
-
-              // Check if countryName matches any location (case-insensitive)
-              //const matchesLocation = locations.some(
-              //   (location: any) =>
-              //     countryName.toLowerCase() === location.toLowerCase()
-              // );
-              const matchesLocation = locations.some((location: any) => {
-                //console.log("Comparing:", countryName, "with", location);
-                return (
-                  countryName.toLowerCase().trim() ===
-                  location.toLowerCase().trim()
-                );
-              });
-
-              //console.log("Does it match a location?", matchesLocation);
-
-              // Return true if it matches a location and has a valid year
-              return matchesLocation && year;
-            }
-
-            // Return false if no match is found
-            return false;
-          })
-          .sort((a: any, b: any) => {
-            // Extract year using regex and sort
-            const regex = /(.*?)(\d{4})$/;
-            const yearA = parseInt(a.title.match(regex)?.[2] || "0");
-            const yearB = parseInt(b.title.match(regex)?.[2] || "0");
-
-            return yearA - yearB;
-          })
-      );
-
-    //console.log("regionalData", regionalData);
-
-    //Process data to handle missing values
-    const processedData =
-      regionalData &&
-      regionalData.map((array) =>
-        //array?.slice(0, -1).map((item: any, index: any) => {
-        array?.map((item: any, index: any) => {
-          // Get year from title
-          const year = item.title.split(/[\s-]+/).pop() || "";
-          //console.log("year", year);
-
-          // Get country name by removing year and any numbers
-          const countryName = item.title
-            .split(/[\s-]+/)
-            .filter((word: string) => isNaN(Number(word)))
-            .join(" ");
-          //console.log("countryName", countryName);
-
-          const fieldName = `field_${param}`;
-          let value = parseFloat(item ? item[fieldName] : 0);
-
-          if (!value && index > 0) {
-            value = array[index - 1]?.[`field_${param}`];
-          }
-
-          return {
-            year,
-            countryName,
-            value,
-          };
-        })
-      );
-    //processed
-    //console.log("processedData", processedData);
-    if (attributesArray && processedData) {
+    if (fetchResults) {
       const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
 
-      const formattedData = processedData?.map((array, arrayIndex) => {
+      const formattedData = fetchResults?.map((array, arrayIndex) => {
         // Get country name from first item in array
         const countryName = array[0]?.countryName;
 
@@ -486,9 +442,9 @@ const SingleIndicator = () => {
         };
       });
       setChartData(formattedData);
-      console.log("formattedData", formattedData);
+      //console.log("formattedData", formattedData);
 
-      const barChartDataRe = processedData?.map((array) => {
+      const barChartDataRe = fetchResults?.map((array) => {
         // Get country name from first item
         const countryName = array[0]?.countryName;
 
@@ -500,7 +456,7 @@ const SingleIndicator = () => {
         return {
           country: countryName,
           value: mostRecentData?.value,
-          color: colors[processedData.indexOf(array) % colors.length],
+          color: colors[fetchResults.indexOf(array) % colors.length],
           otherData: array,
         };
       });
@@ -630,16 +586,8 @@ const SingleIndicator = () => {
   const mapObj = {
     countryNames: locations,
     year: "2023",
-    title: param,
+    title: IndicatorTitle,
   };
-  // const mapQuery = useQuery({
-  //   queryKey: ["mapData"],
-  //   queryFn: async () =>
-  //     await customPublicRequest.post(mapEndpoint).then((res: any) => {
-  //       return res?.data;
-  //     }),
-  // });
-  // console.log("mapData", mapQuery?.data);
 
   const mapMutation = useMutation({
     mutationFn: async () => customPublicRequest?.post(mapEndpoint, mapObj),
@@ -648,14 +596,14 @@ const SingleIndicator = () => {
     },
     onSuccess: (res: any) => {
       //queryClient.invalidateQueries({ queryKey: ["userCourses"] });
-      //console.log("res>>>1", res?.data);
+      console.log("res>>>1", res?.data);
       setMapData(res?.data);
     },
   });
 
   useEffect(() => {
     mapMutation.mutate();
-    //console.log("locations tf?", locations);
+    console.log("locations tf?", locations);
 
     //set map data
   }, [locations]);
@@ -679,7 +627,7 @@ const SingleIndicator = () => {
       <AnimatePresence mode="wait">
         {currentModal === "Details" ? (
           <Details
-            currentIndicator={currentIndicator}
+            currentIndicator={capitalizeFirstLetter(IndicatorTitle || "")}
             indicatorInfo={indicatorInfo}
             handleClose={handleClose}
           />
@@ -687,7 +635,7 @@ const SingleIndicator = () => {
           <ShareModal
             currentChart={currentChart}
             chartData={chartData}
-            currentIndicator={currentIndicator}
+            currentIndicator={capitalizeFirstLetter(IndicatorTitle || "")}
             handleClose={handleClose}
             location={location}
             param={param}
@@ -701,7 +649,7 @@ const SingleIndicator = () => {
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
               <SearchMultiTagInput
-                currentCountry={currentIndicator}
+                currentCountry={capitalizeFirstLetter(IndicatorTitle || "")}
                 tags={tags}
                 setTags={setTags}
                 locations={locations}
@@ -714,13 +662,17 @@ const SingleIndicator = () => {
             <div className={style.title}>
               <div>
                 <h2>
-                  {currentIndicator}
+                  {capitalizeFirstLetter(IndicatorTitle || "")}
                   {/* {countryOneTitle}
                   {secondCountry !== "" ? ", " + secondCountry : ""} */}
                 </h2>
                 <p>
                   {indicatorInfo
                     ? indicatorInfo.field_long_definition?.substr(0, 200)
+                    : ""}
+                  {indicatorInfo &&
+                  indicatorInfo.field_long_definition?.length > 200
+                    ? "..."
                     : ""}
                 </p>
               </div>
@@ -798,7 +750,9 @@ const SingleIndicator = () => {
                       </button>
                     </div>
                   </div>
-                  {afQuery?.isLoading && (
+                  {(individualQuery?.isLoading ||
+                    !chartData ||
+                    chartData.length < 1) && (
                     <div
                       style={{ marginTop: "-20px" }}
                       className={style.loadingBx}
@@ -809,7 +763,8 @@ const SingleIndicator = () => {
                   )}
                   {currentChart === "line" &&
                     chartData &&
-                    !afQuery?.isLoading && (
+                    chartData.length >= 1 &&
+                    !individualQuery?.isLoading && (
                       <MainLineChart
                         chartData={chartData}
                         isLoading={isLoading}
@@ -820,9 +775,11 @@ const SingleIndicator = () => {
                       // />
                     )}
 
-                  {currentChart === "bar" && chartData && (
-                    <MainBarChart chartData={barChartData} />
-                  )}
+                  {currentChart === "bar" &&
+                    barChartData &&
+                    chartData.length >= 1 && (
+                      <MainBarChart chartData={barChartData} />
+                    )}
                   {currentChart === "map" && mapData && (
                     <MapMain mapData={mapData} />
                   )}

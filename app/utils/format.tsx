@@ -158,6 +158,23 @@ export function convertFieldName(machineName: string): string {
   ); // Replace underscores with spaces
 }
 
+export function reverseConvertedFieldnames(convertedName: string): string {
+  return (
+    convertedName
+      // Reverse replacements in reverse order of original function
+      .replace(/ /g, "_") // Replace spaces with underscores
+      .replace(/,/g, "%2C") // Replace commas with %2C
+      .replace(/\+/g, "799") // Replace + with 799
+      .replace(/15/g, "399") // Replace 15 with 399
+      .replace(/\//g, "93") // Replace slash with 93
+      .replace(/,/g, "05") // Replace comma with 05
+      .replace(/%/g, "18") // Replace percentage sign with 18
+      .replace(/\$/g, "55") // Replace dollar sign with 55
+      .replace(/\)/g, "111") // Replace closing bracket with 111
+      .replace(/\(/g, "--") // Replace opening bracket with --
+  );
+}
+
 export function convertLinkUrl(machineName: string): string {
   return (
     machineName
