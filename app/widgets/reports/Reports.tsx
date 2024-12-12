@@ -210,22 +210,34 @@ const Reports = ({ data, isLoading }: any) => {
                           View report
                         </a>
                       </button>
-                      <button
-                        className={style.downloadBtn}
-                        type="button"
-                        onClick={() =>
-                          // handleDownload(
-                          //   siteUrl,
-                          //   report?.attributes?.field_d?.attributes?.uri.url
-                          // )
-                          handleDownload(
-                            report?.attributes?.field_d?.attributes?.uri.url
-                          )
+                      <a
+                        target="_blank"
+                        href={
+                          siteUrl +
+                          report?.attributes?.field_d?.attributes?.uri.url
                         }
                       >
-                        <Image className="mr-1" src={download} alt="download" />
-                        Download
-                      </button>
+                        <button
+                          className={style.downloadBtn}
+                          type="button"
+                          onClick={() =>
+                            // handleDownload(
+                            //   siteUrl,
+                            //   report?.attributes?.field_d?.attributes?.uri.url
+                            // )
+                            handleDownload(
+                              report?.attributes?.field_d?.attributes?.uri.url
+                            )
+                          }
+                        >
+                          <Image
+                            className="mr-1"
+                            src={download}
+                            alt="download"
+                          />
+                          Download
+                        </button>
+                      </a>
                     </div>
                   )}
                 </div>
