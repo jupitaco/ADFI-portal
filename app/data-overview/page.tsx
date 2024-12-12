@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { allImages } from "@/public/images/allImages";
 import Image from "next/image";
 import styles from "./overview.module.scss";
@@ -6,29 +5,10 @@ import Link from "next/link";
 import AccordionComponent from "@/components/ui/AccordionComponent";
 import { dataToLookFor, sourceDBData } from "@/lib/constants";
 import Map from "./Map";
-=======
-import { allImages } from '@/public/images/allImages';
-import Image from 'next/image';
-import styles from './overview.module.scss';
-import Link from 'next/link';
-import AccordionComponent from '@/components/ui/AccordionComponent';
-import { dataToLookFor, sourceDBData } from '@/lib/constants';
-import PageTabBtns from '../components/PageTabBtns';
-
-const tabData = [
-  {
-    id: '#digital',
-    title: 'The Challenges of Digital Financial Inclusion Data in Africa',
-  },
-  { id: '#data', title: 'Data: What to Look For' },
-  { id: '#Source-Databases', title: 'Source Databases' },
-];
->>>>>>> ca0191a42860b6756ab312064f07472aca948f38
 
 export default function page() {
   return (
     <main className={`${styles.overview} mt-24`}>
-<<<<<<< HEAD
       <section className="  flex flex-wrap justify-between gap-3 items-center bg-grayish-100">
         <article className="w-full lg:w-6/12 space-y-5 pl-20">
           <h2 className="text-2xl lg:text-5xl text-pryColor font-semibold">
@@ -42,19 +22,6 @@ export default function page() {
             Financial Inclusion data, how to use and interpret it appropriately.
             We also unpack some of the critical challenges related to Digital
             Financial Inclusion data across the continent.
-=======
-      <section className='  flex flex-wrap justify-between gap-3 items-center bg-grayish-100'>
-        <article className='w-full lg:w-6/12 space-y-5 pl-24'>
-          <h2 className='text-2xl lg:text-5xl text-pryColor font-semibold'>
-            Digital Financial Inclusion Data Overview
-          </h2>
-          <p>
-            We unpack the challenges with digital financial inclusion data on
-            the continent, explain where to find and how to use different
-            databases and indicators. <br />
-            Learn more about where to find important digital financial inclusion
-            data, how to use and interpret it appropriately. 
->>>>>>> ca0191a42860b6756ab312064f07472aca948f38
           </p>
         </article>
         <figure className="flex-1">
@@ -66,7 +33,6 @@ export default function page() {
         </figure>
       </section>
 
-<<<<<<< HEAD
       <section className="container py-10  ">
         <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
         <div className="space-x-2 my-5">
@@ -88,12 +54,6 @@ export default function page() {
           >
             Source Databases
           </Link>
-=======
-      <section className='container py-10  '>
-        <h5 className='text-xl font-medium text-pryColor'>Page guide</h5>
-        <div className='space-x-2 my-5'>
-          <PageTabBtns data={tabData} />
->>>>>>> ca0191a42860b6756ab312064f07472aca948f38
         </div>
         <hr className="text-grayish-150" />
 
@@ -183,13 +143,8 @@ export default function page() {
           <AccordionComponent data={sourceDBData} />{" "}
         </article>
 
-<<<<<<< HEAD
         <article className="flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 ">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-=======
-        {/* <article className='flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 '>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
->>>>>>> ca0191a42860b6756ab312064f07472aca948f38
             Africanenda, State of Inclusive Instant Payment Systems Report
           </h3>
           <p>
@@ -248,7 +203,7 @@ export default function page() {
             1,500 time series indicators covering 217 economies and more than 40
             country groups, the WDI database offers insights into a wide range
             of topics, including poverty, inequality, population dynamics,
-            education, labor, health, gender, environment, and the economy.{' '}
+            education, labor, health, gender, environment, and the economy.{" "}
             <br /> This extensive dataset, with many indicators dating back over
             60 years, is an invaluable resource for policymakers, researchers,
             and analysts. <br />
@@ -343,7 +298,7 @@ export default function page() {
             monitor global poverty reduction progress and design effective
             strategies to improve living standards worldwide.
           </p>
-        </article> */}
+        </article>
       </section>
     </main>
   );
