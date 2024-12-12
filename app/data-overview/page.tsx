@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { allImages } from "@/public/images/allImages";
 import Image from "next/image";
 import styles from "./overview.module.scss";
@@ -5,10 +6,29 @@ import Link from "next/link";
 import AccordionComponent from "@/components/ui/AccordionComponent";
 import { dataToLookFor, sourceDBData } from "@/lib/constants";
 import Map from "./Map";
+=======
+import { allImages } from '@/public/images/allImages';
+import Image from 'next/image';
+import styles from './overview.module.scss';
+import Link from 'next/link';
+import AccordionComponent from '@/components/ui/AccordionComponent';
+import { dataToLookFor, sourceDBData } from '@/lib/constants';
+import PageTabBtns from '../components/PageTabBtns';
+
+const tabData = [
+  {
+    id: '#digital',
+    title: 'The Challenges of Digital Financial Inclusion Data in Africa',
+  },
+  { id: '#data', title: 'Data: What to Look For' },
+  { id: '#Source-Databases', title: 'Source Databases' },
+];
+>>>>>>> ca0191a42860b6756ab312064f07472aca948f38
 
 export default function page() {
   return (
     <main className={`${styles.overview} mt-24`}>
+<<<<<<< HEAD
       <section className="  flex flex-wrap justify-between gap-3 items-center bg-grayish-100">
         <article className="w-full lg:w-6/12 space-y-5 pl-20">
           <h2 className="text-2xl lg:text-5xl text-pryColor font-semibold">
@@ -22,6 +42,19 @@ export default function page() {
             Financial Inclusion data, how to use and interpret it appropriately.
             We also unpack some of the critical challenges related to Digital
             Financial Inclusion data across the continent.
+=======
+      <section className='  flex flex-wrap justify-between gap-3 items-center bg-grayish-100'>
+        <article className='w-full lg:w-6/12 space-y-5 pl-24'>
+          <h2 className='text-2xl lg:text-5xl text-pryColor font-semibold'>
+            Digital Financial Inclusion Data Overview
+          </h2>
+          <p>
+            We unpack the challenges with digital financial inclusion data on
+            the continent, explain where to find and how to use different
+            databases and indicators. <br />
+            Learn more about where to find important digital financial inclusion
+            data, how to use and interpret it appropriately. 
+>>>>>>> ca0191a42860b6756ab312064f07472aca948f38
           </p>
         </article>
         <figure className="flex-1">
@@ -33,6 +66,7 @@ export default function page() {
         </figure>
       </section>
 
+<<<<<<< HEAD
       <section className="container py-10  ">
         <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
         <div className="space-x-2 my-5">
@@ -54,6 +88,12 @@ export default function page() {
           >
             Source Databases
           </Link>
+=======
+      <section className='container py-10  '>
+        <h5 className='text-xl font-medium text-pryColor'>Page guide</h5>
+        <div className='space-x-2 my-5'>
+          <PageTabBtns data={tabData} />
+>>>>>>> ca0191a42860b6756ab312064f07472aca948f38
         </div>
         <hr className="text-grayish-150" />
 
@@ -66,14 +106,15 @@ export default function page() {
           </h3>
 
           <p>
-            Reliable, timely and comparable data is key for evidence-based
-            decision making. Yet, data across the continent is disparate,
-            incomplete and often outdated. This compromises the ability to
-            pinpoint barriers to DFI and design targeted solutions. Reaching the
-            most excluded and providing access to quality services requires DFI
-            stakeholders to invest in data gathering, and standardise what data
-            is collected and how it is collected. We see three critical data
-            challenges that require collective action to address:
+            Reliable, timely, comprehensive and comparable data is key for
+            evidence-based decision making. Yet, data across the continent is
+            disparate, incomplete and often outdated. This compromises the
+            ability to pinpoint barriers to digital financial inclusion and
+            design targeted solutions. Reaching the most excluded with quality
+            digital financial solutions requires stakeholders to invest in data
+            gathering, and standardise what data is collected and how it is
+            collected. We see three critical data challenges that require
+            collective action to address:
           </p>
 
           <ul className="list-disc pl-5 space-y-4 mt-8">
@@ -92,22 +133,22 @@ export default function page() {
               surveys.
             </li>
             <li>
-              <b>Standardisation:</b> There are a variety of funders that
-              commission data. These funders and country statistical offices
-              will sometimes use different methodologies, causing a lack of
-              standardisation.
+              <b>Standardisation:</b> There are a variety of funders and
+              statistics organisations that commission data  using different
+              methodologies, causing a lack of standardisation.
             </li>
           </ul>
 
           <p>
-            These challenges limit how comparable DFI data is across the
-            continent. Comparability is a really important driver in decision
-            making as it provides context. For example, if we want to understand
-            levels of uptake of financial services, we might look at
-            neighbouring countries, a regional average or countries of a similar
-            income group. But if the time periods for two different countries
-            are not the same or if the data is collected in a different way,
-            then the comparison may not be robust or insightful.
+            These challenges limit how comparable digital financial inclusion
+            data is across the continent. Comparability is a really important
+            driver in decision making as it provides context. For example, if we
+            want to understand the levels of uptake of financial services in a
+            country, we might look at neighbouring countries, a regional average
+            or countries of a similar income group. But if the time periods for
+            two different countries are not the same or if the data is collected
+            in a different way, then the comparison may not be robust or
+            insightful. 
           </p>
         </article>
 
@@ -134,16 +175,21 @@ export default function page() {
             Source Databases
           </h3>
           <p>
-            We explain the history, context and methodologies of each of the
-            databases used in this portal. You can also navigate to the Metric
-            Directory to explore the most important metrics from these databases
-            and how they are defined and calculated.
+            We explain the history, context and methodologies of the databases
+            used in this portal. You can also explore details on each of the
+            indicators found in these databases (i.e. how they are defined and
+            calculated) on the home page
           </p>
           <AccordionComponent data={sourceDBData} />{" "}
         </article>
 
+<<<<<<< HEAD
         <article className="flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 ">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
+=======
+        {/* <article className='flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 '>
+          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
+>>>>>>> ca0191a42860b6756ab312064f07472aca948f38
             Africanenda, State of Inclusive Instant Payment Systems Report
           </h3>
           <p>
@@ -202,17 +248,17 @@ export default function page() {
             1,500 time series indicators covering 217 economies and more than 40
             country groups, the WDI database offers insights into a wide range
             of topics, including poverty, inequality, population dynamics,
-            education, labor, health, gender, environment, and the economy. This
-            extensive dataset, with many indicators dating back over 60 years,
-            is an invaluable resource for policymakers, researchers, and
-            analysts. <br /> <br />
+            education, labor, health, gender, environment, and the economy.{' '}
+            <br /> This extensive dataset, with many indicators dating back over
+            60 years, is an invaluable resource for policymakers, researchers,
+            and analysts. <br />
             The WDI represents decades of collaborative effort, involving field
             workers conducting censuses and household surveys, as well as
             national and international statistical agencies developing essential
-            nomenclature, classifications, and standards. This collective
+            nomenclature, classifications, and standards. <br /> This collective
             endeavor ensures the reliability and comparability of the data,
             making it a trusted source for monitoring development progress,
-            identifying trends, and informing policy decisions. <br /> <br />
+            identifying trends, and informing policy decisions. <br />
             Utilized in various publications, websites, and applications of the
             World Bank, including the Open Data site, the Atlas of Sustainable
             Development Goals, and the Corporate Scorecard, the WDI serves as a
@@ -297,7 +343,7 @@ export default function page() {
             monitor global poverty reduction progress and design effective
             strategies to improve living standards worldwide.
           </p>
-        </article>
+        </article> */}
       </section>
     </main>
   );

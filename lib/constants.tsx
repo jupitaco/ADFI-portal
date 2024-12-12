@@ -128,6 +128,75 @@ export const sourceDBData = [
     ),
   },
   {
+    id: 31,
+    question: 'Africanenda, State of Inclusive Instant Payment Systems Report',
+    answer: (
+      <>
+        <figure className='faqFigure my-5'>
+          <Image src={allImages.datafaq3} alt='' />
+        </figure>
+        <p className='mt-10'>
+          AfricaNenda is an initiative dedicated to promoting digital payment
+          systems across the African continent to drive inclusive growth and
+          financial inclusion. The organization produces an annual report called
+          the State of Inclusive Instant Payment Systems (SIIPS) in Africa,
+          which provides crucial insights into the evolving landscape of digital
+          payments in the region. <br /> AfricaNenda conducts extensive research
+          using both qualitative and quantitative methods, including stakeholder
+          interviews, case studies, and data analysis from various sources
+          across African countries. <br />
+          The SIIPS report seeks to identify challenges and opportunities in the
+          digital payments landscape, providing actionable insights for
+          stakeholders. The report covers African countries, with a focus on
+          regions with significant potential for digital payment adoption. It
+          highlights key trends in mobile money, fintech innovations, regulatory
+          frameworks, and infrastructure development necessary for scaling
+          digital payments in Africa. The report is used by policy makers,
+          financial service providers, and investors to inform strategies that
+          support the expansion of digital payment ecosystems across the African
+          continent.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 32,
+    question: 'FSD Network, Finscope Survey',
+    answer: (
+      <>
+        <figure className='faqFigure my-5'>
+          <Image src={allImages.datafaq3} alt='' />
+        </figure>
+        <p className='mt-10'>
+          The Finscope Survey is a comprehensive research initiative that
+          provides valuable insights into financial behavior, access, and usage
+          across various demographics in African countries. Launched by FinMark
+          Trust in 2003, this survey has become a crucial tool for understanding
+          and enhancing financial inclusion in the region.
+          <br /> <br />
+          Spearheaded by the Financial Sector Deepening (FSD) Network, Finscope
+          Surveys have been conducted in numerous African countries, offering a
+          broad perspective on national financial inclusion trends across the
+          continent. Data is collected through nationally representative surveys
+          involving face-to-face interviews with adults aged 16 and above,
+          employing a multi-stage sampling technique to ensure diversity and
+          accuracy in findings.
+          <br /> <br />
+          The surveys aim to identify barriers to access and usage of financial
+          services at a national level, thereby informing policy and strategic
+          interventions to improve financial inclusion in the countries in which
+          the survey was conducted. The survey covers various aspects such as
+          banking, savings, credit, insurance, and remittances, as well as
+          exploring informal financial practices and digital financial services.
+          These findings are utilized by African governments, financial
+          institutions, and development organizations to design effective
+          policies and products aimed at increasing financial inclusion in the
+          region.
+        </p>
+      </>
+    ),
+  },
+  {
     id: 3,
     question: 'The World Bank, Development Indicators Database',
     answer: (
@@ -136,24 +205,26 @@ export const sourceDBData = [
           <Image src={allImages.datafaq3} alt='' />
         </figure>
         <p className='mt-10'>
-          The WorldWord Bank has been annually compiling the World Development
-          Indicators (WDI) for over 50 years. The WDI database consists of 1,600
-          internationally comparable indicators for 217 economies. The WDI
-          database has a focus on global development and poverty alleviation.
-          The indicators are organised across six thematic areas ranging from
-          “Poverty and Inequality” to “Global Links”. <br /> <br />
-          The WDI collaborates with regions of the World Bank Group in over 170
-          countries, Global Practices and 49 external partners to ensure that
-          the indicators are not only robust, but that they also span over
-          approximately all the countries on Earth. For example, the WDI
-          leverages the United Nations Population Division’s World Population
-          Prospects (WPP) as well as Census reports and other publications from
-          national statistical offices (NSOs) for African population estimates.
-          Labour and Employment estimates are compiled using statistics from the
-          International Labour Organization (ILO) ILOSTAT database and
-          indicators that are labelled as ILO-modelled are supplemented by the
-          population censuses, establishment censuses, and administrative
-          records of the World Bank.
+          The World Bank's World Development Indicators (WDI) provide current
+          global development data sourced from reputable entities. With over
+          1,500 time series indicators covering 217 economies and more than 40
+          country groups, the WDI database offers insights into a wide range of
+          topics, including poverty, inequality, population dynamics, education,
+          labor, health, gender, environment, and the economy. This extensive
+          dataset, with many indicators dating back over 60 years, is an
+          invaluable resource for policymakers, researchers, and analysts.{' '}
+          <br /> <br />
+          The WDI represents decades of collaborative effort, involving field
+          workers conducting censuses and household surveys, as well as national
+          and international statistical agencies developing essential
+          nomenclature, classifications, and standards. This collective endeavor
+          ensures the reliability and comparability of the data, making it a
+          trusted source for monitoring development progress, identifying
+          trends, and informing policy decisions. <br /> <br />
+          Utilized in various publications, websites, and applications of the
+          World Bank, including the Open Data site, the Atlas of Sustainable
+          Development Goals, and the Corporate Scorecard, the WDI serves as a
+          cornerstone for those seeking reliable development data.
         </p>
       </>
     ),
@@ -355,7 +426,7 @@ export const sourceDBData = [
   },
   {
     id: 10,
-    question: 'The World Bank, Jobs',
+    question: 'The World Bank, Jobs Indicators',
     answer: (
       <>
         <figure className='faqFigure my-5'>
@@ -371,17 +442,16 @@ export const sourceDBData = [
           disaggregated data for different worker categories, such as
           urban/rural, gender, age groups, and education levels.
           <br /> <br />
-          The Global Jobs Indicators Database serves as a vital tool for
-          policymakers, researchers, and development organisations to analyse
-          labour market trends and inform evidence-based decisions. By providing
-          standardised and comparable indicators across countries, JOIN supports
-          efforts to understand employment challenges, design effective job
-          creation strategies, and monitor progress towards achieving
-          employment-related development goals. The database's comprehensive
-          coverage of labour market aspects enables in-depth analysis of
-          workforce dynamics and contributes to the World Bank's mission of
-          promoting sustainable economic growth and poverty reduction through
-          improved employment opportunities.
+          JOIN serves as a vital tool for policymakers, researchers, and
+          development organisations to analyse labour market trends and inform
+          evidence-based decisions. By providing standardised and comparable
+          indicators across countries, JOIN supports efforts to understand
+          employment challenges, design effective job creation strategies, and
+          monitor progress towards achieving employment-related development
+          goals. The database's comprehensive coverage of labour market aspects
+          enables in-depth analysis of workforce dynamics and contributes to the
+          World Bank's mission of promoting sustainable economic growth and
+          poverty reduction through improved employment opportunities.
         </p>
       </>
     ),
@@ -397,13 +467,14 @@ export const sourceDBData = [
         <p className='mt-10'>
           The World Bank's Poverty and Inequality Platform (PIP) is a
           comprehensive interactive tool for accessing global poverty and
-          inequality data. Developed and maintained by the World Bank
-          Development Data and Research Groups in collaboration with the Poverty
-          and Equity Global Practice, PIP provides regional and global poverty
-          estimates dating back to 1981. The platform draws on income or
-          detailed consumption data from over 2,000 household surveys across 168
-          countries, with the 2019 estimates based on surveys of more than 2
-          million randomly sampled households.
+          inequality data. PIP is the result of a close collaboration between
+          World Bank staff across the Development Data Group, the Development
+          Reseacrh Group, and the Poverty and Equity Global Practice. PIP
+          provides regional, global, and country-level poverty estimates dating
+          back to 1981. The platform draws on income or detailed consumption
+          data from nearly 2,400 household surveys across 170 countries, with
+          the 2019 estimates based on surveys of more than 2 million randomly
+          sampled households.
           <br /> <br />
           PIP serves as a vital resource for policymakers, researchers, and
           development organisations to analyse poverty trends and inform
@@ -636,20 +707,20 @@ export const sourceDBData = [
         </figure>
         <p className='mt-10'>
           The World Bank's Health, Nutrition and Population Statistics (HNP)
-          database, also known as HealthStats, is a comprehensive resource for
-          global health and demographic data. Developed by the World Bank's
-          Health, Nutrition and Population Global Practice and the Development
-          Economics Data Group (DECDG), HealthStats includes over 250 indicators
-          covering a wide range of topics such as health financing,
-          immunisation, infectious diseases, nutrition, reproductive health, and
-          population projections.
+          database is a comprehensive resource for global health and demographic
+          data developed by the World Bank's Development Economics Data Group
+          (DECDG) and Health, Nutrition and Population Global Practice. The
+          database includes about 470 indicators covering a wide range of topics
+          such as demography, health financing, health system, immunisation,
+          infectious diseases, nutrition, population andreproductive health.{' '}
           <br /> <br />
-          HealthStats serves as a vital tool for policymakers, researchers, and
-          development organisations to monitor health trends, analyse health
-          systems, and inform evidence-based decisions. The database provides
-          crucial information on various aspects of global health, including
-          HIV/AIDS, malaria, tuberculosis, non-communicable diseases, causes of
-          death, and access to clean water and sanitation.
+          The Health, Nutrition and Population Statistics (HNP) database serves
+          as a vital tool for policymakers, researchers, and development
+          organisations to monitor health trends, analyse health systems, and
+          inform evidence-based decisions. The database provides crucial
+          information on various aspects of global health, including HIV/AIDS,
+          malaria, tuberculosis, non-communicable diseases, causes of death,
+          surgery, and access to clean water and sanitation.
         </p>
       </>
     ),
@@ -738,10 +809,10 @@ export const dataToLookFor = [
           <li>
             Administrative data is useful for understanding big picture trends.
             They are also useful benchmarks when looking at smaller subsections
-            of the market or specific themes. For example, if you’re looking at
+            of the market or specific theme. For example, if you’re looking at
             the change in how many people transact through a mobile phone, then
             it may be useful to understand how that compares with the change in
-            value of mobile money transactions.
+            value of mobile money transactions. 
           </li>
           <li>
             Administrative data has other key benefits. It can be free to use
@@ -751,14 +822,13 @@ export const dataToLookFor = [
           <li>
             However, different countries and agencies can use different methods
             or definitions for the same indicator which will hinder
-            comparability and sometimes the reliability of the data.
+            comparability and sometimes reliability of the data.
           </li>
-
           <li>
             There may also be limitations facing organisations collecting and
             reporting this data which can impinge the accuracy or frequency of
             data collection. Organisations may also use estimates where actual
-            data is missing.
+            data is missing. 
           </li>
           <li>
             Therefore, it is important to understand how this data is collected

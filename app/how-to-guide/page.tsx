@@ -2,6 +2,46 @@ import { allImages } from '@/public/images/allImages';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
+import PageTabBtns from '../components/PageTabBtns';
+
+const tabData = [
+  {
+    id: '#Getstarted',
+    title: 'Get Started',
+  },
+  {
+    id: '#Features',
+    title: 'Key Features',
+  },
+  {
+    id: '#Search',
+    title: 'Search Bar',
+  },
+  {
+    id: '#Countries',
+    title: 'Countries and regions',
+  },
+  {
+    id: '#Indicators',
+    title: 'Indicators',
+  },
+  {
+    id: '#Analysis',
+    title: 'Comparative analysis',
+  },
+  {
+    id: '#Charts',
+    title: 'Charts',
+  },
+  {
+    id: '#Downloading',
+    title: 'Downloading',
+  },
+  {
+    id: '#Sharing',
+    title: 'Sharing',
+  },
+];
 
 export default function page() {
   return (
@@ -26,61 +66,7 @@ export default function page() {
       <section className='container py-10  '>
         <h5 className='text-xl font-medium text-pryColor'>Page guide</h5>
         <div className='space-x-2 my-5'>
-          <Link
-            href='#Getstarted'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Get Started
-          </Link>
-          <Link
-            href='#Features'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Key features
-          </Link>
-
-          <Link
-            href='#Search'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Search Bar
-          </Link>
-          <Link
-            href='#Countries'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Countries and regions
-          </Link>
-          <Link
-            href='#Indicators'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Indicators
-          </Link>
-          <Link
-            href='#Analysis'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Comparative analysis
-          </Link>
-          <Link
-            href='#Charts'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Charts
-          </Link>
-          <Link
-            href='#Downloading'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Downloading
-          </Link>
-          <Link
-            href='#Sharing'
-            className='border border-grayish-200 bg-grayish-150 p-2'
-          >
-            Sharing
-          </Link>
+          <PageTabBtns data={tabData} />
         </div>
         <hr className='text-grayish-150' />
 
