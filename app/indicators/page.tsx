@@ -1,7 +1,7 @@
 "use client";
 import React, { use, useContext, useEffect, useState } from "react";
 import style from "./Indicators.module.scss";
-import Link from "next/link";
+//import Link from "next/link";
 import {
   capitalizeFirstLetter,
   cleanUrlPath,

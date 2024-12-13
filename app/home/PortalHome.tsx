@@ -23,6 +23,7 @@ import {
   cleanUrlPath,
   convertFieldName,
 } from "../utils/format";
+import DataSlider from "./DataSlider";
 
 const useDebounce = <T,>(value: T, delay: number): T => {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -405,61 +406,8 @@ const PortalHome = () => {
                   </Link>
                 </div>
               </div>
-              <div className={style.exploreBox}>
-                <div className={style.eBox}>
-                  <div className={style.boxTop}>
-                    <p>See the most searched indicators</p>
-                    <div className={style.arrows}>
-                      <Image
-                        src={slideIndex !== 0 ? LeftOn : LeftOff}
-                        alt="arrowleft"
-                        //onClick={() => customSlider.slickPrev()}
-                        onClick={() => customSlider.current?.slickPrev()}
-                      />
-                      <Image
-                        src={RightOn}
-                        alt="arrowright"
-                        onClick={() => customSlider.current?.slickNext()}
-                      />
-                    </div>
-                  </div>
-                  <div className={style.boxBody}>
-                    <Slider
-                      {...slideSettings}
-                      //ref={(slider) => {customSlider = slider}}
-                      ref={customSlider}
-                    >
-                      <div className={style.singleIndicator}>
-                        <Image src={Chart1} alt="chart1" />
-                        <div className={style.indicatorTxt}>
-                          <h3>Financial Inclusion Rate</h3>
-                          <p>
-                            The financial inclusion rate is the percentage of
-                            people with access to essential financial services
-                            like banking, credit, and digital payments.
-                          </p>
-                        </div>
-                      </div>
-                      <div className={style.singleIndicator}>
-                        <Image src={Chart2} alt="chart2" />
-                        <div className={style.indicatorTxt}>
-                          <h3>Number of Female Adults</h3>
-                          <p>
-                            Female population between the ages 15 to 64.
-                            Population is based on the de facto definition of
-                            population, which counts all residents regardless of
-                            legal status or citizenship.
-                          </p>
-                        </div>
-                      </div>
-                    </Slider>
-                  </div>
-                </div>
 
-                <Link href="/indicators" className={style.boxBtn}>
-                  <button>See data</button>
-                </Link>
-              </div>
+              <DataSlider />
             </div>
           </div>
         </div>
