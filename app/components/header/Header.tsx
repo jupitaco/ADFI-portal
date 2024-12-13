@@ -30,7 +30,7 @@ const Header = () => {
       path: "/",
     },
     {
-      name: "Countries",
+      name: "Countries & Regions",
       path: "/countries",
     },
     {

@@ -332,7 +332,7 @@ const PortalHome = () => {
                   Explore data by
                   <Link href="/countries">
                     {" "}
-                    <span>Country</span>
+                    <span>Country/Region</span>
                   </Link>{" "}
                   or
                   <Link href="/indicators">
@@ -346,7 +346,7 @@ const PortalHome = () => {
               <div className={style.exploreBox}>
                 <div className={style.eBox}>
                   <div className={style.boxTop}>
-                    <p>Countries</p>
+                    <p>Countries and Regions</p>
                   </div>
                   <div className={style.boxBody}>
                     <ul className={style.countries}>

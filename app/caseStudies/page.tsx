@@ -126,10 +126,22 @@ const CaseStudies = () => {
     document.body.removeChild(link);
   };
 
+  const [showScroll, setShowScroll] = useState(false);
+  useEffect(() => {
+    window.addEventListener("scroll", function () {
+      let scrollTop = window.scrollX || document.documentElement.scrollTop;
+      if (scrollTop > 700) {
+        setShowScroll(true);
+      } else {
+        setShowScroll(false);
+      }
+    });
+  }, []);
+
   return (
     <>
       <div className={style.container}>
-        <div className={style.hero}>
+        <div className={style.hero} id="top">
           <div className={style.heroContent}>
             <div className={style.heroTxt}>
               <div className={style.heroTxtC}>
@@ -156,6 +168,30 @@ const CaseStudies = () => {
           </div>
         </div>
         <div className={style.content}>
+          {showScroll && (
+            <a className={style.scrollBtn} href="#top">
+              <button>
+                <svg
+                  className="mr-1"
+                  width="10"
+                  height="12"
+                  viewBox="0 0 10 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8.5409 4.58234L5.00006 1.0415L1.45923 4.58234M5.00006 10.9582V1.14067"
+                    stroke="#367347"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Back to top
+              </button>
+            </a>
+          )}
+
           <div className={style.filters}>
             <div className={style.filtersBox}>
               <div className={style.filter}>
