@@ -132,9 +132,6 @@ export const sourceDBData = [
     question: 'Africanenda, State of Inclusive Instant Payment Systems Report',
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq3} alt='' />
-        </figure>
         <p className='mt-10'>
           AfricaNenda is an initiative dedicated to promoting digital payment
           systems across the African continent to drive inclusive growth and
@@ -164,9 +161,6 @@ export const sourceDBData = [
     question: 'FSD Network, Finscope Survey',
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq3} alt='' />
-        </figure>
         <p className='mt-10'>
           The Finscope Survey is a comprehensive research initiative that
           provides valuable insights into financial behavior, access, and usage
@@ -395,7 +389,7 @@ export const sourceDBData = [
   },
   {
     id: 9,
-    question: 'The World Bank, Identification For Development',
+    question: 'Standard & Poor, Global Financial Literacy Survey',
     answer: (
       <>
         <figure className='faqFigure my-5'>
