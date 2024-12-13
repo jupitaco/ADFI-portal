@@ -10782,7 +10782,9 @@
           ]
         ]
       },
-      "id": "RWA"
+      "id": "RWA",
+      "value": 40,
+      "showData": "40 / 66 metrics available "
     },
     {
       "type": "Feature",

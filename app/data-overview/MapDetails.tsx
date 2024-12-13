@@ -28,7 +28,7 @@ const MapOne = (props: any) => {
   const allCountriesGeoJSON = countries;
   const africanCountries = getAfricanCountries(allCountriesGeoJSON);
 
-  const [projectionScale, setProjectionScale] = useState(326);
+  const [projectionScale, setProjectionScale] = useState(375);
 
   //console.log("mapdata", props?.mapData);
 
