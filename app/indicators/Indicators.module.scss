@@ -32,6 +32,20 @@
     font-weight: 300;
   }
 }
+.scrollBtn {
+  position: fixed;
+  z-index: 1;
+  right: 2em;
+  button {
+    @include flexRegular(row, center);
+    border: 1px solid #367347;
+    outline: none;
+    padding: 4px 8px;
+    font-size: 0.9em;
+    color: #367347;
+  }
+}
+
 .filters {
   @include flexRegular(row, space-between);
 }

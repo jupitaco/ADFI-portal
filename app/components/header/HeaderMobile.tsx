@@ -129,7 +129,7 @@ const HeaderMobile = () => {
                   <Link href="/">Home</Link>
                 </li>
                 <li ref={link2}>
-                  <Link href="/countries">Countries</Link>
+                  <Link href="/countries">Countries & Regions</Link>
                 </li>
                 <li ref={link3}>
                   <Link href="/indicators">Indicators</Link>

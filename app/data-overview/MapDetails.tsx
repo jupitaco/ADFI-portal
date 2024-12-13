@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { ResponsiveChoroplethCanvas } from "@nivo/geo";
 import data from "@/app/utils/data/africanCodes.json";
-import countries from "@/app/utils/data/world_countries.json";
+import countries from "./world_countries.json";
 import africanCountryCodes from "@/app/utils/data/africanCodes.json";
 //import sampleJSON from "@/app/utils/data/saample.json";
 import toolImg from "./tool.svg";
@@ -41,7 +41,7 @@ const MapOne = (props: any) => {
   };
 
   const minValue = 0;
-  const maxValue = 100;
+  const maxValue = 70;
 
   return (
     <>
@@ -105,7 +105,17 @@ const MapOne = (props: any) => {
                 <div className={style.toolTxt}>
                   <p> {(feature as any)?.properties?.name}</p>
 
-                  <h3> {formatLargeNumber((feature as any)?.value)}</h3>
+                  {/* <h3> {formatLargeNumber((feature as any)?.showData)}</h3> */}
+                  <h3
+                    style={{
+                      fontSize: "8px",
+                      width: "60%",
+                      textAlign: "center",
+                      margin: "auto",
+                    }}
+                  >
+                    {(feature as any)?.showData}
+                  </h3>
                 </div>
               </div>
             )

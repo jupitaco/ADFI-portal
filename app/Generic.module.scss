@@ -60,6 +60,7 @@
   width: 80%;
   max-width: 1200px;
   margin: auto;
+  position: relative;
 }
 .filters {
   position: relative;
@@ -70,6 +71,19 @@
   width: 58%;
   @include gridRegular(1%);
   grid-template-columns: repeat(4, 24%);
+}
+.scrollBtn {
+  position: fixed;
+  z-index: 1;
+  right: 2em;
+  button {
+    @include flexRegular(row, center);
+    border: 1px solid #367347;
+    outline: none;
+    padding: 4px 8px;
+    font-size: 0.9em;
+    color: #367347;
+  }
 }
 .reports {
   //border: 1px solid #000;
