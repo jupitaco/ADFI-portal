@@ -31,17 +31,30 @@ const Dropdown = ({
 
   const handleDrop = () => {
     if (currentDrop === value) {
-      setCurrentDrop("");
       setActualDrop(value);
+      setCurrentDrop("");
     } else {
       setCurrentDrop(value);
     }
   };
 
+  const handleOpt = (option: string) => {
+    setOption(option);
+    handleDrop();
+  };
+
   return (
     <>
       <div className={style.container}>
-        <div className={style.trigger} onClick={handleDrop}>
+        <div
+          className={style.trigger}
+          //ref={buttonRef}
+          //onClick={handleDrop}
+          onClick={(e) => {
+            e.stopPropagation(); // Prevent event propagation
+            handleDrop();
+          }}
+        >
           <p>{option || value}</p>
           <Image src={drop} alt="drop" />
         </div>
@@ -86,9 +99,10 @@ const Dropdown = ({
             )} */}
             {options.map((option) => (
               <div
-                onClick={() => {
-                  setOption(option);
-                  handleDrop();
+                //ref={dropdownRef}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpt(option);
                 }}
                 className={style.dropItem}
               >

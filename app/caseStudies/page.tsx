@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import style from "@/app/Generic.module.scss";
 import Image from "next/image";
 
@@ -9,11 +9,12 @@ import Empty from "./assets/empty.png";
 import Dropdown from "./Dropdown";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
-import { format } from "date-fns";
+import { format, set } from "date-fns";
 import Link from "next/link";
 import download from "./assets/download.svg";
 
 const CaseStudies = () => {
+  const [isLoading, setIsLoading] = useState(false);
   const [currentDrop, setCurrentDrop] = useState<string>("");
   const [actualDrop, setActualDrop] = useState<string>("");
   const [currentOption, setCurrentOption] = useState<string>("");
@@ -23,6 +24,7 @@ const CaseStudies = () => {
   const [sector, setSector] = useState("");
   const [dateRange, setDateRange] = useState("");
   const [filterEndpoint, setFilterEndpoint] = useState("");
+  const [showMore, setShowMore] = useState(false);
 
   const endpoint = `drupalconnection/reports/fetch-all`;
 
@@ -36,7 +38,7 @@ const CaseStudies = () => {
     } else if (actualDrop === "Date Range") {
       setCurrentOption(dateRange);
     }
-    console.log("currrent drop", actualDrop);
+    //console.log("currrent drop", actualDrop);
   }, [type, publisher, sector, dateRange, actualDrop]);
 
   useEffect(() => {
@@ -61,29 +63,7 @@ const CaseStudies = () => {
     : [];
   const ITEMS_PER_LOAD = 11; // Number of items to load each time
   const [results, setResults] = useState<any>();
-
-  useEffect(() => {
-    reportsQuery?.data && setResults(reportsData.slice(0, ITEMS_PER_LOAD));
-    // console.log("reportsData", reportsData);
-    // console.log("results", results);
-  }, [reportsQuery?.data]);
-
-  // filter query
-
-  const filterQuery = useQuery({
-    queryKey: ["caseStudiesFilter", currentOption, actualDrop],
-    queryFn: async () =>
-      await customPublicRequest.get(filterEndpoint).then((res: any) => {
-        return res.data;
-      }),
-  });
-  filterQuery?.data && console.log("case studies filter", filterQuery?.data);
-  const filterData = filterQuery?.data ? Object.values(filterQuery?.data) : [];
-  // useEffect(() => {
-  //   if (actualDrop) {
-  //     filterQuery?.data && setResults(filterData.slice(0, ITEMS_PER_LOAD));
-  //   }
-  // }, [filterQuery?.data, actualDrop, currentOption]);
+  console.log("results >>", results);
 
   const [currentIndex, setCurrentIndex] = useState(ITEMS_PER_LOAD);
   const loadMore = () => {
@@ -99,32 +79,10 @@ const CaseStudies = () => {
     console.log("index", currentIndex);
   };
 
+  console.log("current option", currentOption);
+
   //const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
   const siteUrl: any = "https://adfiportal.online";
-  const handleDownload = (fileUrl: string) => {
-    if (!fileUrl) return; // If no URL is provided, stop execution
-
-    const fullUrl = `${siteUrl}${fileUrl}`; // Combine siteUrl and fileUrl
-
-    // const anchor = document.createElement("a");
-    // anchor.href = fullUrl;
-    // anchor.download = fileUrl.split("/").pop() || "download.pdf"; // Ensure the file is downloaded with a proper name
-
-    // document.body.appendChild(anchor);
-    // anchor.click();
-    // document.body.removeChild(anchor);
-
-    // Create a hidden anchor element
-    const link = document.createElement("a");
-    link.href = `${fullUrl}`;
-    link.setAttribute("download", ""); // Forces download
-    link.style.display = "none";
-    document.body.appendChild(link);
-
-    // Trigger click and cleanup
-    link.click();
-    document.body.removeChild(link);
-  };
 
   const [showScroll, setShowScroll] = useState(false);
   useEffect(() => {
@@ -138,9 +96,63 @@ const CaseStudies = () => {
     });
   }, []);
 
+  // filter query
+
+  const filterQuery = useQuery({
+    queryKey: ["caseStudiesFilter", currentOption, actualDrop],
+    queryFn: async () =>
+      await customPublicRequest.get(filterEndpoint).then((res: any) => {
+        return res.data;
+      }),
+  });
+  //filterQuery?.data && console.log("case studies filter", filterQuery?.data);
+  //const filterData = filterQuery?.data ? Object.values(filterQuery?.data) : [];
+
+  useEffect(() => {
+    setShowMore(false);
+    if (actualDrop && currentOption) {
+      setIsLoading(true);
+      const filterData = filterQuery?.data?.data;
+      console.log("filterData <<", filterQuery?.data?.data);
+      if (filterData?.length > currentIndex) {
+        setShowMore(true);
+      }
+      filterQuery?.data && setResults(filterData?.slice(0, ITEMS_PER_LOAD));
+      setIsLoading(false);
+    }
+  }, [filterQuery?.data, actualDrop, currentOption]);
+
+  const searchEndpoint = `drupalconnection/reports/title/search?titleKeyword=${searchTerm}`;
+  const searchQuery = useQuery({
+    queryKey: ["caseStudiesSearch", searchTerm.length >= 3],
+    queryFn: async () =>
+      await customPublicRequest.get(searchEndpoint).then((res: any) => {
+        return res.data;
+      }),
+  });
+
+  console.log("search query", searchQuery?.data);
+
+  useEffect(() => {
+    setShowMore(false);
+    if (searchTerm.length >= 3) {
+      const filterData = searchQuery?.data?.data;
+      console.log("filterData <<", searchQuery?.data?.data);
+      searchQuery?.data && setResults(filterData?.slice(0, ITEMS_PER_LOAD));
+      if (filterData?.length > currentIndex) {
+        setShowMore(true);
+      }
+    } else {
+      reportsQuery?.data && setResults(reportsData.slice(0, ITEMS_PER_LOAD));
+      if (reportsData.length > currentIndex) {
+        setShowMore(true);
+      }
+    }
+  }, [reportsQuery?.data, searchTerm]);
+
   return (
     <>
-      <div className={style.container}>
+      <div className={style.container} onClick={() => setCurrentDrop("")}>
         <div className={style.hero} id="top">
           <div className={style.heroContent}>
             <div className={style.heroTxt}>
@@ -295,7 +307,7 @@ const CaseStudies = () => {
               />
             </div>
           </div>
-          {reportsQuery?.isLoading ? (
+          {reportsQuery?.isLoading || filterQuery?.isLoading || isLoading ? (
             <div className={style.reports}>
               <div className={style.skeleton}></div>
               <div className={style.skeleton}></div>
@@ -306,44 +318,55 @@ const CaseStudies = () => {
             </div>
           ) : (
             <div className={style.reports}>
-              {results?.map((report: any, index: any) => (
-                <div className={style.report} key={index}>
-                  <div className={style.date}>
-                    {/* <p>{formatDate(report?.attributes?.created)}</p> */}
-                    <p>
-                      {report?.attributes?.field_publication_date &&
-                        format(
-                          new Date(report.attributes.field_publication_date),
-                          "dd MMM yyyy"
-                        )}
-                    </p>
-                  </div>
-                  <div className={style.imgBox}>
-                    <Image
-                      width={100}
-                      height={100}
-                      src={
-                        report?.attributes?.field_image?.attributes?.uri?.url
-                          ? siteUrl +
-                            report?.attributes?.field_image?.attributes?.uri
-                              ?.url
-                          : Empty
-                      }
-                      alt="report"
-                    />
-                    {/* <Image src={Empty} alt="report" /> */}
-                    <div className={style.reTag}>
-                      <p>{report?.attributes?.field_type || "Reports"}</p>
+              {results?.length >= 1 &&
+                results?.map((report: any, index: any) => (
+                  <div className={style.report} key={index}>
+                    <div className={style.date}>
+                      {/* <p>{formatDate(report?.attributes?.created)}</p> */}
+                      <p>
+                        {report?.attributes?.field_publication_date &&
+                          format(
+                            new Date(report.attributes.field_publication_date),
+                            "dd MMM yyyy"
+                          )}
+                      </p>
                     </div>
-                  </div>
-                  <h3>
-                    {report?.attributes?.title.length > 30
-                      ? report?.attributes?.title?.substr(0, 30) + "..."
-                      : report?.attributes?.title}
-                  </h3>
-                  {report?.attributes?.field_d?.attributes?.uri.url && (
-                    <div className={style.reBtns}>
-                      <button className={style.viewBtn}>
+                    <div className={style.imgBox}>
+                      <Image
+                        width={100}
+                        height={100}
+                        src={
+                          report?.attributes?.field_image?.attributes?.uri?.url
+                            ? siteUrl +
+                              report?.attributes?.field_image?.attributes?.uri
+                                ?.url
+                            : Empty
+                        }
+                        alt="report"
+                      />
+                      {/* <Image src={Empty} alt="report" /> */}
+                      <div className={style.reTag}>
+                        <p>{report?.attributes?.field_type || "Reports"}</p>
+                      </div>
+                    </div>
+                    <h3>
+                      {report?.attributes?.title.length > 30
+                        ? report?.attributes?.title?.substr(0, 30) + "..."
+                        : report?.attributes?.title}
+                    </h3>
+                    {report?.attributes?.field_d?.attributes?.uri.url && (
+                      <div className={style.reBtns}>
+                        <button className={style.viewBtn}>
+                          <a
+                            target="_blank"
+                            href={
+                              siteUrl +
+                              report?.attributes?.field_d?.attributes?.uri.url
+                            }
+                          >
+                            View report
+                          </a>
+                        </button>
                         <a
                           target="_blank"
                           href={
@@ -351,43 +374,38 @@ const CaseStudies = () => {
                             report?.attributes?.field_d?.attributes?.uri.url
                           }
                         >
-                          View report
+                          <button
+                            className={style.downloadBtn}
+                            type="button"
+                            // onClick={() =>
+                            //   handleDownload(
+                            //     report?.attributes?.field_d?.attributes?.uri.url
+                            //   )
+                            // }
+                          >
+                            <Image
+                              className="mr-1"
+                              src={download}
+                              alt="download"
+                            />
+                            Download
+                          </button>{" "}
                         </a>
-                      </button>
-                      <a
-                        target="_blank"
-                        href={
-                          siteUrl +
-                          report?.attributes?.field_d?.attributes?.uri.url
-                        }
-                      >
-                        <button
-                          className={style.downloadBtn}
-                          type="button"
-                          // onClick={() =>
-                          //   handleDownload(
-                          //     report?.attributes?.field_d?.attributes?.uri.url
-                          //   )
-                          // }
-                        >
-                          <Image
-                            className="mr-1"
-                            src={download}
-                            alt="download"
-                          />
-                          Download
-                        </button>{" "}
-                      </a>
-                    </div>
-                  )}
-                </div>
-              ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
             </div>
           )}
 
-          {currentIndex < reportsData.length && (
+          {showMore && (
             <div className={style.moreBtn}>
               <button onClick={loadMore}>Load more</button>
+            </div>
+          )}
+          {results?.length === 0 && (
+            <div className={style.moreBtn}>
+              <p className="">No results found</p>
             </div>
           )}
         </div>

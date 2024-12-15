@@ -12,7 +12,7 @@ import Image from "next/image";
 import { formatLargeNumber } from "@/app/utils/format";
 
 const MapOne = (props: any) => {
-  const [tooltipContent, setTooltipContent] = useState("");
+  //const [tooltipContent, setTooltipContent] = useState("");
   // function getAfricanCountries(geojsonData: any) {
   //   // List of ISO codes for African countries
 
@@ -28,7 +28,7 @@ const MapOne = (props: any) => {
   //const allCountriesGeoJSON = countries;
   // const africanCountries = getAfricanCountries(allCountriesGeoJSON);
 
-  const [projectionScale, setProjectionScale] = useState(326);
+  const [projectionScale, setProjectionScale] = useState(426);
 
   //console.log("mapdata", props?.mapData);
 
@@ -40,8 +40,116 @@ const MapOne = (props: any) => {
     setProjectionScale((prevScale) => Math.max(25, prevScale - 25)); // Prevents scale from going below 5
   };
 
-  const minValue = 500;
-  const maxValue = 30000000;
+  console.log("values", props?.mapData?.features);
+
+  // function extractMinMaxValues(features: any): {
+  //   minValue: number | null;
+  //   maxValue: number | null;
+  // } {
+  //   // Filter objects that have a value property and extract those values
+  //   const values = features
+  //     .filter(
+  //       (feature: any) =>
+  //         "value" in feature && typeof feature.value === "number"
+  //     )
+  //     .map((feature: any) => feature.value as number);
+
+  //   // If no values found, return null for both
+  //   if (values.length === 0) {
+  //     return { minValue: null, maxValue: null };
+  //   }
+
+  //   return {
+  //     minValue: Math.min(...values),
+  //     maxValue: Math.max(...values),
+  //   };
+  // }
+
+  function extractMinMaxValues(features: any): {
+    minVal: number | null;
+    maxVal: number | null;
+  } {
+    console.log(
+      "🚀 Starting value extraction with features:",
+      features?.length,
+      "items"
+    );
+
+    // Log features with values
+    console.log(
+      "📊 Features with values:",
+      features
+        .filter((f: any) => "value" in f)
+        .map((f: any) => ({ id: f.id, value: f.value }))
+    );
+
+    // Filter and convert values
+    const values = features
+      .filter((feature: any) => {
+        const hasValue = "value" in feature && feature.value !== "";
+        if (!hasValue) {
+          console.log("⚠️ Skipping feature:", {
+            id: feature.id,
+            reason: "No value or empty value",
+          });
+        }
+        return hasValue;
+      })
+      .map((feature: any) => {
+        console.log("🔄 Processing feature:", {
+          id: feature.id,
+          originalValue: feature.value,
+          valueType: typeof feature.value,
+        });
+
+        // Convert string to number if necessary
+        const numValue =
+          typeof feature.value === "string"
+            ? parseFloat(feature.value)
+            : feature.value;
+
+        console.log("➡️ Converted value:", {
+          id: feature.id,
+          originalValue: feature.value,
+          convertedValue: numValue,
+          isValid: !isNaN(numValue),
+        });
+
+        return numValue;
+      })
+      .filter((value: any) => {
+        const isValid = !isNaN(value);
+        if (!isValid) {
+          console.log("❌ Invalid numeric value detected:", value);
+        }
+        return isValid;
+      });
+
+    console.log("📝 Final processed values:", values);
+
+    // If no valid values found, return null for both
+    if (values?.length === 0) {
+      console.log("⚠️ No valid values found, returning null");
+      return { minVal: null, maxVal: null };
+    }
+
+    const result = {
+      minVal: Math.min(...values),
+      maxVal: Math.max(...values),
+    };
+
+    console.log("✅ Final result:", result);
+
+    return result;
+  }
+
+  // const minValue = 500;
+  // const maxValue = 30000000;
+  // const minValue = Math.floor(Math.min(...allValues) / 10) * 10;
+  // const maxValue = Math.ceil(Math.max(...allValues) / 10) * 10;
+  console.log("🏁 Starting min/max extraction");
+  const result = extractMinMaxValues(props?.mapData?.features);
+  console.log("🎯 Final output:", result);
 
   return (
     <>
@@ -66,7 +174,10 @@ const MapOne = (props: any) => {
         //borderColor="transparent"
         borderColor="#999999"
         isInteractive={true}
-        domain={[minValue, maxValue]}
+        domain={[
+          result.minVal ? result.minVal : 0,
+          result.maxVal ? result.maxVal : 0,
+        ]}
         legends={[
           {
             anchor: "right",
