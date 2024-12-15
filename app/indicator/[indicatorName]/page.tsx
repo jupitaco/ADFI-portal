@@ -488,8 +488,10 @@ const SingleIndicator = () => {
   };
 
   // data for tables
+  const keywordLower = IndicatorTitle?.toLowerCase();
   const tableEndpoint =
-    "drupalconnection/adfiportal.online/jsonapi/node/countries_regions";
+    //"drupalconnection/adfiportal.online/jsonapi/node/countries_regions";
+    `drupalconnection/adfiportal.online/jsonapi/node/countries_regions/filter?keyword=${keywordLower}`;
 
   const tableQuery = useQuery({
     queryKey: ["tableData"],
@@ -498,88 +500,174 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  //console.log("tableData", tableQuery?.data?.data);
-  const tableData = tableQuery?.data?.data ? tableQuery?.data?.data : "";
+  console.log("tableData", tableQuery?.data);
+  const tableData = tableQuery?.data ? tableQuery?.data : "";
 
-  type Attributes = {
-    [key: string]: any; // Allows any additional dynamic keys
-  };
+  // type Attributes = {
+  //   [key: string]: any; // Allows any additional dynamic keys
+  // };
 
-  type YearData = {
+  // type YearData = {
+  //   year: string;
+  //   attributes: Attributes;
+  // };
+
+  // type CountryData = {
+  //   [country: string]: YearData[];
+  // };
+
+  // type ProcessedField = {
+  //   fieldName: string;
+  //   recentYear: string | null;
+  //   recentValue: number;
+  //   historicalData: { year: string; value: number }[];
+  // };
+
+  // function processFields(
+  //   data: CountryData,
+  //   fieldKey: string
+  // ): ProcessedField[] {
+  //   const excludedCountries = [
+  //     "East African",
+  //     "East Africa",
+  //     "Southern Africa",
+  //     "Africa",
+  //     "West Africa",
+  //     "Central Africa",
+  //   ];
+
+  //   return Object.entries(data)
+  //     .filter(([country]) => !excludedCountries.includes(country)) // Exclude specified countries
+  //     .map(([country, records]) => {
+  //       // Sort records by year in descending order
+  //       const sortedRecords = [...records].sort(
+  //         (a, b) => parseInt(b.year) - parseInt(a.year)
+  //       );
+
+  //       // Find the earliest available record with a valid value for the dynamic key
+  //       const earliestAvailableRecord = sortedRecords.find(
+  //         (record) =>
+  //           record.attributes?.[fieldKey] !== undefined &&
+  //           record.attributes?.[fieldKey] !== null
+  //       );
+
+  //       const recentYear = earliestAvailableRecord?.year || null;
+  //       const recentValue =
+  //         earliestAvailableRecord?.attributes?.[fieldKey] !== undefined &&
+  //         earliestAvailableRecord?.attributes?.[fieldKey] !== null
+  //           ? parseFloat(earliestAvailableRecord.attributes[fieldKey])
+  //           : 0;
+
+  //       // Extract historical data
+  //       const historicalData = records.map((record) => ({
+  //         year: record.year,
+  //         value:
+  //           record.attributes?.[fieldKey] !== undefined &&
+  //           record.attributes?.[fieldKey] !== null
+  //             ? parseFloat(record.attributes[fieldKey])
+  //             : 0,
+  //       }));
+
+  //       return {
+  //         fieldName: country,
+  //         recentYear,
+  //         recentValue,
+  //         historicalData,
+  //       };
+  //     });
+  // }
+
+  // // Pass the dynamic key
+  // const fieldKey = `field_${param}`;
+  // const processedFields = processFields(tableData, fieldKey);
+
+  // console.log("proc", processedFields);
+
+  interface InputYearData {
     year: string;
-    attributes: Attributes;
-  };
-
-  type CountryData = {
-    [country: string]: YearData[];
-  };
-
-  type ProcessedField = {
-    fieldName: string;
-    recentYear: string | null;
-    recentValue: number;
-    historicalData: { year: string; value: number }[];
-  };
-
-  function processFields(
-    data: CountryData,
-    fieldKey: string
-  ): ProcessedField[] {
-    const excludedCountries = [
-      "East African",
-      "East Africa",
-      "Southern Africa",
-      "Africa",
-      "West Africa",
-      "Central Africa",
-    ];
-
-    return Object.entries(data)
-      .filter(([country]) => !excludedCountries.includes(country)) // Exclude specified countries
-      .map(([country, records]) => {
-        // Sort records by year in descending order
-        const sortedRecords = [...records].sort(
-          (a, b) => parseInt(b.year) - parseInt(a.year)
-        );
-
-        // Find the earliest available record with a valid value for the dynamic key
-        const earliestAvailableRecord = sortedRecords.find(
-          (record) =>
-            record.attributes?.[fieldKey] !== undefined &&
-            record.attributes?.[fieldKey] !== null
-        );
-
-        const recentYear = earliestAvailableRecord?.year || null;
-        const recentValue =
-          earliestAvailableRecord?.attributes?.[fieldKey] !== undefined &&
-          earliestAvailableRecord?.attributes?.[fieldKey] !== null
-            ? parseFloat(earliestAvailableRecord.attributes[fieldKey])
-            : 0;
-
-        // Extract historical data
-        const historicalData = records.map((record) => ({
-          year: record.year,
-          value:
-            record.attributes?.[fieldKey] !== undefined &&
-            record.attributes?.[fieldKey] !== null
-              ? parseFloat(record.attributes[fieldKey])
-              : 0,
-        }));
-
-        return {
-          fieldName: country,
-          recentYear,
-          recentValue,
-          historicalData,
-        };
-      });
+    attributes: {
+      [key: string]: number | null;
+    };
   }
 
-  // Pass the dynamic key
-  const fieldKey = `field_${param}`;
-  const processedFields = processFields(tableData, fieldKey);
+  interface TableInputData {
+    [country: string]: InputYearData[];
+  }
 
-  //console.log("proc", processedFields);
+  interface HistoricalDataPoint {
+    year: string;
+    value: number;
+  }
+
+  interface OutputData {
+    fieldName: string;
+    recentYear: string;
+    recentValue: number;
+    historicalData: HistoricalDataPoint[];
+  }
+
+  function transformCountryData(
+    data: TableInputData,
+    country: string
+  ): OutputData | null {
+    console.log("🚀 Starting transformation for:", country);
+
+    const countryData = data[country];
+    if (!countryData || countryData.length === 0) {
+      console.log("⚠️ No data found for country:", country);
+      return null;
+    }
+
+    // Get the field name from the first entry's attributes
+    const firstEntry = countryData[0];
+    const fieldName = Object.keys(firstEntry.attributes)[0];
+
+    console.log("🔑 Detected field name:", fieldName);
+
+    // Filter out entries with null values and sort by year
+    const validEntries = countryData
+      .filter((entry) => {
+        const value = entry.attributes[fieldName];
+        const isValid = value !== null && value !== undefined;
+        if (!isValid) {
+          //console.log("ℹ️ Skipping null/undefined value for year:", entry.year);
+        }
+        return isValid;
+      })
+      .sort((a, b) => parseInt(b.year) - parseInt(a.year));
+
+    //console.log("📊 Valid entries for", country, ":", validEntries);
+
+    if (validEntries.length === 0) {
+      //console.log("⚠️ No valid values found for country:", country);
+      return null;
+    }
+
+    // Get most recent entry
+    const mostRecent = validEntries[0];
+
+    // Create historical data array
+    const historicalData = validEntries.map((entry) => ({
+      year: entry.year,
+      value: entry.attributes[fieldName] as number,
+    }));
+
+    const result = {
+      fieldName: country,
+      recentYear: mostRecent.year,
+      recentValue: mostRecent.attributes[fieldName] as number,
+      historicalData,
+    };
+
+    //console.log("✅ Transformed data for", country, ":", result);
+
+    return result;
+  }
+  const processedFields = Object.keys(tableData) // use useffect and useState
+    .map((country) => transformCountryData(tableData, country))
+    .filter(Boolean);
+
+  //console.log("🎯 Final result:", processedFields);
 
   const [mapYear, setMapYear] = useState(2010);
 
@@ -593,7 +681,7 @@ const SingleIndicator = () => {
   const mapObj = {
     countryNames: locations,
     year: mapYear.toString(),
-    title: IndicatorTitle,
+    title: IndicatorTitle?.toLowerCase(),
   };
 
   const mapMutation = useMutation({
@@ -891,7 +979,7 @@ const SingleIndicator = () => {
                     </div>
                   )}
                   {processedFields &&
-                    processedFields.map((field, index) => (
+                    processedFields.map((field: any, index) => (
                       <div className={style.tableItem} key={index}>
                         <p>{convertFieldName(field.fieldName)}</p>
                         <p>{field.recentYear || "N/A"}</p>
