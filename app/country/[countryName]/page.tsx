@@ -18,12 +18,12 @@ import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "@/app/utils/requestMethods";
 import { CircularProgress } from "@mui/material";
 //import Chart from "./Chart.svg";
-import Chart from "./Chart.svg";
-import Chart2 from "./Chart2.svg";
-import Image from "next/image";
+// import Chart from "./Chart.svg";
+// import Chart2 from "./Chart2.svg";
+// import Image from "next/image";
 
-import green from "./green.svg";
-import purple from "./purple.svg";
+// import green from "./green.svg";
+// import purple from "./purple.svg";
 //import ExportableReport from "./Exports";
 import {
   exportToCSV,

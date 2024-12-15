@@ -173,17 +173,18 @@ const Indicators = () => {
                 >
                   All
                 </div>
-                <div
-                  className={style.tab}
-                  onClick={() => setCurrentView("Digital")}
-                >
-                  Digital Infrastructure
-                </div>
+
                 <div
                   className={style.tab}
                   onClick={() => setCurrentView("Financial")}
                 >
                   Financial inclusion
+                </div>
+                <div
+                  className={style.tab}
+                  onClick={() => setCurrentView("Digital")}
+                >
+                  Digital Infrastructure
                 </div>
                 {/* <div
                   className={style.tab}
