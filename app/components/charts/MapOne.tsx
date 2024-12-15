@@ -78,52 +78,55 @@ const MapOne = (props: any) => {
     // Log features with values
     console.log(
       "📊 Features with values:",
-      features
-        .filter((f: any) => "value" in f)
-        .map((f: any) => ({ id: f.id, value: f.value }))
+      features &&
+        features
+          .filter((f: any) => "value" in f)
+          .map((f: any) => ({ id: f.id, value: f.value }))
     );
 
     // Filter and convert values
-    const values = features
-      .filter((feature: any) => {
-        const hasValue = "value" in feature && feature.value !== "";
-        if (!hasValue) {
-          console.log("⚠️ Skipping feature:", {
+    const values =
+      features &&
+      features
+        .filter((feature: any) => {
+          const hasValue = "value" in feature && feature.value !== "";
+          if (!hasValue) {
+            console.log("⚠️ Skipping feature:", {
+              id: feature.id,
+              reason: "No value or empty value",
+            });
+          }
+          return hasValue;
+        })
+        .map((feature: any) => {
+          console.log("🔄 Processing feature:", {
             id: feature.id,
-            reason: "No value or empty value",
+            originalValue: feature.value,
+            valueType: typeof feature.value,
           });
-        }
-        return hasValue;
-      })
-      .map((feature: any) => {
-        console.log("🔄 Processing feature:", {
-          id: feature.id,
-          originalValue: feature.value,
-          valueType: typeof feature.value,
+
+          // Convert string to number if necessary
+          const numValue =
+            typeof feature.value === "string"
+              ? parseFloat(feature.value)
+              : feature.value;
+
+          console.log("➡️ Converted value:", {
+            id: feature.id,
+            originalValue: feature.value,
+            convertedValue: numValue,
+            isValid: !isNaN(numValue),
+          });
+
+          return numValue;
+        })
+        .filter((value: any) => {
+          const isValid = !isNaN(value);
+          if (!isValid) {
+            console.log("❌ Invalid numeric value detected:", value);
+          }
+          return isValid;
         });
-
-        // Convert string to number if necessary
-        const numValue =
-          typeof feature.value === "string"
-            ? parseFloat(feature.value)
-            : feature.value;
-
-        console.log("➡️ Converted value:", {
-          id: feature.id,
-          originalValue: feature.value,
-          convertedValue: numValue,
-          isValid: !isNaN(numValue),
-        });
-
-        return numValue;
-      })
-      .filter((value: any) => {
-        const isValid = !isNaN(value);
-        if (!isValid) {
-          console.log("❌ Invalid numeric value detected:", value);
-        }
-        return isValid;
-      });
 
     console.log("📝 Final processed values:", values);
 
@@ -175,7 +178,8 @@ const MapOne = (props: any) => {
         borderColor="#999999"
         isInteractive={true}
         domain={[
-          result.minVal ? result.minVal : 0,
+          //result.minVal ? result.minVal : 0,
+          0,
           result.maxVal ? result.maxVal : 0,
         ]}
         legends={[
