@@ -114,7 +114,8 @@
     border: 1px solid #dee5ed;
     background: transparent;
     height: 46px;
-
+    color: #525252;
+    font-weight: 300;
     min-width: 373px;
     &::placeholder {
       color: #525252;
@@ -250,6 +251,11 @@
     padding: 0.25em 0.8em;
     font-size: 0.8em;
     height: 30px;
+  }
+  p {
+    color: #525252;
+    font-size: 0.9em;
+    font-style: italic;
   }
 }
 @keyframes skeleton {

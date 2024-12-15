@@ -234,12 +234,6 @@ const AfricanCountriesChart = ({ chartData }: any) => {
           )}
         </g>
       </svg>
-      <div className={style.chartsBottom}>
-        {/* <YearRangeSlider
-          formattedData={chartData}
-          onYearRangeChange={handleYearRangeChange}
-        /> */}
-      </div>
 
       {/* Add required styles */}
       <style jsx>{`

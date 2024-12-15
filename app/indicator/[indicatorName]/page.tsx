@@ -15,6 +15,7 @@ import {
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "@/app/utils/requestMethods";
 import { AnimatePresence } from "framer-motion";
+import * as Slider from "@radix-ui/react-slider";
 
 import Share from "./share.svg";
 import Info from "./info.svg";
@@ -91,7 +92,7 @@ const SingleIndicator = () => {
     typeof window !== "undefined"
       ? localStorage.getItem("currentIndicator")
       : " ";
-  console.log("IndicatorTitle", IndicatorTitle);
+  // console.log("IndicatorTitle", IndicatorTitle);
 
   useEffect(() => {
     const sideBar = document.getElementById("sideBar");
@@ -580,12 +581,18 @@ const SingleIndicator = () => {
 
   //console.log("proc", processedFields);
 
+  const [mapYear, setMapYear] = useState(2010);
+
+  const handleYearChange = (newValue: any) => {
+    setMapYear(newValue[0]);
+  };
+
   // data for map
   const mapEndpoint = "/drupalconnection/polygon-geojson/enriched/filter";
 
   const mapObj = {
     countryNames: locations,
-    year: "2023",
+    year: mapYear.toString(),
     title: IndicatorTitle,
   };
 
@@ -606,7 +613,7 @@ const SingleIndicator = () => {
     console.log("locations tf?", locations);
 
     //set map data
-  }, [locations]);
+  }, [locations, mapYear]);
 
   const allIndicatorsQuery = useQuery({
     queryKey: ["a_indicators"],
@@ -778,10 +785,77 @@ const SingleIndicator = () => {
                   {currentChart === "bar" &&
                     barChartData &&
                     chartData.length >= 1 && (
-                      <MainBarChart chartData={barChartData} />
+                      <>
+                        <MainBarChart chartData={barChartData} />
+                        <div className={style.chartsBottom}>
+                          <div className="w-full max-w-4xl">
+                            <div className="relative">
+                              <div className="flex items-center">
+                                <div className="flex items-center">
+                                  <div className="flex items-center text-xs font-normal text-gray-700 ml-10">
+                                    <p>{mapYear}</p>
+                                  </div>
+                                </div>
+                                <Slider.Root
+                                  defaultValue={[2010]}
+                                  min={2010}
+                                  max={2023}
+                                  step={1}
+                                  value={[mapYear]}
+                                  onValueChange={handleYearChange}
+                                  className="relative flex w-full touch-none select-none items-center h-1 ml-24 mr-12"
+                                >
+                                  <Slider.Track className="relative h-1.5 w-full grow rounded-full bg-gray-200">
+                                    <Slider.Range className="absolute h-full rounded-full bg-green-700" />
+                                  </Slider.Track>
+                                  <Slider.Thumb className="block h-4 w-4 rounded-full border bg-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
+                                </Slider.Root>
+
+                                <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
+                                  <p>2023</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </>
                     )}
                   {currentChart === "map" && mapData && (
-                    <MapMain mapData={mapData} />
+                    <>
+                      <MapMain mapData={mapData} />
+                      <div className={style.chartsBottom}>
+                        <div className="w-full max-w-4xl">
+                          <div className="relative">
+                            <div className="flex items-center">
+                              <div className="flex items-center">
+                                <div className="flex items-center text-xs font-normal text-gray-700 ml-10">
+                                  <p>{mapYear}</p>
+                                </div>
+                              </div>
+
+                              <Slider.Root
+                                defaultValue={[2010]}
+                                min={2010}
+                                max={2023}
+                                step={1}
+                                value={[mapYear]}
+                                onValueChange={handleYearChange}
+                                className="relative flex w-full touch-none select-none items-center h-1 ml-24 mr-12"
+                              >
+                                <Slider.Track className="relative h-1.5 w-full grow rounded-full bg-gray-200">
+                                  <Slider.Range className="absolute h-full rounded-full bg-green-700" />
+                                </Slider.Track>
+                                <Slider.Thumb className="block h-4 w-4 rounded-full border bg-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
+                              </Slider.Root>
+
+                              <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
+                                <p>2023</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </>
                   )}
 
                   {currentChart === "table" && chartData && (
