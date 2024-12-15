@@ -71,7 +71,7 @@ const MapOne = (props: any) => {
   } {
     console.log(
       "🚀 Starting value extraction with features:",
-      features.length,
+      features?.length,
       "items"
     );
 
@@ -128,7 +128,7 @@ const MapOne = (props: any) => {
     console.log("📝 Final processed values:", values);
 
     // If no valid values found, return null for both
-    if (values.length === 0) {
+    if (values?.length === 0) {
       console.log("⚠️ No valid values found, returning null");
       return { minVal: null, maxVal: null };
     }
