@@ -2,8 +2,10 @@
 @import "./variables";
 
 .container {
-  margin-top: 6em;
+  margin: 6em 0 0 0;
   width: 100%;
+  //border: 1px solid red;
+  //overflow: scroll;
   //padding: 2.5em 2em 0 2em;
 }
 
@@ -86,15 +88,17 @@
   }
 }
 .reports {
-  //border: 1px solid #000;
-  margin-top: 2.5em;
-  @include gridRegular(2%);
-  justify-content: space-between;
+  position: relative;
+  margin: 2.5em auto 1em auto;
+  @include gridRegular(2em);
+  //justify-content: space-between;
   // row-gap: 2%;
   // column-gap: 2%;
-  grid-template-columns: repeat(4, 22.7%);
+  grid-template-columns: repeat(4, 22%);
+  //border: 1px solid #000;
 }
 .report {
+  position: relative;
   margin-bottom: 2.5em;
 }
 
@@ -170,8 +174,8 @@
 //
 .report {
   //border: 1px solid #000;
-  position: relative;
-
+  //position: relative;
+  height: auto;
   h3 {
     margin-top: 0.5em;
     width: 100%;
@@ -193,16 +197,18 @@
   margin-top: 0.5em;
   position: relative;
   background: #f4f4f4;
-  height: 20vh;
-  min-height: 280px;
-  max-height: 290px;
+  height: auto;
+  // height: 20vh;
+  // min-height: 280px;
+  // max-height: 290px;
   img {
     width: 100%;
+    height: 100%;
     //height: 254px;
-    height: 15vh;
+    //height: 15vh;
     min-height: 220px;
     max-height: 255px;
-    object-fit: contain;
+    object-fit: cover;
     //background: rgba(0, 0, 0, 0.534);
   }
 }
@@ -222,6 +228,7 @@
   bottom: 0;
   @include flexRegular(row, flex-start);
   font-size: 12px;
+  //border: 1px solid #000;
 }
 .viewBtn {
   padding: 4px 0;
@@ -243,6 +250,8 @@
   //border: 1px solid #000;
   width: 100%;
   @include flexRegular(row, center);
+  //position: absolute;
+  //bottom: -4em;
   margin-top: 3em;
   button {
     background: #f4f4f4;
