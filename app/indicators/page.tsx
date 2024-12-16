@@ -267,23 +267,6 @@ const Indicators = () => {
           )}
           {searchQuery.length < 3 ? (
             <div className={style.indicatorsContent}>
-              {(currentView === "All" || currentView === "Digital") && (
-                <div className={style.indicatorGroup}>
-                  <h4>Digital Infrastructure</h4>
-                  <div className={style.subTabs}></div>
-
-                  <div className={style.indicators}>
-                    {digitalData &&
-                      Object.entries(digitalData)
-                        .slice(1)
-                        .map(([key]: any) => (
-                          <div key={key} onClick={() => indicatorSelect(key)}>
-                            <p>{convertFieldName(key)}</p>
-                          </div>
-                        ))}
-                  </div>
-                </div>
-              )}
               {(currentView === "All" || currentView === "Financial") && (
                 <div className={style.indicatorGroup}>
                   <h4>Financial Inclusion</h4>
@@ -301,6 +284,24 @@ const Indicators = () => {
                   </div>
                 </div>
               )}
+              {(currentView === "All" || currentView === "Digital") && (
+                <div className={style.indicatorGroup}>
+                  <h4>Digital Infrastructure</h4>
+                  <div className={style.subTabs}></div>
+
+                  <div className={style.indicators}>
+                    {digitalData &&
+                      Object.entries(digitalData)
+                        .slice(1)
+                        .map(([key]: any) => (
+                          <div key={key} onClick={() => indicatorSelect(key)}>
+                            <p>{convertFieldName(key)}</p>
+                          </div>
+                        ))}
+                  </div>
+                </div>
+              )}
+
               {/* {(currentView === "All" || currentView === "Payments") && (
                 <div className={style.indicatorGroup}>
                   <h4>Payments</h4>

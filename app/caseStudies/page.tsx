@@ -61,7 +61,7 @@ const CaseStudies = () => {
   const reportsData = reportsQuery?.data
     ? Object.values(reportsQuery?.data)
     : [];
-  const ITEMS_PER_LOAD = 11; // Number of items to load each time
+  const ITEMS_PER_LOAD = 8; // Number of items to load each time
   const [results, setResults] = useState<any>();
   console.log("results >>", results);
 
@@ -398,16 +398,18 @@ const CaseStudies = () => {
             </div>
           )}
 
-          {showMore && (
-            <div className={style.moreBtn}>
-              <button onClick={loadMore}>Load more</button>
-            </div>
-          )}
+          {/* {showMore && ( */}
+
+          {/* )} */}
           {results?.length === 0 && (
             <div className={style.moreBtn}>
               <p className="">No results found</p>
             </div>
           )}
+
+          <div className={style.moreBtn}>
+            <button onClick={loadMore}>Load more</button>
+          </div>
         </div>
       </div>
     </>
