@@ -28,7 +28,9 @@
   }
 }
 .viewBtn {
-  margin-top: 1.5em;
+  display: block;
+  //margin-top: 1.5em;
+  margin-top: 2em;
   button {
     @include btnRegular(10%);
     max-width: 95px;
@@ -106,6 +108,15 @@
   .top {
     @include flexRegular(column, space-between);
     align-items: flex-start;
+    button {
+      margin-top: 1em;
+      width: 20%;
+      max-width: 400px;
+      min-width: 200px;
+    }
+  }
+  .viewBtn {
+    margin-top: 1em;
     button {
       margin-top: 1em;
       width: 20%;
