@@ -279,3 +279,50 @@
   animation: skeleton 1s ease infinite alternate;
   margin-bottom: 1.5em;
 }
+
+@media (max-width: 830px) {
+  .heroContent {
+    @include flexRegular(column, flex-start);
+  }
+  .heroTxt,
+  .heroTxtC,
+  .heroImg {
+    width: 90%;
+  }
+  .heroTxtC {
+    padding-top: 2em;
+    width: 95%;
+    h2 {
+      font-size: 2.5em;
+    }
+  }
+  .heroImg {
+    margin-top: 2em;
+  }
+  .content {
+    width: 90%;
+  }
+  .filters {
+    @include flexRegular(column, flex-start);
+    align-items: flex-start;
+  }
+  .filtersBox {
+    width: 100%;
+  }
+  .searchBox {
+    @include flexRegular(row, flex-start);
+    margin-top: 2em;
+  }
+  .reports {
+    grid-template-columns: repeat(2, 45%);
+  }
+}
+@media (max-width: 480px) {
+  .filtersBox {
+    @include gridRegular(1em);
+    grid-template-columns: repeat(1, 100%);
+  }
+  .reports {
+    grid-template-columns: repeat(1, 98%);
+  }
+}

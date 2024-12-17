@@ -490,3 +490,31 @@
     //margin-left: 2em;
   }
 }
+
+@media (max-width: 840px) {
+  .searchBox {
+    width: 100%;
+  }
+  .info {
+    width: 100%;
+  }
+
+  .sticky {
+    position: relative;
+    background: #fff;
+    width: 95%;
+    margin-top: 2em;
+    right: 0;
+    top: 0;
+    height: 50vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 2em 0.2em;
+  }
+  .content {
+    width: 100%;
+  }
+}
