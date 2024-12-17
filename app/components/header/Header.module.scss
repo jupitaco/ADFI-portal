@@ -233,15 +233,20 @@
     cursor: pointer;
     padding: 1em;
     //border: 1px solid #fff;
+    z-index: 5;
+    position: relative;
+    //background: pink;
   }
   .navMenu {
+    //background: lavender;
+    //border: 1px solid #000;
     position: absolute;
     width: 100vw;
     top: 0;
     color: #fff;
     height: 100vh;
-    z-index: 3;
-    right: -100%;
+    //z-index: 5;
+    //right: -100%;
   }
   .menuOverlay {
     background: #000000a1;
@@ -257,10 +262,17 @@
     position: absolute;
     width: 80vw;
     height: 100vh;
+    transform: translateX(100%); /* Initially off-screen */
+    transition: transform 0.3s ease-in-out;
+    z-index: 1001;
   }
+  .menuOpen {
+    transform: translateX(0); /* Slide in */
+  }
+
   .menuTop {
     width: 100%;
-    margin: 1em 1em 1em 90%;
+    margin: 2em 1em 1em 90%;
   }
 
   .menuContent {

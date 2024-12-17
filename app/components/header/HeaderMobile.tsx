@@ -17,18 +17,9 @@ import { gsap, Power3, Expo } from "gsap";
 // import AccordionSummary from "@mui/material/AccordionSummary";
 // import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AccordionTwo from "./Accordion2";
-import { useRouter } from "next/navigation";
 
 const HeaderMobile = () => {
   const menu = useRef<HTMLDivElement>(null);
-  const overlay = useRef<HTMLDivElement>(null);
-  const openMenu = useRef<HTMLImageElement | null>(null);
-  const closeMenu = useRef<HTMLImageElement | null>(null);
-  const router = useRouter();
-  const link1 = useRef<any>(null);
-  const link2 = useRef<any>(null);
-  const link3 = useRef<any>(null);
-  const link4 = useRef<any>(null);
 
   const [expanded, setExpanded] = useState<any>(false);
   const handleChange = (panel: any) => (event: any, isExpanded: any) => {
@@ -36,58 +27,12 @@ const HeaderMobile = () => {
     setExpanded(isExpanded ? panel : false);
   };
 
-  const handleToggle = () => {
-    openMenu.current?.classList.toggle("active");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
   };
 
-  useEffect(() => {
-    //const menuItems = document.querySelectorAll(".mLinks > li");
-    const t1 = gsap.timeline();
-    t1.to(menu?.current, 1, {
-      right: 0,
-      ease: Power3.easeInOut,
-      duration: 0.1,
-    });
-    t1.to(overlay?.current, 1, {
-      opacity: 0,
-      ease: Power3.easeInOut,
-      duration: 0.1,
-    });
-    // t1.staggerTo(
-    //   menuItems,
-    //   0.3,
-    //   { y: -60, opacity: 1, ease: Expo.easeOut },
-    //   "0.1"
-    // );
-
-    (openMenu.current as HTMLDivElement).onclick = function () {
-      t1.reversed(!t1.reversed());
-    };
-
-    (closeMenu.current as HTMLDivElement).onclick = function () {
-      t1.reversed(!t1.reversed());
-    };
-
-    (link1.current as HTMLDivElement).onclick = function () {
-      t1.reversed(!t1.reversed());
-    };
-    (link2.current as HTMLDivElement).onclick = function () {
-      t1.reversed(!t1.reversed());
-    };
-    (link3.current as HTMLDivElement).onclick = function () {
-      t1.reversed(!t1.reversed());
-    };
-    (link4.current as HTMLDivElement).onclick = function () {
-      t1.reversed(!t1.reversed());
-    };
-
-    t1.reverse();
-
-    // const handleLinksToggle = () => {
-    //   t1.reversed(!t1.reversed());
-    // };
-    // handleLinksToggle();
-  }, []);
   return (
     <>
       <div className={style.contentM}>
@@ -108,31 +53,45 @@ const HeaderMobile = () => {
           <Image
             alt="hamburger"
             src={Ham}
-            ref={openMenu}
-            onClick={handleToggle}
+            //ref={openMenu}
+            // onClick={handleToggle}
+            onClick={toggleMenu}
           />
         </div>
         <div className={style.navMenu} ref={menu}>
-          <div className={style.menuOverlay}></div>
-          <div className={style.menuMain}>
+          <div
+            //className={style.menuOverlay}
+            className={`overlay ${menuOpen ? "overlay-active" : ""}`}
+          ></div>
+          <div
+            //className={style.menuMain}
+            //className={`side-menu ${menuOpen ? "side-menu-open" : ""}`}
+            className={style.menuMain + " " + (menuOpen ? style.menuOpen : "")}
+          >
             <div className={style.menuTop}>
               <Image
                 src={Close}
                 alt="menu"
-                ref={closeMenu}
-                onClick={handleToggle}
+                // onClick={handleToggle}
+                onClick={toggleMenu}
               />
             </div>
             <div className={style.menuContent}>
               <ul className={`${style.menuLinks} mLinks`}>
-                <li ref={link1}>
-                  <Link href="/">Home</Link>
+                <li>
+                  <Link href="/" onClick={toggleMenu}>
+                    Home
+                  </Link>
                 </li>
-                <li ref={link2}>
-                  <Link href="/countries">Countries & Regions</Link>
+                <li>
+                  <Link href="/countries" onClick={toggleMenu}>
+                    Countries & Regions
+                  </Link>
                 </li>
-                <li ref={link3}>
-                  <Link href="/indicators">Indicators</Link>
+                <li>
+                  <Link href="/indicators" onClick={toggleMenu}>
+                    Indicators
+                  </Link>
                 </li>
                 <li>
                   {/* More */}
@@ -191,9 +150,9 @@ const HeaderMobile = () => {
                       </AccordionDetails>
                     </Accordion>
                   </div> */}
-                  <AccordionTwo />
+                  <AccordionTwo toggleMenu={toggleMenu} />
                 </li>
-                <li ref={link4}>
+                <li>
                   <Link href="mailto:adfi@afdb.org">Contact us</Link>
                 </li>
               </ul>

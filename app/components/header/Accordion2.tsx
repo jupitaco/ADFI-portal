@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import style from "./Header.module.scss";
+import Link from "next/link";
 
-const AccordionTwo = ({ title, description, children }: any) => {
+const AccordionTwo = ({ title, description, children, toggleMenu }: any) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const toggleExpansion = () => {
@@ -29,11 +30,19 @@ const AccordionTwo = ({ title, description, children }: any) => {
         }`}
       >
         <div className="pl-6 pr-6 pt-2 pb-2">
-          <p>DFI Data Overview</p>
-          <p>Metrics Directory</p>
-          <p>Case Studies & Reports</p>
+          <Link href="/data-overview" onClick={toggleMenu}>
+            {" "}
+            <p>DFI Data Overview</p>
+          </Link>
+          {/* <Link href="/data-overview" onClick={toggleMenu}>
+          <p>Metrics Directory</p></Link> */}
+          <Link href="/caseStudies" onClick={toggleMenu}>
+            <p>Case Studies & Reports</p>
+          </Link>
           {/* <p>FAQs</p> */}
-          <p>How-to Guide</p>
+          <Link href="/how-to-guide" onClick={toggleMenu}>
+            <p>How-to Guide</p>
+          </Link>
         </div>
       </div>
     </div>
