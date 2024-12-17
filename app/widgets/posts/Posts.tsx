@@ -78,9 +78,14 @@ const Posts = () => {
               </div>
             </div>
           </div>
-          <div className={style.viewBtn}>
+          <a
+            className={`${style.viewBtn} `}
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.adfi.org/news-resources/blog"
+          >
             <button>View more</button>
-          </div>
+          </a>
         </div>
       </div>
     </>

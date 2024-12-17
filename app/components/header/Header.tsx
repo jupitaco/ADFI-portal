@@ -250,10 +250,22 @@ const Header = () => {
         <div className={style.content}>
           <div className={style.navLinks}>
             <div className="flex items-center">
-              <Image src={OtherLogo} alt="Logo" />
+              <a
+                href="https://www.afdb.org/en"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image src={OtherLogo} alt="Logo" />
+              </a>
 
               <div className={style.line}></div>
-              <Image src={adfiLogo} alt="Logo" />
+              <a
+                href="http://www.adfi.org"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image src={adfiLogo} alt="Logo" />
+              </a>
             </div>
             <div className={style.line}></div>
             <nav aria-label="Main Navigation">
