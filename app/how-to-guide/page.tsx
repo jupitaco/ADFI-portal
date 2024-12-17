@@ -1,54 +1,59 @@
-import { allImages } from '@/public/images/allImages';
-import Image from 'next/image';
-import Link from 'next/link';
-import React from 'react';
-import PageTabBtns from '../components/PageTabBtns';
+import { allImages } from "@/public/images/allImages";
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
+import PageTabBtns from "../components/PageTabBtns";
+import ShowScroll from "../components/ShowScroll";
 
 const tabData = [
   {
-    id: '#Getstarted',
-    title: 'Get Started',
+    id: "#Getstarted",
+    title: "Get Started",
   },
   {
-    id: '#Features',
-    title: 'Key Features',
+    id: "#Features",
+    title: "Key Features",
   },
   {
-    id: '#Search',
-    title: 'Search Bar',
+    id: "#Search",
+    title: "Search Bar",
   },
   {
-    id: '#Countries',
-    title: 'Countries and regions',
+    id: "#Countries",
+    title: "Countries and regions",
   },
   {
-    id: '#Indicators',
-    title: 'Indicators',
+    id: "#Indicators",
+    title: "Indicators",
   },
   {
-    id: '#Analysis',
-    title: 'Comparative analysis',
+    id: "#Analysis",
+    title: "Comparative analysis",
   },
   {
-    id: '#Charts',
-    title: 'Charts',
+    id: "#Charts",
+    title: "Charts",
   },
   {
-    id: '#Downloading',
-    title: 'Downloading',
+    id: "#Downloading",
+    title: "Downloading",
   },
   {
-    id: '#Sharing',
-    title: 'Sharing',
+    id: "#Sharing",
+    title: "Sharing",
   },
 ];
 
 export default function page() {
   return (
-    <main className='mt-24 text-pryColor'>
-      <section className='  flex flex-wrap justify-between gap-3 items-center bg-grayish-100'>
-        <article className='w-full lg:w-6/12 space-y-5 pl-20'>
-          <h2 className='text-2xl lg:text-5xl text-pryColor font-semibold'>
+    <main className="mt-24 text-pryColor">
+      <section
+        className="  flex flex-wrap justify-between gap-3 items-center bg-grayish-100"
+        id="top"
+      >
+        <ShowScroll />
+        <article className="w-full lg:w-6/12 space-y-5 pl-20">
+          <h2 className="text-2xl lg:text-5xl text-pryColor font-semibold">
             How-to guide
           </h2>
           <p>
@@ -58,23 +63,23 @@ export default function page() {
             and offers tips for making the most of the portal.
           </p>
         </article>
-        <figure className='flex-1'>
-          <Image src={allImages.guideHero} alt='' className='!w-full !h-full' />
+        <figure className="flex-1">
+          <Image src={allImages.guideHero} alt="" className="!w-full !h-full" />
         </figure>
       </section>
 
-      <section className='container py-10  '>
-        <h5 className='text-xl font-medium text-pryColor'>Page guide</h5>
-        <div className='space-x-2 my-5'>
+      <section className="container py-10  ">
+        <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
+        <div className="space-x-2 my-5">
           <PageTabBtns data={tabData} />
         </div>
-        <hr className='text-grayish-150' />
+        <hr className="text-grayish-150" />
 
-        <article id='Getstarted' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
+        <article id="Getstarted" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
             Getting started
           </h3>
-          <ul className='list-disc pl-5 space-y-3 mt-5'>
+          <ul className="list-disc pl-5 space-y-3 mt-5">
             <li>
               Access the Portal: Visit [Portal URL] to begin your exploration.
             </li>
@@ -85,11 +90,11 @@ export default function page() {
           </ul>
         </article>
 
-        <article id='Features' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
+        <article id="Features" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
             Key features and how to use them
           </h3>
-          <ul className=' list-decimal pl-5 space-y-3 mt-5'>
+          <ul className=" list-decimal pl-5 space-y-3 mt-5">
             <li>Search bar </li>
             <li>Countries and regions</li>
             <li>Indicators</li>
@@ -100,8 +105,8 @@ export default function page() {
           </ul>
         </article>
 
-        <article id='Search' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold mb-2'>
+        <article id="Search" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
             Search Bar
           </h3>
           <p>
@@ -112,15 +117,15 @@ export default function page() {
             immediately.
           </p>
 
-          <figure className='w-8/12 mx-auto my-5'>
-            <Image src={allImages.search} alt='' />
+          <figure className="w-8/12 mx-auto my-5">
+            <Image src={allImages.search} alt="" />
           </figure>
 
-          <ul className=' list-disc pl-5 space-y-3 mt-5'>
+          <ul className=" list-disc pl-5 space-y-3 mt-5">
              
             <li>
               Note: Only one indicator can be displayed at a time. However, you
-              can add multiple countries for comparison.{' '}
+              can add multiple countries for comparison.{" "}
             </li>
             <li>
               Reset: Click the exit icon next to the search box to clear your
@@ -133,8 +138,8 @@ export default function page() {
           </ul>
         </article>
 
-        <article id='Countries' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold mb-2'>
+        <article id="Countries" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
             Countries and regions
           </h3>
           <p>
@@ -143,8 +148,8 @@ export default function page() {
             financial inclusion, digital access, and other metrics. You can
             easily access country-specific and regional data and visualisations.
           </p>
-          <p className='mt-3'>How to use the country list:</p>
-          <ul className=' list-disc pl-5 space-y-3 mt-1'>
+          <p className="mt-3">How to use the country list:</p>
+          <ul className=" list-disc pl-5 space-y-3 mt-1">
             <li>
               Navigate to the Countries and Regions tab from the homepage or top
               menu.
@@ -168,28 +173,28 @@ export default function page() {
           </ul>
         </article>
 
-        <article id='Indicators' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold mb-2'>
+        <article id="Indicators" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
             Indicators
           </h3>
-          <ul className='my-5 flex items-center gap-2 text-xs'>
-            <li className='border border-grayish-200 bg-grayish-150 p-2'>
+          <ul className="my-5 flex items-center gap-2 text-xs">
+            <li className="border border-grayish-200 bg-grayish-150 p-2">
               Socio-Economic Overview
             </li>
-            <li className='border border-grayish-200 bg-grayish-150 p-2'>
+            <li className="border border-grayish-200 bg-grayish-150 p-2">
               Digital Infrastructure
             </li>
 
-            <li className='border border-grayish-200 bg-grayish-150 p-2'>
+            <li className="border border-grayish-200 bg-grayish-150 p-2">
               Financial Inclusion
             </li>
-            <li className='border border-grayish-200 bg-grayish-150 p-2'>
+            <li className="border border-grayish-200 bg-grayish-150 p-2">
               Payments
             </li>
-            <li className='border border-grayish-200 bg-grayish-150 p-2'>
+            <li className="border border-grayish-200 bg-grayish-150 p-2">
               Policy & Regulations
             </li>
-            <li className='border border-grayish-200 bg-grayish-150 p-2'>
+            <li className="border border-grayish-200 bg-grayish-150 p-2">
               MSME Development
             </li>
           </ul>
@@ -199,8 +204,8 @@ export default function page() {
             indicators list allows users to focus on a specific metric or trend,
             and view its data across all available countries or regions.
           </p>
-          <p className='mt-3'> How to use the indicators list:</p>
-          <ul className=' list-disc pl-5 space-y-3 mt-1'>
+          <p className="mt-3"> How to use the indicators list:</p>
+          <ul className=" list-disc pl-5 space-y-3 mt-1">
             <li>Click on the Indicators tab from the homepage or top menu.</li>
             <li>
               Scroll through the alphabetical list or use the search function to
@@ -217,8 +222,8 @@ export default function page() {
           </ul>
         </article>
 
-        <article id='Analysis' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold mb-2'>
+        <article id="Analysis" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
             Comparative analysis
           </h3>
           <p>
@@ -227,13 +232,13 @@ export default function page() {
             identify trends and contrasts.
           </p>
 
-          <figure className='w-8/12 mx-auto my-5'>
-            <Image src={allImages.guidechart1} alt='' />
+          <figure className="w-8/12 mx-auto my-5">
+            <Image src={allImages.guidechart1} alt="" />
           </figure>
 
-          <p className='mt-3'>How to conduct a comparative analysis:</p>
+          <p className="mt-3">How to conduct a comparative analysis:</p>
 
-          <ul className=' list-disc pl-5 space-y-3 mt-5'>
+          <ul className=" list-disc pl-5 space-y-3 mt-5">
             <li>
               Start by selecting Countries and Regions in the search bar on the
               homepage.
@@ -257,8 +262,8 @@ export default function page() {
           </ul>
         </article>
 
-        <article id='Charts' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold mb-2'>
+        <article id="Charts" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
             Charts
           </h3>
           <p>
@@ -267,13 +272,13 @@ export default function page() {
             between variables.
           </p>
 
-          <figure className='w-8/12 mx-auto my-5'>
-            <Image src={allImages.guidechart2} alt='' />
+          <figure className="w-8/12 mx-auto my-5">
+            <Image src={allImages.guidechart2} alt="" />
           </figure>
 
-          <p className='mt-3'>How to view and customize charts:</p>
+          <p className="mt-3">How to view and customize charts:</p>
 
-          <ul className=' list-disc pl-5 space-y-3 mt-5'>
+          <ul className=" list-disc pl-5 space-y-3 mt-5">
             <li>
               Each country or indicator page automatically generates relevant
               charts.
@@ -295,8 +300,8 @@ export default function page() {
             </li>
           </ul>
         </article>
-        <article id='Downloading' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold mb-2'>
+        <article id="Downloading" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
             Downloads
           </h3>
           <p>
@@ -304,13 +309,13 @@ export default function page() {
             to integrate data into reports or presentations.
           </p>
 
-          <figure className='w-3/12 mx-auto my-5'>
-            <Image src={allImages.Download} alt='' />
+          <figure className="w-3/12 mx-auto my-5">
+            <Image src={allImages.Download} alt="" />
           </figure>
 
-          <p className='mt-3'>How to download data or charts:</p>
+          <p className="mt-3">How to download data or charts:</p>
 
-          <ul className=' list-disc pl-5 space-y-3 mt-5'>
+          <ul className=" list-disc pl-5 space-y-3 mt-5">
             <li>
               On any country or indicator page, locate the download options next
               to the datasets or charts.
@@ -326,8 +331,8 @@ export default function page() {
             </li>
           </ul>
         </article>
-        <article id='Sharing' className='mt-10'>
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold mb-2'>
+        <article id="Sharing" className="mt-10">
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
             Sharing
           </h3>
           <p>
@@ -335,13 +340,13 @@ export default function page() {
             on a website or share links to dynamic data.
           </p>
 
-          <figure className='w-8/12 mx-auto my-5'>
-            <Image src={allImages.guidechart3} alt='' />
+          <figure className="w-8/12 mx-auto my-5">
+            <Image src={allImages.guidechart3} alt="" />
           </figure>
 
-          <p className='mt-3'>How to share charts:</p>
+          <p className="mt-3">How to share charts:</p>
 
-          <ul className=' list-disc pl-5 space-y-3 mt-5'>
+          <ul className=" list-disc pl-5 space-y-3 mt-5">
             <li>
               Find the chart you want to share, and click the Share button at
               the top right corner.

@@ -44,6 +44,7 @@ import {
   exportAsXML,
 } from "../exports";
 import { logTrace } from "@/app/utils/logger";
+import ShowScroll from "@/app/components/ShowScroll";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -740,7 +741,7 @@ const SingleIndicator = () => {
         )}
       </AnimatePresence>
       <div className={style.container}>
-        <div className={style.content}>
+        <div className={style.content} id="top">
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
               <SearchMultiTagInput
@@ -773,6 +774,7 @@ const SingleIndicator = () => {
               </div>
             </div>
           </div>
+          <ShowScroll />
           <div className="flex mt-6 relative">
             <div className={style.info}>
               {isLoading ? (

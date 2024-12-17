@@ -1,27 +1,32 @@
-import { allImages } from '@/public/images/allImages';
-import Image from 'next/image';
-import styles from './overview.module.scss';
-import Link from 'next/link';
-import AccordionComponent from '@/components/ui/AccordionComponent';
-import { dataToLookFor, sourceDBData } from '@/lib/constants';
-import Map from './Map';
-import PageTabBtns from '../components/PageTabBtns';
+import { allImages } from "@/public/images/allImages";
+import Image from "next/image";
+import styles from "./overview.module.scss";
+import Link from "next/link";
+import AccordionComponent from "@/components/ui/AccordionComponent";
+import { dataToLookFor, sourceDBData } from "@/lib/constants";
+import Map from "./Map";
+import PageTabBtns from "../components/PageTabBtns";
+import ShowScroll from "../components/ShowScroll";
 
 const tabData = [
   {
-    id: '#digital',
-    title: 'The Challenges of Digital Financial Inclusion Data in Africa',
+    id: "#digital",
+    title: "The Challenges of Digital Financial Inclusion Data in Africa",
   },
-  { id: '#data', title: 'Data: What to Look For' },
-  { id: '#Source-Databases', title: 'Source Databases' },
+  { id: "#data", title: "Data: What to Look For" },
+  { id: "#Source-Databases", title: "Source Databases" },
 ];
 
 export default function page() {
   return (
     <main className={`${styles.overview} mt-24`}>
-      <section className='  flex flex-wrap justify-between gap-3 items-center bg-grayish-100'>
-        <article className='w-full lg:w-6/12 space-y-5 pl-24'>
-          <h2 className='text-2xl lg:text-5xl text-pryColor font-semibold'>
+      <section
+        className="  flex flex-wrap justify-between gap-3 items-center bg-grayish-100"
+        id="top"
+      >
+        <ShowScroll />
+        <article className="w-full lg:w-6/12 space-y-5 pl-24">
+          <h2 className="text-2xl lg:text-5xl text-pryColor font-semibold">
             Digital Financial Inclusion Data Overview
           </h2>
           <p>
@@ -32,27 +37,27 @@ export default function page() {
             data, how to use and interpret it appropriately. 
           </p>
         </article>
-        <figure className='flex-1'>
+        <figure className="flex-1">
           <Image
             src={allImages.overviewHero}
-            alt=''
-            className='!w-full !h-full'
+            alt=""
+            className="!w-full !h-full"
           />
         </figure>
       </section>
 
-      <section className='container py-10  '>
-        <h5 className='text-xl font-medium text-pryColor'>Page guide</h5>
-        <div className='space-x-2 my-5'>
+      <section className="container py-10  ">
+        <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
+        <div className="space-x-2 my-5">
           <PageTabBtns data={tabData} />
         </div>
-        <hr className='text-grayish-150' />
+        <hr className="text-grayish-150" />
 
         <article
-          id='digital'
-          className='flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 '
+          id="digital"
+          className="flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 "
         >
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
             The Challenges of Digital Financial Inclusion Data in Africa
           </h3>
 
@@ -68,7 +73,7 @@ export default function page() {
             collective action to address:
           </p>
 
-          <ul className='list-disc pl-5 space-y-4 mt-8'>
+          <ul className="list-disc pl-5 space-y-4 mt-8">
             <li>
               <b> Availability:</b> For some African countries, there is very
               limited data that is collected and available. Francophone Africa
@@ -104,10 +109,10 @@ export default function page() {
         </article>
 
         <article
-          id='data'
-          className='flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 '
+          id="data"
+          className="flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 "
         >
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
             Data: What To Look For
           </h3>
           <p>
@@ -115,14 +120,14 @@ export default function page() {
             site uses three main types of data sources: Indices, Survey Data and
             Administrative Data.
           </p>
-          <AccordionComponent data={dataToLookFor} />{' '}
+          <AccordionComponent data={dataToLookFor} />{" "}
         </article>
 
         <article
-          id='Source-Databases'
-          className='flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 '
+          id="Source-Databases"
+          className="flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 "
         >
-          <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
+          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
             Source Databases
           </h3>
           <p>
@@ -131,7 +136,7 @@ export default function page() {
             indicators found in these databases (i.e. how they are defined and
             calculated) on the home page
           </p>
-          <AccordionComponent data={sourceDBData} />{' '}
+          <AccordionComponent data={sourceDBData} />{" "}
         </article>
 
         {/* <article className='flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 '>
