@@ -5,6 +5,7 @@ import { CircularProgress } from "@mui/material";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { cleanString, cleanUrlPath } from "../utils/format";
+import ShowScroll from "../components/ShowScroll";
 
 interface Country {
   attributes: {
@@ -126,7 +127,7 @@ const Countries = () => {
   return (
     <div className={style.container}>
       <div className={style.content}>
-        <div className={style.top}>
+        <div className={style.top} id="top">
           <h1>Countries & Regions</h1>
           <p className="text-gray-600 mb-8">
             Explore country and regional data by searching for specific
@@ -177,6 +178,7 @@ const Countries = () => {
             />
           </div>
         </div>
+        <ShowScroll />
         {countriesQuery?.isLoading ? (
           <div className={style.loadingBx}>
             <CircularProgress color="inherit" size="50px" />
