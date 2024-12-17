@@ -775,7 +775,7 @@ const SingleIndicator = () => {
             </div>
           </div>
           <ShowScroll />
-          <div className="flex mt-6 relative">
+          <div className=" mt-6 relative">
             <div className={style.info}>
               {isLoading ? (
                 <div className={style.loadingBx}>
