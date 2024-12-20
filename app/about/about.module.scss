@@ -1,3 +1,14 @@
 .about {
   color: #525252;
 }
+.list {
+  ul {
+    list-style-type: disc !important;
+    padding-left: 1.25rem;
+    margin-top: 2rem;
+    li {
+      list-style-type: disc !important;
+      margin-bottom: 1em !important;
+    }
+  }
+}

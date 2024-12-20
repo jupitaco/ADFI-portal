@@ -171,6 +171,14 @@
     font-weight: 500;
   }
 }
+
+.loadingBx {
+  color: $lightGreen;
+  min-height: 35vh;
+  @include flexRegular(column, center);
+  margin-top: 5em;
+}
+
 //
 .report {
   //border: 1px solid #000;
