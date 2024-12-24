@@ -24,6 +24,8 @@
       {
         "name": "Indicador"
       }
-    ]
+    ],
+    "co/re": "País/Região",
+    "ind": "Indicador"
   }
 }

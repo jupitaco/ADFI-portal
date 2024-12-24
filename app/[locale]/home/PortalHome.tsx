@@ -338,12 +338,12 @@ const PortalHome = () => {
                   {t("explore")}
                   <Link href="/countries">
                     {" "}
-                    <span>{t("options[0]?.name")}</span>
+                    <span>{t("co/re")}</span>
                   </Link>{" "}
                   {t("or")}
                   <Link href="/indicators">
                     {" "}
-                    <span>{t("options[1]?.name")}</span>
+                    <span>{t("ind")}</span>
                   </Link>
                 </p>
               </div>
