@@ -1,0 +1,29 @@
+{
+  "Header": {
+    "links": [
+      {
+        "name": "Accueil du portail",
+        "path": "/"
+      },
+      {
+        "name": "Pays et régions",
+        "path": "/countries"
+      }
+    ]
+  },
+  "Homepage": {
+    "title": "Explorar o Portal de Dados sobre a Inclusão Financeira em África",
+    "subtitle": "Encontrar dados nacionais e regionais sobre indicadores relacionados com a inclusão financeira digital em África",
+    "placeText": "Procurar e comparar indicadores em África, entre países e mais",
+    "explore": "Explorar dados por",
+    "or": "ou",
+    "options": [
+      {
+        "name": "País/Região"
+      },
+      {
+        "name": "Indicador"
+      }
+    ]
+  }
+}
