@@ -352,7 +352,7 @@ const PortalHome = () => {
               <div className={style.exploreBox}>
                 <div className={style.eBox}>
                   <div className={style.boxTop}>
-                    <p>Countries and Regions</p>
+                    <p>{t("box1")}</p>
                   </div>
                   <div className={style.boxBody}>
                     <ul className={style.countries}>
@@ -376,13 +376,13 @@ const PortalHome = () => {
                 </div>
 
                 <Link href="/countries" className={style.boxBtn}>
-                  <button>See all countries</button>
+                  <button>{t("box1Btn")}</button>
                 </Link>
               </div>
               <div className={style.exploreBox}>
                 <div className={style.eBox}>
                   <div className={style.boxTop}>
-                    <p>What you can find in the ADFI Portal</p>
+                    <p>{t("box2")}</p>
                   </div>
                   <div className={style.boxBody}>
                     <ul className={style.sources}>
@@ -407,7 +407,7 @@ const PortalHome = () => {
 
                 <div className={style.boxBtn}>
                   <Link href="/indicators" className={style.boxBtn}>
-                    <button>See all indicators</button>
+                    <button>{t("box2Btn")}</button>
                   </Link>
                 </div>
               </div>

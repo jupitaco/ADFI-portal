@@ -1,31 +1,54 @@
 {
   "Header": {
-    "links": [
+    "navLinks": [
       {
-        "name": "Accueil du portail",
+        "name": "Página inicial do portal",
         "path": "/"
       },
       {
-        "name": "Pays et régions",
+        "name": "Países e regiões",
         "path": "/countries"
+      },
+      {
+        "name": "Indicadores",
+        "path": "/indicators"
+      },
+      {
+        "name": "Sobre a ADFI",
+        "path": "/about"
       }
-    ]
+    ],
+    "more": "Mais",
+    "moreLinks": [
+      {
+        "name": "Visão geral dos dados da ADFI",
+        "path": "/data-overview"
+      },
+      {
+        "name": "Estudos de caso e relatórios",
+        "path": "/caseStudies"
+      },
+      {
+        "name": "Guia de instruções",
+        "path": "/how-to-guide"
+      }
+    ],
+    "search": "Pesquisa",
+    "contact": "Contactar-nos"
   },
   "Homepage": {
     "title": "Explorar o Portal de Dados sobre a Inclusão Financeira em África",
     "subtitle": "Encontrar dados nacionais e regionais sobre indicadores relacionados com a inclusão financeira digital em África",
-    "placeText": "Procurar e comparar indicadores em África, entre países e mais",
+    "placeText": "Pesquisar e comparar indicadores em África, entre países e outros.",
     "explore": "Explorar dados por",
     "or": "ou",
-    "options": [
-      {
-        "name": "País/Região"
-      },
-      {
-        "name": "Indicador"
-      }
-    ],
     "co/re": "País/Região",
-    "ind": "Indicador"
+    "ind": "Indicador",
+    "box1": "Países e regiões",
+    "box1Btn": "Ver todos os países",
+    "box2": "O que pode encontrar no Portal das IFAD",
+    "box2Btn": "Ver todos os indicadores",
+    "box3": "Ver os indicadores mais pesquisados",
+    "box3Btn": "Ver os dados"
   }
 }

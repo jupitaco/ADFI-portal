@@ -34,6 +34,8 @@
   li {
     font-weight: 300;
     position: relative;
+    font-size: 0.91em;
+    //color: red;
     //margin-right: 44px;
   }
   // img {
@@ -42,7 +44,7 @@
 }
 
 .navList {
-  margin-right: 44px;
+  margin-right: 25px;
 }
 .line {
   height: 24px;
@@ -97,6 +99,7 @@
     background: transparent;
     height: 36px;
     font-size: 14px;
+    font-size: 0.91em;
     font-weight: 300;
 
     min-width: 223px;
@@ -104,6 +107,7 @@
       color: #fff;
       font-family: "Inter";
       font-size: 14px;
+      font-size: 0.91em;
       font-weight: 300;
     }
 
@@ -111,6 +115,7 @@
       color: #fff;
       font-family: "Inter";
       font-size: 14px;
+      font-size: 0.91em;
       font-weight: 300;
     }
 
@@ -169,7 +174,8 @@
   }
   .navLinks {
     li {
-      margin-right: 22px;
+      font-size: 0.78em;
+      margin-right: 15px;
     }
   }
 }

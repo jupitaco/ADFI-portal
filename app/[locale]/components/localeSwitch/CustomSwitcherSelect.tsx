@@ -51,7 +51,8 @@ export default function CustomSwitcherSelect({ defaultValue, label }: Props) {
   return (
     <Select defaultValue={defaultValue} onValueChange={onSelectChange}>
       <SelectTrigger
-        className="border-none bg-transparent focus:ring-0 focus:ring-offset-0 mr-1"
+        style={{ fontSize: "0.91em" }}
+        className="border-none bg-transparent focus:ring-0 focus:ring-offset-0 mr-1 "
         aria-label={label}
       >
         <SelectValue />

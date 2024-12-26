@@ -163,6 +163,9 @@
   font-size: 16px;
   background: #f9f9f9;
   white-space: nowrap;
+  overflow-x: scroll;
+  //border: 2px solid #000;
+  //width: 20%;
 }
 
 .arrows {
@@ -232,10 +235,10 @@
 .boxBtn {
   button {
     margin-top: 10px;
-    @include btnRegular(40%);
-    max-width: 135px;
+    @include btnRegular(45%);
+    max-width: 165px;
 
-    font-size: 14px;
+    font-size: 13px;
   }
 }
 
