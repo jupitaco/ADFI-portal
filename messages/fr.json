@@ -1,31 +1,54 @@
 {
   "Header": {
-    "links": [
+    "navLinks": [
       {
         "name": "Accueil du portail",
         "path": "/"
       },
       {
-        "name": "Pays et régions",
+        "name": "Pays et régions",
         "path": "/countries"
+      },
+      {
+        "name": "Indicateurs",
+        "path": "/indicators"
+      },
+      {
+        "name": "A propos de l'ADFI",
+        "path": "/about"
       }
-    ]
+    ],
+    "more": "Plus d'informations",
+    "moreLinks": [
+      {
+        "name": "Aperçu des données de l'IFD",
+        "path": "/data-overview"
+      },
+      {
+        "name": "Études de cas et rapports",
+        "path": "/caseStudies"
+      },
+      {
+        "name": "Guide pratique",
+        "path": "/how-to-guide"
+      }
+    ],
+    "search": "Rechercher",
+    "contact": "Contactez nous"
   },
   "Homepage": {
     "title": "Portail de données sur l'inclusion financière en Afrique",
     "subtitle": "Trouver des données nationales et régionales sur les indicateurs liés à l'inclusion financière numérique en Afrique",
-    "placeText": "Rechercher et comparer des indicateurs en Afrique, entre pays et plus",
+    "placeText": "Rechercher et comparer les indicateurs en Afrique, entre pays et plus.",
     "explore": "Explorer les données par",
     "or": "ou",
-    "options": [
-      {
-        "name": "Pays/Région"
-      },
-      {
-        "name": "Indicateur"
-      }
-    ],
     "co/re": "Pays/Région",
-    "ind": "Indicateur"
+    "ind": "Indicateur",
+    "box1": "Pays et régions",
+    "box1Btn": "Voir tous les pays",
+    "box2": "Ce que vous pouvez trouver sur le portail de l'ADFI",
+    "box2Btn": "Voir tous les indicateurs",
+    "box3": "Voir les indicateurs les plus recherchés",
+    "box3Btn": "Voir les données"
   }
 }

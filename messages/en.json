@@ -1,6 +1,6 @@
 {
   "Header": {
-    "links": [
+    "navLinks": [
       {
         "name": "Portal Home",
         "path": "/"
@@ -8,24 +8,47 @@
       {
         "name": "Countries & Regions",
         "path": "/countries"
+      },
+      {
+        "name": "Indicators",
+        "path": "/indicators"
+      },
+      {
+        "name": "About ADFI",
+        "path": "/about"
       }
-    ]
+    ],
+    "more": "More",
+    "moreLinks": [
+      {
+        "name": "DFI Data Overview",
+        "path": "/data-overview"
+      },
+      {
+        "name": "Case Studies & Reports",
+        "path": "/caseStudies"
+      },
+      {
+        "name": "How-to Guide",
+        "path": "/how-to-guide"
+      }
+    ],
+    "search": "Search",
+    "contact": "Contact us"
   },
   "Homepage": {
     "title": "Explore Africa Financial Inclusion Data Portal",
     "subtitle": "Find country and regional data on indicators related to digital financial inclusion in Africa",
-    "placeText": "Search and compare indicators across Africa, between countries, and more",
+    "placeText": "Search and compare indicators across Africa, between countries, and more.",
     "explore": "Explore data by",
     "or": "or",
-    "options": [
-      {
-        "name": "Country/Region"
-      },
-      {
-        "name": "Indicator"
-      }
-    ],
     "co/re": "Country/Region",
-    "ind": "Indicator"
+    "ind": "Indicator",
+    "box1": "Countries and Regions",
+    "box1Btn": "See all countries",
+    "box2": "What you can find in the ADFI Portal",
+    "box2Btn": "See all indicators",
+    "box3": "See the most searched indicators",
+    "box3Btn": "See data"
   }
 }

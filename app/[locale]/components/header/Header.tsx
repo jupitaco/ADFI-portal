@@ -23,6 +23,7 @@ import {
   cleanUrlPath,
 } from "@/app/[locale]/utils/format";
 import LocaleSwitcher from "../localeSwitch/LocaleSwitcher";
+import { useMessages, useTranslations } from "next-intl";
 //import LocaleSwitcher from "../localeSwitch/LocaleSwitcher";
 //import { useTranslations } from "next-intl";
 
@@ -37,6 +38,9 @@ const Header = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const [currentLanguage, setCurrentLanguage] = useState<string>("English");
+  const t = useTranslations("Header");
+
+  //console.log(t("navLinks"), "navlinks");
 
   //const t = useTranslations("Header");
 
@@ -82,20 +86,6 @@ const Header = () => {
     // },
   ];
 
-  const languages = [
-    {
-      name: "English",
-      path: "/",
-    },
-    {
-      name: "French",
-      path: "/",
-    },
-    {
-      name: "Portuegese",
-      path: "/",
-    },
-  ];
   const currentPath = usePathname();
   const router = useRouter();
   const params = useParams();
@@ -329,14 +319,15 @@ const Header = () => {
             <div className={style.line}></div>
             <nav aria-label="Main Navigation">
               <ul className={`flex`}>
-                {links.map((link: any) => (
+                {links.map((link: any, i) => (
                   <li key={link.path} className={style.navList}>
                     <Link
                       href={link.path}
                       aria-current={pathname === link.path ? "page" : undefined}
                       passHref
                     >
-                      {link.name}
+                      {/* {link.name} */}
+                      {t(`navLinks.${i}.name`)}
                     </Link>
                   </li>
                 ))}
@@ -347,7 +338,7 @@ const Header = () => {
 
                   //onClick={toggleDropdown}
                 >
-                  More
+                  {t("more")}
                   <svg
                     width="12"
                     height="12"
@@ -372,7 +363,7 @@ const Header = () => {
                       // {style.dropDownMore}
                     >
                       <ul>
-                        {moreLinks.map((link) => (
+                        {moreLinks.map((link, i) => (
                           <li key={link.path}>
                             <Link
                               href={link.path as "/"}
@@ -381,7 +372,8 @@ const Header = () => {
                               }
                               passHref
                             >
-                              {link.name}
+                              {/* {link.name} */}
+                              {t(`moreLinks.${i}.name`)}
                             </Link>
                           </li>
                         ))}
@@ -417,7 +409,7 @@ const Header = () => {
               </svg>
               <input
                 type="text"
-                placeholder="Search..."
+                placeholder={t("search")}
                 aria-label="Search"
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{ fontWeight: "300" }}
@@ -461,7 +453,7 @@ const Header = () => {
             </div>
             <nav aria-label="More Navigation">
               <ul className="flex">
-                <li className="  flex items-center cursor-pointer mr-6 ml-10">
+                <li className=" flex items-center cursor-pointer mr-6 ml-10">
                   {" "}
                   <LocaleSwitcher />
                 </li>
@@ -514,7 +506,7 @@ const Header = () => {
                   )}
                 </li> */}
                 <li
-                  className="flex items-center cursor-pointer  "
+                  className="flex items-center cursor-pointer "
                   onClick={() => setShowModal(true)}
                 >
                   <a
@@ -523,7 +515,7 @@ const Header = () => {
                   // aria-current={pathname === "/contact" ? "page" : undefined}
                   //passHref
                   >
-                    Contact us
+                    {t(`contact`)}
                   </a>
                 </li>
               </ul>

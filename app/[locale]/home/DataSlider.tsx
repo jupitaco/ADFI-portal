@@ -14,6 +14,7 @@ import { customPublicRequest } from "../utils/requestMethods";
 import { reverseConvertedFieldnames } from "../utils/format";
 import MainLineChart from "./charts/LineChart";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 const DataSlider = () => {
   const [slideIndex, setSlideIndex] = useState(0);
@@ -175,11 +176,13 @@ const DataSlider = () => {
     }
   };
 
+  const t = useTranslations("Homepage");
+
   return (
     <div className={style.exploreBox}>
       <div className={style.eBox}>
         <div className={style.boxTop}>
-          <p>See the most searched indicators</p>
+          <p>{t("box3")}</p>
           <div className={style.arrows}>
             <Image
               src={slideIndex !== 0 ? LeftOn : LeftOff}
@@ -244,7 +247,7 @@ const DataSlider = () => {
         </div>
       </div>
       <div className={style.boxBtn}>
-        <button onClick={handleIndicator}>See data</button>
+        <button onClick={handleIndicator}>{t("box3Btn")}</button>
       </div>
     </div>
   );
