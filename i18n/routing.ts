@@ -7,21 +7,7 @@ export const routing = defineRouting({
 
   // Used when no locale matches
   defaultLocale: "en",
-  // pathnames: {
-  //   "/": "/",
-  //   "/pathnames": {
-  //     en: "/pathnames",
-  //     fr: "/pfadnamen",
-  //     pt: "/patnamen",
-  //   },
-  // },
-  // pathnames: {
-  //   "/contact": {
-  //     en: "/contact-me",
-  //     fr: "/contactez-moi",
-  //     pt: "/kontaktiere-mich",
-  //   },
-  // },
+
   pathnames: {
     "/": "/",
     "/pathnames": {

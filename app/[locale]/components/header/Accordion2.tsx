@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import style from "./Header.module.scss";
 import Link from "next/link";
 
-const AccordionTwo = ({ title, description, children, toggleMenu }: any) => {
+const AccordionTwo = ({ toggleMenu }: any) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const toggleExpansion = () => {

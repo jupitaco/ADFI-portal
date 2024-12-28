@@ -10,8 +10,8 @@ import Dropdown from "./Dropdown";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import { format, set } from "date-fns";
-import Link from "next/link";
 import download from "./assets/download.svg";
+import { useTranslations } from "next-intl";
 
 const CaseStudies = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -25,6 +25,8 @@ const CaseStudies = () => {
   const [dateRange, setDateRange] = useState("");
   const [filterEndpoint, setFilterEndpoint] = useState("");
   const [showMore, setShowMore] = useState(false);
+  const t = useTranslations("Case studies");
+  const tr = useTranslations("General");
 
   const endpoint = `drupalconnection/reports/fetch-all`;
 
@@ -157,17 +159,16 @@ const CaseStudies = () => {
           <div className={style.heroContent}>
             <div className={style.heroTxt}>
               <div className={style.heroTxtC}>
-                <h2>Case studies & reports</h2>
+                <h2>{t("title")}</h2>
                 <p>
-                  All reports, guides, case studies for all country profiles and
-                  their authors are found
+                  {t("subtitle")}
                   <span>
                     <a
                       target="_blank"
                       href="https://www.adfi.org/news-resources/publications"
                     >
                       {" "}
-                      here
+                      {t("here")}
                     </a>
                   </span>
                   .
@@ -199,7 +200,8 @@ const CaseStudies = () => {
                     stroke-linejoin="round"
                   />
                 </svg>
-                Back to top
+
+                {tr("topBtn")}
               </button>
             </a>
           )}

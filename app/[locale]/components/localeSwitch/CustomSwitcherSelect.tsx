@@ -46,7 +46,7 @@ export default function CustomSwitcherSelect({ defaultValue, label }: Props) {
       locale: "pt",
     },
   ];
-  console.log("routing.locales", routing);
+  // console.log("routing.locales", routing);
 
   return (
     <Select defaultValue={defaultValue} onValueChange={onSelectChange}>

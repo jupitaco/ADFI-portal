@@ -138,7 +138,7 @@ const PortalHome = () => {
         setResults([]);
         return;
       }
-      console.log("searchQuery", searchQuery);
+      //console.log("searchQuery", searchQuery);
 
       try {
         const countriesData: JsonApiResponse = await countriesQuery?.data;
@@ -152,7 +152,7 @@ const PortalHome = () => {
             item.title.toLowerCase().includes(searchQuery.toLowerCase())
           )
           .sort((a, b) => a.title.localeCompare(b.title));
-        console.log("combinedResults", combinedResults);
+        //console.log("combinedResults", combinedResults);
 
         setResults(combinedResults);
       } catch (error) {
@@ -230,7 +230,7 @@ const PortalHome = () => {
           return res;
         }),
   });
-  console.log("reports", reportsQuery);
+  //console.log("reports", reportsQuery);
 
   useEffect(() => {
     setReports(reportsQuery?.data?.data);
@@ -264,11 +264,7 @@ const PortalHome = () => {
             <div className={style.exploreTop}>
               <div className={style.titleTxt}>
                 <h1>{t("title")}</h1>
-                <p className="mt-2">
-                  {/* Find country and regional data on indicators related to
-                  digital financial inclusion in Africa */}
-                  {t("subtitle")}
-                </p>
+                <p className="mt-2">{t("subtitle")}</p>
               </div>
 
               <div
@@ -397,7 +393,6 @@ const PortalHome = () => {
                               <Link href={`/indicator/${cleanUrlPath(key)}`}>
                                 {convertFieldName(key)}
                               </Link>
-                              {/* {key} */}
                             </li>
                           )
                         )}

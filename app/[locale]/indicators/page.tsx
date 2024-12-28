@@ -13,6 +13,7 @@ import { CircularProgress } from "@mui/material";
 import { IndicatorContext } from "../context/IndicatorContext";
 import { useRouter } from "next/navigation";
 import ShowScroll from "../components/ShowScroll";
+import { useTranslations } from "next-intl";
 
 const Indicators = () => {
   useEffect(() => {
@@ -29,6 +30,7 @@ const Indicators = () => {
 
   const [currentView, setCurrentView] = useState("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const t = useTranslations("Indicators");
   //const [results, setResults] = useState<any>([]);
 
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
@@ -149,11 +151,8 @@ const Indicators = () => {
       ) : (
         <div className={style.content}>
           <div className={style.top}>
-            <h1>Indicators</h1>
-            <p className="text-gray-600 mb-8">
-              Browse the Africa Digital Financial Inclusion indicators to access
-              available detailed data.
-            </p>
+            <h1>{t("title")}</h1>
+            <p className="text-gray-600 mb-8">{t("subtitle")}</p>
             <div className={style.filters}>
               <div className={style.tabs}>
                 <div
@@ -224,7 +223,7 @@ const Indicators = () => {
                 </svg>
                 <input
                   type="text"
-                  placeholder="Search for indicator..."
+                  placeholder={t("searchPlaceHolder")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
