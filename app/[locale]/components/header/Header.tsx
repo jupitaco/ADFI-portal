@@ -1,31 +1,28 @@
 "use client";
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useTransition,
-} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import style from "./Header.module.scss";
 import Image from "next/image";
-
 import OtherLogo from "./assets/otherLogo.svg";
 import adfiLogo from "./assets/adfiLogo.svg";
-import { getPathname, Link, routing, useRouter } from "@/i18n/routing";
-import { useParams, usePathname } from "next/navigation";
+import { Link } from "@/i18n/routing";
+import { usePathname } from "next/navigation";
 import HeaderMobile from "./HeaderMobile";
 import { AnimatePresence } from "framer-motion";
 import ContactUs from "../contactUs/ContactUs";
 import { useQuery } from "@tanstack/react-query";
-import { publicRequest } from "@/app/[locale]/utils/requestMethods";
+import {
+  customPublicRequest,
+  publicRequest,
+} from "@/app/[locale]/utils/requestMethods";
 import {
   cleanAndUniqueTitles,
   cleanUrlPath,
+  convertFieldName,
+  convertFieldNameRe,
 } from "@/app/[locale]/utils/format";
 import LocaleSwitcher from "../localeSwitch/LocaleSwitcher";
-import { useMessages, useTranslations } from "next-intl";
-//import LocaleSwitcher from "../localeSwitch/LocaleSwitcher";
-//import { useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { log } from "console";
 
 const Header = () => {
   const pathname = usePathname();
@@ -34,15 +31,9 @@ const Header = () => {
   const [showModal, setShowModal] = useState(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<any>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
-
-  const [currentLanguage, setCurrentLanguage] = useState<string>("English");
   const t = useTranslations("Header");
-
-  //console.log(t("navLinks"), "navlinks");
-
-  //const t = useTranslations("Header");
 
   const links = [
     {
@@ -86,50 +77,6 @@ const Header = () => {
     // },
   ];
 
-  const currentPath = usePathname();
-  const router = useRouter();
-  const params = useParams();
-  const [isPending, startTransition] = useTransition();
-
-  const handleLangSwitch = (lang: string, prefix: string) => {
-    setCurrentLanguage(lang);
-
-    // const pathSegments = currentPath.split("/"); // Split URL by slashes
-
-    // // Replace the first segment if it matches a language (en, fr, pt)
-    // if (["en", "fr", "pt"].includes(pathSegments[1])) {
-    //   pathSegments[1] = prefix; // Replace with the new language
-    // } else {
-    //   pathSegments.splice(1, 0, prefix); // Insert new language if none exists
-    // }
-
-    // const newPath = pathSegments.join("/"); // Rebuild the URL
-    // //router.push(newPath);
-    // router.push(newPath as (typeof router.push.arguments)[0]);
-
-    //const currentPath = router.asPath; // Get the current URL path
-    const pathSegments = currentPath.split("/").filter(Boolean); // Split URL by slashes and remove empty segments
-
-    // Ensure the first segment is a valid locale
-    if (["en", "fr", "pt"].includes(pathSegments[0])) {
-      pathSegments[0] = prefix; // Replace the existing locale
-    } else {
-      pathSegments.unshift(prefix); // Add the new locale at the beginning
-    }
-
-    const newPath = "/" + pathSegments.join("/"); // Rebuild the URL
-    //router.push(newPath);
-    router.push(newPath as (typeof router.push.arguments)[0]);
-    // startTransition(() => {
-    //   router.replace(
-    //     // @ts-expect-error -- TypeScript will validate that only known `params`
-    //     // are used in combination with a given `pathname`. Since the two will
-    //     // always match for the current route, we can skip runtime checks.
-    //     { pathname, params },
-    //     { locale: prefix }
-    //   );
-    // });
-  };
   // References for each dropdown button and its respective dropdown menu
   const buttonRef1 = useRef<HTMLLIElement>(null);
   const dropdownRef1 = useRef<HTMLDivElement>(null);
@@ -139,10 +86,6 @@ const Header = () => {
   // Toggle dropdown visibility
   const handleMoreToggle = () => {
     setShowMore((prev) => !prev);
-  };
-
-  const handleLangToggle = () => {
-    setShowLangs((prev) => !prev);
   };
 
   // Close dropdowns when clicking outside of them
@@ -209,45 +152,32 @@ const Header = () => {
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   //const endpoint = `jsonapi/node/database_reports`;
-  const countriesEndpoint = `${baseUrl}/jsonapi/node/all_countries?page[limit]=999`;
-  const indicatorsEndpoint = `${baseUrl}/jsonapi/node/indicators_and_metrics?page[limit]=999`;
-
-  const fetchAllPages = async (path: string): Promise<any[]> => {
-    let results: any = [];
-    let nextUrl = `${path}?page[limit]=999`;
-
-    while (nextUrl) {
-      const response = await fetch(nextUrl);
-      const data: any = await response.json();
-      results = [...results, ...data.data];
-      nextUrl = data.links?.next?.href;
-    }
-    //console.log("results ><", results);
-
-    return results;
-  };
 
   const countriesQuery = useQuery({
-    queryKey: ["h_countries"],
+    queryKey: ["h_countries", searchQuery],
     queryFn: async () =>
-      await publicRequest(`jsonapi/node/all_countries?page[limit]=999`).then(
-        (res: any) => {
-          return res?.data;
-        }
-      ),
-  });
-  //console.log("country Query", countriesQuery?.data);
-
-  const indicatorsQuery = useQuery({
-    queryKey: ["h_indicators"],
-    queryFn: async () =>
-      await publicRequest(
-        `jsonapi/node/indicators_and_metrics?page[limit]=999`
+      await customPublicRequest(
+        `adfistreamone/countries-names/wildcard/search?query=${searchQuery}`
       ).then((res: any) => {
         return res?.data;
       }),
   });
-  //console.log("indi Query ?", indicatorsQuery?.data);
+  // searchQuery && countriesQuery
+  //   ? console.log("countriess", countriesQuery?.data)
+  //   : "";
+
+  const indicatorsQuery = useQuery({
+    queryKey: ["h_indicators", searchQuery],
+    queryFn: async () =>
+      await customPublicRequest(
+        `adfistreamone/indicator/wildcard/search?query=${searchQuery}`
+      ).then((res: any) => {
+        return res?.data;
+      }),
+  });
+  // searchQuery && countriesQuery
+  //   ? console.log("indicators", indicatorsQuery?.data)
+  //   : "";
 
   // Debounce the search query
   const debouncedQuery = useDebounce(searchQuery, 400);
@@ -259,21 +189,54 @@ const Header = () => {
         setResults([]);
         return;
       }
-      // console.log("searchQuery", searchQuery);
+      //console.log("searchQuery", searchQuery);
 
       try {
-        const countriesData: JsonApiResponse = await countriesQuery?.data;
-        const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
+        const countriesData: [] = await countriesQuery?.data;
+        const indicatorsData: [] = await indicatorsQuery?.data;
 
-        const combinedResults: SearchResult[] = [
-          ...cleanAndUniqueTitles(countriesData, "country"),
-          ...cleanAndUniqueTitles(indicatorsData, "indicator"),
-        ]
-          .filter((item) =>
-            item.title.toLowerCase().includes(searchQuery.toLowerCase())
-          )
-          .sort((a, b) => a.title.localeCompare(b.title));
-        //console.log("combinedResults", combinedResults);
+        const filterCountries = (countries: string[]) => {
+          const excludedCountries = [
+            "East African",
+            "East Africa",
+            "Southern Africa",
+            "Africa",
+            "West Africa",
+            "Central Africa",
+            "Central Republic African",
+          ];
+
+          // First remove duplicates using Array.from() for better compatibility
+          const uniqueCountries = Array.from(new Set(countries));
+
+          // Then filter out excluded countries
+          return uniqueCountries.filter(
+            (country) =>
+              !excludedCountries.some((excluded) =>
+                country.toLowerCase().includes(excluded.toLowerCase())
+              )
+          );
+        };
+        const filteredCountries = filterCountries(countriesData);
+
+        console.log("indicators data", indicatorsData);
+
+        const countriesWithType =
+          filteredCountries?.map((countryName: any) => ({
+            name: countryName,
+            type: "country",
+          })) || [];
+
+        const indicatorsWithType =
+          indicatorsData?.map((item: any) => ({
+            ...item,
+            type: "indicator",
+          })) || [];
+
+        // Combine the arrays
+        const combinedResults = [...countriesWithType, ...indicatorsWithType];
+
+        console.log("combinedResults", combinedResults);
 
         setResults(combinedResults);
       } catch (error) {
@@ -335,8 +298,6 @@ const Header = () => {
                   className="flex items-center cursor-pointer"
                   onClick={handleMoreToggle}
                   ref={buttonRef1}
-
-                  //onClick={toggleDropdown}
                 >
                   {t("more")}
                   <svg
@@ -360,7 +321,6 @@ const Header = () => {
                       ref={dropdownRef1}
                       className={`${style.dropDownMore}
                       animate__animated animate__fadeIn animate__faster`}
-                      // {style.dropDownMore}
                     >
                       <ul>
                         {moreLinks.map((link, i) => (
@@ -372,7 +332,6 @@ const Header = () => {
                               }
                               passHref
                             >
-                              {/* {link.name} */}
                               {t(`moreLinks.${i}.name`)}
                             </Link>
                           </li>
@@ -420,22 +379,24 @@ const Header = () => {
                     <div className="p-2 text-black">Loading...</div>
                   ) : results.length > 0 ? (
                     <>
-                      {results.map((result, index) => (
+                      {results.map((result: any, index: any) => (
                         <Link
                           href={
                             result.type === "country"
-                              ? (`/country/${cleanUrlPath(
-                                  result.title
-                                )}` as "/country/:slug")
+                              ? (`/country/${result.name}` as "/country/:slug")
                               : (`/indicator/${encodeURIComponent(
-                                  cleanUrlPath(result.title)
+                                  result.indicatorName
                                 )}` as "/indicator/:slug")
                           }
-                          key={`${result.type}-${result.title}-${index}`}
+                          key={`${result.type}-${
+                            result.name || result.indicatorName
+                          }-${index}`}
                           className={style.result}
                         >
                           <p style={{ color: "#000", fontWeight: "300" }}>
-                            {result.title}
+                            {result?.indicatorName
+                              ? convertFieldNameRe(result?.indicatorName)
+                              : result.name}
                           </p>
                           <div className={style.resTag}>
                             <p>{result.type}</p>
@@ -458,65 +419,11 @@ const Header = () => {
                   <LocaleSwitcher />
                 </li>
 
-                {/* <li
-                  className="flex items-center cursor-pointer mr-6 ml-10"
-                 
-                  onClick={handleLangToggle}
-                  ref={buttonRef2}
-                >
-                  {currentLanguage}
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="ml-1"
-                  >
-                    <path
-                      d="M9.96 4.47498L6.7 7.73498C6.315 8.11998 5.685 8.11998 5.3 7.73498L2.04 4.47498"
-                      stroke="white"
-                      strokeMiterlimit="10"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  {showLangs && (
-                    <div
-                      ref={dropdownRef2}
-                      className={`${style.dropDownLang}
-                      animate__animated animate__fadeIn animate__faster`}
-                     
-                    >
-                      <ul>
-                      
-                        <li onClick={() => handleLangSwitch("English", "en")}>
-                          English
-                        </li>
-                        <li onClick={() => handleLangSwitch("French", "fr")}>
-                          French
-                        </li>
-                        <li
-                          onClick={() => handleLangSwitch("Portuguese", "pt")}
-                        >
-                          Portuguese
-                        </li>
-                      </ul>
-                    </div>
-                  )}
-                </li> */}
                 <li
                   className="flex items-center cursor-pointer "
                   onClick={() => setShowModal(true)}
                 >
-                  <a
-                  // href="mailto:adfi@afdb.org"
-                  // rel="noopener noreferrer"
-                  // aria-current={pathname === "/contact" ? "page" : undefined}
-                  //passHref
-                  >
-                    {t(`contact`)}
-                  </a>
+                  <a>{t(`contact`)}</a>
                 </li>
               </ul>
             </nav>

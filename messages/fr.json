@@ -1,4 +1,7 @@
 {
+  "General": {
+    "topBtn": "Retour en haut"
+  },
   "Header": {
     "navLinks": [
       {
@@ -50,5 +53,44 @@
     "box2Btn": "Voir tous les indicateurs",
     "box3": "Voir les indicateurs les plus recherchés",
     "box3Btn": "Voir les données"
+  },
+  "Footer": {
+    "aboutLinks": [
+      {
+        "name": "ADFI Overview",
+        "path": "https://www.adfi.org/about-us/overview"
+      },
+      {
+        "name": "Our Team",
+        "path": "https://www.adfi.org/about-us/our-team"
+      },
+      {
+        "name": "Our Governance",
+        "path": "https://www.adfi.org/about-us/our-governance"
+      },
+      {
+        "name": "Our Funding Partners",
+        "path": "https://www.adfi.org/about-us/our-partners"
+      },
+      {
+        "name": "How-to Guide",
+        "path": "/how-to-guide"
+      }
+    ]
+  },
+  "Countries": {
+    "title": "Pays et régions",
+    "subtitle": "Explorez les données nationales et régionales en recherchant des régions spécifiques ou en sélectionnant dans la liste alphabétique ci-dessous.",
+    "searchPlaceHolder": "Rechercher un pays ou une région..."
+  },
+  "Indicators": {
+    "title": "Indicateurs",
+    "subtitle": "Consultez les indicateurs de l'inclusion financière numérique en Afrique pour accéder aux données détaillées disponibles.",
+    "searchPlaceHolder": "Rechercher un indicateur..."
+  },
+  "Case studies": {
+    "title": "Études de cas et rapports",
+    "subtitle": "Tous les rapports, guides, études de cas pour tous les profils de pays et leurs auteurs peuvent être consultés",
+    "here": "ici"
   }
 }

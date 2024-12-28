@@ -2,10 +2,12 @@
 import React, { useEffect, useState } from "react";
 import style from "./Countries.module.scss";
 import { CircularProgress } from "@mui/material";
-import Link from "next/link";
+
+import { Link } from "@/i18n/routing";
 import { useQuery } from "@tanstack/react-query";
 import { cleanString, cleanUrlPath } from "../utils/format";
 import ShowScroll from "../components/ShowScroll";
+import { useTranslations } from "next-intl";
 
 interface Country {
   attributes: {
@@ -26,6 +28,7 @@ const Countries = () => {
   const [activeLetter, setActiveLetter] = useState("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
+  const t = useTranslations("Countries");
 
   // useEffect(() => {
   //   const scrollToTop = () => {
@@ -128,11 +131,8 @@ const Countries = () => {
     <div className={style.container}>
       <div className={style.content}>
         <div className={style.top} id="top">
-          <h1>Countries & Regions</h1>
-          <p className="text-gray-600 mb-8">
-            Explore country and regional data by searching for specific
-            locations or selecting from the alphabetical list below.
-          </p>
+          <h1>{t("title")}</h1>
+          <p className="text-gray-600 mb-8">{t("subtitle")}</p>
         </div>
         <div className={style.topTabs}>
           <div className={style.filters}>
@@ -172,7 +172,7 @@ const Countries = () => {
             </svg>
             <input
               type="text"
-              placeholder="Search for country or region..."
+              placeholder={t("searchPlaceHolder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -194,7 +194,14 @@ const Countries = () => {
                       <h4>{letter}</h4>
                       <div className={style.countries}>
                         {titles.map((title) => (
-                          <Link href={`/country/${cleanUrlPath(title)}`}>
+                          <Link
+                            //href={`/country/${cleanUrlPath(title)}`}
+                            href={
+                              `/country/${cleanUrlPath(
+                                title
+                              )}` as "/country/:slug"
+                            }
+                          >
                             <p key={title}>{title}</p>
                           </Link>
                         ))}
@@ -205,7 +212,7 @@ const Countries = () => {
                 <div className={style.regions}>
                   <h4>Regions</h4>
 
-                  <Link href="/country/central_africa">
+                  {/* <Link href="/country/central_africa">
                     <p>Central Africa</p>
                   </Link>
                   <Link href="/country/eastern_africa">
@@ -219,7 +226,7 @@ const Countries = () => {
                   </Link>
                   <Link href="/country/western_africa">
                     <p>Western Africa</p>
-                  </Link>
+                  </Link> */}
                 </div>
               </>
             ) : (

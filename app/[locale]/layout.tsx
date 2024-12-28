@@ -14,7 +14,7 @@ import { ReactQueryProvider } from "./utils/queryProvider";
 import { IndicatorContextProvider } from "./context/IndicatorContext";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import { headers } from "next/headers";
+//import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 

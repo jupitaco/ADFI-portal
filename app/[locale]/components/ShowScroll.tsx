@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import style from "@/app/[locale]/Generic.module.scss";
+import { useTranslations } from "next-intl";
 
 const ShowScroll = () => {
   const [showScroll, setShowScroll] = useState(false);
@@ -14,6 +15,7 @@ const ShowScroll = () => {
       }
     });
   }, []);
+  const t = useTranslations("General");
   return (
     <div>
       {showScroll && (
@@ -35,7 +37,8 @@ const ShowScroll = () => {
                 stroke-linejoin="round"
               />
             </svg>
-            Back to top
+            {/* Back to top */}
+            {t("topBtn")}
           </button>
         </a>
       )}

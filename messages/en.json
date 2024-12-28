@@ -1,4 +1,7 @@
 {
+  "General": {
+    "topBtn": "Back to top"
+  },
   "Header": {
     "navLinks": [
       {
@@ -50,5 +53,44 @@
     "box2Btn": "See all indicators",
     "box3": "See the most searched indicators",
     "box3Btn": "See data"
+  },
+  "Footer": {
+    "aboutLinks": [
+      {
+        "name": "ADFI Overview",
+        "path": "https://www.adfi.org/about-us/overview"
+      },
+      {
+        "name": "Our Team",
+        "path": "https://www.adfi.org/about-us/our-team"
+      },
+      {
+        "name": "Our Governance",
+        "path": "https://www.adfi.org/about-us/our-governance"
+      },
+      {
+        "name": "Our Funding Partners",
+        "path": "https://www.adfi.org/about-us/our-partners"
+      },
+      {
+        "name": "How-to Guide",
+        "path": "/how-to-guide"
+      }
+    ]
+  },
+  "Countries": {
+    "title": "Countries & Regions",
+    "subtitle": "Explore country and regional data by searching for specific locations or selecting from the alphabetical list below.",
+    "searchPlaceHolder": "Search for country or region..."
+  },
+  "Indicators": {
+    "title": "Indicators",
+    "subtitle": "Browse the Africa Digital Financial Inclusion indicators to access available detailed data.",
+    "searchPlaceHolder": "Search for indicator..."
+  },
+  "Case studies": {
+    "title": "Case studies & reports",
+    "subtitle": "All reports, guides, case studies for all country profiles and their authors are found ",
+    "here": "here"
   }
 }

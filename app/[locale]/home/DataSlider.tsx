@@ -6,9 +6,7 @@ import Slider from "react-slick";
 import LeftOff from "./assets/leftoff.svg";
 import LeftOn from "./assets/lefton.svg";
 import RightOn from "./assets/righton.svg";
-// import Chart1 from "./assets/chart1.png";
-// import Chart2 from "./assets/chart2.png";
-import Link from "next/link";
+
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest } from "../utils/requestMethods";
 import { reverseConvertedFieldnames } from "../utils/format";
@@ -213,7 +211,6 @@ const DataSlider = () => {
                   !indiQuery1?.isLoading && (
                     <MainLineChart chartData={chartData1} />
                   )}
-                {/* <Image src={Chart1} alt="chart1" /> */}
               </div>
 
               <div className={style.indicatorTxt}>

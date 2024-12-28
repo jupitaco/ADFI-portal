@@ -1,4 +1,7 @@
 {
+  "General": {
+    "topBtn": "Voltar ao topo"
+  },
   "Header": {
     "navLinks": [
       {
@@ -50,5 +53,20 @@
     "box2Btn": "Ver todos os indicadores",
     "box3": "Ver os indicadores mais pesquisados",
     "box3Btn": "Ver os dados"
+  },
+  "Countries": {
+    "title": "Países e regiões",
+    "subtitle": "Explore os dados nacionais e regionais pesquisando localizações específicas ou selecionando a partir da lista alfabética abaixo.",
+    "searchPlaceHolder": "Pesquisar por país ou região..."
+  },
+  "Indicators": {
+    "title": "Indicadores",
+    "subtitle": "Procurar os indicadores de inclusão financeira digital em África para aceder aos dados pormenorizados disponíveis.",
+    "searchPlaceHolder": "Pesquisar por indicador..."
+  },
+  "Case studies": {
+    "title": "Estudos de Casos e Relatórios",
+    "subtitle": "Todos os relatórios, guias, estudos de caso para todos os perfis de países e respectivos autores podem ser consultados",
+    "here": "aqui"
   }
 }
