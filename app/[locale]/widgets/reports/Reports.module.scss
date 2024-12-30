@@ -160,7 +160,8 @@
     //height: 15vh;
     min-height: 220px;
     max-height: 255px;
-    object-fit: cover;
+    //object-fit: cover; cover or contain?
+    object-fit: contain;
     //background: rgba(0, 0, 0, 0.534);
   }
 }

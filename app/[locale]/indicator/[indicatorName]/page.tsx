@@ -284,143 +284,6 @@ const SingleIndicator = () => {
   //   array.map((item: { attributes: any }) => item.attributes)
   // );
 
-  //useEffect(() => {
-  // const regionalData =
-  //   attributesArray &&
-  //   attributesArray.map((arrayItem) =>
-  //     arrayItem
-  //       ?.filter((item: any) => {
-  //         // Split country and year by first occurrence of a 4-digit number
-  //         const regex = /(.*?)(\d{4})$/;
-  //         const match = item.title.match(regex);
-
-  //         // If a match is found (country and year were separated correctly)
-  //         if (match) {
-  //           // Clean country name: trim whitespace and remove dashes
-  //           const countryName = match[1].trim().replace(/-/g, ""); // Remove dashes and trim whitespace
-  //           const year = match[2]; // Extracted 4-digit year
-
-  //           // console.log("Processing item:", item.title);
-  //           // console.log("Extracted countryName:", countryName);
-  //           // console.log("Extracted year:", year);
-
-  //           // Check if countryName matches any location (case-insensitive)
-  //           //const matchesLocation = locations.some(
-  //           //   (location: any) =>
-  //           //     countryName.toLowerCase() === location.toLowerCase()
-  //           // );
-  //           const matchesLocation = locations.some((location: any) => {
-  //             //console.log("Comparing:", countryName, "with", location);
-  //             return (
-  //               countryName.toLowerCase().trim() ===
-  //               location.toLowerCase().trim()
-  //             );
-  //           });
-
-  //           //console.log("Does it match a location?", matchesLocation);
-
-  //           // Return true if it matches a location and has a valid year
-  //           return matchesLocation && year;
-  //         }
-
-  //         // Return false if no match is found
-  //         return false;
-  //       })
-  //       .sort((a: any, b: any) => {
-  //         // Extract year using regex and sort
-  //         const regex = /(.*?)(\d{4})$/;
-  //         const yearA = parseInt(a.title.match(regex)?.[2] || "0");
-  //         const yearB = parseInt(b.title.match(regex)?.[2] || "0");
-
-  //         return yearA - yearB;
-  //       })
-  //   );
-
-  // console.log("regionalData > 1", regionalData);
-
-  //Process data to handle missing values
-  // const processedData =
-  //   regionalData &&
-  //   regionalData.map((array) =>
-  //     //array?.slice(0, -1).map((item: any, index: any) => {
-  //     array?.map((item: any, index: any) => {
-  //       // Get year from title
-  //       const year = item.title.split(/[\s-]+/).pop() || "";
-  //       //console.log("year", year);
-
-  //       // Get country name by removing year and any numbers
-  //       const countryName = item.title
-  //         .split(/[\s-]+/)
-  //         .filter((word: string) => isNaN(Number(word)))
-  //         .join(" ");
-  //       //console.log("countryName", countryName);
-
-  //       const fieldName = `field_${param}`;
-  //       let value = parseFloat(item ? item[fieldName] : 0);
-
-  //       if (!value && index > 0) {
-  //         value = array[index - 1]?.[`field_${param}`];
-  //       }
-
-  //       return {
-  //         year,
-  //         countryName,
-  //         value,
-  //       };
-  //     })
-  //   );
-  //processed
-  //console.log("processedData > 2", processedData);
-  //   if (attributesArray && processedData) {
-  //     const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
-
-  //     const formattedData = processedData?.map((array, arrayIndex) => {
-  //       // Get country name from first item in array
-  //       const countryName = array[0]?.countryName;
-
-  //       // Get color based on array index
-  //       const color = colors[arrayIndex % colors.length];
-
-  //       // Format data array with year and value
-  //       const data = array.map((item: any) => ({
-  //         year: parseInt(item.year),
-  //         value: item.value,
-  //       }));
-  //       //
-  //       // console.log("tf data", data);
-
-  //       return {
-  //         region: countryName,
-  //         color: color,
-  //         data: data,
-  //       };
-  //     });
-  //     setChartData(formattedData);
-  //     //console.log("formattedData", formattedData);
-
-  //     const barChartDataRe = processedData?.map((array) => {
-  //       // Get country name from first item
-  //       const countryName = array[0]?.countryName;
-
-  //       // Get most recent entry (last item in array)
-  //       const mostRecentData = array[array.length - 1];
-
-  //       //console.log("array <>", array);
-
-  //       return {
-  //         country: countryName,
-  //         value: mostRecentData?.value,
-  //         color: colors[processedData.indexOf(array) % colors.length],
-  //         otherData: array,
-  //       };
-  //     });
-
-  //     //console.log("barChartDataRe >", barChartDataRe);
-
-  //     setBarChartData(barChartDataRe);
-  //   }
-  // }, [fetchResults, locations]);
-
   useEffect(() => {
     if (fetchResults) {
       const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
@@ -472,6 +335,16 @@ const SingleIndicator = () => {
     }
   }, [fetchResults, locations]);
 
+  const indicatorInfoQuery1 = useQuery({
+    queryKey: ["indicatorInfo"],
+    queryFn: async () =>
+      await publicRequest.get(``).then((res: any) => {
+        return res?.data;
+      }),
+  });
+
+  console.log("indicatorInfo <>", indicatorInfoQuery1?.data);
+
   // Indicator Info
   const infoEndpoint = `jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${currentIndicator.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
   const indicatorInfoQuery = useQuery({
@@ -506,86 +379,6 @@ const SingleIndicator = () => {
   });
   console.log("tableData", tableQuery?.data);
   const tableData = tableQuery?.data ? tableQuery?.data : "";
-
-  // type Attributes = {
-  //   [key: string]: any; // Allows any additional dynamic keys
-  // };
-
-  // type YearData = {
-  //   year: string;
-  //   attributes: Attributes;
-  // };
-
-  // type CountryData = {
-  //   [country: string]: YearData[];
-  // };
-
-  // type ProcessedField = {
-  //   fieldName: string;
-  //   recentYear: string | null;
-  //   recentValue: number;
-  //   historicalData: { year: string; value: number }[];
-  // };
-
-  // function processFields(
-  //   data: CountryData,
-  //   fieldKey: string
-  // ): ProcessedField[] {
-  //   const excludedCountries = [
-  //     "East African",
-  //     "East Africa",
-  //     "Southern Africa",
-  //     "Africa",
-  //     "West Africa",
-  //     "Central Africa",
-  //   ];
-
-  //   return Object.entries(data)
-  //     .filter(([country]) => !excludedCountries.includes(country)) // Exclude specified countries
-  //     .map(([country, records]) => {
-  //       // Sort records by year in descending order
-  //       const sortedRecords = [...records].sort(
-  //         (a, b) => parseInt(b.year) - parseInt(a.year)
-  //       );
-
-  //       // Find the earliest available record with a valid value for the dynamic key
-  //       const earliestAvailableRecord = sortedRecords.find(
-  //         (record) =>
-  //           record.attributes?.[fieldKey] !== undefined &&
-  //           record.attributes?.[fieldKey] !== null
-  //       );
-
-  //       const recentYear = earliestAvailableRecord?.year || null;
-  //       const recentValue =
-  //         earliestAvailableRecord?.attributes?.[fieldKey] !== undefined &&
-  //         earliestAvailableRecord?.attributes?.[fieldKey] !== null
-  //           ? parseFloat(earliestAvailableRecord.attributes[fieldKey])
-  //           : 0;
-
-  //       // Extract historical data
-  //       const historicalData = records.map((record) => ({
-  //         year: record.year,
-  //         value:
-  //           record.attributes?.[fieldKey] !== undefined &&
-  //           record.attributes?.[fieldKey] !== null
-  //             ? parseFloat(record.attributes[fieldKey])
-  //             : 0,
-  //       }));
-
-  //       return {
-  //         fieldName: country,
-  //         recentYear,
-  //         recentValue,
-  //         historicalData,
-  //       };
-  //     });
-  // }
-
-  // // Pass the dynamic key
-  // const fieldKey = `field_${param}`;
-  // const processedFields = processFields(tableData, fieldKey);
-
-  // console.log("proc", processedFields);
 
   interface InputYearData {
     year: string;

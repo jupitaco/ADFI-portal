@@ -11,21 +11,11 @@ import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import { CircularProgress } from "@mui/material";
 import { IndicatorContext } from "../context/IndicatorContext";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import ShowScroll from "../components/ShowScroll";
 import { useTranslations } from "next-intl";
 
 const Indicators = () => {
-  useEffect(() => {
-    const scrollToTop = () => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth", // for a smooth scrolling effect
-      });
-    };
-    scrollToTop();
-  }, []);
-
   const router = useRouter();
 
   const [currentView, setCurrentView] = useState("All");
@@ -45,85 +35,28 @@ const Indicators = () => {
   // Msme
   // Socio economic
 
-  const financialQuery = useQuery({
-    queryKey: ["financial"],
+  const indQuery = useQuery({
+    queryKey: ["indicatorsGrouped"],
     queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/financial_inclusion?title=Algeria-2010`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    //enabled: !!socialQuery.data && !!digitalQuery.data,
-  });
-  const financialData = financialQuery?.data ? financialQuery?.data[0] : {};
-
-  const digitalQuery = useQuery({
-    queryKey: ["digital"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/digital_infrastructure?title=Algeria-2010`)
+      await customPublicRequest
+        .get(`adfistreamone/indicators-ids-names/sorted`)
         .then((res: any) => {
           return res?.data;
         }),
   });
-  const digitalData = digitalQuery?.data ? digitalQuery?.data[0] : {};
-
-  const policyQuery = useQuery({
-    queryKey: ["policy_regulation"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/policy_and_regulation?title=Algeria-2010`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!financialQuery.data && !!digitalQuery.data,
-  });
-  const policyData = policyQuery?.data ? policyQuery?.data[0] : {};
-
-  const paymentQuery = useQuery({
-    queryKey: ["payment"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/payments?title=Algeria-2010`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    //enabled: !!socialQuery.data && !!digitalQuery.data,
-  });
-  const paymentData = paymentQuery?.data ? paymentQuery?.data[0] : {};
-
-  const msmeQuery = useQuery({
-    queryKey: ["msme"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/msme_development?title=Algeria-2010`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!policyQuery.data,
-  });
-  const msmeData = msmeQuery?.data ? msmeQuery?.data[0] : {};
-
-  const socialQuery = useQuery({
-    queryKey: ["socio_economic_overview"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/socio_economic_overview?title=Algeria-2010`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!msmeQuery?.data,
-  });
-  //console.log("socialQuery", socialQuery?.data);
-  const socialData = socialQuery?.data ? socialQuery?.data[0] : {};
+  console.log("indi query", indQuery?.data);
 
   const indicatorSelect = (indicator: any) => {
     setIndicatorState({
-      //...indicatorState,
+      ...indicatorState,
       title: convertFieldName(indicator),
     });
     localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    router.push("/indicator/" + cleanUrlPath(convertFieldName(indicator)));
+    router.push(
+      `/indicator/${cleanUrlPath(
+        convertFieldName(indicator)
+      )}` as "/indicator/:slug"
+    );
   };
 
   const searchIndicatorQuery = useQuery({
@@ -143,7 +76,7 @@ const Indicators = () => {
 
   return (
     <div className={style.container}>
-      {digitalQuery.isLoading ? (
+      {indQuery.isLoading ? (
         <div className={style.loadingBx}>
           <CircularProgress color="inherit" size="50px" />
           <p className="mt-4">Data Loading...</p>
@@ -174,12 +107,7 @@ const Indicators = () => {
                 >
                   Digital Infrastructure
                 </div>
-                {/* <div
-                  className={style.tab}
-                  onClick={() => setCurrentView("Payments")}
-                >
-                  Payments
-                </div> */}
+
                 <div
                   className={style.tab}
                   onClick={() => setCurrentView("Policy")}
@@ -240,14 +168,12 @@ const Indicators = () => {
                   <div className={style.subTabs}></div>
 
                   <div className={style.indicators}>
-                    {financialData &&
-                      Object.entries(financialData)
-                        .slice(1)
-                        .map(([key]: any) => (
-                          <div key={key} onClick={() => indicatorSelect(key)}>
-                            <p>{convertFieldName(key)}</p>
-                          </div>
-                        ))}
+                    {indQuery?.data?.financial_inclusion &&
+                      indQuery?.data?.financial_inclusion.map((indi: any) => (
+                        <div key={indi} onClick={() => indicatorSelect(indi)}>
+                          <p>{indi && convertFieldName(indi)}</p>
+                        </div>
+                      ))}
                   </div>
                 </div>
               )}
@@ -256,7 +182,7 @@ const Indicators = () => {
                   <h4>Digital Infrastructure</h4>
                   <div className={style.subTabs}></div>
 
-                  <div className={style.indicators}>
+                  {/* <div className={style.indicators}>
                     {digitalData &&
                       Object.entries(digitalData)
                         .slice(1)
@@ -265,40 +191,31 @@ const Indicators = () => {
                             <p>{convertFieldName(key)}</p>
                           </div>
                         ))}
+                  </div> */}
+                  <div className={style.indicators}>
+                    {indQuery?.data?.digital_infrastructure &&
+                      indQuery?.data?.digital_infrastructure.map(
+                        (indi: any) => (
+                          <div key={indi} onClick={() => indicatorSelect(indi)}>
+                            <p>{indi && convertFieldName(indi)}</p>
+                          </div>
+                        )
+                      )}
                   </div>
                 </div>
               )}
 
-              {/* {(currentView === "All" || currentView === "Payments") && (
-                <div className={style.indicatorGroup}>
-                  <h4>Payments</h4>
-                  <div className={style.subTabs}></div>
-
-                  <div className={style.indicators}>
-                    {paymentData &&
-                      Object.entries(paymentData)
-                        .slice(1)
-                        .map(([key]: any) => (
-                          <div key={key} onClick={() => indicatorSelect(key)}>
-                            <p>{convertFieldName(key)}</p>
-                          </div>
-                        ))}
-                  </div>
-                </div>
-              )} */}
               {(currentView === "All" || currentView === "Policy") && (
                 <div className={style.indicatorGroup}>
                   <h4>Policy & Regulations</h4>
 
                   <div className={style.indicators}>
-                    {policyData &&
-                      Object.entries(policyData)
-                        .slice(1)
-                        .map(([key]: any) => (
-                          <div key={key} onClick={() => indicatorSelect(key)}>
-                            <p>{convertFieldName(key)}</p>
-                          </div>
-                        ))}
+                    {indQuery?.data?.policy_and_regulation &&
+                      indQuery?.data?.policy_and_regulation.map((indi: any) => (
+                        <div key={indi} onClick={() => indicatorSelect(indi)}>
+                          <p>{indi && convertFieldName(indi)}</p>
+                        </div>
+                      ))}
                   </div>
                 </div>
               )}
@@ -327,14 +244,12 @@ const Indicators = () => {
                 </div> */}
 
                   <div className={style.indicators}>
-                    {msmeData &&
-                      Object.entries(msmeData)
-                        .slice(1)
-                        .map(([key]: any) => (
-                          <div key={key} onClick={() => indicatorSelect(key)}>
-                            <p>{convertFieldName(key)}</p>
-                          </div>
-                        ))}
+                    {indQuery?.data?.msme_development &&
+                      indQuery?.data?.msme_development.map((indi: any) => (
+                        <div key={indi} onClick={() => indicatorSelect(indi)}>
+                          <p>{indi && convertFieldName(indi)}</p>
+                        </div>
+                      ))}
                   </div>
                 </div>
               )}
@@ -344,21 +259,14 @@ const Indicators = () => {
                   <div className={style.subTabs}></div>
 
                   <div className={style.indicators}>
-                    {socialData &&
-                      Object?.entries(socialData)
-                        .slice(1)
-                        .map(([key]: any) => (
-                          // <Link
-                          //   href={`/indicator/${cleanUrlPath(
-                          //     convertFieldName(key)
-                          //   )}`}
-                          // >
-                          //   <p>{convertFieldName(key)}</p>
-                          // </Link>
-                          <div key={key} onClick={() => indicatorSelect(key)}>
-                            <p>{convertFieldName(key)}</p>
+                    {indQuery?.data?.socio_economic_overview &&
+                      indQuery?.data?.socio_economic_overview.map(
+                        (indi: any) => (
+                          <div key={indi} onClick={() => indicatorSelect(indi)}>
+                            <p>{indi && convertFieldName(indi)}</p>
                           </div>
-                        ))}
+                        )
+                      )}
                   </div>
                 </div>
               )}

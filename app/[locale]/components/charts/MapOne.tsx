@@ -90,12 +90,12 @@ const MapOne = (props: any) => {
       features
         .filter((feature: any) => {
           const hasValue = "value" in feature && feature.value !== "";
-          if (!hasValue) {
-            console.log("⚠️ Skipping feature:", {
-              id: feature.id,
-              reason: "No value or empty value",
-            });
-          }
+          // if (!hasValue) {
+          //   console.log("⚠️ Skipping feature:", {
+          //     id: feature.id,
+          //     reason: "No value or empty value",
+          //   });
+          // }
           return hasValue;
         })
         .map((feature: any) => {
