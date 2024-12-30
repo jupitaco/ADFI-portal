@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { cleanString, cleanUrlPath } from "../utils/format";
 import ShowScroll from "../components/ShowScroll";
 import { useTranslations } from "next-intl";
+import { customPublicRequest } from "../utils/requestMethods";
 
 interface Country {
   attributes: {
@@ -30,72 +31,66 @@ const Countries = () => {
   const [isLoading, setIsLoading] = useState(true);
   const t = useTranslations("Countries");
 
-  // useEffect(() => {
-  //   const scrollToTop = () => {
-  //     window.scrollTo({
-  //       top: 0,
-  //       behavior: "smooth", // for a smooth scrolling effect
-  //     });
-  //   };
-  //   scrollToTop();
-  // }, []);
-
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  const countriesEndpoint = `${baseUrl}jsonapi/node/all_countries`;
-  const fetchAllPages = async (path: string): Promise<any[]> => {
-    let results: any = [];
-    let nextUrl = `${path}?page[limit]=999`;
-
-    while (nextUrl) {
-      const response = await fetch(nextUrl);
-      const data: any = await response.json();
-      results = [...results, ...data.data];
-      nextUrl = data.links?.next?.href;
-    }
-    //console.log("results", results);
-
-    return results;
-  };
-
   const countriesQuery = useQuery({
     queryKey: ["allCountries"],
     queryFn: async () =>
-      await fetchAllPages(countriesEndpoint).then((res: any) => {
+      await customPublicRequest(
+        `adfistreamone/countries-names/regions/grouped`
+      ).then((res: any) => {
         return res;
       }),
   });
-  console.log("countriesQuery", countriesQuery.data);
+  console.log("countriesQuery", countriesQuery?.data?.data);
 
-  const fetchAllAndCleanCountries = async () => {
-    try {
-      setIsLoading(true);
+  const filterCountries = (countries: string[]) => {
+    const excludedCountries = [
+      "East African",
+      "East Africa",
+      "Southern Africa",
+      "Africa",
+      "West Africa",
+      "Congo republic",
+      "South",
+      "Camroon",
+      "North",
+      "Sierra",
+    ];
 
-      // const data = await fetchAllPages(
-      //   "https://adfiportal.online/jsonapi/node/all_countries"
-      // );
-      // console.log("Total data:", data);
-      //console.log("Total items:", data.data.length);
-      const data = countriesQuery?.data && countriesQuery.data;
-      console.log("data", data);
+    // First remove duplicates using Array.from() for better compatibility
+    const uniqueCountries = Array.from(new Set(countries));
 
-      const cleanedTitles = data
-        .map((item: any) => item.attributes.title.trim())
-        .filter(
-          (value: any, index: any, self: any) => self.indexOf(value) === index
+    // Then filter out excluded countries
+    return uniqueCountries.filter(
+      (country) =>
+        !excludedCountries.some((excluded) =>
+          country.toLowerCase().trim().includes(excluded.toLowerCase())
         )
-        .sort();
-
-      setCountriesList(cleanedTitles);
-    } catch (error) {
-      console.error("Error fetching titles:", error);
-    } finally {
-      setIsLoading(false);
-    }
+    );
   };
 
   useEffect(() => {
-    fetchAllAndCleanCountries();
+    if (countriesQuery?.data?.data) {
+      const data =
+        countriesQuery?.data?.data?.countries &&
+        countriesQuery?.data?.data?.countries;
+
+      // const cleanedTitles = data
+      //   //.map((item: any) => item.trim())
+      //   .filter(
+      //     (value: any, index: any, self: any) => self.indexOf(value) === index
+      //   )
+      //   .sort();
+      // console.log("cleanedTitles", cleanedTitles);
+
+      const cleanedCountries = filterCountries(
+        countriesQuery?.data?.data?.countries
+      );
+      setCountriesList(cleanedCountries);
+      console.log("cleaned", cleanedCountries);
+    }
   }, [countriesQuery?.data]);
+
+  console.log("countries list", countriesList);
 
   const uniqueFirstLetters = Array.from(
     new Set(

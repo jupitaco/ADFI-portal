@@ -15,14 +15,13 @@ import {
   publicRequest,
 } from "@/app/[locale]/utils/requestMethods";
 import {
-  cleanAndUniqueTitles,
-  cleanUrlPath,
-  convertFieldName,
+  // cleanAndUniqueTitles,
+  // cleanUrlPath,
+  // convertFieldName,
   convertFieldNameRe,
 } from "@/app/[locale]/utils/format";
 import LocaleSwitcher from "../localeSwitch/LocaleSwitcher";
 import { useTranslations } from "next-intl";
-import { log } from "console";
 
 const Header = () => {
   const pathname = usePathname();

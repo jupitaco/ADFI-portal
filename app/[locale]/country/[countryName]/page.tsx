@@ -2,8 +2,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import style from "./Country.module.scss";
 
-// import CreatableSelect from "react-select/creatable";
-// import MultiTagInput from "./MultiInput";
 import SearchMultiTagInput from "./MultiSearchCustom";
 import { useParams } from "next/navigation";
 import {
@@ -17,14 +15,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { publicRequest } from "@/app/[locale]/utils/requestMethods";
 import { CircularProgress } from "@mui/material";
-//import Chart from "./Chart.svg";
-// import Chart from "./Chart.svg";
-// import Chart2 from "./Chart2.svg";
-// import Image from "next/image";
 
-// import green from "./green.svg";
-// import purple from "./purple.svg";
-//import ExportableReport from "./Exports";
 import {
   exportToCSV,
   exportToExcel,
@@ -92,14 +83,6 @@ const SingleCountry = () => {
   const countryMain = `${currentCountry.replaceAll("_", " ")} `;
   const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
 
-  // const countryYear = `${currentCountry.replaceAll("_", " ")} 2023`;
-  // const countryYear01 = `${currentCountry.replaceAll("_", " ")} 2022`;
-  // const countryYear21 = `${currentCountry.replaceAll("_", " ")} 2021`;
-  // const countryYear20 = `${currentCountry.replaceAll("_", " ")} 2020`;
-  // const secondCountryYear = `${secondCountry?.replaceAll("_", " ")} 2023`;
-  // const secondCountryYear01 = `${secondCountry?.replaceAll("_", " ")} 2022`;
-  // const secondCountryYear21 = `${secondCountry?.replaceAll("_", " ")} 2021`;
-
   // //
   const socialQuery = useQuery({
     queryKey: ["socio_economic_overview"],
@@ -110,6 +93,8 @@ const SingleCountry = () => {
           return res?.data;
         }),
   });
+  //console.log("soc query", socialQuery?.data);
+
   const socialQueryCountry2 = useQuery({
     queryKey: ["socio_economic_overview_2", secondCountry],
     queryFn: async () =>
@@ -246,39 +231,6 @@ const SingleCountry = () => {
 
   const countryOneSocial = socialQuery?.data ? socialQuery?.data : {};
 
-  //   // Sort by year in descending order
-  //   const sortedData = countryOneSocial.sort((a:any, b:any) => {
-  //     const yearA = parseInt(a.title.split('-')[1]);
-  //     const yearB = parseInt(b.title.split('-')[1]);
-  //     return yearB - yearA;
-  //   });
-
-  //   // Get all field names excluding specified ones
-  //   const fieldNames = Object.keys(sortedData[0] || {}).filter(
-  //     key => !excludeFields.includes(key)
-  //   );
-
-  //   // Track last valid values for each field
-  //   const lastValidValues = {};
-
-  //   return sortedData.map(item => {
-  //     const processedItem = { ...item };
-
-  //     fieldNames.forEach(field => {
-  //       // If current value is empty, use last valid value
-  //       if (!item[field]) {
-  //         processedItem[field] = lastValidValues[field];
-  //       } else {
-  //         // Update last valid value
-  //         lastValidValues[field] = item[field];
-  //       }
-  //     });
-
-  //     return processedItem;
-  //   });
-  //  };
-
-  ///
   const countryOneDigital = digitalQuery?.data ? digitalQuery?.data : {};
   const countryOneFinancial = financialQuery?.data ? financialQuery?.data : {};
   const countryOnePayments = paymentQuery?.data ? paymentQuery?.data : {};

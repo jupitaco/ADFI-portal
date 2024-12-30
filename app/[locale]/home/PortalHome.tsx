@@ -17,13 +17,14 @@ import Reports from "../widgets/reports/Reports";
 // import RightOn from "./assets/righton.svg";
 import Posts from "../widgets/posts/Posts";
 //import SearchBox from "./SearchBox";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import {
   cleanAndUniqueTitles,
   cleanUrlPath,
   convertFieldName,
+  convertFieldNameRe,
 } from "../utils/format";
 import DataSlider from "./DataSlider";
 
@@ -63,10 +64,11 @@ const PortalHome = () => {
   const t = useTranslations("Homepage");
 
   const [slideIndex, setSlideIndex] = useState(0);
+  const [allCountries, setAllCountries] = useState<any>();
   const [placeText, setPlaceText] = useState(t("placeText") || "");
   const [focusOn, setFocusOn] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<any>([]);
   const [countriesList, setCountriesList] = useState<any>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [reports, setReports] = useState<any>();
@@ -109,27 +111,54 @@ const PortalHome = () => {
   // Debounce the search query
   const debouncedQuery = useDebounce(searchQuery, 400);
 
-  const countriesEndpoint = "/jsonapi/node/all_countries?page[limit]=999";
-  const indicatorsEndpoint =
-    "/jsonapi/node/indicators_and_metrics?page[limit]=999";
-
   const countriesQuery = useQuery({
-    queryKey: ["countries"],
+    queryKey: ["countriesSearch", searchQuery],
     queryFn: async () =>
-      await publicRequest.get(countriesEndpoint).then((res: any) => {
+      await customPublicRequest(
+        `adfistreamone/countries-names/wildcard/search?query=${searchQuery}`
+      ).then((res: any) => {
         return res?.data;
       }),
   });
-  //console.log("countriesQuery", countriesQuery);
+  // searchQuery && countriesQuery
+  //   ? console.log("countriess", countriesQuery?.data)
+  //   : "";
 
   const indicatorsQuery = useQuery({
-    queryKey: ["indicators"],
+    queryKey: ["indicatorsSearch", searchQuery],
     queryFn: async () =>
-      await publicRequest.get(indicatorsEndpoint).then((res: any) => {
+      await customPublicRequest(
+        `adfistreamone/indicator/wildcard/search?query=${searchQuery}`
+      ).then((res: any) => {
         return res?.data;
       }),
   });
-  //console.log("indicatorsQuery", indicatorsQuery);
+  // searchQuery && countriesQuery
+  //   ? console.log("indicators", indicatorsQuery?.data)
+  //   : "";
+
+  const filterCountries = (countries: string[]) => {
+    const excludedCountries = [
+      "East African",
+      "East Africa",
+      "Southern Africa",
+      "Africa",
+      "West Africa",
+      "Central Africa",
+      "Central Republic African",
+    ];
+
+    // First remove duplicates using Array.from() for better compatibility
+    const uniqueCountries = Array.from(new Set(countries));
+
+    // Then filter out excluded countries
+    return uniqueCountries.filter(
+      (country) =>
+        !excludedCountries.some((excluded) =>
+          country.toLowerCase().includes(excluded.toLowerCase())
+        )
+    );
+  };
 
   // Memoize the fetch function
   const fetchResults = useCallback(
@@ -141,18 +170,29 @@ const PortalHome = () => {
       //console.log("searchQuery", searchQuery);
 
       try {
-        const countriesData: JsonApiResponse = await countriesQuery?.data;
-        const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
+        const countriesData: [] = await countriesQuery?.data;
+        const indicatorsData: [] = await indicatorsQuery?.data;
 
-        const combinedResults: SearchResult[] = [
-          ...cleanAndUniqueTitles(countriesData, "country"),
-          ...cleanAndUniqueTitles(indicatorsData, "indicator"),
-        ]
-          .filter((item) =>
-            item.title.toLowerCase().includes(searchQuery.toLowerCase())
-          )
-          .sort((a, b) => a.title.localeCompare(b.title));
-        //console.log("combinedResults", combinedResults);
+        const filteredCountries = filterCountries(countriesData);
+
+        console.log("indicators data", indicatorsData);
+
+        const countriesWithType =
+          filteredCountries?.map((countryName: any) => ({
+            name: countryName,
+            type: "country",
+          })) || [];
+
+        const indicatorsWithType =
+          indicatorsData?.map((item: any) => ({
+            ...item,
+            type: "indicator",
+          })) || [];
+
+        // Combine the arrays
+        const combinedResults = [...countriesWithType, ...indicatorsWithType];
+
+        console.log("combinedResults", combinedResults);
 
         setResults(combinedResults);
       } catch (error) {
@@ -169,72 +209,16 @@ const PortalHome = () => {
     fetchResults(debouncedQuery);
   }, [debouncedQuery, fetchResults]);
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  const allCountriesEndpoint = `${baseUrl}jsonapi/node/all_countries`;
-  const fetchAllPages = async (path: string): Promise<any[]> => {
-    let results: any = [];
-    let nextUrl = `${path}?page[limit]=999`;
-
-    while (nextUrl) {
-      const response = await fetch(nextUrl);
-      const data: any = await response.json();
-      results = [...results, ...data.data];
-      nextUrl = data.links?.next?.href;
-    }
-    //console.log("results", results);
-
-    return results;
-  };
-
   const allCountriesQuery = useQuery({
-    queryKey: ["a_countries"],
+    queryKey: ["allCountries"],
     queryFn: async () =>
-      await fetchAllPages(allCountriesEndpoint).then((res: any) => {
+      await customPublicRequest(
+        `adfistreamone/countries-names/regions/grouped`
+      ).then((res: any) => {
         return res;
       }),
   });
-  //console.log("country ><> Query", allCountriesQuery.data);
-
-  // const fetchAllAndCleanCountries = async () => {
-  //   try {
-  //     setIsLoading(true);
-  //     const data = countriesQuery?.data && countriesQuery.data;
-  //     console.log("data", data);
-
-  //     const cleanedTitles = data
-  //       .map((item: any) => item.attributes.title.trim())
-  //       .filter(
-  //         (value: any, index: any, self: any) => self.indexOf(value) === index
-  //       )
-  //       .sort();
-
-  //     setCountriesList(cleanedTitles);
-  //   } catch (error) {
-  //     console.error("Error fetching titles:", error);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   fetchAllAndCleanCountries();
-  // }, [countriesQuery?.data]);
-
-  const reportsQuery = useQuery({
-    queryKey: ["caseStudies"],
-    queryFn: async () =>
-      await customPublicRequest
-        // .get(`jsonapi/node/database_reports`)
-        .get(`drupalconnection/reports/fetch-all`)
-        .then((res: any) => {
-          return res;
-        }),
-  });
-  //console.log("reports", reportsQuery);
-
-  useEffect(() => {
-    setReports(reportsQuery?.data?.data);
-  }, [reportsQuery?.data]);
+  //console.log("allCountries>", allCountriesQuery?.data?.data?.countries);
 
   const allIndicatorsQuery = useQuery({
     queryKey: ["a_indicators"],
@@ -247,7 +231,34 @@ const PortalHome = () => {
           return res;
         }),
   });
-  //console.log("all indicators", allIndicatorsQuery?.data?.data);
+  console.log("all indicators", allIndicatorsQuery?.data?.data);
+
+  const reportsQuery = useQuery({
+    queryKey: ["caseStudies"],
+    queryFn: async () =>
+      await customPublicRequest
+        // .get(`jsonapi/node/database_reports`)
+        .get(`adfistreamone/reports/fetch-all-reports?page=1&limit=10`)
+        .then((res: any) => {
+          return res;
+        }),
+  });
+
+  useEffect(() => {
+    setReports(reportsQuery?.data?.data?.reports);
+    console.log("reports", reportsQuery?.data?.data?.reports);
+  }, [reportsQuery?.data]);
+
+  useEffect(() => {
+    if (allCountriesQuery?.data?.data?.countries) {
+      const filtered = filterCountries(
+        allCountriesQuery?.data?.data?.countries
+      );
+      //console.log("filtered", filtered);
+
+      allCountriesQuery?.data?.data?.countries && setAllCountries(filtered);
+    }
+  }, [allCountriesQuery?.data]);
 
   //for async functions
   //const t = await getTranslations("Homepage");
@@ -303,19 +314,25 @@ const PortalHome = () => {
                       <div className="p-2">Loading...</div>
                     ) : results.length > 0 ? (
                       <>
-                        {results.map((result, index) => (
+                        {results.map((result: any, index: any) => (
                           <Link
                             href={
                               result.type === "country"
-                                ? `/country/${cleanUrlPath(result.title)}`
-                                : `/indicator/${encodeURIComponent(
-                                    cleanUrlPath(result.title)
-                                  )}`
+                                ? (`/country/${result.name}` as "/country/:slug")
+                                : (`/indicator/${encodeURIComponent(
+                                    result.indicatorName
+                                  )}` as "/indicator/:slug")
                             }
-                            key={`${result.type}-${result.title}-${index}`}
+                            key={`${result.type}-${
+                              result.name || result.indicatorName
+                            }-${index}`}
                             className={style.result}
                           >
-                            <p>{result.title}</p>
+                            <p>
+                              {result?.indicatorName
+                                ? convertFieldNameRe(result?.indicatorName)
+                                : result.name}
+                            </p>
                             <div className={style.resTag}>
                               <p>{result.type}</p>
                             </div>
@@ -332,12 +349,12 @@ const PortalHome = () => {
               <div className={style.exploreOther}>
                 <p className="mt-7">
                   {t("explore")}
-                  <Link href="/countries">
+                  <Link href={`/countries` as `/`}>
                     {" "}
                     <span>{t("co/re")}</span>
                   </Link>{" "}
                   {t("or")}
-                  <Link href="/indicators">
+                  <Link href={`/indicators` as `/`}>
                     {" "}
                     <span>{t("ind")}</span>
                   </Link>
@@ -356,14 +373,16 @@ const PortalHome = () => {
                         <div className={style.loader}>Loading...</div>
                       )}
                       {allCountriesQuery?.data &&
-                        allCountriesQuery.data.map((result: any) => (
-                          <li key={result?.attributes?.title}>
+                        allCountries?.map((result: any) => (
+                          <li key={result}>
                             <Link
-                              href={`/country/${cleanUrlPath(
-                                result?.attributes?.title
-                              )}`}
+                              href={
+                                `/country/${cleanUrlPath(
+                                  result
+                                )}` as "/country/:slug"
+                              }
                             >
-                              {result?.attributes?.title}
+                              {result}
                             </Link>
                           </li>
                         ))}
@@ -371,7 +390,7 @@ const PortalHome = () => {
                   </div>
                 </div>
 
-                <Link href="/countries" className={style.boxBtn}>
+                <Link href={`/countries` as `/`} className={style.boxBtn}>
                   <button>{t("box1Btn")}</button>
                 </Link>
               </div>
@@ -390,7 +409,13 @@ const PortalHome = () => {
                         Object.entries(allIndicatorsQuery.data.data).map(
                           ([key, value]) => (
                             <li key={key}>
-                              <Link href={`/indicator/${cleanUrlPath(key)}`}>
+                              <Link
+                                href={
+                                  `/indicator/${cleanUrlPath(
+                                    key
+                                  )}` as `/indicator/:slug`
+                                }
+                              >
                                 {convertFieldName(key)}
                               </Link>
                             </li>
@@ -401,7 +426,7 @@ const PortalHome = () => {
                 </div>
 
                 <div className={style.boxBtn}>
-                  <Link href="/indicators" className={style.boxBtn}>
+                  <Link href={`/indicators` as "/"} className={style.boxBtn}>
                     <button>{t("box2Btn")}</button>
                   </Link>
                 </div>

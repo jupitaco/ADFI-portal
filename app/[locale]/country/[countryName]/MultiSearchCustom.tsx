@@ -71,57 +71,6 @@ const SearchMultiTagInput: React.FC<Props> = ({
     }
   }, [currentCountry]);
 
-  // const fetchResults = async (searchQuery: string) => {
-  //   if (!searchQuery) {
-  //     setResults([]);
-  //     return;
-  //   }
-
-  //   setIsLoading(true);
-  //   try {
-  //     const [countriesResponse, indicatorsResponse] = await Promise.all([
-  //       fetch(
-  //         `https://adfiportal.online/jsonapi/node/all_countries?page[limit]=500`
-  //       ),
-  //       fetch(
-  //         `https://adfiportal.online/jsonapi/node/indicators_and_metrics?page[limit]=500`
-  //       ),
-  //     ]);
-
-  //     const countriesData: JsonApiResponse = await countriesResponse.json();
-  //     const indicatorsData: JsonApiResponse = await indicatorsResponse.json();
-
-  //     const combinedResults: SearchResult[] = [
-  //       ...countriesData.data.map((item) => ({
-  //         type: "country" as const,
-  //         title: item.attributes.title,
-  //       })),
-  //       ...indicatorsData.data.map((item) => ({
-  //         type: "indicator" as const,
-  //         title: item.attributes.title,
-  //       })),
-  //     ]
-  //       .filter((item) =>
-  //         item.title.toLowerCase().includes(searchQuery.toLowerCase())
-  //       )
-  //       .sort((a, b) => a.title.localeCompare(b.title));
-
-  //     setResults(combinedResults);
-  //   } catch (error) {
-  //     console.error("Error fetching search results:", error);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   const timeoutId = setTimeout(() => {
-  //     fetchResults(inputValue);
-  //   }, 300);
-
-  //   return () => clearTimeout(timeoutId);
-  // }, [inputValue]);
-
   // func
   // Debounce the search query
   const debouncedQuery = useDebounce(inputValue, 400);
@@ -137,16 +86,6 @@ const SearchMultiTagInput: React.FC<Props> = ({
         return res?.data;
       }),
   });
-  //console.log("countriesQuery", countriesQuery);
-
-  // const indicatorsQuery = useQuery({
-  //   queryKey: ["indicators"],
-  //   queryFn: async () =>
-  //     await publicRequest.get(indicatorsEndpoint).then((res: any) => {
-  //       return res?.data;
-  //     }),
-  // });
-  //console.log("indicatorsQuery", indicatorsQuery);
 
   // Memoize the fetch function
   const fetchResults = useCallback(
