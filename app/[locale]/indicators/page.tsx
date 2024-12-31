@@ -44,17 +44,17 @@ const Indicators = () => {
           return res?.data;
         }),
   });
-  console.log("indi query", indQuery?.data);
+  //console.log("indi query", indQuery?.data);
 
   const indicatorSelect = (indicator: any) => {
     setIndicatorState({
       ...indicatorState,
-      title: convertFieldName(indicator),
+      title: convertFieldName(indicator).replace(/\//g, "_"),
     });
     localStorage.setItem("currentIndicator", convertFieldName(indicator));
     router.push(
       `/indicator/${cleanUrlPath(
-        convertFieldName(indicator)
+        convertFieldName(indicator).replace(/\//g, "_")
       )}` as "/indicator/:slug"
     );
   };
