@@ -8,9 +8,14 @@ import {
   capitalizeFirstLetter,
   cleanUrlPath,
   convertFieldName,
+  //convertFieldNameRe,
   convertLinkUrl,
+  customEncode,
+  encodeParam,
   formatNumber,
+  repParenthesis,
   reverseConvertedFieldnames,
+  underscores,
 } from "@/app/[locale]/utils/format";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
@@ -90,6 +95,7 @@ const SingleIndicator = () => {
   const currentIndicator = capitalizeFirstLetter(
     convertLinkUrl(convertFieldName(param))
   );
+  const [indicatorParam, setIndicatorParam] = useState("");
 
   //const IndicatorTitle = indicatorState?.title;
   const IndicatorTitle =
@@ -335,31 +341,48 @@ const SingleIndicator = () => {
     }
   }, [fetchResults, locations]);
 
-  const indicatorInfoQuery1 = useQuery({
-    queryKey: ["indicatorInfo"],
-    queryFn: async () =>
-      await publicRequest.get(``).then((res: any) => {
-        return res?.data;
-      }),
-  });
-
-  console.log("indicatorInfo <>", indicatorInfoQuery1?.data);
-
   // Indicator Info
-  const infoEndpoint = `jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${currentIndicator.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
+  // const infoEndpoint = `jsonapi/node/data_d?filter[field_dir_indicator_name][value]=${currentIndicator.toLowerCase()}&filter[field_dir_indicator_name][case]=false`;
+  // const indicatorInfoQuery = useQuery({
+  //   queryKey: ["indicatorInfo"],
+  //   queryFn: async () =>
+  //     await publicRequest.get(infoEndpoint).then((res: any) => {
+  //       return res?.data;
+  //     }),
+  // });
+
+  useEffect(() => {
+    if (IndicatorTitle) {
+      const convIndicatorName = underscores(IndicatorTitle);
+      const encode = encodeURIComponent(convIndicatorName);
+      const rep = repParenthesis(encode);
+      console.log("co", convIndicatorName);
+      console.log("encode", encode);
+      console.log("encoded rep", rep);
+      setIndicatorParam(rep === "population" ? "Population" : rep);
+    }
+  }, [IndicatorTitle]);
+
   const indicatorInfoQuery = useQuery({
     queryKey: ["indicatorInfo"],
     queryFn: async () =>
-      await publicRequest.get(infoEndpoint).then((res: any) => {
-        return res?.data;
-      }),
+      await customPublicRequest
+        .get(
+          `adfistreamone/find-indicator-description/description/${indicatorParam}`
+        )
+        .then((res: any) => {
+          return res?.data;
+        }),
+    // cacheTime: 0, // Disable caching
+    // staleTime: 0,
   });
 
-  //console.log("indicatorInfo <>", indicatorInfoQuery?.data);
+  console.log("indicatorInfo2 <>", indicatorInfoQuery?.data);
 
   useEffect(() => {
-    setIndicatorInfo(indicatorInfoQuery?.data?.data[0]?.attributes);
+    setIndicatorInfo(indicatorInfoQuery?.data || "");
   }, [indicatorInfoQuery?.data]);
+  console.log("indi info", indicatorInfo);
   const handleClose = () => {
     setCurrentModal("none");
   };
@@ -407,7 +430,7 @@ const SingleIndicator = () => {
     data: TableInputData,
     country: string
   ): OutputData | null {
-    console.log("🚀 Starting transformation for:", country);
+    //console.log("🚀 Starting transformation for:", country);
 
     const countryData = data[country];
     if (!countryData || countryData.length === 0) {
@@ -419,7 +442,7 @@ const SingleIndicator = () => {
     const firstEntry = countryData[0];
     const fieldName = Object.keys(firstEntry.attributes)[0];
 
-    console.log("🔑 Detected field name:", fieldName);
+    //console.log("🔑 Detected field name:", fieldName);
 
     // Filter out entries with null values and sort by year
     const validEntries = countryData
@@ -559,13 +582,14 @@ const SingleIndicator = () => {
                   {secondCountry !== "" ? ", " + secondCountry : ""} */}
                 </h2>
                 <p>
-                  {indicatorInfo
-                    ? indicatorInfo.field_long_definition?.substr(0, 200)
+                  {indicatorInfo?.input_metric_short_def
+                    ? indicatorInfo.input_metric_short_def
                     : ""}
-                  {indicatorInfo &&
+                  .
+                  {/* {indicatorInfo &&
                   indicatorInfo.field_long_definition?.length > 200
                     ? "..."
-                    : ""}
+                    : ""} */}
                 </p>
               </div>
             </div>

@@ -208,6 +208,39 @@ export function convertLinkUrl(machineName: string): string {
       .replace(/799/g, "+") // Replace 799 with +
       .replace(/%25/g, "%") // Replace %25 with %
       .replace(/%24/g, "$") // Replace %24 with $
+
       .replace(/_/g, " ")
   ); // Replace underscores with spaces
 }
+
+export function underscores(machineName: string): string {
+  return machineName.replace(/\s/g, "_");
+}
+
+export const customEncode = (str: string) => {
+  return str
+    .replace(/,/g, "%2C")
+    .replace(/\(/g, "%28")
+    .replace(/\)/g, "%29")
+    .replace(/%/g, "%25")
+    .replace(/\s/g, "_");
+};
+
+export const encodeParam = (str: string) => {
+  console.log("Before encoding:", str);
+  let encoded = str
+    .replace(/,/g, "%2C") // comma
+    .replace(/\(/g, "%28") // opening parenthesis
+    .replace(/%/g, "%25") // percent
+    .replace(/\)/g, "%29") // closing parenthesis
+    .replace(/\s/g, "_");
+  console.log("After encoding:", encoded);
+
+  return encoded;
+};
+
+export const repParenthesis = (str: string) => {
+  return str
+    .replace(/\(/g, "%28") // opening parenthesis
+    .replace(/\)/g, "%29"); // closing parenthesis
+};

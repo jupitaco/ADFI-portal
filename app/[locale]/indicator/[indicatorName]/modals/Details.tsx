@@ -71,40 +71,38 @@ const Details = (props: any) => {
             <Image onClick={props?.handleClose} src={Close} alt="close" />
           </div>
           <div className={style.detailsContent}>
-            <p>{props?.indicatorInfo?.field_long_definition}</p>
+            <p>{props?.indicatorInfo?.input_metric_short_def}</p>
             {/* <p>ID: </p> */}
-            {props?.indicatorInfo?.field_dir_source && (
-              <p>Source: {props?.indicatorInfo?.field_dir_source}</p>
+            {props?.indicatorInfo?.source && (
+              <p>Source: {props?.indicatorInfo?.source}</p>
             )}
-            {props?.indicatorInfo?.field_license && (
-              <p>License: {props?.indicatorInfo?.field_license}</p>
+            {props?.indicatorInfo?.license && (
+              <p>License: {props?.indicatorInfo?.license}</p>
             )}
-            {props?.indicatorInfo?.field_regional_aggregrational_me && (
+            {props?.indicatorInfo?.regional_aggregrational_me && (
               <p>
                 Aggregation method:{" "}
-                {props?.indicatorInfo?.field_regional_aggregrational_me}
+                {props?.indicatorInfo?.regional_aggregrational_me}
               </p>
             )}
             {/* <p>Development reference: </p>
             <p>General comments:</p> */}
-            {props?.indicatorInfo?.field_limitations && (
+            {props?.indicatorInfo?.limitations && (
               <p>
                 Limitations and expectations:{" "}
-                {props?.indicatorInfo?.field_limitations}
+                {props?.indicatorInfo?.limitations}
               </p>
             )}
             {props?.indicatorInfo?.field_long_definition && (
-              <p>
-                Long definition: {props?.indicatorInfo?.field_long_definition}
-              </p>
+              <p>Long definition: {props?.indicatorInfo?.long_definition}</p>
             )}
-            {props?.indicatorInfo?.field_periodicity && (
-              <p>Periodicity: {props?.indicatorInfo?.field_periodicity}</p>
+            {props?.indicatorInfo?.periodicity && (
+              <p>Periodicity: {props?.indicatorInfo?.periodicity}</p>
             )}
-            {props?.indicatorInfo?.field_methodology && (
+            {props?.indicatorInfo?.methodology && (
               <p>
                 Statistical concept and methodology:{" "}
-                {props?.indicatorInfo?.field_methodology}
+                {props?.indicatorInfo?.methodology}
               </p>
             )}
             {/* <p>Topic</p> */}
