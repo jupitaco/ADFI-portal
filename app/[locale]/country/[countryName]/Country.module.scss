@@ -204,7 +204,9 @@
     outline: none;
     border: 1px solid #213738;
     font-size: 12px;
-    width: 116px;
+    // width: 116px;
+    width: auto;
+    padding: 0 0.4em;
     height: 28px;
   }
 }

@@ -1,6 +1,7 @@
 {
   "General": {
-    "topBtn": "Back to top"
+    "topBtn": "Back to top",
+    "load": "Data Loading..."
   },
   "Header": {
     "navLinks": [
@@ -165,6 +166,23 @@
     "title": "Countries & Regions",
     "subtitle": "Explore country and regional data by searching for specific locations or selecting from the alphabetical list below.",
     "searchPlaceHolder": "Search for country or region..."
+  },
+  "SingleCountry": {
+    "placeHolder": "Search and compare indicators across Africa, between countries, and more",
+    "seeWork": "See ADFI's work",
+    "all": "All",
+    "fin": "Financial Inclusion",
+    "dig": "Digital Infrastructure",
+    "pol": "Policy & Regulations",
+    "msm": "MSME Development",
+    "socio": "Socio-Economic Overview",
+    "ind": "Indicator",
+    "rec": "Most recent year",
+    "val": "Value",
+    "trend": "Trend",
+    "dLoad": "Download",
+    "explore": "Explore popular indicators",
+    "noData": "No data available"
   },
   "Indicators": {
     "title": "Indicators",
