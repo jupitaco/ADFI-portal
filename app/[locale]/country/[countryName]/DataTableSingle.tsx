@@ -3,6 +3,8 @@ import React from "react";
 import { LineChart, Line, YAxis } from "recharts";
 import style from "./Country.module.scss";
 
+import { useTranslations } from "next-intl";
+
 interface TimeSeriesData {
   title: string;
   [key: string]: any;
@@ -56,13 +58,15 @@ const DataTableSingle = ({ data }: { data: TimeSeriesData[] }) => {
 
   const processedFields = processFields(data);
 
+  const t = useTranslations("SingleCountry");
+
   return (
     <div className={style.table}>
       <div className={style.tableTop}>
-        <p>Indicator</p>
-        <p>Most recent year</p>
-        <p>Value</p>
-        <p>Trend</p>
+        <p>{t("ind")}</p>
+        <p>{t("rec")}</p>
+        <p>{t("val")}</p>
+        <p>{t("trend")}</p>
       </div>
       <>
         {processedFields.map((field, index) => (

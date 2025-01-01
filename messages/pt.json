@@ -1,6 +1,7 @@
 {
   "General": {
-    "topBtn": "Voltar ao topo"
+    "topBtn": "Voltar ao topo",
+    "load": "Carregando dados..."
   },
   "Header": {
     "navLinks": [
@@ -162,6 +163,23 @@
     "title": "Países e regiões",
     "subtitle": "Explore os dados nacionais e regionais pesquisando localizações específicas ou selecionando a partir da lista alfabética abaixo.",
     "searchPlaceHolder": "Pesquisar por país ou região..."
+  },
+  "SingleCountry": {
+    "placeHolder": "Pesquise e compare indicadores em toda a África, entre países e mais",
+    "seeWork": "Veja o trabalho do ADFI",
+    "all": "Tudo",
+    "fin": "Inclusão financeira",
+    "dig": "Infraestrutura digital",
+    "pol": "Políticas e regulamentações",
+    "msm": "Desenvolvimento de MSMEs",
+    "socio": "Visão socioeconômica",
+    "ind": "Indicadores",
+    "rec": "Ano mais recente",
+    "val": "Valor",
+    "trend": "Tendência",
+    "dLoad": "Baixar",
+    "explore": "Explorar indicadores populares",
+    "noData": "Nenhum dado disponível"
   },
   "Indicators": {
     "title": "Indicadores",

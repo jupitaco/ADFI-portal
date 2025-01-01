@@ -22,6 +22,7 @@ import {
   exportToPNG,
   exportToXML,
 } from "@/app/[locale]/utils/exports";
+import { useTranslations } from "next-intl";
 
 import DataTableSingle from "./DataTableSingle";
 import DataTableMulti from "./DataTableMulti";
@@ -46,6 +47,8 @@ interface CombinedIndicator {
 
 const SingleCountry = () => {
   const param = useParams()?.countryName.toString();
+  const g = useTranslations("General");
+  const t = useTranslations("SingleCountry");
   const currentCountry = capitalizeFirstLetter(param);
   const [secondCountry, setSecondCountry] = useState<any>("");
   // second entity tags
@@ -71,9 +74,7 @@ const SingleCountry = () => {
   const [MsmeExport, setMsmeExport] = useState<any>();
 
   const [currentView, setCurrentView] = useState("All");
-  const [placeText, setPlaceText] = useState(
-    "Search and compare indicators across Africa, between countries, and more"
-  );
+  const [placeText, setPlaceText] = useState(t(`placeHolder`));
   const [tags, setTags] = useState<SearchResult[]>([]);
   const [exportData, setExportData] = useState<any>([]);
 
@@ -453,7 +454,7 @@ const SingleCountry = () => {
         {isLoading?.priority1 ? (
           <div className={style.loadingBx}>
             <CircularProgress color="inherit" size="50px" />
-            <p className="mt-4">Data Loading...</p>
+            <p className="mt-4"> {g("load")}</p>
           </div>
         ) : (
           <div className={style.content}>
@@ -480,46 +481,46 @@ const SingleCountry = () => {
                   target="_blank"
                   className={style.titleBtn}
                 >
-                  <button>See ADFI's work</button>
+                  <button>{t("seeWork")}</button>
                 </Link>
               </div>
               <div className={style.tabs}>
                 <div className={style.tab} onClick={() => handleView("All")}>
-                  All
+                  {t("all")}
                 </div>
                 <div
                   className={style.tab}
                   //onClick={() => setCurrentView("Socio-economic")}
                   onClick={() => handleView("Socio-economic")}
                 >
-                  Socio-Economic Overview
+                  {t("socio")}
                 </div>
                 <div
                   className={style.tab}
                   onClick={() => handleView("Digital")}
                 >
-                  Digital Infrastructure
+                  {t("dig")}
                 </div>
                 <div
                   className={style.tab}
                   onClick={() => handleView("Financial")}
                 >
-                  Financial inclusion
+                  {t("fin")}
                 </div>
-                <div
+                {/* <div
                   className={style.tab}
                   onClick={() => handleView("Payments")}
                 >
                   Payments
-                </div>
+                </div> */}
                 <div className={style.tab} onClick={() => handleView("Policy")}>
-                  Policy & Regulations
+                  {t("pol")}
                 </div>
                 <div
                   className={style.tab}
                   onClick={() => handleView("Development")}
                 >
-                  MSME Development
+                  {t("msm")}
                 </div>
               </div>
             </div>
@@ -532,7 +533,7 @@ const SingleCountry = () => {
                     <div
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
-                      <h3>Socio-Economic Overview</h3>
+                      <h3>{t("socio")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
                           data1={countryOneSocial}
@@ -550,7 +551,7 @@ const SingleCountry = () => {
                     <div
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
-                      <h3>Digital Infrastructure</h3>
+                      <h3>{t("dig")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
                           data1={countryOneDigital}
@@ -568,7 +569,7 @@ const SingleCountry = () => {
                     <div
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
-                      <h3>Financial Inclusion</h3>
+                      <h3>{t("fin")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
                           data1={countryOneFinancial}
@@ -582,7 +583,7 @@ const SingleCountry = () => {
                     </div>
                   )}
 
-                  {(currentView === "All" || currentView === "Payments") && (
+                  {/* {(currentView === "All" || currentView === "Payments") && (
                     <div
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
@@ -598,13 +599,13 @@ const SingleCountry = () => {
                         <DataTableSingle data={countryOnePayments} />
                       )}
                     </div>
-                  )}
+                  )} */}
 
                   {(currentView === "All" || currentView === "Policy") && (
                     <div
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
-                      <h3>Policy & Regulations</h3>
+                      <h3>{t("pol")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
                           data1={countryOnePolicy}
@@ -622,7 +623,7 @@ const SingleCountry = () => {
                     <div
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
-                      <h3>MSME Development</h3>
+                      <h3>{t("msm")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
                           data1={countryOneMsme}
@@ -658,7 +659,7 @@ const SingleCountry = () => {
                       className=" ml-2 text-green-950"
                       style={{ fontSize: "20px" }}
                     >
-                      Download
+                      {t("dLoad")}
                     </p>
                   </div>
                   <div className={style.downloadLinks}>
@@ -703,7 +704,7 @@ const SingleCountry = () => {
                     className=" text-green-950"
                     style={{ fontSize: "20px", fontWeight: "500" }}
                   >
-                    Explore popular indicators
+                    {t("explore")}
                   </p>
                   <ul>
                     <li>Population size</li>

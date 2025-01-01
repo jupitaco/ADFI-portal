@@ -7,6 +7,8 @@ import Image from "next/image";
 import green from "./green.svg";
 import purple from "./purple.svg";
 
+import { useTranslations } from "next-intl";
+
 interface TimeSeriesData {
   title: string;
   [key: string]: any;
@@ -174,17 +176,19 @@ const DataTableMulti: React.FC<IndicatorTrendsProps> = ({
 
   const processedFields = processFields();
 
+  const t = useTranslations("SingleCountry");
+
   if (!processedFields.length) {
-    return <div>No data available</div>;
+    return <div>{t("noData")}</div>;
   }
 
   return (
     <div className={style.table}>
       <div className={style.tableTop}>
-        <p>Indicator</p>
-        <p>Most recent year</p>
-        <p>Value</p>
-        <p>Trend</p>
+        <p>{t("ind")}</p>
+        <p>{t("rec")}</p>
+        <p>{t("val")}</p>
+        <p>{t("trend")}</p>
       </div>
       <>
         {processedFields.map((field, index) => (
