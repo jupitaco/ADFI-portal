@@ -1,10 +1,16 @@
 "use client";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import style from "./Header.module.scss";
 import Image from "next/image";
 import OtherLogo from "./assets/otherLogo.svg";
 import adfiLogo from "./assets/adfiLogo.svg";
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { usePathname } from "next/navigation";
 import HeaderMobile from "./HeaderMobile";
 import { AnimatePresence } from "framer-motion";
@@ -15,6 +21,8 @@ import {
   publicRequest,
 } from "@/app/[locale]/utils/requestMethods";
 import {
+  cleanUrlPath,
+  convertFieldName,
   // cleanAndUniqueTitles,
   // cleanUrlPath,
   // convertFieldName,
@@ -22,6 +30,7 @@ import {
 } from "@/app/[locale]/utils/format";
 import LocaleSwitcher from "../localeSwitch/LocaleSwitcher";
 import { useTranslations } from "next-intl";
+import { IndicatorContext } from "../../context/IndicatorContext";
 
 const Header = () => {
   const pathname = usePathname();
@@ -33,6 +42,8 @@ const Header = () => {
   const [results, setResults] = useState<any>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const t = useTranslations("Header");
+
+  const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
 
   const links = [
     {
@@ -252,6 +263,28 @@ const Header = () => {
     fetchResults(debouncedQuery);
   }, [debouncedQuery, fetchResults]);
 
+  const router = useRouter();
+
+  const handleIndicator = (indicator: any) => {
+    setIndicatorState({
+      ...indicatorState,
+      title: indicator && convertFieldName(indicator).replace(/\//g, "_"),
+    });
+    localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    setSearchQuery("");
+    router.push(
+      indicator &&
+        (`/indicator/${cleanUrlPath(
+          convertFieldName(indicator).replace(/\//g, "_")
+        )}` as "/indicator/:slug")
+    );
+  };
+
+  const handleCountry = (country: any) => {
+    setSearchQuery("");
+    router.push(`/country/${country}` as "/country/:slug");
+  };
+
   return (
     <>
       <AnimatePresence mode="wait">
@@ -372,20 +405,31 @@ const Header = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{ fontWeight: "300" }}
               />
-              {searchQuery && (
+              {searchQuery && searchQuery.length > 0 && (
                 <div className={style.searchDrop}>
                   {countriesQuery.isLoading || indicatorsQuery.isLoading ? (
                     <div className="p-2 text-black">Loading...</div>
                   ) : results.length > 0 ? (
                     <>
                       {results.map((result: any, index: any) => (
-                        <Link
-                          href={
+                        // <Link
+                        //   href={
+                        //     result.type === "country"
+                        //       ? (`/country/${result.name}` as "/country/:slug")
+                        //       : (`/indicator/${encodeURIComponent(
+                        //           result.indicatorName
+                        //         )}` as "/indicator/:slug")
+                        //   }
+                        //   key={`${result.type}-${
+                        //     result.name || result.indicatorName
+                        //   }-${index}`}
+                        //   className={style.result}
+                        // >
+                        <div
+                          onClick={
                             result.type === "country"
-                              ? (`/country/${result.name}` as "/country/:slug")
-                              : (`/indicator/${encodeURIComponent(
-                                  result.indicatorName
-                                )}` as "/indicator/:slug")
+                              ? () => handleCountry(result?.name)
+                              : () => handleIndicator(result?.indicatorName)
                           }
                           key={`${result.type}-${
                             result.name || result.indicatorName
@@ -400,7 +444,8 @@ const Header = () => {
                           <div className={style.resTag}>
                             <p>{result.type}</p>
                           </div>
-                        </Link>
+                        </div>
+                        // </Link>
                       ))}
                     </>
                   ) : results.length === 0 ? (
