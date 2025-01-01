@@ -9,10 +9,11 @@ import In from "./assets/in.svg";
 import X from "./assets/x.svg";
 import Tube from "./assets/tube.svg";
 import Mail from "./assets/mail.svg";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 //import path from "path";
 import { AnimatePresence } from "framer-motion";
 import ContactUs from "../contactUs/ContactUs";
+import { useTranslations } from "next-intl";
 
 const Footer = () => {
   const socials = [
@@ -106,10 +107,10 @@ const Footer = () => {
       name: "DFI Data Overview",
       path: "/data-overview",
     },
-    {
-      name: "Metrics Directory",
-      path: "/metrics",
-    },
+    // {
+    //   name: "Metrics Directory",
+    //   path: "/metrics",
+    // },
     {
       name: "Case Studies and Reports",
       path: "/caseStudies",
@@ -146,6 +147,7 @@ const Footer = () => {
   const handleClose = () => {
     setShowModal(false);
   };
+  const t = useTranslations("Footer");
 
   return (
     <>
@@ -172,10 +174,7 @@ const Footer = () => {
           </div>
           <div className={style.footerBody}>
             <div className={style.description}>
-              <p>
-                African Development Bank Group Tour B, Cité Administrative, 6th
-                Floor Avenue Jean Paul II, Plateau Abidjan, Côte d’Ivoire
-              </p>
+              <p>{t(`address`)}</p>
               <h2 className="mt-12" style={{ color: "#9FA5A5" }}>
                 Email
               </h2>
@@ -190,52 +189,57 @@ const Footer = () => {
             </div>
             <div className={style.information}>
               <div className={style.infoBox}>
-                <h3>About Us</h3>
+                <h3>{t(`about`)}</h3>
                 <ul className="mt-3">
-                  {aboutLinks.map((link) => (
+                  {aboutLinks.map((link, i) => (
                     <li key={link.path}>
                       <a target="_blank" href={link.path}>
-                        {link.name}
+                        {/* {link.name} */}
+                        {t(`aboutLinks.${i}.name`)}
                       </a>
                     </li>
                   ))}
                 </ul>
               </div>
               <div className={style.infoBox}>
-                <h3>Our Work</h3>
+                <h3>{t(`work`)}</h3>
                 <ul className="mt-3">
-                  {workLinks.map((link) => (
+                  {workLinks.map((link, i) => (
                     <li key={link.path}>
                       <a target="_blank" href={link.path}>
-                        {link.name}
+                        {/* {link.name} */}
+                        {t(`workLinks.${i}.name`)}
                       </a>
                     </li>
                   ))}
                 </ul>
               </div>
               <div className={style.infoBox}>
-                <h3>ADFI Portal</h3>
+                <h3>{t(`portal`)}</h3>
                 <ul className="mt-3">
-                  {portalLinks.map((link) => (
+                  {portalLinks.map((link, i) => (
                     <li key={link.path}>
-                      <Link href={link.path}>{link.name}</Link>
+                      <Link href={link.path as "/"}>
+                        {t(`portalLinks.${i}.name`)}
+                      </Link>
                     </li>
                   ))}
                   <li
                     className="cursor-pointer"
                     onClick={() => setShowModal(true)}
                   >
-                    <p>Contact us</p>
+                    <p>{t(`contact`)}</p>
                   </li>
                 </ul>
               </div>
               <div className={style.infoBox}>
-                <h3>News & Resources</h3>
+                <h3>{t(`news`)}</h3>
                 <ul className="mt-3">
-                  {newsLinks.map((link) => (
+                  {newsLinks.map((link, i) => (
                     <li key={link.path}>
                       <a target="_blank" href={link.path}>
-                        {link.name}
+                        {/* {link.name} */}
+                        {t(`newsLinks.${i}.name`)}
                       </a>
                     </li>
                   ))}
@@ -244,16 +248,16 @@ const Footer = () => {
             </div>
           </div>
           <div className={style.footerBottom}>
-            <p className="mr-6">© African Development Bank Group 2024</p>
+            <p className="mr-6">{t(`copyright`)}</p>
             <a
               target="_blank"
               href="https://www.adfi.org/privacy-policy"
               className=""
             >
-              <p className={style.pri}>Privacy Policy</p>{" "}
+              <p className={style.pri}>{t(`privacy`)}</p>{" "}
             </a>
             <a target="_blank" href="https://www.adfi.org/terms-use">
-              <p>Terms of use</p>{" "}
+              <p>{t(`terms`)}</p>{" "}
             </a>
           </div>
         </div>
