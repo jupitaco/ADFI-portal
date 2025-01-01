@@ -54,6 +54,110 @@
     "box3": "Ver os indicadores mais pesquisados",
     "box3Btn": "Ver os dados"
   },
+  "Footer": {
+    "address": "Grupo do Banco Africano de Desenvolvimento Torre B, Cidade Administrativa, 6º andar Avenida Jean Paul II, Plateau Abidjan, Costa do Marfim",
+    "about": "Sobre nós",
+    "aboutLinks": [
+      {
+        "name": "Visão geral do ADFI",
+        "path": "https://www.adfi.org/about-us/overview"
+      },
+      {
+        "name": "Nossa equipe",
+        "path": "https://www.adfi.org/about-us/our-team"
+      },
+      {
+        "name": "Nossa governança",
+        "path": "https://www.adfi.org/about-us/our-governance"
+      },
+      {
+        "name": "Nossos parceiros financeiros",
+        "path": "https://www.adfi.org/about-us/our-partners"
+      },
+      {
+        "name": "Guia prático",
+        "path": "/how-to-guide"
+      }
+    ],
+    "work": "Nosso trabalho",
+    "workLinks": [
+      {
+        "name": "Infraestrutura digital",
+        "path": "https://www.adfi.org/digital-infrastructure"
+      },
+      {
+        "name": "Políticas e regulamentações",
+        "path": "https://www.adfi.org/policy-and-regulation"
+      },
+      {
+        "name": "Produtos digitais e inovações",
+        "path": "https://www.adfi.org/digital-infrastructure"
+      },
+      {
+        "name": "Desenvolvimento de capacidades",
+        "path": "https://www.adfi.org/capacity-building"
+      },
+      {
+        "name": "Inclusão de gênero",
+        "path": "https://www.adfi.org/gender-inclusivity"
+      },
+      {
+        "name": "Projetos",
+        "path": "https://www.adfi.org/news-resources/projects"
+      }
+    ],
+    "portal": "Portal ADFI",
+    "portalLinks": [
+      {
+        "name": "Países e regiões",
+        "path": "/countries"
+      },
+      {
+        "name": "Indicadores",
+        "path": "/indicators"
+      },
+      {
+        "name": "Sobre a ADFI",
+        "path": "/about"
+      },
+      {
+        "name": "Visão geral dos dados da ADFI",
+        "path": "/data-overview"
+      },
+
+      {
+        "name": "Estudos de caso e relatórios",
+        "path": "/caseStudies"
+      }
+    ],
+    "contact": "Contactar-nos",
+    "news": "Notícias e recursos",
+    "newsLinks": [
+      {
+        "name": "Notícias",
+        "path": "https://www.adfi.org/news-resources/news"
+      },
+      {
+        "name": "Blogs",
+        "path": "https://www.adfi.org/news-resources/blog"
+      },
+      {
+        "name": "Eventos e webinars",
+        "path": "https://www.adfi.org/news-resources/events"
+      },
+      {
+        "name": "Chamada para propostas",
+        "path": "https://www.adfi.org/news-resources/call-for-proposals"
+      },
+      {
+        "name": "Publicações",
+        "path": "https://www.adfi.org/news-resources/publications"
+      }
+    ],
+    "copyright": "© Grupo do Banco Africano de Desenvolvimento 2024",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de uso"
+  },
   "Countries": {
     "title": "Países e regiões",
     "subtitle": "Explore os dados nacionais e regionais pesquisando localizações específicas ou selecionando a partir da lista alfabética abaixo.",

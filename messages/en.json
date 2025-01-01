@@ -55,6 +55,8 @@
     "box3Btn": "See data"
   },
   "Footer": {
+    "address": "African Development Bank Group Tour B, Cité Administrative, 6th Floor Avenue Jean Paul II, Plateau Abidjan, Côte d’Ivoire",
+    "about": "About Us",
     "aboutLinks": [
       {
         "name": "ADFI Overview",
@@ -76,7 +78,88 @@
         "name": "How-to Guide",
         "path": "/how-to-guide"
       }
-    ]
+    ],
+    "work": "Our Work",
+    "workLinks": [
+      {
+        "name": "Digital Infrastructure",
+        "path": "https://www.adfi.org/digital-infrastructure"
+      },
+      {
+        "name": "Policy and Regulations",
+        "path": "https://www.adfi.org/policy-and-regulation"
+      },
+      {
+        "name": "Digital Products and Innovations",
+        "path": "https://www.adfi.org/digital-infrastructure"
+      },
+      {
+        "name": "Capacity Building",
+        "path": "https://www.adfi.org/capacity-building"
+      },
+      {
+        "name": "Gender Inclusivity",
+        "path": "https://www.adfi.org/gender-inclusivity"
+      },
+      {
+        "name": "Projects",
+        "path": "https://www.adfi.org/news-resources/projects"
+      }
+    ],
+    "portal": "ADFI Portal",
+    "portalLinks": [
+      {
+        "name": "Countries & Regions",
+        "path": "/countries"
+      },
+      {
+        "name": "Indicators",
+        "path": "/indicators"
+      },
+      {
+        "name": "About ADFI",
+        "path": "/about"
+      },
+      {
+        "name": "DFI Data Overview",
+        "path": "/data-overview"
+      },
+      {
+        "name": "Metrics Directory",
+        "path": "/metrics"
+      },
+      {
+        "name": "Case Studies and Reports",
+        "path": "/caseStudies"
+      }
+    ],
+    "contact": "Contact us",
+    "news": "News & Resources",
+    "newsLinks": [
+      {
+        "name": "News",
+        "path": "https://www.adfi.org/news-resources/news"
+      },
+      {
+        "name": "Blogs",
+        "path": "https://www.adfi.org/news-resources/blog"
+      },
+      {
+        "name": "Events and Webinars",
+        "path": "https://www.adfi.org/news-resources/events"
+      },
+      {
+        "name": "Call for Proposals",
+        "path": "https://www.adfi.org/news-resources/call-for-proposals"
+      },
+      {
+        "name": "Publications",
+        "path": "https://www.adfi.org/news-resources/publications"
+      }
+    ],
+    "copyright": "© African Development Bank Group 2024",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use"
   },
   "Countries": {
     "title": "Countries & Regions",

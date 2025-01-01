@@ -17,14 +17,14 @@
         "path": "/indicators"
       },
       {
-        "name": "A propos de l'ADFI",
+        "name": "À propos de l'ADFI",
         "path": "/about"
       }
     ],
     "more": "Plus d'informations",
     "moreLinks": [
       {
-        "name": "Aperçu des données de l'IFD",
+        "name": "Aperçu des données DFI",
         "path": "/data-overview"
       },
       {
@@ -55,28 +55,108 @@
     "box3Btn": "Voir les données"
   },
   "Footer": {
+    "address": "Groupe de la Banque Africaine de Développement Tour B, Cité Administrative, 6e étage Avenue Jean Paul II, Plateau Abidjan, Côte d’Ivoire",
+    "about": "À propos de nous",
     "aboutLinks": [
       {
-        "name": "ADFI Overview",
+        "name": "Aperçu d'ADFI",
         "path": "https://www.adfi.org/about-us/overview"
       },
       {
-        "name": "Our Team",
+        "name": "Notre équipe",
         "path": "https://www.adfi.org/about-us/our-team"
       },
       {
-        "name": "Our Governance",
+        "name": "Notre gouvernance",
         "path": "https://www.adfi.org/about-us/our-governance"
       },
       {
-        "name": "Our Funding Partners",
+        "name": "Nos partenaires financiers",
         "path": "https://www.adfi.org/about-us/our-partners"
       },
       {
-        "name": "How-to Guide",
+        "name": "Guide pratique",
         "path": "/how-to-guide"
       }
-    ]
+    ],
+    "work": "Notre travail",
+    "workLinks": [
+      {
+        "name": "Infrastructure numérique",
+        "path": "https://www.adfi.org/digital-infrastructure"
+      },
+      {
+        "name": "Politiques et réglementations",
+        "path": "https://www.adfi.org/policy-and-regulation"
+      },
+      {
+        "name": "Produits numériques et innovations",
+        "path": "https://www.adfi.org/digital-infrastructure"
+      },
+      {
+        "name": "Renforcement des capacités",
+        "path": "https://www.adfi.org/capacity-building"
+      },
+      {
+        "name": "Inclusion de genre",
+        "path": "https://www.adfi.org/gender-inclusivity"
+      },
+      {
+        "name": "Projets",
+        "path": "https://www.adfi.org/news-resources/projects"
+      }
+    ],
+    "portal": "Portail ADFI",
+    "portalLinks": [
+      {
+        "name": "Pays et régions",
+        "path": "/countries"
+      },
+      {
+        "name": "Indicateurs",
+        "path": "/indicators"
+      },
+      {
+        "name": "À propos de l'ADFI",
+        "path": "/about"
+      },
+      {
+        "name": "Aperçu des données DFI",
+        "path": "/data-overview"
+      },
+
+      {
+        "name": "Études de cas et rapports",
+        "path": "/caseStudies"
+      }
+    ],
+    "contact": "Contactez-nous",
+    "news": "Actualités et ressources",
+    "newsLinks": [
+      {
+        "name": "Actualités",
+        "path": "https://www.adfi.org/news-resources/news"
+      },
+      {
+        "name": "Blogs",
+        "path": "https://www.adfi.org/news-resources/blog"
+      },
+      {
+        "name": "Événements et webinaires",
+        "path": "https://www.adfi.org/news-resources/events"
+      },
+      {
+        "name": "Appel à propositions",
+        "path": "https://www.adfi.org/news-resources/call-for-proposals"
+      },
+      {
+        "name": "Publications",
+        "path": "https://www.adfi.org/news-resources/publications"
+      }
+    ],
+    "copyright": "© Groupe de la Banque Africaine de Développement 2024",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation"
   },
   "Countries": {
     "title": "Pays et régions",

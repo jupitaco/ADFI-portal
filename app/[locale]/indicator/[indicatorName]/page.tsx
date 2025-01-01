@@ -17,7 +17,12 @@ import {
   reverseConvertedFieldnames,
   underscores,
 } from "@/app/[locale]/utils/format";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  QueryClient,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   customPublicRequest,
   publicRequest,
@@ -373,14 +378,18 @@ const SingleIndicator = () => {
         .then((res: any) => {
           return res?.data;
         }),
-    // cacheTime: 0, // Disable caching
-    // staleTime: 0,
   });
+  const queryClient = useQueryClient();
+  //queryClient.removeQueries({ queryKey: ["indicatorInfo"] });
 
   console.log("indicatorInfo2 <>", indicatorInfoQuery?.data);
 
   useEffect(() => {
     setIndicatorInfo(indicatorInfoQuery?.data || "");
+
+    // return () => {
+    //   queryClient.invalidateQueries();
+    // };
   }, [indicatorInfoQuery?.data]);
   console.log("indi info", indicatorInfo);
   const handleClose = () => {
@@ -392,6 +401,7 @@ const SingleIndicator = () => {
   const tableEndpoint =
     //"drupalconnection/adfiportal.online/jsonapi/node/countries_regions";
     `drupalconnection/adfiportal.online/jsonapi/node/countries_regions/filter?keyword=${keywordLower}`;
+  //`adfistreamone/indicator-data/aggregated-data?indicatorName=${indicatorParam}`;
 
   const tableQuery = useQuery({
     queryKey: ["tableData"],
