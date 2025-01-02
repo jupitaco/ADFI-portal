@@ -56,8 +56,8 @@ import {
   exportAsPNG,
   exportAsXML,
 } from "../exports";
-import { logTrace } from "@/app/[locale]/utils/logger";
 import ShowScroll from "@/app/[locale]/components/ShowScroll";
+import { useTranslations } from "next-intl";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -101,6 +101,7 @@ const SingleIndicator = () => {
     convertLinkUrl(convertFieldName(param))
   );
   const [indicatorParam, setIndicatorParam] = useState("");
+  const t = useTranslations("SingleCountry");
 
   //const IndicatorTitle = indicatorState?.title;
   const IndicatorTitle =
@@ -206,11 +207,12 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
+  console.log("add>>>", additionalQuery?.data);
 
   useEffect(() => {
     if (additionalQuery?.data) {
       //console.log("add1 >", additionalData);
-      //console.log("add2 >", additionalQuery?.data);
+      console.log("add2 >", additionalQuery?.data);
       // console.log(
       //   "structured",
       //   transformKeywordData(
@@ -799,10 +801,11 @@ const SingleIndicator = () => {
 
                 <div className={style.table}>
                   <div className={style.tableTop}>
-                    <p>Country</p>
-                    <p>Most recent year</p>
-                    <p>Value</p>
-                    <p>Trend</p>
+                    <p>{t("country")}</p>
+
+                    <p>{t("rec")}</p>
+                    <p>{t("val")}</p>
+                    <p>{t("trend")}</p>
                   </div>
                   {tableQuery?.isLoading && (
                     <div className={style.loadingBx}>
@@ -863,7 +866,7 @@ const SingleIndicator = () => {
                     className=" ml-2 text-green-950 "
                     style={{ fontSize: "20px" }}
                   >
-                    Download
+                    {t("dLoad")}
                   </p>
                 </div>
                 <div className={style.downloadLinks}>
@@ -910,7 +913,7 @@ const SingleIndicator = () => {
                   className=" text-green-950"
                   style={{ fontSize: "20px", fontWeight: "500" }}
                 >
-                  Explore popular indicators
+                  {t("explore")}
                 </p>
                 <ul>
                   {/* <li>Population size</li> */}

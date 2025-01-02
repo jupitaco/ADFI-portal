@@ -1,18 +1,17 @@
 import React from "react";
 import style from "./Posts.module.scss";
+import { useTranslations } from "next-intl";
 
 const Posts = () => {
+  const t = useTranslations("PostsWidget");
   return (
     <>
       <div className={style.container}>
         <div className={style.content}>
           <div className={style.top}>
             <div className={style.title}>
-              <h2>Stay updated with ADFI blog posts </h2>
-              <p>
-                Discover insights and updates on digital financial inclusion
-                across Africa
-              </p>
+              <h2>{t("title")} </h2>
+              <p>{t("subtitle")}</p>
             </div>
           </div>
           <div className={style.grid}>

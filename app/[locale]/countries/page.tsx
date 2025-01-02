@@ -26,9 +26,10 @@ interface GroupedTitles {
 
 const Countries = () => {
   const [countriesList, setCountriesList] = useState<string[]>([]);
+  const [regionsList, setRegionsList] = useState<any>();
   const [activeLetter, setActiveLetter] = useState("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [isLoading, setIsLoading] = useState(true);
+  //const [isLoading, setIsLoading] = useState(true);
   const t = useTranslations("Countries");
 
   const countriesQuery = useQuery({
@@ -40,7 +41,7 @@ const Countries = () => {
         return res;
       }),
   });
-  console.log("countriesQuery", countriesQuery?.data?.data);
+  //console.log("countriesQuery", countriesQuery?.data?.data);
 
   const filterCountries = (countries: string[]) => {
     const excludedCountries = [
@@ -74,23 +75,19 @@ const Countries = () => {
         countriesQuery?.data?.data?.countries &&
         countriesQuery?.data?.data?.countries;
 
-      // const cleanedTitles = data
-      //   //.map((item: any) => item.trim())
-      //   .filter(
-      //     (value: any, index: any, self: any) => self.indexOf(value) === index
-      //   )
-      //   .sort();
-      // console.log("cleanedTitles", cleanedTitles);
-
       const cleanedCountries = filterCountries(
         countriesQuery?.data?.data?.countries
       );
+      const regions = Array.from(new Set(countriesQuery?.data?.data?.regions));
       setCountriesList(cleanedCountries);
-      console.log("cleaned", cleanedCountries);
+      console.log("regions", regions);
+
+      //console.log("cleaned", cleanedCountries);
+      setRegionsList(regions);
     }
   }, [countriesQuery?.data]);
 
-  console.log("countries list", countriesList);
+  //console.log("countries list", countriesList);
 
   const uniqueFirstLetters = Array.from(
     new Set(
@@ -204,8 +201,20 @@ const Countries = () => {
                     </div>
                   </div>
                 ))}
+
                 <div className={style.regions}>
-                  <h4>Regions</h4>
+                  <h4>{t("regions")}</h4>
+
+                  {regionsList.map((region: any) => (
+                    <Link
+                      href={
+                        `/country/${cleanUrlPath(region)}` as "/country/:slug"
+                      }
+                      className={style.region}
+                    >
+                      <p>{region}</p>
+                    </Link>
+                  ))}
 
                   {/* <Link href="/country/central_africa">
                     <p>Central Africa</p>

@@ -2,6 +2,7 @@
 import { CircularProgress } from "@mui/material";
 import React, { useState } from "react";
 import style from "./Subscribe.module.scss";
+import { useTranslations } from "next-intl";
 
 const SubscribeForm = ({ status, message, onValidated }: any) => {
   const [email, setEmail] = useState<any>("");
@@ -31,12 +32,14 @@ const SubscribeForm = ({ status, message, onValidated }: any) => {
     return formattedMessage ? formattedMessage : null;
   };
 
+  const t = useTranslations("SubscribeWidget");
+
   return (
     <>
       <form onSubmit={handleSubmit} className={style.subFields}>
         <input
           type="text"
-          placeholder="Name"
+          placeholder={t("name")}
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -52,7 +55,7 @@ const SubscribeForm = ({ status, message, onValidated }: any) => {
           {status === "sending" ? (
             <CircularProgress color="inherit" size="20px" />
           ) : (
-            "Subscribe"
+            t("btn")
           )}
         </button>
       </form>

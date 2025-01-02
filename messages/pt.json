@@ -55,6 +55,20 @@
     "box3": "Ver os indicadores mais pesquisados",
     "box3Btn": "Ver os dados"
   },
+  "PostsWidget": {
+    "title": "Mantenha-se atualizado com as postagens do blog do ADFI",
+    "subtitle": "Descubra insights e atualizações sobre inclusão financeira digital em toda a África"
+  },
+  "ReportsWidget": {
+    "title": "Acessar os relatórios do ADFI",
+    "subtitle": "Visualizar e baixar relatórios abrangentes na África"
+  },
+  "SubscribeWidget": {
+    "title": "Inscreva-se na newsletter do ADFI",
+    "subtitle": "Mantenha-se atualizado com a newsletter trimestral do ADFI, apresentando os últimos blogs e entrevistas, notícias, atualizações de projetos e listagens de eventos relacionados à inclusão financeira digital na África.",
+    "name": "Nome",
+    "btn": "Inscrever-se"
+  },
   "Footer": {
     "address": "Grupo do Banco Africano de Desenvolvimento Torre B, Cidade Administrativa, 6º andar Avenida Jean Paul II, Plateau Abidjan, Costa do Marfim",
     "about": "Sobre nós",
@@ -162,7 +176,8 @@
   "Countries": {
     "title": "Países e regiões",
     "subtitle": "Explore os dados nacionais e regionais pesquisando localizações específicas ou selecionando a partir da lista alfabética abaixo.",
-    "searchPlaceHolder": "Pesquisar por país ou região..."
+    "searchPlaceHolder": "Pesquisar por país ou região...",
+    "regions": "Regiões"
   },
   "SingleCountry": {
     "placeHolder": "Pesquise e compare indicadores em toda a África, entre países e mais",
@@ -179,7 +194,8 @@
     "trend": "Tendência",
     "dLoad": "Baixar",
     "explore": "Explorar indicadores populares",
-    "noData": "Nenhum dado disponível"
+    "noData": "Nenhum dado disponível",
+    "country": "País"
   },
   "Indicators": {
     "title": "Indicadores",

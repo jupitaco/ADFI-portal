@@ -55,6 +55,20 @@
     "box3": "See the most searched indicators",
     "box3Btn": "See data"
   },
+  "PostsWidget": {
+    "title": "Stay updated with ADFI blog posts",
+    "subtitle": "Discover insights and updates on digital financial inclusion across Africa"
+  },
+  "ReportsWidget": {
+    "title": "Access ADFI Reports",
+    "subtitle": "View and download comprehensive reports in Africa"
+  },
+  "SubscribeWidget": {
+    "title": "Subscribe to ADFI Newsletter",
+    "subtitle": "Stay updated with ADFI's quarterly newsletter showcasing the latest blogs and interviews, news, project updates and event listings related to digital financial inclusion in Africa.",
+    "name": "Name",
+    "btn": "Subscribe"
+  },
   "Footer": {
     "address": "African Development Bank Group Tour B, Cité Administrative, 6th Floor Avenue Jean Paul II, Plateau Abidjan, Côte d’Ivoire",
     "about": "About Us",
@@ -165,7 +179,8 @@
   "Countries": {
     "title": "Countries & Regions",
     "subtitle": "Explore country and regional data by searching for specific locations or selecting from the alphabetical list below.",
-    "searchPlaceHolder": "Search for country or region..."
+    "searchPlaceHolder": "Search for country or region...",
+    "regions": "Regions"
   },
   "SingleCountry": {
     "placeHolder": "Search and compare indicators across Africa, between countries, and more",
@@ -182,7 +197,8 @@
     "trend": "Trend",
     "dLoad": "Download",
     "explore": "Explore popular indicators",
-    "noData": "No data available"
+    "noData": "No data available",
+    "country": "Country"
   },
   "Indicators": {
     "title": "Indicators",

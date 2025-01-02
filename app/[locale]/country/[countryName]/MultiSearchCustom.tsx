@@ -3,7 +3,10 @@ import { X } from "lucide-react";
 
 import style from "./Country.module.scss";
 import { useQuery } from "@tanstack/react-query";
-import { publicRequest } from "@/app/[locale]/utils/requestMethods";
+import {
+  customPublicRequest,
+  publicRequest,
+} from "@/app/[locale]/utils/requestMethods";
 import { cleanAndUniqueTitles } from "@/app/[locale]/utils/format";
 import { useRouter } from "next/navigation";
 
@@ -75,17 +78,17 @@ const SearchMultiTagInput: React.FC<Props> = ({
   // Debounce the search query
   const debouncedQuery = useDebounce(inputValue, 400);
 
-  const countriesEndpoint = "/jsonapi/node/all_countries?page[limit]=999";
-  // const indicatorsEndpoint =
-  //   "/jsonapi/node/indicators_and_metrics?page[limit]=999";
-
   const countriesQuery = useQuery({
-    queryKey: ["countries"],
+    queryKey: ["h_countries", inputValue],
     queryFn: async () =>
-      await publicRequest.get(countriesEndpoint).then((res: any) => {
+      await customPublicRequest(
+        `adfistreamone/countries-names/wildcard/search?query=${inputValue}`
+      ).then((res: any) => {
         return res?.data;
       }),
   });
+
+  console.log("countries_ <<Query", countriesQuery);
 
   // Memoize the fetch function
   const fetchResults = useCallback(
@@ -102,7 +105,6 @@ const SearchMultiTagInput: React.FC<Props> = ({
 
         const combinedResults: SearchResult[] = [
           ...cleanAndUniqueTitles(countriesData, "country"),
-          // ...cleanAndUniqueTitles(indicatorsData, "indicator"),
         ]
           .filter((item) =>
             item.title.toLowerCase().includes(inputValue.toLowerCase())
@@ -120,9 +122,59 @@ const SearchMultiTagInput: React.FC<Props> = ({
     [countriesQuery?.data]
   );
 
+  // Memoize the fetch function
+  const fetchResultss = useCallback(
+    async (inputValue: string) => {
+      if (!inputValue) {
+        setResults([]);
+        return;
+      }
+      //console.log("searchQuery", searchQuery);
+
+      try {
+        const countriesData: [] = await countriesQuery?.data;
+
+        const filterCountries = (countries: string[]) => {
+          const excludedCountries = [
+            "East African",
+            "East Africa",
+            "Southern Africa",
+            "Africa",
+            "West Africa",
+            "Central Africa",
+            "Central Republic African",
+          ];
+
+          // First remove duplicates using Array.from() for better compatibility
+          const uniqueCountries = Array.from(new Set(countries));
+
+          // Then filter out excluded countries
+          return uniqueCountries.filter(
+            (country) =>
+              !excludedCountries.some((excluded) =>
+                country.toLowerCase().includes(excluded.toLowerCase())
+              )
+          );
+        };
+        const filteredCountries = filterCountries(countriesData);
+
+        console.log("filteredCountries", filteredCountries);
+
+        //setResults(filteredCountries);
+      } catch (error) {
+        console.error("Error fetching search results:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [countriesQuery?.data]
+  );
+
   // Effect that triggers on debounced query changes
   useEffect(() => {
-    fetchResults(debouncedQuery);
+    const fetch = fetchResults(debouncedQuery);
+    console.log("fetch", fetch);
+    fetchResultss(debouncedQuery);
   }, [debouncedQuery, fetchResults]);
 
   const addTag = (result: SearchResult) => {
