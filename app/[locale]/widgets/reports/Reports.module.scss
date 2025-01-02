@@ -36,12 +36,12 @@
   height: 48px;
 }
 .title {
+  text-align: center;
   h2 {
     font-size: 2rem;
     font-weight: 500;
     color: $headingColor;
     line-height: 40px;
-    text-align: center;
   }
   p {
     color: $textColor;

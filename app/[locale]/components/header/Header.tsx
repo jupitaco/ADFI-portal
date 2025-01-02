@@ -229,7 +229,7 @@ const Header = () => {
         };
         const filteredCountries = filterCountries(countriesData);
 
-        console.log("indicators data", indicatorsData);
+        // console.log("indicators data", indicatorsData);
 
         const countriesWithType =
           filteredCountries?.map((countryName: any) => ({

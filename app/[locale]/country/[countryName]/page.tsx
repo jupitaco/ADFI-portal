@@ -12,8 +12,11 @@ import {
 } from "@/app/[locale]/utils/format";
 import Link from "next/link";
 
-import { useQuery } from "@tanstack/react-query";
-import { publicRequest } from "@/app/[locale]/utils/requestMethods";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  customPublicRequest,
+  publicRequest,
+} from "@/app/[locale]/utils/requestMethods";
 import { CircularProgress } from "@mui/material";
 
 import {
@@ -79,10 +82,33 @@ const SingleCountry = () => {
   const [exportData, setExportData] = useState<any>([]);
 
   const sidebarRef = useRef<HTMLDivElement>(null);
-  // Priority 1: Socio and Digital (fetch immediately)
 
   const countryMain = `${currentCountry.replaceAll("_", " ")} `;
   const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
+
+  // //
+
+  const indiObj = {
+    countries: ["Nigeria"],
+  };
+
+  const indiMutation = useMutation({
+    mutationFn: async () =>
+      customPublicRequest?.post(
+        `adfistreamone/get-all-indicators/by-countries`,
+        indiObj
+      ),
+    onError: (err: any) => {
+      console.log("err", err);
+    },
+    onSuccess: (res: any) => {
+      console.log("res>>>", res?.data);
+    },
+  });
+
+  useEffect(() => {
+    indiMutation.mutate();
+  }, []);
 
   // //
   const socialQuery = useQuery({
@@ -445,6 +471,8 @@ const SingleCountry = () => {
       setExportData(MsmeExport);
     }
   };
+
+  //console.log("country digital", countryOneDigital);
 
   return (
     <>

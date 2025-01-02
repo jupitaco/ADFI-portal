@@ -6,6 +6,7 @@ import Image from "next/image";
 
 import Empty from "./empty.png";
 import download from "./download.svg";
+import { useTranslations } from "next-intl";
 
 const Reports = ({ data, isLoading }: any) => {
   const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
@@ -14,15 +15,17 @@ const Reports = ({ data, isLoading }: any) => {
   const handleDownload = (link: string) => {
     //do something
   };
-
+  const t = useTranslations("ReportsWidget");
   return (
     <>
       <div className={style.container}>
         <div className={style.content}>
           <div className={style.top}>
             <div className={style.title}>
-              <h2>Access ADFI Reports</h2>
-              <p>View and download comprehensive reports in Africa</p>
+              <h2>{t("title")} </h2>
+              <p>{t("subtitle")}</p>
+              {/* <h2>Access ADFI Reports</h2>
+              <p>View and download comprehensive reports in Africa</p> */}
             </div>
           </div>
 

@@ -1,5 +1,11 @@
 "use client";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import Slider from "react-slick";
 import { useTranslations } from "next-intl";
 //import { getTranslations } from "next-intl/server";
@@ -17,7 +23,7 @@ import Reports from "../widgets/reports/Reports";
 // import RightOn from "./assets/righton.svg";
 import Posts from "../widgets/posts/Posts";
 //import SearchBox from "./SearchBox";
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import {
@@ -27,6 +33,7 @@ import {
   convertFieldNameRe,
 } from "../utils/format";
 import DataSlider from "./DataSlider";
+import { IndicatorContext } from "../context/IndicatorContext";
 
 const useDebounce = <T,>(value: T, delay: number): T => {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -262,6 +269,28 @@ const PortalHome = () => {
 
   //for async functions
   //const t = await getTranslations("Homepage");
+  const router = useRouter();
+  const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
+
+  const handleIndicator = (indicator: any) => {
+    setIndicatorState({
+      ...indicatorState,
+      title: indicator && convertFieldName(indicator).replace(/\//g, "_"),
+    });
+    localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    setSearchQuery("");
+    router.push(
+      indicator &&
+        (`/indicator/${cleanUrlPath(
+          convertFieldName(indicator).replace(/\//g, "_")
+        )}` as "/indicator/:slug")
+    );
+  };
+
+  const handleCountry = (country: any) => {
+    setSearchQuery("");
+    router.push(`/country/${country}` as "/country/:slug");
+  };
 
   return (
     <>
@@ -315,13 +344,11 @@ const PortalHome = () => {
                     ) : results.length > 0 ? (
                       <>
                         {results.map((result: any, index: any) => (
-                          <Link
-                            href={
+                          <div
+                            onClick={
                               result.type === "country"
-                                ? (`/country/${result.name}` as "/country/:slug")
-                                : (`/indicator/${encodeURIComponent(
-                                    result.indicatorName
-                                  )}` as "/indicator/:slug")
+                                ? () => handleCountry(result?.name)
+                                : () => handleIndicator(result?.indicatorName)
                             }
                             key={`${result.type}-${
                               result.name || result.indicatorName
@@ -336,7 +363,7 @@ const PortalHome = () => {
                             <div className={style.resTag}>
                               <p>{result.type}</p>
                             </div>
-                          </Link>
+                          </div>
                         ))}
                       </>
                     ) : results.length === 0 ? (

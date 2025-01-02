@@ -55,6 +55,20 @@
     "box3": "Voir les indicateurs les plus recherchés",
     "box3Btn": "Voir les données"
   },
+  "PostsWidget": {
+    "title": "Restez informé avec les articles de blog d'ADFI",
+    "subtitle": "Découvrez des perspectives et des mises à jour sur l'inclusion financière numérique à travers l'Afrique"
+  },
+  "ReportsWidget": {
+    "title": "Accéder aux rapports de l'ADFI",
+    "subtitle": "Voir et télécharger des rapports complets en Afrique"
+  },
+  "SubscribeWidget": {
+    "title": "Abonnez-vous à la newsletter de l'ADFI",
+    "subtitle": "Restez informé grâce à la newsletter trimestrielle de l'ADFI présentant les derniers articles de blog et interviews, actualités, mises à jour de projets et listes d'événements liés à l'inclusion financière numérique en Afrique.",
+    "name": "Nom",
+    "btn": "S'abonner"
+  },
   "Footer": {
     "address": "Groupe de la Banque Africaine de Développement Tour B, Cité Administrative, 6e étage Avenue Jean Paul II, Plateau Abidjan, Côte d’Ivoire",
     "about": "À propos de nous",
@@ -162,7 +176,8 @@
   "Countries": {
     "title": "Pays et régions",
     "subtitle": "Explorez les données nationales et régionales en recherchant des régions spécifiques ou en sélectionnant dans la liste alphabétique ci-dessous.",
-    "searchPlaceHolder": "Rechercher un pays ou une région..."
+    "searchPlaceHolder": "Rechercher un pays ou une région...",
+    "regions": "Régions"
   },
   "SingleCountry": {
     "placeHolder": "Recherchez et comparez les indicateurs à travers l'Afrique, entre les pays, et plus encore",
@@ -179,7 +194,8 @@
     "trend": "Tendance",
     "dLoad": "Télécharger",
     "explore": "Explorer les indicateurs populaires",
-    "noData": "Aucune donnée disponible"
+    "noData": "Aucune donnée disponible",
+    "country": "Pays"
   },
   "Indicators": {
     "title": "Indicateurs",
