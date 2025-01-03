@@ -164,7 +164,7 @@ const Header = () => {
   //const endpoint = `jsonapi/node/database_reports`;
 
   const countriesQuery = useQuery({
-    queryKey: ["h_countries", searchQuery],
+    queryKey: ["h_countries", searchQuery.length >= 1],
     queryFn: async () =>
       await customPublicRequest(
         `adfistreamone/countries-names/wildcard/search?query=${searchQuery}`

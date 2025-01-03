@@ -88,7 +88,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
       }),
   });
 
-  console.log("countries_ <<Query", countriesQuery);
+  //console.log("countries_ <<Query", countriesQuery);
 
   // Memoize the fetch function
   const fetchResults = useCallback(
