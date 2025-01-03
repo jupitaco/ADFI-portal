@@ -31,6 +31,7 @@ const Countries = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   //const [isLoading, setIsLoading] = useState(true);
   const t = useTranslations("Countries");
+  const g = useTranslations("General");
 
   const countriesQuery = useQuery({
     queryKey: ["allCountries"],
@@ -174,7 +175,7 @@ const Countries = () => {
         {countriesQuery?.isLoading ? (
           <div className={style.loadingBx}>
             <CircularProgress color="inherit" size="50px" />
-            <p className="mt-4">Data Loading...</p>
+            <p className="mt-4">{g("load")}</p>
           </div>
         ) : (
           <div className={style.countryGroups}>

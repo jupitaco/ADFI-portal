@@ -13,14 +13,16 @@ import { CircularProgress } from "@mui/material";
 import { IndicatorContext } from "../context/IndicatorContext";
 import { useRouter } from "@/i18n/routing";
 import ShowScroll from "../components/ShowScroll";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const Indicators = () => {
   const router = useRouter();
 
   const [currentView, setCurrentView] = useState("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [currentLang, setCurrentLang] = useState("english");
   const t = useTranslations("Indicators");
+  const g = useTranslations("General");
   //const [results, setResults] = useState<any>([]);
 
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
@@ -44,7 +46,7 @@ const Indicators = () => {
           return res?.data;
         }),
   });
-  //console.log("indi query", indQuery?.data);
+  console.log("indi query", indQuery?.data);
 
   const indicatorSelect = (indicator: any) => {
     setIndicatorState({
@@ -74,12 +76,26 @@ const Indicators = () => {
   // searchQuery.length >= 3 &&
   //   console.log("searchIndicatorQuery", searchIndicatorQuery?.data);
 
+  const locale = useLocale();
+
+  console.log("locale", locale);
+
+  useEffect(() => {
+    if (locale === "en") {
+      setCurrentLang("english");
+    } else if (locale === "fr") {
+      setCurrentLang("french");
+    } else if (locale === "pt") {
+      setCurrentLang("portuguese");
+    }
+  }, [locale]);
+
   return (
     <div className={style.container}>
       {indQuery.isLoading ? (
         <div className={style.loadingBx}>
           <CircularProgress color="inherit" size="50px" />
-          <p className="mt-4">Data Loading...</p>
+          <p className="mt-4">{g("load")}</p>
         </div>
       ) : (
         <div className={style.content}>
@@ -170,13 +186,17 @@ const Indicators = () => {
                   <div className={style.indicators}>
                     {indQuery?.data?.financial_inclusion &&
                       indQuery?.data?.financial_inclusion.map((indi: any) => (
-                        <div key={indi} onClick={() => indicatorSelect(indi)}>
-                          <p>{indi && convertFieldName(indi)}</p>
+                        <div
+                          key={indi}
+                          onClick={() => indicatorSelect(indi?.english)}
+                        >
+                          <p>{indi && convertFieldName(indi?.[currentLang])}</p>
                         </div>
                       ))}
                   </div>
                 </div>
               )}
+
               {(currentView === "All" || currentView === "Digital") && (
                 <div className={style.indicatorGroup}>
                   <h4>Digital Infrastructure</h4>
@@ -196,74 +216,13 @@ const Indicators = () => {
                     {indQuery?.data?.digital_infrastructure &&
                       indQuery?.data?.digital_infrastructure.map(
                         (indi: any) => (
-                          <div key={indi} onClick={() => indicatorSelect(indi)}>
-                            <p>{indi && convertFieldName(indi)}</p>
-                          </div>
-                        )
-                      )}
-                  </div>
-                </div>
-              )}
-
-              {(currentView === "All" || currentView === "Policy") && (
-                <div className={style.indicatorGroup}>
-                  <h4>Policy & Regulations</h4>
-
-                  <div className={style.indicators}>
-                    {indQuery?.data?.policy_and_regulation &&
-                      indQuery?.data?.policy_and_regulation.map((indi: any) => (
-                        <div key={indi} onClick={() => indicatorSelect(indi)}>
-                          <p>{indi && convertFieldName(indi)}</p>
-                        </div>
-                      ))}
-                  </div>
-                </div>
-              )}
-              {(currentView === "All" || currentView === "Development") && (
-                <div className={style.indicatorGroup}>
-                  <h4>MSME Development</h4>
-                  {/* <div className={style.subTabs}>
-                  <div
-                    className={style.subTab + " " + style.subTabActive}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    All
-                  </div>
-                  <div
-                    className={style.subTab}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    Electricity coverage
-                  </div>
-                  <div
-                    className={style.subTab}
-                    //onClick={() => setCurrentView("Socio-economic")}
-                  >
-                    Identity
-                  </div>
-                </div> */}
-
-                  <div className={style.indicators}>
-                    {indQuery?.data?.msme_development &&
-                      indQuery?.data?.msme_development.map((indi: any) => (
-                        <div key={indi} onClick={() => indicatorSelect(indi)}>
-                          <p>{indi && convertFieldName(indi)}</p>
-                        </div>
-                      ))}
-                  </div>
-                </div>
-              )}
-              {(currentView === "All" || currentView === "Socio-economic") && (
-                <div className={style.indicatorGroup}>
-                  <h4>Socio-Economic Overview</h4>
-                  <div className={style.subTabs}></div>
-
-                  <div className={style.indicators}>
-                    {indQuery?.data?.socio_economic_overview &&
-                      indQuery?.data?.socio_economic_overview.map(
-                        (indi: any) => (
-                          <div key={indi} onClick={() => indicatorSelect(indi)}>
-                            <p>{indi && convertFieldName(indi)}</p>
+                          <div
+                            key={indi}
+                            onClick={() => indicatorSelect(indi?.english)}
+                          >
+                            <p>
+                              {indi && convertFieldName(indi?.[currentLang])}
+                            </p>
                           </div>
                         )
                       )}
@@ -279,7 +238,9 @@ const Indicators = () => {
                   Object.entries(searchIndicatorQuery?.data).map(
                     ([key]: any) => (
                       <div key={key} onClick={() => indicatorSelect(key)}>
-                        <p>{capitalizeFirstLetter(convertFieldName(key))}</p>
+                        <p>
+                          {key && capitalizeFirstLetter(convertFieldName(key))}
+                        </p>
                       </div>
                     )
                   )

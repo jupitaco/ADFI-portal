@@ -202,6 +202,11 @@
     "subtitle": "Consultez les indicateurs de l'inclusion financière numérique en Afrique pour accéder aux données détaillées disponibles.",
     "searchPlaceHolder": "Rechercher un indicateur..."
   },
+  "SingleIndicator": {
+    "tabletitle": "Pays sélectionnés et leurs données",
+    "tableSubtitle": "Voici une liste des pays sélectionnés et leurs données pour l'indicateur choisi.",
+    "placeText": "Recherchez et comparez des indicateurs à travers l'Afrique, entre les pays et plus encore."
+  },
   "Case studies": {
     "title": "Études de cas et rapports",
     "subtitle": "Tous les rapports, guides, études de cas pour tous les profils de pays et leurs auteurs peuvent être consultés",
