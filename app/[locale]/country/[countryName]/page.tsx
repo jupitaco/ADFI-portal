@@ -102,7 +102,7 @@ const SingleCountry = () => {
       console.log("err", err);
     },
     onSuccess: (res: any) => {
-      console.log("res>>>", res?.data);
+      console.log("current data", res?.data);
     },
   });
 
@@ -257,6 +257,7 @@ const SingleCountry = () => {
   };
 
   const countryOneSocial = socialQuery?.data ? socialQuery?.data : {};
+  console.log("wanted data countryOneSocial .....", countryOneSocial);
 
   const countryOneDigital = digitalQuery?.data ? digitalQuery?.data : {};
   const countryOneFinancial = financialQuery?.data ? financialQuery?.data : {};
@@ -452,21 +453,21 @@ const SingleCountry = () => {
         field: key,
         values: allObjects.map((obj) => obj[key]),
       }));
-      console.log("combined result", combinedResult);
+      // console.log("combined result", combinedResult);
     } else if (view === "Socio-economic") {
       setExportData(socialExport);
     } else if (view === "Digital") {
       setExportData(digitalExport);
-      console.log("digital export>", digitalExport);
+      // console.log("digital export>", digitalExport);
     } else if (view === "Financial") {
       setExportData(financialExport);
-      console.log("financial export>", financialExport);
+      // console.log("financial export>", financialExport);
     } else if (view === "Payments") {
       setExportData(paymentExport);
-      console.log("payment export>", paymentExport);
+      // console.log("payment export>", paymentExport);
     } else if (view === "Policy") {
       setExportData(policyExport);
-      console.log("policy export>", policyExport);
+      // console.log("policy export>", policyExport);
     } else if (view === "Development") {
       setExportData(MsmeExport);
     }

@@ -62,7 +62,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
 }) => {
   //const [tags, setTags] = useState<SearchResult[]>([]);
   const [inputValue, setInputValue] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<any>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const TAG_LIMIT = 6;
 
@@ -79,7 +79,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
   }, [currentCountry]);
 
   const countriesQuery = useQuery({
-    queryKey: ["h_countries", inputValue],
+    queryKey: ["i_countries", inputValue],
     queryFn: async () =>
       await customPublicRequest(
         `adfistreamone/countries-names/wildcard/search?query=${inputValue}`
@@ -104,26 +104,14 @@ const SearchMultiTagInput: React.FC<Props> = ({
         const countriesData: [] = await countriesQuery?.data;
 
         const filterCountries = (countries: string[]) => {
-          const excludedCountries = [
-            "East African",
-            "East Africa",
-            "Southern Africa",
-            "Africa",
-            "West Africa",
-            "Central Africa",
-            "Central Republic African",
-          ];
-
           // First remove duplicates using Array.from() for better compatibility
           const uniqueCountries = Array.from(new Set(countries));
 
+          console.log("uniqueCountries...", uniqueCountries);
+          console.log("country data...", countriesData);
+
           // Then filter out excluded countries
-          return uniqueCountries.filter(
-            (country) =>
-              !excludedCountries.some((excluded) =>
-                country.toLowerCase().includes(excluded.toLowerCase())
-              )
-          );
+          return uniqueCountries;
         };
         const filteredCountries = filterCountries(countriesData);
 
@@ -131,22 +119,18 @@ const SearchMultiTagInput: React.FC<Props> = ({
 
         const countriesWithType =
           filteredCountries?.map((countryName: any) => ({
-            name: countryName,
+            title: countryName,
             type: "country",
           })) || [];
-
-        // const regionsWithType =
-        //   indicatorsData?.map((item: any) => ({
-        //     ...item,
-        //     type: "indicator",
-        //   })) || [];
 
         // Combine the arrays
         const combinedResults = [...countriesWithType];
 
-        console.log("combinedResults", combinedResults);
+        //console.log("combinedResults", combinedResults);
 
-        //setResults(combinedResults);
+        console.log("countriesWithType", countriesWithType);
+
+        setResults(combinedResults);
       } catch (error) {
         console.error("Error fetching search results:", error);
       } finally {
@@ -280,16 +264,16 @@ const SearchMultiTagInput: React.FC<Props> = ({
                 <div className="p-2">Loading...</div>
               ) : results.length > 0 ? (
                 <>
-                  {results.map((result, index) => (
+                  {results.map((result: any, index: any) => (
                     <div
                       key={`${result.type}-${result.title}-${index}`}
                       className={style.result}
                       onClick={() => addTag(result)}
                     >
                       <p>{result.title}</p>
-                      <div className={style.resTag}>
+                      {/* <div className={style.resTag}>
                         <p>{result.type}</p>
-                      </div>
+                      </div> */}
                     </div>
                   ))}
                 </>

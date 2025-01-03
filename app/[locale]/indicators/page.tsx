@@ -23,6 +23,7 @@ const Indicators = () => {
   const [currentLang, setCurrentLang] = useState("english");
   const t = useTranslations("Indicators");
   const g = useTranslations("General");
+  const c = useTranslations("SingleCountry");
   //const [results, setResults] = useState<any>([]);
 
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
@@ -108,39 +109,39 @@ const Indicators = () => {
                   className={style.tab}
                   onClick={() => setCurrentView("All")}
                 >
-                  All
+                  {c("all")}
                 </div>
 
                 <div
                   className={style.tab}
                   onClick={() => setCurrentView("Financial")}
                 >
-                  Financial inclusion
+                  {c("fin")}
                 </div>
                 <div
                   className={style.tab}
                   onClick={() => setCurrentView("Digital")}
                 >
-                  Digital Infrastructure
+                  {c("dig")}
                 </div>
 
                 <div
                   className={style.tab}
                   onClick={() => setCurrentView("Policy")}
                 >
-                  Policy & Regulations
+                  {c("pol")}
                 </div>
                 <div
                   className={style.tab}
                   onClick={() => setCurrentView("Development")}
                 >
-                  MSME Development
+                  {c("msm")}
                 </div>
                 <div
                   className={style.tab}
                   onClick={() => setCurrentView("Socio-economic")}
                 >
-                  Socio-Economic Overview
+                  {c("socio")}
                 </div>
               </div>
               <div className={style.searchBox}>
@@ -180,7 +181,7 @@ const Indicators = () => {
               <ShowScroll />
               {(currentView === "All" || currentView === "Financial") && (
                 <div className={style.indicatorGroup}>
-                  <h4>Financial Inclusion</h4>
+                  <h4> {c("fin")}</h4>
                   <div className={style.subTabs}></div>
 
                   <div className={style.indicators}>
@@ -199,22 +200,73 @@ const Indicators = () => {
 
               {(currentView === "All" || currentView === "Digital") && (
                 <div className={style.indicatorGroup}>
-                  <h4>Digital Infrastructure</h4>
+                  <h4>{c("dig")}</h4>
                   <div className={style.subTabs}></div>
 
-                  {/* <div className={style.indicators}>
-                    {digitalData &&
-                      Object.entries(digitalData)
-                        .slice(1)
-                        .map(([key]: any) => (
-                          <div key={key} onClick={() => indicatorSelect(key)}>
-                            <p>{convertFieldName(key)}</p>
-                          </div>
-                        ))}
-                  </div> */}
                   <div className={style.indicators}>
                     {indQuery?.data?.digital_infrastructure &&
                       indQuery?.data?.digital_infrastructure.map(
+                        (indi: any) => (
+                          <div
+                            key={indi}
+                            onClick={() => indicatorSelect(indi?.english)}
+                          >
+                            <p>
+                              {indi && convertFieldName(indi?.[currentLang])}
+                            </p>
+                          </div>
+                        )
+                      )}
+                  </div>
+                </div>
+              )}
+
+              {(currentView === "All" || currentView === "Policy") && (
+                <div className={style.indicatorGroup}>
+                  <h4>{c("pol")}</h4>
+                  <div className={style.subTabs}></div>
+
+                  <div className={style.indicators}>
+                    {indQuery?.data?.policy_and_regulation &&
+                      indQuery?.data?.policy_and_regulation.map((indi: any) => (
+                        <div
+                          key={indi}
+                          onClick={() => indicatorSelect(indi?.english)}
+                        >
+                          <p>{indi && convertFieldName(indi?.[currentLang])}</p>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
+
+              {(currentView === "All" || currentView === "Development") && (
+                <div className={style.indicatorGroup}>
+                  <h4>{c("msm")}</h4>
+                  <div className={style.subTabs}></div>
+
+                  <div className={style.indicators}>
+                    {indQuery?.data?.msme_development &&
+                      indQuery?.data?.msme_development.map((indi: any) => (
+                        <div
+                          key={indi}
+                          onClick={() => indicatorSelect(indi?.english)}
+                        >
+                          <p>{indi && convertFieldName(indi?.[currentLang])}</p>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
+
+              {(currentView === "All" || currentView === "Socio-economic") && (
+                <div className={style.indicatorGroup}>
+                  <h4>{c("socio")}</h4>
+                  <div className={style.subTabs}></div>
+
+                  <div className={style.indicators}>
+                    {indQuery?.data?.socio_economic_overview &&
+                      indQuery?.data?.socio_economic_overview.map(
                         (indi: any) => (
                           <div
                             key={indi}

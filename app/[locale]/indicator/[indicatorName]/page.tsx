@@ -154,19 +154,18 @@ const SingleIndicator = () => {
         }),
   });
 
-  useEffect(() => {
-    // if (afrQuery?.data) {
-    //const africaData: any = transformRegionData(afrQuery.data);
-    const africaData: any = transformDataOptimized(afrQuery?.data);
-    console.log("africaData", africaData);
+  const transformedBarData = (data: any, region = "Africa") => {
+    const mostRecentData = data?.at(-1);
 
-    setChartData(africaData || []);
-    //}
-  }, []);
-  console.log("afrQuery", afrQuery);
-
-  // console.log("optimiiiii", transformDataOptimized(afrQuery?.data));
-  // console.log("chartDataaaaaa", chartData);
+    return [
+      {
+        year: mostRecentData?.year, // Most recent year
+        region: "Africa", // Default region or provided region
+        value: mostRecentData?.value, // Value from the most recent year
+        otherData: transformDataOptimized(afrQuery?.data)[0]?.data, // Original data
+      },
+    ];
+  };
 
   function transformRegionData(data: any) {
     // Check if data is an array before filtering
@@ -207,10 +206,26 @@ const SingleIndicator = () => {
 
     return result;
   }
-  interface DataPoint {
-    totalValue: number;
-    year: string;
-  }
+
+  useEffect(() => {
+    // if (afrQuery?.data) {}
+    //const africaData: any = transformRegionData(afrQuery.data);
+    const africaData: any = transformDataOptimized(afrQuery?.data);
+    console.log("africaData", africaData);
+
+    setChartData(africaData || []);
+
+    const barData = transformedBarData(
+      transformDataOptimized(afrQuery?.data)[0]?.data
+    );
+    console.log("barData >>>>", barData);
+    setBarChartData(barData);
+  }, [afrQuery?.data]);
+  console.log("afrQuery", afrQuery);
+  console.log(
+    "bar data",
+    transformedBarData(transformDataOptimized(afrQuery?.data)[0]?.data)
+  );
 
   function transformDataOptimized(
     data: { totalValue: number; year: string }[]
@@ -307,20 +322,6 @@ const SingleIndicator = () => {
   //const additionalIndicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${encodedLocation}&filter[title][operator]=CONTAINS`;
   const additionalEndpointInd = `drupalconnection/indicators/all-groups/search/process-data?keyword=${IndicatorTitle}&title=${encodedLocation}`;
 
-  // const { data: additionalData } = useQuery({
-  //   queryKey: ["multipleIndicators2", locations],
-  //   queryFn: async () => {
-  //     const response = await fetch(additionalIndicatorEndpoint);
-  //     const data = await response.json();
-  //     return data.data;
-  //   },
-  //   enabled: locations.length >= 1, // Only run when locations array has items
-  //   // onSettled: (data:any, error:any) => {
-  //   //   if (!error) {
-  //   //     setFetchResults(prev => [...prev, ...data]);
-  //   //   }
-  //   // }
-  // });
   const additionalQuery = useQuery({
     queryKey: ["multipleIndicators", locations],
     queryFn: async () =>
@@ -511,12 +512,23 @@ const SingleIndicator = () => {
   };
 
   // data for map
-  const mapEndpoint = "/drupalconnection/polygon-geojson/enriched/filter";
+  //const mapEndpoint = "/drupalconnection/polygon-geojson/enriched/filter";
+  const mapEndpoint = `/adfistreamone/attach-indicator/to-geojson/all-countries?indicatorName=${indicatorParam}&year=${mapYear.toString()}`;
+
+  const mapQueryAll = useQuery({
+    queryKey: ["mapQuery1"],
+    queryFn: async () =>
+      await customPublicRequest(mapEndpoint).then((res: any) => {
+        return res?.data;
+      }),
+  });
+
+  console.log("map data", mapQueryAll?.data);
 
   const mapObj = {
-    countryNames: locations,
+    // countryNames: locations ,
     year: mapYear.toString(),
-    title: IndicatorTitle?.toLowerCase(),
+    title: indicatorParam,
   };
 
   const mapMutation = useMutation({
@@ -526,17 +538,19 @@ const SingleIndicator = () => {
     },
     onSuccess: (res: any) => {
       //queryClient.invalidateQueries({ queryKey: ["userCourses"] });
-      console.log("res>>>1", res?.data);
-      setMapData(res?.data);
+      console.log("map res 1", res?.data);
+      //setMapData(res?.data);
     },
   });
 
   useEffect(() => {
-    mapMutation.mutate();
+    // mapMutation.mutate();
     //console.log("locations tf?", locations);
-
     //set map data
-  }, [locations, mapYear]);
+    setMapData(mapQueryAll?.data);
+  }, [mapQueryAll?.data]);
+
+  console.log("map data", mapData);
 
   const allIndicatorsQuery = useQuery({
     queryKey: ["a_indicators"],
@@ -701,7 +715,7 @@ const SingleIndicator = () => {
                       />
                     )}
 
-                  {/* {currentChart === "bar" &&
+                  {currentChart === "bar" &&
                     barChartData &&
                     chartData.length >= 1 && (
                       <>
@@ -779,7 +793,7 @@ const SingleIndicator = () => {
 
                   {currentChart === "table" && chartData && (
                     <Table chartData={chartData} locations={locations} />
-                  )} */}
+                  )}
                 </div>
               )}
               <div className={style.tableContainer}>

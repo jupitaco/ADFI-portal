@@ -40,7 +40,7 @@ const MapOne = (props: any) => {
     setProjectionScale((prevScale) => Math.max(25, prevScale - 25)); // Prevents scale from going below 5
   };
 
-  console.log("values", props?.mapData?.features);
+  //console.log("values", props?.mapData?.features);
 
   // function extractMinMaxValues(features: any): {
   //   minValue: number | null;
@@ -69,20 +69,20 @@ const MapOne = (props: any) => {
     minVal: number | null;
     maxVal: number | null;
   } {
-    console.log(
-      "🚀 Starting value extraction with features:",
-      features?.length,
-      "items"
-    );
+    // console.log(
+    //   "🚀 Starting value extraction with features:",
+    //   features?.length,
+    //   "items"
+    // );
 
     // Log features with values
-    console.log(
-      "📊 Features with values:",
-      features &&
-        features
-          .filter((f: any) => "value" in f)
-          .map((f: any) => ({ id: f.id, value: f.value }))
-    );
+    // console.log(
+    //   "📊 Features with values:",
+    //   features &&
+    //     features
+    //       .filter((f: any) => "value" in f)
+    //       .map((f: any) => ({ id: f.id, value: f.value }))
+    // );
 
     // Filter and convert values
     const values =
@@ -99,11 +99,11 @@ const MapOne = (props: any) => {
           return hasValue;
         })
         .map((feature: any) => {
-          console.log("🔄 Processing feature:", {
-            id: feature.id,
-            originalValue: feature.value,
-            valueType: typeof feature.value,
-          });
+          // console.log("🔄 Processing feature:", {
+          //   id: feature.id,
+          //   originalValue: feature.value,
+          //   valueType: typeof feature.value,
+          // });
 
           // Convert string to number if necessary
           const numValue =
@@ -111,37 +111,37 @@ const MapOne = (props: any) => {
               ? parseFloat(feature.value)
               : feature.value;
 
-          console.log("➡️ Converted value:", {
-            id: feature.id,
-            originalValue: feature.value,
-            convertedValue: numValue,
-            isValid: !isNaN(numValue),
-          });
+          // console.log("➡️ Converted value:", {
+          //   id: feature.id,
+          //   originalValue: feature.value,
+          //   convertedValue: numValue,
+          //   isValid: !isNaN(numValue),
+          // });
 
           return numValue;
         })
         .filter((value: any) => {
           const isValid = !isNaN(value);
           if (!isValid) {
-            console.log("❌ Invalid numeric value detected:", value);
+            //console.log("❌ Invalid numeric value detected:", value);
           }
           return isValid;
         });
 
-    console.log("📝 Final processed values:", values);
+    //console.log("📝 Final processed values:", values);
 
     // If no valid values found, return null for both
     if (values?.length === 0) {
-      console.log("⚠️ No valid values found, returning null");
+      //console.log("⚠️ No valid values found, returning null");
       return { minVal: null, maxVal: null };
     }
 
     const result = {
-      minVal: Math.min(...values),
-      maxVal: Math.max(...values),
+      minVal: values && Math.min(...values),
+      maxVal: values && Math.max(...values),
     };
 
-    console.log("✅ Final result:", result);
+    //console.log("✅ Final result:", result);
 
     return result;
   }
@@ -150,9 +150,9 @@ const MapOne = (props: any) => {
   // const maxValue = 30000000;
   // const minValue = Math.floor(Math.min(...allValues) / 10) * 10;
   // const maxValue = Math.ceil(Math.max(...allValues) / 10) * 10;
-  console.log("🏁 Starting min/max extraction");
+  //console.log("🏁 Starting min/max extraction");
   const result = extractMinMaxValues(props?.mapData?.features);
-  console.log("🎯 Final output:", result);
+  //console.log("🎯 Final output:", result);
 
   return (
     <>
