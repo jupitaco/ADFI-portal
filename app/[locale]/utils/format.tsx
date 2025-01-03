@@ -1,4 +1,8 @@
 export function formatNumber(value: string | number): string {
+  if (value === null || value === undefined) {
+    return "N/A"; // Handle null or undefined values
+  }
+
   const strValue = value.toString();
 
   if (strValue.includes("%")) {
@@ -16,6 +20,19 @@ export function formatNumber(value: string | number): string {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
+  }
+}
+
+export function removePercentage(value: string): string {
+  // if (typeof value === "string" && value.includes("%")) {
+  //   return parseFloat(value.replace("%", ""));
+  // } else {
+  //   return typeof value === "number" ? value : 0;
+  // }
+  if (typeof value === "string" && value.includes("%")) {
+    return value.replace("%", "");
+  } else {
+    return value;
   }
 }
 
@@ -140,6 +157,16 @@ export const cleanUrlPath = (url: string): string => {
 };
 
 export function convertFieldName(machineName: string): string {
+  if (typeof machineName !== "string") {
+    const readableInput =
+      typeof machineName === "object" && machineName !== null
+        ? JSON.stringify(machineName, null, 2) // Pretty-print the object
+        : machineName;
+
+    throw new TypeError(
+      `Input must be a string. Received: ${readableInput} (${typeof machineName})`
+    );
+  }
   return (
     machineName
       // Handle special character sequences first

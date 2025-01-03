@@ -13,6 +13,7 @@ import {
   customEncode,
   encodeParam,
   formatNumber,
+  removePercentage,
   repParenthesis,
   reverseConvertedFieldnames,
   underscores,
@@ -101,7 +102,9 @@ const SingleIndicator = () => {
     convertLinkUrl(convertFieldName(param))
   );
   const [indicatorParam, setIndicatorParam] = useState("");
-  const t = useTranslations("SingleCountry");
+  const [procTableData, setProcTableData] = useState<any[]>([]);
+  const c = useTranslations("SingleCountry");
+  const t = useTranslations("SingleIndicator");
 
   //const IndicatorTitle = indicatorState?.title;
   const IndicatorTitle =
@@ -109,6 +112,18 @@ const SingleIndicator = () => {
       ? localStorage.getItem("currentIndicator")
       : " ";
   // console.log("IndicatorTitle", IndicatorTitle);
+
+  useEffect(() => {
+    if (IndicatorTitle) {
+      const convIndicatorName = underscores(IndicatorTitle);
+      const encode = encodeURIComponent(convIndicatorName);
+      const rep = repParenthesis(encode);
+      // console.log("co", convIndicatorName);
+      // console.log("encode", encode);
+      // console.log("encoded rep", rep);
+      setIndicatorParam(rep === "population" ? "Population" : rep);
+    }
+  }, [IndicatorTitle]);
 
   useEffect(() => {
     const sideBar = document.getElementById("sideBar");
@@ -122,18 +137,124 @@ const SingleIndicator = () => {
     });
   }, []);
 
-  //const individualEndpoint = `drupalconnection/indicators/all-groups/search/process-data?keyword=${IndicatorTitle}&title=Africa`;
-  const individualEndpoint = `/drupalconnection/indicators/all-groups/search/africa/process-data?keyword=${IndicatorTitle}`;
+  //fetch data for africa
 
   // individual fetch
-  const individualQuery = useQuery({
-    queryKey: ["indivIndicator"],
+  const afrQuery = useQuery({
+    queryKey: ["afrQuery", indicatorParam],
     queryFn: async () =>
-      await customPublicRequest.get(individualEndpoint).then((res: any) => {
-        return res?.data;
-      }),
+      await customPublicRequest
+        .get(
+          `adfistreamone/indicator/africa/aggregate?indicatorName=${
+            indicatorParam || "Population"
+          }`
+        )
+        .then((res: any) => {
+          return res?.data;
+        }),
   });
-  //logTrace("indivIndicator >", individualQuery?.data);
+
+  useEffect(() => {
+    // if (afrQuery?.data) {
+    //const africaData: any = transformRegionData(afrQuery.data);
+    const africaData: any = transformDataOptimized(afrQuery?.data);
+    console.log("africaData", africaData);
+
+    setChartData(africaData || []);
+    //}
+  }, []);
+  console.log("afrQuery", afrQuery);
+
+  // console.log("optimiiiii", transformDataOptimized(afrQuery?.data));
+  // console.log("chartDataaaaaa", chartData);
+
+  function transformRegionData(data: any) {
+    // Check if data is an array before filtering
+    if (!Array.isArray(data)) {
+      console.error("Error: Input data is not an array.");
+      return null; // Or handle the error differently, e.g., return an empty object
+    }
+    // Filter out invalid data points
+    const filteredData =
+      data &&
+      data?.filter(
+        (item: any) =>
+          typeof item.year === "string" && !isNaN(Number(item.year))
+      );
+
+    // Group data by year and sum values
+    const groupedData = filteredData.reduce((acc: any, curr: any) => {
+      const year = Number(curr.year);
+      if (!acc[year]) {
+        acc[year] = 0;
+      }
+      acc[year] += curr.totalValue;
+      return acc;
+    }, {});
+
+    // Create the desired output format
+    const result = [
+      {
+        region: "Africa",
+        color: "#367347",
+        data: Object.entries(groupedData).map(([year, value]) => ({
+          year: Number(year),
+          countryName: "Africa", // Assuming 'Africa' is the region name
+          value: value,
+        })),
+      },
+    ];
+
+    return result;
+  }
+  interface DataPoint {
+    totalValue: number;
+    year: string;
+  }
+
+  function transformDataOptimized(
+    data: { totalValue: number; year: string }[]
+  ): {
+    region: string;
+    color: string;
+    data: { year: number; countryName: string; value: number }[];
+  }[] {
+    if (!Array.isArray(data)) {
+      console.error("Error: Input data is not an array.");
+      return [];
+    }
+
+    const filteredData = data.filter(
+      (item) => typeof item.year === "string" && !isNaN(Number(item.year))
+    );
+
+    const groupedData: { [key: string]: number } = {};
+    for (let i = 0; i < filteredData.length; i++) {
+      const item = filteredData[i];
+      const year = Number(item.year);
+      groupedData[year] = (groupedData[year] || 0) + item.totalValue;
+    }
+
+    const transformedData: {
+      region: string;
+      color: string;
+      data: { year: number; countryName: string; value: number }[];
+    } = {
+      region: "Africa", // Replace with the actual region name if needed
+      color: "#367347", // Replace with the desired color
+      data: [],
+    };
+
+    for (const year in groupedData) {
+      transformedData.data.push({
+        year: Number(year),
+        countryName: "Africa", // Replace with the actual region name if needed
+        value: groupedData[year],
+      });
+    }
+
+    return [transformedData];
+  }
 
   interface YearData2 {
     [year: string]: string;
@@ -158,7 +279,7 @@ const SingleIndicator = () => {
     keyword: string,
     latestLocation: string
   ): TransformedData[] {
-    if (!individualQuery?.data) return [];
+    if (!afrQuery?.data) return [];
 
     // convert keyword back to drupal coded format
     const convertedKeyword: string = reverseConvertedFieldnames(keyword);
@@ -207,20 +328,10 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  console.log("add>>>", additionalQuery?.data);
+  //console.log("add>>>", additionalQuery?.data);
 
   useEffect(() => {
     if (additionalQuery?.data) {
-      //console.log("add1 >", additionalData);
-      console.log("add2 >", additionalQuery?.data);
-      // console.log(
-      //   "structured",
-      //   transformKeywordData(
-      //     additionalQuery?.data,
-      //     IndicatorTitle?.toLowerCase() || "",
-      //     latestLocation
-      //   )
-      // );
       const structuredData = transformKeywordData(
         additionalQuery?.data,
         IndicatorTitle?.toLowerCase() || "",
@@ -232,66 +343,10 @@ const SingleIndicator = () => {
   }, [additionalQuery?.data]);
 
   // Initialize results with initial (africa) data when it's available
-  useEffect(() => {
-    if (individualQuery?.data) {
-      // console.log("indivIndicator >", individualQuery?.data);
-      // console.log("indi Title", IndicatorTitle?.toLowerCase());
 
-      // console.log(
-      //   "show",
-      //   transformKeywordData(
-      //     individualQuery?.data,
-      //     IndicatorTitle!.toLowerCase(),
-      //     "Africa"
-      //   )
-      // );
-      const res = transformKeywordData(
-        individualQuery && individualQuery?.data,
-        IndicatorTitle?.toLowerCase() || "",
-        "Africa"
-      );
+  // afr query
 
-      setIndiResult(res);
-      const colors: string[] = [
-        "#367347",
-        "#DE7D1E",
-        "#397DC1",
-        "#256A3C",
-        "#022C47",
-      ];
-
-      const transformData = () => {
-        const regions: string[] = ["Africa"];
-
-        // Then create the final format for each region
-        return regions?.map((region, index) => ({
-          region: region,
-          color: colors[index % colors.length],
-          data: res ? res.slice(0, -1) : [],
-        }));
-      };
-      const formattedData: any = transformData();
-      console.log("formattedData >>>>", formattedData);
-      setChartData(formattedData);
-
-      const transformedData = (data: any, region = "Africa") => {
-        const mostRecentData = data.at(-1);
-
-        return [
-          {
-            year: mostRecentData?.year, // Most recent year
-            region: "Africa", // Default region or provided region
-            value: mostRecentData?.value, // Value from the most recent year
-            otherData: formattedData[0]?.data, // Original data
-          },
-        ];
-      };
-
-      const barData = transformedData(formattedData[0]?.data);
-      //console.log("barData >>>>", barData);
-      setBarChartData(barData);
-    }
-  }, [individualQuery?.data]);
+  //console.log("chartData", chartData);
 
   // const attributesArray = fetchResults.map((array) =>
   //   array.map((item: { attributes: any }) => item.attributes)
@@ -323,7 +378,7 @@ const SingleIndicator = () => {
         };
       });
       setChartData(formattedData);
-      //console.log("formattedData", formattedData);
+      console.log("formattedData", formattedData);
 
       const barChartDataRe = fetchResults?.map((array) => {
         // Get country name from first item
@@ -358,18 +413,6 @@ const SingleIndicator = () => {
   //     }),
   // });
 
-  useEffect(() => {
-    if (IndicatorTitle) {
-      const convIndicatorName = underscores(IndicatorTitle);
-      const encode = encodeURIComponent(convIndicatorName);
-      const rep = repParenthesis(encode);
-      console.log("co", convIndicatorName);
-      console.log("encode", encode);
-      console.log("encoded rep", rep);
-      setIndicatorParam(rep === "population" ? "Population" : rep);
-    }
-  }, [IndicatorTitle]);
-
   const indicatorInfoQuery = useQuery({
     queryKey: ["indicatorInfo"],
     queryFn: async () =>
@@ -381,125 +424,85 @@ const SingleIndicator = () => {
           return res?.data;
         }),
   });
-  const queryClient = useQueryClient();
-  //queryClient.removeQueries({ queryKey: ["indicatorInfo"] });
-
-  console.log("indicatorInfo2 <>", indicatorInfoQuery?.data);
 
   useEffect(() => {
     setIndicatorInfo(indicatorInfoQuery?.data || "");
-
-    // return () => {
-    //   queryClient.invalidateQueries();
-    // };
   }, [indicatorInfoQuery?.data]);
-  console.log("indi info", indicatorInfo);
+  //console.log("indi info", indicatorInfo);
   const handleClose = () => {
     setCurrentModal("none");
   };
 
   // data for tables
-  const keywordLower = IndicatorTitle?.toLowerCase();
-  const tableEndpoint =
-    //"drupalconnection/adfiportal.online/jsonapi/node/countries_regions";
-    `drupalconnection/adfiportal.online/jsonapi/node/countries_regions/filter?keyword=${keywordLower}`;
-  //`adfistreamone/indicator-data/aggregated-data?indicatorName=${indicatorParam}`;
 
   const tableQuery = useQuery({
-    queryKey: ["tableData"],
+    queryKey: ["tableData2"],
     queryFn: async () =>
-      await customPublicRequest(tableEndpoint).then((res: any) => {
+      await customPublicRequest(
+        `adfistreamone/indicator-data/aggregated-data?indicatorName=${indicatorParam}`
+      ).then((res: any) => {
         return res?.data;
       }),
   });
-  console.log("tableData", tableQuery?.data);
-  const tableData = tableQuery?.data ? tableQuery?.data : "";
 
-  interface InputYearData {
-    year: string;
-    attributes: {
-      [key: string]: number | null;
-    };
-  }
-
-  interface TableInputData {
-    [country: string]: InputYearData[];
-  }
-
-  interface HistoricalDataPoint {
-    year: string;
-    value: number;
-  }
-
-  interface OutputData {
-    fieldName: string;
-    recentYear: string;
-    recentValue: number;
-    historicalData: HistoricalDataPoint[];
-  }
-
-  function transformCountryData(
-    data: TableInputData,
-    country: string
-  ): OutputData | null {
-    //console.log("🚀 Starting transformation for:", country);
-
-    const countryData = data[country];
-    if (!countryData || countryData.length === 0) {
-      console.log("⚠️ No data found for country:", country);
-      return null;
+  // new transform function
+  function transformData(data: any, excludedCountries: any) {
+    if (!Array.isArray(data)) {
+      console.error("Data is not an array.");
+      return []; // Or handle the error differently
     }
 
-    // Get the field name from the first entry's attributes
-    const firstEntry = countryData[0];
-    const fieldName = Object.keys(firstEntry.attributes)[0];
+    const transformedData = [];
 
-    //console.log("🔑 Detected field name:", fieldName);
+    for (const countryData of data) {
+      const { data: countryDataPoints, country } = countryData;
+      // Check if the country is excluded
+      if (excludedCountries.includes(country)) {
+        continue; // Skip this country
+      }
+      let recentYear = null;
+      let recentValue = null;
+      const historicalData = countryDataPoints.map((dataPoint: any) => ({
+        year: dataPoint.year,
+        value: removePercentage(dataPoint.value),
+      }));
 
-    // Filter out entries with null values and sort by year
-    const validEntries = countryData
-      .filter((entry) => {
-        const value = entry.attributes[fieldName];
-        const isValid = value !== null && value !== undefined;
-        if (!isValid) {
-          //console.log("ℹ️ Skipping null/undefined value for year:", entry.year);
+      // Find the most recent year with a value
+      for (const dataPoint of countryDataPoints) {
+        if (dataPoint.value !== null) {
+          recentYear = dataPoint.year;
+          recentValue = removePercentage(dataPoint.value);
+          break;
         }
-        return isValid;
-      })
-      .sort((a, b) => parseInt(b.year) - parseInt(a.year));
-
-    //console.log("📊 Valid entries for", country, ":", validEntries);
-
-    if (validEntries.length === 0) {
-      //console.log("⚠️ No valid values found for country:", country);
-      return null;
+      }
+      transformedData.push({
+        fieldName: country,
+        recentYear,
+        recentValue,
+        historicalData,
+      });
     }
 
-    // Get most recent entry
-    const mostRecent = validEntries[0];
-
-    // Create historical data array
-    const historicalData = validEntries.map((entry) => ({
-      year: entry.year,
-      value: entry.attributes[fieldName] as number,
-    }));
-
-    const result = {
-      fieldName: country,
-      recentYear: mostRecent.year,
-      recentValue: mostRecent.attributes[fieldName] as number,
-      historicalData,
-    };
-
-    //console.log("✅ Transformed data for", country, ":", result);
-
-    return result;
+    return transformedData;
   }
-  const processedFields = Object.keys(tableData) // use useffect and useState
-    .map((country) => transformCountryData(tableData, country))
-    .filter(Boolean);
+  const excludedCountries = [
+    "East African",
+    "East Africa",
+    "Southern Africa",
+    "Africa",
+    "North",
+    "South",
+    "West Africa",
+    "Central Africa",
+    "Central Republic African",
+  ];
 
-  //console.log("🎯 Final result:", processedFields);
+  useEffect(() => {
+    const transformedData = transformData(tableQuery?.data, excludedCountries);
+    //console.log("new transform", transformedData);
+    setProcTableData(transformedData);
+  }, [tableQuery?.data]);
+  //console.log("history newww", procTableData[1]?.historicalData);
 
   const [mapYear, setMapYear] = useState(2010);
 
@@ -530,7 +533,7 @@ const SingleIndicator = () => {
 
   useEffect(() => {
     mapMutation.mutate();
-    console.log("locations tf?", locations);
+    //console.log("locations tf?", locations);
 
     //set map data
   }, [locations, mapYear]);
@@ -597,11 +600,11 @@ const SingleIndicator = () => {
                   {indicatorInfo?.input_metric_short_def
                     ? indicatorInfo.input_metric_short_def
                     : ""}
-                  .
-                  {/* {indicatorInfo &&
-                  indicatorInfo.field_long_definition?.length > 200
+
+                  {indicatorInfo &&
+                  indicatorInfo.input_metric_short_def?.length > 200
                     ? "..."
-                    : ""} */}
+                    : ""}
                 </p>
               </div>
             </div>
@@ -609,7 +612,7 @@ const SingleIndicator = () => {
           <ShowScroll />
           <div className=" mt-6 relative">
             <div className={style.info}>
-              {isLoading ? (
+              {afrQuery.isLoading ? (
                 <div className={style.loadingBx}>
                   <CircularProgress color="inherit" size="50px" />
                   <p className="mt-4">Data Loading...</p>
@@ -679,32 +682,26 @@ const SingleIndicator = () => {
                       </button>
                     </div>
                   </div>
-                  {(individualQuery?.isLoading ||
-                    !chartData ||
-                    chartData.length < 1) && (
-                    <div
-                      style={{ marginTop: "-20px" }}
-                      className={style.loadingBx}
-                    >
-                      <CircularProgress color="inherit" size="50px" />
-                      <p className="mt-4">Data Loading...</p>
-                    </div>
-                  )}
+                  {afrQuery?.isLoading ||
+                    (transformDataOptimized(afrQuery?.data).length < 1 && (
+                      <div
+                        style={{ marginTop: "-20px" }}
+                        className={style.loadingBx}
+                      >
+                        <CircularProgress color="inherit" size="50px" />
+                        <p className="mt-4">Data Loading...</p>
+                      </div>
+                    ))}
                   {currentChart === "line" &&
-                    chartData &&
-                    chartData.length >= 1 &&
-                    !individualQuery?.isLoading && (
+                    transformDataOptimized(afrQuery?.data).length >= 1 &&
+                    !afrQuery?.isLoading && (
                       <MainLineChart
-                        chartData={chartData}
-                        isLoading={isLoading}
+                        chartData={transformDataOptimized(afrQuery?.data)}
+                        isLoading={afrQuery?.isLoading}
                       />
-                      // <SampleLineChart
-                      //   chartData={chartData}
-                      //   isLoading={isLoading}
-                      // />
                     )}
 
-                  {currentChart === "bar" &&
+                  {/* {currentChart === "bar" &&
                     barChartData &&
                     chartData.length >= 1 && (
                       <>
@@ -782,17 +779,14 @@ const SingleIndicator = () => {
 
                   {currentChart === "table" && chartData && (
                     <Table chartData={chartData} locations={locations} />
-                  )}
+                  )} */}
                 </div>
               )}
               <div className={style.tableContainer}>
                 <div className={style.titleSm}>
                   <div>
-                    <h2>Selected countries and their data</h2>
-                    <p>
-                      Here is a list of selected countries and their data for
-                      the selected indicator.
-                    </p>
+                    <h2>{t("tabletitle")}</h2>
+                    <p>{t("tableSubtitle")}</p>
                   </div>
                 </div>
                 {/* {tableQuery?.data && ( */}
@@ -801,11 +795,10 @@ const SingleIndicator = () => {
 
                 <div className={style.table}>
                   <div className={style.tableTop}>
-                    <p>{t("country")}</p>
-
-                    <p>{t("rec")}</p>
-                    <p>{t("val")}</p>
-                    <p>{t("trend")}</p>
+                    <p>{c("country")}</p>
+                    <p>{c("rec")}</p>
+                    <p>{c("val")}</p>
+                    <p>{c("trend")}</p>
                   </div>
                   {tableQuery?.isLoading && (
                     <div className={style.loadingBx}>
@@ -813,20 +806,20 @@ const SingleIndicator = () => {
                       <p className="mt-4">Data Loading...</p>
                     </div>
                   )}
-                  {processedFields &&
-                    processedFields.map((field: any, index) => (
+                  {procTableData &&
+                    procTableData.map((field: any, index: number) => (
                       <div className={style.tableItem} key={index}>
-                        <p>{convertFieldName(field.fieldName)}</p>
-                        <p>{field.recentYear || "N/A"}</p>
+                        <p>{convertFieldName(field?.fieldName)}</p>
+                        <p>{field?.recentYear || "N/A"}</p>
                         <p>
                           {" "}
-                          <span>{formatNumber(field.recentValue)}</span>
+                          <span>{formatNumber(field?.recentValue)}</span>
                         </p>
                         <div className={style.chart}>
                           <LineChart
                             width={100}
                             height={91}
-                            data={field.historicalData}
+                            data={field?.historicalData}
                           >
                             <YAxis hide domain={["auto", "auto"]} />
                             <Line
@@ -866,7 +859,7 @@ const SingleIndicator = () => {
                     className=" ml-2 text-green-950 "
                     style={{ fontSize: "20px" }}
                   >
-                    {t("dLoad")}
+                    {c("dLoad")}
                   </p>
                 </div>
                 <div className={style.downloadLinks}>
@@ -913,7 +906,7 @@ const SingleIndicator = () => {
                   className=" text-green-950"
                   style={{ fontSize: "20px", fontWeight: "500" }}
                 >
-                  {t("explore")}
+                  {c("explore")}
                 </p>
                 <ul>
                   {/* <li>Population size</li> */}
