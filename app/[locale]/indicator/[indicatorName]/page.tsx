@@ -49,7 +49,6 @@ import ShareModal from "./modals/Share";
 import Table from "./charts/Table";
 
 import { Line, LineChart, YAxis } from "recharts";
-import Link from "next/link";
 
 import {
   exportAsCSV,
@@ -59,6 +58,8 @@ import {
 } from "../exports";
 import ShowScroll from "@/app/[locale]/components/ShowScroll";
 import { useTranslations } from "next-intl";
+import { Link, useRouter } from "@/i18n/routing";
+import { IndicatorContext } from "../../context/IndicatorContext";
 
 interface SearchResult {
   type: "country" | "indicator" | "region";
@@ -106,6 +107,8 @@ const SingleIndicator = () => {
   const [procTableData, setProcTableData] = useState<any[]>([]);
   const c = useTranslations("SingleCountry");
   const t = useTranslations("SingleIndicator");
+
+  const router = useRouter();
 
   //const IndicatorTitle = indicatorState?.title;
   const IndicatorTitle =
@@ -555,6 +558,21 @@ const SingleIndicator = () => {
           return res;
         }),
   });
+  const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
+
+  const indicatorSelect = (indicator: any) => {
+    setIndicatorState({
+      ...indicatorState,
+      title: convertFieldName(indicator).replace(/\//g, "_"),
+    });
+    localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    //alert(convertFieldName(indicator));
+    router.push(
+      `/indicator/${cleanUrlPath(
+        convertFieldName(indicator).replace(/\//g, "_")
+      )}` as "/indicator/:slug"
+    );
+  };
 
   //console.log("allIndicators", allIndicatorsQuery?.data);
 
@@ -925,9 +943,21 @@ const SingleIndicator = () => {
                       .slice(0, 10)
                       .map(([key, value]) => (
                         <li key={key}>
-                          <Link href={`/indicator/${cleanUrlPath(key)}`}>
+                          {/* <Link
+                            href={
+                              `/indicator/${cleanUrlPath(
+                                key
+                              )}` as "/indicator/:slug"
+                            }
+                          >
                             {convertFieldName(key)}
-                          </Link>
+                          </Link> */}
+                          <div
+                            style={{ cursor: "pointer" }}
+                            onClick={() => indicatorSelect(key)}
+                          >
+                            {convertFieldName(key)}
+                          </div>
                           {/* {key} */}
                         </li>
                       ))}
