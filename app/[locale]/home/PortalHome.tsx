@@ -178,15 +178,9 @@ const PortalHome = () => {
         const countriesData: [] = await countriesQuery?.data;
         const indicatorsData: [] = await indicatorsQuery?.data;
 
-        const filteredCountries = filterCountries(countriesData);
+        //const filteredCountries = filterCountries(countriesData);
 
         console.log("indicators data", indicatorsData);
-
-        const countriesWithType =
-          filteredCountries?.map((countryName: any) => ({
-            name: countryName,
-            type: "country",
-          })) || [];
 
         const indicatorsWithType =
           indicatorsData?.map((item: any) => ({
@@ -195,7 +189,7 @@ const PortalHome = () => {
           })) || [];
 
         // Combine the arrays
-        const combinedResults = [...countriesWithType, ...indicatorsWithType];
+        const combinedResults = [...countriesData, ...indicatorsWithType];
 
         console.log("combinedResults", combinedResults);
 
@@ -290,6 +284,20 @@ const PortalHome = () => {
     router.push(`/country/${country}` as "/country/:slug");
   };
 
+  const indicatorSelect = (indicator: any) => {
+    setIndicatorState({
+      ...indicatorState,
+      title: convertFieldName(indicator).replace(/\//g, "_"),
+    });
+    localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    //alert(convertFieldName(indicator));
+    router.push(
+      `/indicator/${cleanUrlPath(
+        convertFieldName(indicator).replace(/\//g, "_")
+      )}` as "/indicator/:slug"
+    );
+  };
+
   return (
     <>
       <div className={style.container}>
@@ -344,8 +352,9 @@ const PortalHome = () => {
                         {results.map((result: any, index: any) => (
                           <div
                             onClick={
-                              result.type === "country"
-                                ? () => handleCountry(result?.name)
+                              result.type === "country" ||
+                              result.type === "region"
+                                ? () => handleCountry(result?.englishName)
                                 : () => handleIndicator(result?.indicatorName)
                             }
                             key={`${result.type}-${
@@ -356,7 +365,7 @@ const PortalHome = () => {
                             <p>
                               {result?.indicatorName
                                 ? convertFieldNameRe(result?.indicatorName)
-                                : result.name}
+                                : result?.[currentLang]}
                             </p>
                             <div className={style.resTag}>
                               <p>{result.type}</p>
@@ -434,15 +443,12 @@ const PortalHome = () => {
                         Object.entries(allIndicatorsQuery.data.data).map(
                           ([key, value]) => (
                             <li key={key}>
-                              <Link
-                                href={
-                                  `/indicator/${cleanUrlPath(
-                                    key
-                                  )}` as `/indicator/:slug`
-                                }
+                              <div
+                                style={{ cursor: "pointer" }}
+                                onClick={() => indicatorSelect(key)}
                               >
                                 {convertFieldName(key)}
-                              </Link>
+                              </div>
                             </li>
                           )
                         )}

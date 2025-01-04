@@ -180,6 +180,7 @@ export function convertFieldName(machineName: string): string {
       .replace(/399/g, "15") // Replace 399 with 15
       .replace(/799/g, "+") // Replace 799 with +
       .replace(/%2C/g, ",") // Replace %2c with ,
+      .replace(/%20/g, " ") // Replace %20 with ,
 
       .replace(/_/g, " ")
   ); // Replace underscores with spaces

@@ -88,6 +88,7 @@ const SingleIndicator = () => {
   );
   const [location, setLocation] = useState<any>("Nigeria");
   const [locations, setLocations] = useState<any>([]);
+  const [regions, setRegions] = useState<any>([]);
   const [fetchResults, setFetchResults] = useState<any[]>([]);
   const [currentChart, setCurrentChart] = useState<string>("line");
   const [currentModal, setCurrentModal] = useState<string>("none");
@@ -222,10 +223,6 @@ const SingleIndicator = () => {
     setBarChartData(barData);
   }, [afrQuery?.data]);
   console.log("afrQuery", afrQuery);
-  // console.log(
-  //   "bar data",
-  //   transformedBarData(transformDataOptimized(afrQuery?.data)[0]?.data)
-  // );
 
   function transformDataOptimized(
     data: { totalValue: number; year: string }[]
@@ -539,9 +536,9 @@ const SingleIndicator = () => {
   }, [mapQueryAll?.data, mapYear]);
 
   useEffect(() => {
-    // if (locations.length > 0) {
-    mapMutation.mutate();
-    //}
+    if (locations.length > 0) {
+      mapMutation.mutate();
+    }
   }, [locations, mapYear]);
 
   console.log("map data", mapData);
@@ -593,6 +590,8 @@ const SingleIndicator = () => {
                 setTags={setTags}
                 locations={locations}
                 setLocations={setLocations}
+                regions={regions}
+                setRegions={setRegions}
                 placeText={placeText}
                 setPlaceText={setPlaceText}
               />
