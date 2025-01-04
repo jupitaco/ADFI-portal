@@ -9,6 +9,7 @@ import {
 } from "@/app/[locale]/utils/requestMethods";
 import { cleanAndUniqueTitles } from "@/app/[locale]/utils/format";
 import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -64,6 +65,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const [inputValue, setInputValue] = useState("");
   const [results, setResults] = useState<any>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [currentLang, setCurrentLang] = useState("englishName");
   const TAG_LIMIT = 6;
 
   // Set default tag on component mount
@@ -77,6 +79,17 @@ const SearchMultiTagInput: React.FC<Props> = ({
       ]);
     }
   }, [currentCountry]);
+
+  const locale = useLocale();
+  useEffect(() => {
+    if (locale === "en") {
+      setCurrentLang("englishName");
+    } else if (locale === "fr") {
+      setCurrentLang("french");
+    } else if (locale === "pt") {
+      setCurrentLang("portuguese");
+    }
+  }, [locale]);
 
   const countriesQuery = useQuery({
     queryKey: ["i_countries", inputValue],
@@ -103,34 +116,10 @@ const SearchMultiTagInput: React.FC<Props> = ({
       try {
         const countriesData: [] = await countriesQuery?.data;
 
-        const filterCountries = (countries: string[]) => {
-          // First remove duplicates using Array.from() for better compatibility
-          const uniqueCountries = Array.from(new Set(countries));
+        console.log("countriesData", countriesData);
 
-          console.log("uniqueCountries...", uniqueCountries);
-          console.log("country data...", countriesData);
-
-          // Then filter out excluded countries
-          return uniqueCountries;
-        };
-        const filteredCountries = filterCountries(countriesData);
-
-        // console.log("indicators data", indicatorsData);
-
-        const countriesWithType =
-          filteredCountries?.map((countryName: any) => ({
-            title: countryName,
-            type: "country",
-          })) || [];
-
-        // Combine the arrays
-        const combinedResults = [...countriesWithType];
-
-        //console.log("combinedResults", combinedResults);
-
-        console.log("countriesWithType", countriesWithType);
-
-        setResults(combinedResults);
+        //setResults(combinedResults);
+        setResults(countriesData);
       } catch (error) {
         console.error("Error fetching search results:", error);
       } finally {
@@ -145,17 +134,31 @@ const SearchMultiTagInput: React.FC<Props> = ({
     fetchResults(debouncedQuery);
   }, [debouncedQuery, fetchResults]);
 
-  const addTag = (result: SearchResult) => {
+  // const addTag = (result: SearchResult) => {
+  //   if (
+  //     tags.length < TAG_LIMIT &&
+  //     !tags.some((tag) => tag.title === result.[currentLang])
+  //   ) {
+  //     setTags([...tags, result]);
+  //     setLocations([...locations, result[currentLang]]);
+  //     setInputValue("");
+  //     setResults([]);
+  //   }
+  // };
+  const addTag = (result: any) => {
     if (
       tags.length < TAG_LIMIT &&
-      !tags.some((tag) => tag.title === result.title)
+      !tags.some((tag) => tag.title === result[currentLang])
     ) {
-      setTags([...tags, result]);
-      setLocations([...locations, result.title]);
+      //setTags([...tags, { title: result[currentLang] }]); // Corrected: Create tag object
+      setTags([...tags, { type: result?.type, title: result[currentLang] }]);
+      setLocations([...locations, result[currentLang]]);
       setInputValue("");
       setResults([]);
     }
   };
+
+  console.log("locations", locations);
 
   const removeTag = (indexToRemove: number) => {
     // If removing default country tag, replace it immediately
@@ -262,18 +265,18 @@ const SearchMultiTagInput: React.FC<Props> = ({
             <div className={style.searchDrop}>
               {countriesQuery.isLoading ? (
                 <div className="p-2">Loading...</div>
-              ) : results.length > 0 ? (
+              ) : results?.length > 0 ? (
                 <>
                   {results.map((result: any, index: any) => (
                     <div
-                      key={`${result.type}-${result.title}-${index}`}
+                      key={`${result.type}-${result.englishName}-${index}`}
                       className={style.result}
                       onClick={() => addTag(result)}
                     >
-                      <p>{result.title}</p>
-                      {/* <div className={style.resTag}>
+                      <p>{result?.[currentLang]}</p>
+                      <div className={style.resTag}>
                         <p>{result.type}</p>
-                      </div> */}
+                      </div>
                     </div>
                   ))}
                 </>

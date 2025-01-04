@@ -79,8 +79,6 @@ const Indicators = () => {
 
   const locale = useLocale();
 
-  console.log("locale", locale);
-
   useEffect(() => {
     if (locale === "en") {
       setCurrentLang("english");

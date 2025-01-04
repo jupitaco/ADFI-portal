@@ -7,7 +7,7 @@ import React, {
   useState,
 } from "react";
 import Slider from "react-slick";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 //import { getTranslations } from "next-intl/server";
 
 //import MapOne from "../components/charts/MapOne";
@@ -79,6 +79,7 @@ const PortalHome = () => {
   const [countriesList, setCountriesList] = useState<any>();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [reports, setReports] = useState<any>();
+  const [currentLang, setCurrentLang] = useState<any>("englishName");
 
   // ui
   const customSlider = useRef<Slider | null>(null);
@@ -144,27 +145,24 @@ const PortalHome = () => {
   //   ? console.log("indicators", indicatorsQuery?.data)
   //   : "";
 
-  const filterCountries = (countries: string[]) => {
-    const excludedCountries = [
-      "East African",
-      "East Africa",
-      "Southern Africa",
-      "Africa",
-      "West Africa",
-      "Central Africa",
-      "Central Republic African",
-    ];
+  const locale = useLocale();
 
+  useEffect(() => {
+    if (locale === "en") {
+      setCurrentLang("englishName");
+    } else if (locale === "fr") {
+      setCurrentLang("french");
+    } else if (locale === "pt") {
+      setCurrentLang("portuguese");
+    }
+  }, [locale]);
+
+  const filterCountries = (countries: string[]) => {
     // First remove duplicates using Array.from() for better compatibility
     const uniqueCountries = Array.from(new Set(countries));
 
     // Then filter out excluded countries
-    return uniqueCountries.filter(
-      (country) =>
-        !excludedCountries.some((excluded) =>
-          country.toLowerCase().includes(excluded.toLowerCase())
-        )
-    );
+    return uniqueCountries;
   };
 
   // Memoize the fetch function
@@ -405,11 +403,11 @@ const PortalHome = () => {
                             <Link
                               href={
                                 `/country/${cleanUrlPath(
-                                  result
+                                  result?.englishName
                                 )}` as "/country/:slug"
                               }
                             >
-                              {result}
+                              {result?.[currentLang]}
                             </Link>
                           </li>
                         ))}

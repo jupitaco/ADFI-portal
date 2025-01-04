@@ -123,7 +123,7 @@ const MapOne = (props: any) => {
         .filter((value: any) => {
           const isValid = !isNaN(value);
           if (!isValid) {
-            //console.log("❌ Invalid numeric value detected:", value);
+            console.log("❌ Invalid numeric value detected:", value);
           }
           return isValid;
         });
@@ -132,7 +132,7 @@ const MapOne = (props: any) => {
 
     // If no valid values found, return null for both
     if (values?.length === 0) {
-      //console.log("⚠️ No valid values found, returning null");
+      console.log("⚠️ No valid values found, returning null");
       return { minVal: null, maxVal: null };
     }
 
