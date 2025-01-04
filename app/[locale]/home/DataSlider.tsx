@@ -11,8 +11,9 @@ import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest } from "../utils/requestMethods";
 import { reverseConvertedFieldnames } from "../utils/format";
 import MainLineChart from "./charts/LineChart";
-import { useRouter } from "next/navigation";
+//import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/routing";
 
 const DataSlider = () => {
   const [slideIndex, setSlideIndex] = useState(0);
@@ -61,116 +62,86 @@ const DataSlider = () => {
     value: number | null;
   }
 
-  const endpoint1 = `/drupalconnection/indicators/all-groups/search/africa/process-data?keyword=population`;
-  const endpoint2 = `/drupalconnection/indicators/all-groups/search/africa/process-data?keyword=access to elctricity`;
+  const endpoint1 = `adfistreamone/indicator/africa/aggregate?indicatorName=Population`;
+  const endpoint2 = `adfistreamone/indicator/africa/aggregate?indicatorName=Access_to_electricity`;
   // individual fetch
   const indiQuery1 = useQuery({
-    queryKey: ["indi1"],
+    queryKey: ["afr1"],
     queryFn: async () =>
       await customPublicRequest.get(endpoint1).then((res: any) => {
         return res?.data;
       }),
   });
   const indiQuery2 = useQuery({
-    queryKey: ["indi2"],
+    queryKey: ["afr2"],
     queryFn: async () =>
       await customPublicRequest.get(endpoint2).then((res: any) => {
         return res?.data;
       }),
   });
 
-  function transformKeywordData(
-    data: InputData,
-    keyword: string,
-    latestLocation: string
-  ): TransformedData[] {
-    if (!indiQuery1?.data) return [];
+  function transformDataOptimized(
+    data: { totalValue: number; year: string }[]
+  ): {
+    region: string;
+    color: string;
+    data: { year: number; countryName: string; value: number }[];
+  }[] {
+    if (!Array.isArray(data)) {
+      console.error("Error: Input data is not an array.");
+      return [];
+    }
 
-    // convert keyword back to drupal coded format
-    const convertedKeyword: string = reverseConvertedFieldnames(keyword);
-    const yearData = data[convertedKeyword]?.years;
-
-    return (
-      Object?.entries(yearData || {})
-        // Filter out empty values
-        .filter(([_, value]) => value !== "")
-        .map(([year, value]) => ({
-          year: parseInt(year),
-          countryName: latestLocation,
-          value: parseFloat(value) || null,
-        }))
+    const filteredData = data.filter(
+      (item) => typeof item.year === "string" && !isNaN(Number(item.year))
     );
+
+    const groupedData: { [key: string]: number } = {};
+    for (let i = 0; i < filteredData.length; i++) {
+      const item = filteredData[i];
+      const year = Number(item.year);
+      groupedData[year] = (groupedData[year] || 0) + item.totalValue;
+    }
+
+    const transformedData: {
+      region: string;
+      color: string;
+      data: { year: number; countryName: string; value: number }[];
+    } = {
+      region: "Africa", // Replace with the actual region name if needed
+      color: "#367347", // Replace with the desired color
+      data: [],
+    };
+
+    for (const year in groupedData) {
+      transformedData.data.push({
+        year: Number(year),
+        countryName: "Africa", // Replace with the actual region name if needed
+        value: groupedData[year],
+      });
+    }
+
+    return [transformedData];
   }
 
   useEffect(() => {
-    if (indiQuery1?.data) {
-      const res = transformKeywordData(
-        indiQuery1 && indiQuery1?.data,
-        "population",
-        "Africa"
-      );
-      // setIndiResult(res);
-      const colors: string[] = [
-        "#367347",
-        "#DE7D1E",
-        "#397DC1",
-        "#256A3C",
-        "#022C47",
-      ];
-      const transformData = () => {
-        const regions: string[] = ["Africa"];
+    const popData: any = transformDataOptimized(indiQuery1?.data);
+    console.log("popData", popData);
+    setChartData1(popData || []);
 
-        // Then create the final format for each region
-        return regions?.map((region, index) => ({
-          region: region,
-          color: colors[index % colors.length],
-          data: res ? res.slice(0, -1) : [],
-        }));
-      };
-      const formattedData: any = transformData();
-      console.log("formattedData >>>>", formattedData);
-      setChartData1(formattedData);
-    }
-  }, [indiQuery1?.data]);
-  useEffect(() => {
-    if (indiQuery2?.data) {
-      const res = transformKeywordData(
-        indiQuery2 && indiQuery2?.data,
-        "access to elctricity",
-        "Africa"
-      );
-      // setIndiResult(res);
-      const colors: string[] = [
-        "#367347",
-        "#DE7D1E",
-        "#397DC1",
-        "#256A3C",
-        "#022C47",
-      ];
-      const transformData = () => {
-        const regions: string[] = ["Africa"];
-
-        // Then create the final format for each region
-        return regions?.map((region, index) => ({
-          region: region,
-          color: colors[index % colors.length],
-          data: res ? res.slice(0, -1) : [],
-        }));
-      };
-      const formattedData: any = transformData();
-      console.log("formattedData >>>>", formattedData);
-      setChartData2(formattedData);
-    }
-  }, [indiQuery2?.data]);
+    const electData: any = transformDataOptimized(indiQuery2?.data);
+    console.log("electData", electData);
+    setChartData2(electData || []);
+  }, [indiQuery1.data, indiQuery2.data]);
 
   const router = useRouter();
   const handleIndicator = () => {
     if (slideIndex === 0) {
       localStorage.setItem("currentIndicator", "population");
-      router.push("/indicator/population");
+      router.push("/indicator/population" as "/indicator/:slug");
     } else {
-      localStorage.setItem("currentIndicator", "access_to_electricity");
-      router.push("/indicator/access_to_electricity");
+      localStorage.setItem("currentIndicator", "Access to electricity");
+      router.push("/indicator/access_to_electricity" as "/indicator/:slug");
     }
   };
 

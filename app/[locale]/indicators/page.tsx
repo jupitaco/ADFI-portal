@@ -55,6 +55,7 @@ const Indicators = () => {
       title: convertFieldName(indicator).replace(/\//g, "_"),
     });
     localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    //alert(convertFieldName(indicator));
     router.push(
       `/indicator/${cleanUrlPath(
         convertFieldName(indicator).replace(/\//g, "_")

@@ -54,6 +54,8 @@ const SingleCountry = () => {
   const t = useTranslations("SingleCountry");
   const currentCountry = capitalizeFirstLetter(param);
   const [secondCountry, setSecondCountry] = useState<any>("");
+  //
+  const [countryOneFull, setCountryOneFull] = useState<any>();
   // second entity tags
   const [countryTwoSocial, setCountryTwoSocial] = useState<any>();
   const [countryTwoDigital, setCountryTwoDigital] = useState<any>();
@@ -87,9 +89,41 @@ const SingleCountry = () => {
   const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
 
   // //
+  function restructureData(inputData: any) {
+    // Deep update the indicators object while preserving the input structure
+    inputData.forEach((countryData: any) => {
+      Object.keys(countryData.groups).forEach((groupName) => {
+        countryData.groups[groupName].forEach((entry: any) => {
+          // Merge the year into the indicators
+          entry.indicators = { year: entry.year, ...entry.indicators };
+        });
+      });
+    });
+
+    return inputData; // Return the modified input data
+  }
+
+  function consolidateIndicators(inputData: any) {
+    inputData.forEach((countryData: any) => {
+      Object.keys(countryData.groups).forEach((groupName) => {
+        // Consolidate all entries into one indicators array
+        const consolidatedIndicators = countryData.groups[groupName].map(
+          (entry: any) => ({
+            year: entry.year,
+            ...entry.indicators,
+          })
+        );
+
+        // Replace the group data with the consolidated indicators array
+        countryData.groups[groupName] = { indicators: consolidatedIndicators };
+      });
+    });
+
+    return inputData;
+  }
 
   const indiObj = {
-    countries: ["Nigeria"],
+    countries: [convertFieldName(countryMain.trim()) || "Nigeria"],
   };
 
   const indiMutation = useMutation({
@@ -103,12 +137,15 @@ const SingleCountry = () => {
     },
     onSuccess: (res: any) => {
       console.log("current data", res?.data);
+      const structured = consolidateIndicators(res?.data);
+      console.log("structured>>", structured);
+      setCountryOneFull(structured);
     },
   });
 
   useEffect(() => {
     indiMutation.mutate();
-  }, []);
+  }, [countryMain]);
 
   // //
   const socialQuery = useQuery({
@@ -258,6 +295,12 @@ const SingleCountry = () => {
 
   const countryOneSocial = socialQuery?.data ? socialQuery?.data : {};
   console.log("wanted data countryOneSocial .....", countryOneSocial);
+  console.log("countryOneStructure 1", countryOneFull);
+  console.log(
+    "countryOneStructure",
+    countryOneFull &&
+      countryOneFull[0]?.groups?.socio_economic_overview?.indicators
+  );
 
   const countryOneDigital = digitalQuery?.data ? digitalQuery?.data : {};
   const countryOneFinancial = financialQuery?.data ? financialQuery?.data : {};
@@ -490,7 +533,7 @@ const SingleCountry = () => {
             <div className={style.top} id="topBar">
               <div className={style.searchContainer}>
                 <SearchMultiTagInput
-                  currentCountry={countryOneTitle}
+                  currentCountry={convertFieldName(countryOneTitle)}
                   tags={tags}
                   setTags={setTags}
                   placeText={placeText}
@@ -571,7 +614,14 @@ const SingleCountry = () => {
                           country2Name={secondCountry}
                         />
                       ) : (
-                        <DataTableSingle data={countryOneSocial} />
+                        <DataTableSingle
+                          // data={
+                          //   countryOneFull &&
+                          //   countryOneFull[0]?.groups?.socio_economic_overview
+                          //     ?.indicators
+                          // }
+                          data={countryOneSocial}
+                        />
                       )}
                     </div>
                   )}
@@ -612,7 +662,7 @@ const SingleCountry = () => {
                     </div>
                   )}
 
-                  {/* {(currentView === "All" || currentView === "Payments") && (
+                  {(currentView === "All" || currentView === "Payments") && (
                     <div
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
@@ -628,7 +678,7 @@ const SingleCountry = () => {
                         <DataTableSingle data={countryOnePayments} />
                       )}
                     </div>
-                  )} */}
+                  )}
 
                   {(currentView === "All" || currentView === "Policy") && (
                     <div

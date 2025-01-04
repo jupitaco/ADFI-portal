@@ -29,7 +29,7 @@ import {
   convertFieldNameRe,
 } from "@/app/[locale]/utils/format";
 import LocaleSwitcher from "../localeSwitch/LocaleSwitcher";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { IndicatorContext } from "../../context/IndicatorContext";
 
 const Header = () => {
@@ -41,6 +41,7 @@ const Header = () => {
 
   const [results, setResults] = useState<any>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [currentLang, setCurrentLang] = useState<any>("englishName");
   const t = useTranslations("Header");
 
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
@@ -160,6 +161,19 @@ const Header = () => {
     return debouncedValue;
   };
 
+  //
+  const locale = useLocale();
+
+  useEffect(() => {
+    if (locale === "en") {
+      setCurrentLang("englishName");
+    } else if (locale === "fr") {
+      setCurrentLang("french");
+    } else if (locale === "pt") {
+      setCurrentLang("portuguese");
+    }
+  }, [locale]);
+
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   //const endpoint = `jsonapi/node/database_reports`;
 
@@ -227,15 +241,15 @@ const Header = () => {
               )
           );
         };
-        const filteredCountries = filterCountries(countriesData);
+        //const filteredCountries = filterCountries(countriesData);
 
         // console.log("indicators data", indicatorsData);
 
-        const countriesWithType =
-          filteredCountries?.map((countryName: any) => ({
-            name: countryName,
-            type: "country",
-          })) || [];
+        // const countriesWithType =
+        //   filteredCountries?.map((countryName: any) => ({
+        //     name: countryName,
+        //     type: "country",
+        //   })) || [];
 
         const indicatorsWithType =
           indicatorsData?.map((item: any) => ({
@@ -244,7 +258,7 @@ const Header = () => {
           })) || [];
 
         // Combine the arrays
-        const combinedResults = [...countriesWithType, ...indicatorsWithType];
+        const combinedResults = [...countriesData, ...indicatorsWithType];
 
         console.log("combinedResults", combinedResults);
 
@@ -283,6 +297,7 @@ const Header = () => {
   const handleCountry = (country: any) => {
     setSearchQuery("");
     router.push(`/country/${country}` as "/country/:slug");
+    console.log("country", country);
   };
 
   return (
@@ -427,19 +442,20 @@ const Header = () => {
                         // >
                         <div
                           onClick={
-                            result.type === "country"
-                              ? () => handleCountry(result?.name)
+                            result.type === "country" ||
+                            result.type === "region"
+                              ? () => handleCountry(result?.englishName)
                               : () => handleIndicator(result?.indicatorName)
                           }
                           key={`${result.type}-${
-                            result.name || result.indicatorName
+                            result.englishName || result.indicatorName
                           }-${index}`}
                           className={style.result}
                         >
                           <p style={{ color: "#000", fontWeight: "300" }}>
                             {result?.indicatorName
                               ? convertFieldNameRe(result?.indicatorName)
-                              : result.name}
+                              : result?.[currentLang]}
                           </p>
                           <div className={style.resTag}>
                             <p>{result.type}</p>
