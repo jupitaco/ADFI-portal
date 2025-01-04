@@ -7,7 +7,7 @@ import { Link } from "@/i18n/routing";
 import { useQuery } from "@tanstack/react-query";
 import { cleanString, cleanUrlPath } from "../utils/format";
 import ShowScroll from "../components/ShowScroll";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { customPublicRequest } from "../utils/requestMethods";
 
 interface Country {
@@ -29,6 +29,7 @@ const Countries = () => {
   const [regionsList, setRegionsList] = useState<any>();
   const [activeLetter, setActiveLetter] = useState("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [currentLang, setCurrentLang] = useState<any>("englishName");
   //const [isLoading, setIsLoading] = useState(true);
   const t = useTranslations("Countries");
   const g = useTranslations("General");
@@ -42,32 +43,27 @@ const Countries = () => {
         return res;
       }),
   });
-  //console.log("countriesQuery", countriesQuery?.data?.data);
+  console.log("countriesQuery", countriesQuery?.data?.data);
 
   const filterCountries = (countries: string[]) => {
-    const excludedCountries = [
-      "East African",
-      "East Africa",
-      "Southern Africa",
-      "Africa",
-      "West Africa",
-      "Congo republic",
-      "South",
-      "Camroon",
-      "North",
-      "Sierra",
-    ];
+    // const excludedCountries = [
+    //   "East African",
+    //   "East Africa",
+    //   "Southern Africa",
+    //   "Africa",
+    //   "West Africa",
+    //   "Congo republic",
+    //   "South",
+    //   "Camroon",
+    //   "North",
+    //   "Sierra",
+    // ];
 
     // First remove duplicates using Array.from() for better compatibility
     const uniqueCountries = Array.from(new Set(countries));
 
     // Then filter out excluded countries
-    return uniqueCountries.filter(
-      (country) =>
-        !excludedCountries.some((excluded) =>
-          country.toLowerCase().trim().includes(excluded.toLowerCase())
-        )
-    );
+    return uniqueCountries;
   };
 
   useEffect(() => {
@@ -88,11 +84,25 @@ const Countries = () => {
     }
   }, [countriesQuery?.data]);
 
+  const locale = useLocale();
+
+  useEffect(() => {
+    if (locale === "en") {
+      setCurrentLang("englishName");
+    } else if (locale === "fr") {
+      setCurrentLang("french");
+    } else if (locale === "pt") {
+      setCurrentLang("portuguese");
+    }
+  }, [locale]);
+
   //console.log("countries list", countriesList);
 
   const uniqueFirstLetters = Array.from(
     new Set(
-      countriesList.map((title: any) => title.charAt(0).toUpperCase()).sort()
+      countriesList
+        .map((title: any) => title[currentLang].charAt(0).toUpperCase())
+        .sort()
     )
   );
 
@@ -102,15 +112,15 @@ const Countries = () => {
     .filter(
       (country) =>
         activeLetter === "All" ||
-        country.charAt(0).toUpperCase() === activeLetter
+        country[currentLang].charAt(0).toUpperCase() === activeLetter
     )
     .filter((country) =>
-      country.toLowerCase().includes(searchQuery.toLowerCase())
+      country[currentLang].toLowerCase().includes(searchQuery.toLowerCase())
     );
 
   const groupedTitles = filteredCountries.reduce<GroupedTitles>(
     (acc, title) => {
-      const firstLetter = title.charAt(0).toUpperCase();
+      const firstLetter = title[currentLang].charAt(0).toUpperCase();
       if (!acc[firstLetter]) {
         acc[firstLetter] = [];
       }
@@ -119,6 +129,8 @@ const Countries = () => {
     },
     {}
   );
+
+  console.log("groupedTitles", groupedTitles);
 
   return (
     <div className={style.container}>
@@ -186,16 +198,19 @@ const Countries = () => {
                     <div key={letter}>
                       <h4>{letter}</h4>
                       <div className={style.countries}>
-                        {titles.map((title) => (
+                        {titles.map((title: any) => (
                           <Link
-                            //href={`/country/${cleanUrlPath(title)}`}
+                            // href={`/country/${cleanUrlPath(title)}`}
                             href={
-                              `/country/${cleanUrlPath(
-                                title
-                              )}` as "/country/:slug"
+                              `/country/${
+                                title?.englishName &&
+                                cleanUrlPath(title?.englishName)
+                              }` as "/country/:slug"
                             }
                           >
-                            <p key={title}>{title}</p>
+                            <p key={title?.englishName}>
+                              {title?.[currentLang]}
+                            </p>
                           </Link>
                         ))}
                       </div>
@@ -209,11 +224,14 @@ const Countries = () => {
                   {regionsList.map((region: any) => (
                     <Link
                       href={
-                        `/country/${cleanUrlPath(region)}` as "/country/:slug"
+                        `/country/${cleanUrlPath(
+                          region?.englishName
+                        )}` as "/country/:slug"
                       }
+                      //href={`/`}
                       className={style.region}
                     >
-                      <p>{region}</p>
+                      <p>{region?.[currentLang]}</p>
                     </Link>
                   ))}
 
