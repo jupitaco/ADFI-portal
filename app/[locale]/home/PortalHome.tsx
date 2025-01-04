@@ -80,6 +80,8 @@ const PortalHome = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [reports, setReports] = useState<any>();
   const [currentLang, setCurrentLang] = useState<any>("englishName");
+  const [currentLang2, setCurrentLang2] = useState<any>("english");
+  const [indicatorsList, setIndicatorsList] = useState<any>([]);
 
   // ui
   const customSlider = useRef<Slider | null>(null);
@@ -150,10 +152,13 @@ const PortalHome = () => {
   useEffect(() => {
     if (locale === "en") {
       setCurrentLang("englishName");
+      setCurrentLang2("english");
     } else if (locale === "fr") {
       setCurrentLang("french");
+      setCurrentLang2("french");
     } else if (locale === "pt") {
       setCurrentLang("portuguese");
+      setCurrentLang2("portuguese");
     }
   }, [locale]);
 
@@ -219,18 +224,44 @@ const PortalHome = () => {
   });
   //console.log("allCountries>", allCountriesQuery?.data?.data?.countries);
 
-  const allIndicatorsQuery = useQuery({
-    queryKey: ["a_indicators"],
+  // const allIndicatorsQuery = useQuery({
+  //   queryKey: ["a_indicators"],
+  //   queryFn: async () =>
+  //     await customPublicRequest
+  //       .get(
+  //         `drupalconnection/indicators/fetch-first-indicators?title="Algeria"`
+  //       )
+  //       .then((res: any) => {
+  //         return res;
+  //       }),
+  // });
+  //console.log("all indicators", allIndicatorsQuery?.data?.data);
+
+  //
+  const indQuery = useQuery({
+    queryKey: ["indicatorsGrouped"],
     queryFn: async () =>
       await customPublicRequest
-        .get(
-          `drupalconnection/indicators/fetch-first-indicators?title="Algeria"`
-        )
+        .get(`adfistreamone/indicators-ids-names/sorted`)
         .then((res: any) => {
-          return res;
+          return res?.data;
         }),
   });
-  console.log("all indicators", allIndicatorsQuery?.data?.data);
+  console.log("indi query", indQuery?.data);
+
+  function combineSubItems(data: any) {
+    // Combine all the sub-items into a single array
+    const combinedArray = Object.values(data).flat();
+
+    return combinedArray;
+  }
+
+  useEffect(() => {
+    const indicators = indQuery?.data && combineSubItems(indQuery?.data);
+    console.log("indicators", indicators);
+
+    setIndicatorsList(indicators);
+  }, [indQuery?.data]);
 
   const reportsQuery = useQuery({
     queryKey: ["caseStudies"],
@@ -436,10 +467,10 @@ const PortalHome = () => {
                   <div className={style.boxBody}>
                     <ul className={style.sources}>
                       {/* <li>Population size</li> */}
-                      {allIndicatorsQuery?.isLoading && (
+                      {indQuery?.isLoading && (
                         <div className={style.loader}>Loading...</div>
                       )}
-                      {allIndicatorsQuery?.data?.data &&
+                      {/* {allIndicatorsQuery?.data?.data &&
                         Object.entries(allIndicatorsQuery.data.data).map(
                           ([key, value]) => (
                             <li key={key}>
@@ -451,7 +482,17 @@ const PortalHome = () => {
                               </div>
                             </li>
                           )
-                        )}
+                        )} */}
+                      {indicatorsList?.map((result: any) => (
+                        <li key={result?.englishName}>
+                          <div
+                            style={{ cursor: "pointer" }}
+                            onClick={() => indicatorSelect(result?.english)}
+                          >
+                            {result && convertFieldName(result?.[currentLang2])}
+                          </div>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>

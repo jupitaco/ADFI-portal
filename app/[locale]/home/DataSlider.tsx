@@ -185,12 +185,8 @@ const DataSlider = () => {
               </div>
 
               <div className={style.indicatorTxt}>
-                <h3>Population</h3>
-                <p>
-                  Total population is based on the de facto definition of
-                  population, which counts all residents regardless of legal
-                  status or citizenship. The values shown are midyear estimates.
-                </p>
+                <h3>{t("population")}</h3>
+                <p>{t("populationtxt")}</p>
               </div>
             </div>
             <div className={style.singleIndicator}>
@@ -203,7 +199,7 @@ const DataSlider = () => {
                   <MainLineChart chartData={chartData2} />
                 )}
               <div className={style.indicatorTxt}>
-                <h3>Access to electricity</h3>
+                <h3>{t("access")}</h3>
                 {/* <p>
                   Female population between the ages 15 to 64. Population is
                   based on the de facto definition of population, which counts

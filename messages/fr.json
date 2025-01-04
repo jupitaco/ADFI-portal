@@ -53,7 +53,10 @@
     "box2": "Ce que vous pouvez trouver sur le portail de l'ADFI",
     "box2Btn": "Voir tous les indicateurs",
     "box3": "Voir les indicateurs les plus recherchés",
-    "box3Btn": "Voir les données"
+    "box3Btn": "Voir les données",
+    "population": "Population",
+    "populationtxt": "La population totale est basée sur la définition de facto de la population, qui compte tous les résidents, indépendamment de leur statut légal ou de leur citoyenneté. Les valeurs affichées sont des estimations à mi-année.",
+    "access": "Accès à l'électricité"
   },
   "PostsWidget": {
     "title": "Restez informé avec les articles de blog d'ADFI",

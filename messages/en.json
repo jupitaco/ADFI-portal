@@ -53,7 +53,10 @@
     "box2": "What you can find in the ADFI Portal",
     "box2Btn": "See all indicators",
     "box3": "See the most searched indicators",
-    "box3Btn": "See data"
+    "box3Btn": "See data",
+    "population": "Population",
+    "populationtxt": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+    "access": "Access to electricity"
   },
   "PostsWidget": {
     "title": "Stay updated with ADFI blog posts",

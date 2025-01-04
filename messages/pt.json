@@ -53,7 +53,10 @@
     "box2": "O que pode encontrar no Portal das IFAD",
     "box2Btn": "Ver todos os indicadores",
     "box3": "Ver os indicadores mais pesquisados",
-    "box3Btn": "Ver os dados"
+    "box3Btn": "Ver os dados",
+    "population": "População",
+    "populationtxt": "A população total é baseada na definição de fato da população, que conta todos os residentes, independentemente do status legal ou da cidadania. Os valores apresentados são estimativas de meio de ano.",
+    "access": "Acesso à eletricidade"
   },
   "PostsWidget": {
     "title": "Mantenha-se atualizado com as postagens do blog do ADFI",
