@@ -9,10 +9,12 @@ interface DropdownProps {
   content: string;
   options: Array<string>;
   option: string;
-  setOption: (option: string) => void;
   currentDrop: string;
+  filters: any;
+  setFilters: any;
   setCurrentDrop: (option: string) => void;
   setActualDrop: (option: string) => void;
+  handleFilterChange: any;
 }
 
 const Dropdown = ({
@@ -20,16 +22,19 @@ const Dropdown = ({
   content,
   options,
   option,
-  setOption,
   currentDrop,
   setCurrentDrop,
   setActualDrop,
+  filters,
+  setFilters,
+  handleFilterChange,
 }: DropdownProps) => {
   // const [open, setOpen] = useState(false);
 
   //console.log("option", option);
 
   const handleDrop = () => {
+    console.log("currentDrop ?", value);
     if (currentDrop === value) {
       setActualDrop(value);
       setCurrentDrop("");
@@ -39,7 +44,23 @@ const Dropdown = ({
   };
 
   const handleOpt = (option: string) => {
-    setOption(option);
+    if (value === "Type") {
+      setFilters({
+        ...filters,
+        type: option,
+      });
+    } else if (value === "Publisher") {
+      setFilters({
+        ...filters,
+        publisher: option,
+      });
+    } else if (value === "Sector") {
+      setFilters({
+        ...filters,
+        sector: option,
+      });
+    }
+
     handleDrop();
   };
 
@@ -48,8 +69,6 @@ const Dropdown = ({
       <div className={style.container}>
         <div
           className={style.trigger}
-          //ref={buttonRef}
-          //onClick={handleDrop}
           onClick={(e) => {
             e.stopPropagation(); // Prevent event propagation
             handleDrop();
@@ -99,10 +118,11 @@ const Dropdown = ({
             )} */}
             {options.map((option) => (
               <div
-                //ref={dropdownRef}
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleOpt(option);
+                  //handleOpt(option);
+                  handleFilterChange(value.toLowerCase(), option);
+                  handleDrop();
                 }}
                 className={style.dropItem}
               >
