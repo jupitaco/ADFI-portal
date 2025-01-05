@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import style from "@/app/[locale]/Generic.module.scss";
 import Image from "next/image";
 
@@ -8,10 +8,33 @@ import Empty from "./assets/empty.png";
 //import { SelectFilter } from "./FilterSelect";
 import Dropdown from "./Dropdown";
 import { useQuery } from "@tanstack/react-query";
-import { customPublicRequest, publicRequest } from "../utils/requestMethods";
-import { format, set } from "date-fns";
+import { customPublicRequest } from "../utils/requestMethods";
+import { format } from "date-fns";
 import download from "./assets/download.svg";
 import { useTranslations } from "next-intl";
+import { convertFieldName } from "../utils/format";
+
+interface Report {
+  _id: string;
+  publication_date: string;
+  title: string;
+  langcode: string;
+  publisher: string;
+  report: string;
+  sector: string;
+  type: string | null;
+  Image?: string;
+  file?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface ReportsResponse {
+  currentPage: number;
+  totalPages: number;
+  totalReports: number;
+  reports: Report[];
+}
 
 const CaseStudies = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -24,11 +47,26 @@ const CaseStudies = () => {
   const [sector, setSector] = useState("");
   const [dateRange, setDateRange] = useState("");
   const [filterEndpoint, setFilterEndpoint] = useState("");
-  const [showMore, setShowMore] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
+  const [filters, setFilters] = useState<{
+    publisher: string;
+    sector: string;
+    type: string;
+  }>({
+    publisher: "",
+    sector: "",
+    type: "",
+  });
+
+  const [reports, setReports] = useState<Report[]>([]);
+  const [visibleReports, setVisibleReports] = useState<number>(8);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalReports, setTotalReports] = useState<number>(0);
+
+  const limit = 10;
+
   const t = useTranslations("Case studies");
   const tr = useTranslations("General");
-
-  const endpoint = `drupalconnection/reports/fetch-all`;
 
   useEffect(() => {
     if (actualDrop === "Type") {
@@ -43,45 +81,107 @@ const CaseStudies = () => {
     //console.log("currrent drop", actualDrop);
   }, [type, publisher, sector, dateRange, actualDrop]);
 
+  //const endpoint = `drupalconnection/reports/fetch-all`;
+  const endpoint = `/adfistreamone/reports/fetch-all-reports?page=${currentPage}&limit=${limit}`;
+
   useEffect(() => {
-    setFilterEndpoint(
-      `drupalconnection/reports/fetch-all/and-filter?field_${actualDrop.toLowerCase()}=
-  ${currentOption.trim().toLowerCase()}`
-    );
-  }, [actualDrop, currentOption]);
-  //const filterEndpoint = ``;
+    const fetchReports = async () => {
+      setIsLoading(true);
+      try {
+        const response = await customPublicRequest.get<ReportsResponse>(
+          endpoint
+        );
+        setReports((prevReports) => {
+          const newReports = response.data.reports.filter(
+            (newReport) =>
+              !prevReports?.some((report) => report._id === newReport._id)
+          );
+          return [...prevReports, ...newReports];
+        });
+        setTotalReports(response.data.totalReports);
+      } catch (error) {
+        console.error("Error fetching reports:", error);
+      }
+      setIsLoading(false);
+    };
 
-  const reportsQuery = useQuery({
-    queryKey: ["caseStudies"],
-    queryFn: async () =>
-      await customPublicRequest.get(endpoint).then((res: any) => {
-        return res.data;
-      }),
-  });
-  //console.log("case studies", reportsQuery?.data);
+    if (
+      searchTerm.length < 1 &&
+      !isSearching &&
+      !filters.publisher &&
+      !filters.sector &&
+      !filters.type
+    ) {
+      fetchReports();
+    }
+  }, [currentPage, isSearching, filters]);
 
-  const reportsData = reportsQuery?.data
-    ? Object.values(reportsQuery?.data)
-    : [];
-  const ITEMS_PER_LOAD = 8; // Number of items to load each time
-  const [results, setResults] = useState<any>();
-  console.log("results >>", results);
+  const handleSearch = async (query: string) => {
+    if (query.length > 2) {
+      setIsSearching(true);
+      try {
+        const response = await customPublicRequest.get(
+          `adfistreamone/reports/search?query=${query}`
+        );
+        console.log("response", response?.data);
 
-  const [currentIndex, setCurrentIndex] = useState(ITEMS_PER_LOAD);
-  const loadMore = () => {
-    // Calculate the next index
-    const nextIndex = currentIndex + ITEMS_PER_LOAD;
-    // Update the results state with more items
-    setResults((prevResults: any) => [
-      ...prevResults,
-      ...reportsData.slice(currentIndex, nextIndex),
-    ]);
-    // Update the current index
-    setCurrentIndex(nextIndex);
-    console.log("index", currentIndex);
+        setReports(response.data?.data);
+        setTotalReports(response.data?.count);
+      } catch (error) {
+        console.error("Error searching reports:", error);
+      }
+    } else if (query.length === 0) {
+      setIsSearching(false);
+      setCurrentPage(1); // Reset to page 1 for non-search mode
+      setReports([]); // Clear reports to trigger re-fetch
+    }
   };
 
-  console.log("current option", currentOption);
+  // const handleFilter = async () => {
+  //   try {
+  //     const response = await customPublicRequest.get(
+  //       `adfistreamone/reports/filter?publisher=${filters.publisher}&sector=${filters.sector}&type=${filters.type}`
+  //     );
+  //     console.log("response", response?.data);
+
+  //     setReports(response.data.reports);
+  //     setTotalReports(response.data.totalReports);
+  //   } catch (error) {
+  //     console.error("Error filtering reports:", error);
+  //   }
+  // };
+  const handleFilterChange = async (filterType: string, value: string) => {
+    setFilters((prevFilters) => ({ ...prevFilters, [filterType]: value }));
+
+    try {
+      const response = await customPublicRequest.get(
+        `/adfistreamone/reports/filter?publisher=${
+          filterType === "publisher" ? value : filters.publisher
+        }&sector=${filterType === "sector" ? value : filters.sector}&type=${
+          filterType === "type" ? value : filters.type
+        }`
+      );
+      console.log("filters", response?.data);
+      setReports(response.data?.data);
+      setTotalReports(response.data.count);
+    } catch (error) {
+      console.error("Error filtering reports:", error);
+    }
+  };
+
+  const handleLoadMore = () => {
+    if (visibleReports < totalReports) {
+      setVisibleReports((prevVisible) => prevVisible + 8);
+
+      if (
+        !isSearching &&
+        visibleReports + 8 > reports.length &&
+        currentPage < Math.ceil(totalReports / limit)
+      ) {
+        setCurrentPage((prevPage) => prevPage + 1);
+      }
+    }
+  };
 
   //const siteUrl: any = process.env.NEXT_PUBLIC_BASE_URL;
   const siteUrl: any = "https://adfiportal.online";
@@ -98,8 +198,7 @@ const CaseStudies = () => {
     });
   }, []);
 
-  // filter query
-
+  // old filter query
   const filterQuery = useQuery({
     queryKey: ["caseStudiesFilter", currentOption, actualDrop],
     queryFn: async () =>
@@ -107,50 +206,17 @@ const CaseStudies = () => {
         return res.data;
       }),
   });
-  //filterQuery?.data && console.log("case studies filter", filterQuery?.data);
-  //const filterData = filterQuery?.data ? Object.values(filterQuery?.data) : [];
-
-  useEffect(() => {
-    setShowMore(false);
-    if (actualDrop && currentOption) {
-      setIsLoading(true);
-      const filterData = filterQuery?.data?.data;
-      console.log("filterData <<", filterQuery?.data?.data);
-      if (filterData?.length > currentIndex) {
-        setShowMore(true);
-      }
-      filterQuery?.data && setResults(filterData?.slice(0, ITEMS_PER_LOAD));
-      setIsLoading(false);
-    }
-  }, [filterQuery?.data, actualDrop, currentOption]);
-
+  filterQuery?.data && console.log("case studies filter", filterQuery?.data);
+  // old search
   const searchEndpoint = `drupalconnection/reports/title/search?titleKeyword=${searchTerm}`;
-  const searchQuery = useQuery({
-    queryKey: ["caseStudiesSearch", searchTerm.length >= 3],
-    queryFn: async () =>
-      await customPublicRequest.get(searchEndpoint).then((res: any) => {
-        return res.data;
-      }),
-  });
-
-  console.log("search query", searchQuery?.data);
-
-  useEffect(() => {
-    setShowMore(false);
-    if (searchTerm.length >= 3) {
-      const filterData = searchQuery?.data?.data;
-      console.log("filterData <<", searchQuery?.data?.data);
-      searchQuery?.data && setResults(filterData?.slice(0, ITEMS_PER_LOAD));
-      if (filterData?.length > currentIndex) {
-        setShowMore(true);
-      }
-    } else {
-      reportsQuery?.data && setResults(reportsData.slice(0, ITEMS_PER_LOAD));
-      if (reportsData.length > currentIndex) {
-        setShowMore(true);
-      }
-    }
-  }, [reportsQuery?.data, searchTerm]);
+  // const searchQuery = useQuery({
+  //   queryKey: ["caseStudiesSearch", searchTerm.length >= 3],
+  //   queryFn: async () =>
+  //     await customPublicRequest.get(searchEndpoint).then((res: any) => {
+  //       return res.data;
+  //     }),
+  // });
+  //console.log("search query", searchQuery?.data);
 
   return (
     <>
@@ -213,8 +279,10 @@ const CaseStudies = () => {
                   value="Type"
                   options={["Reports", "Case Studies", "Guides"]}
                   content="Regular"
-                  option={type}
-                  setOption={setType}
+                  option={filters.type}
+                  filters={filters}
+                  setFilters={setFilters}
+                  handleFilterChange={handleFilterChange}
                   currentDrop={currentDrop}
                   setCurrentDrop={setCurrentDrop}
                   setActualDrop={setActualDrop}
@@ -222,8 +290,10 @@ const CaseStudies = () => {
               </div>
               <div className={style.filter}>
                 <Dropdown
-                  option={publisher}
-                  setOption={setPublisher}
+                  option={filters.publisher}
+                  filters={filters}
+                  setFilters={setFilters}
+                  handleFilterChange={handleFilterChange}
                   currentDrop={currentDrop}
                   setCurrentDrop={setCurrentDrop}
                   setActualDrop={setActualDrop}
@@ -244,8 +314,10 @@ const CaseStudies = () => {
               </div>
               <div className={style.filter}>
                 <Dropdown
-                  option={sector}
-                  setOption={setSector}
+                  option={filters.sector}
+                  filters={filters}
+                  setFilters={setFilters}
+                  handleFilterChange={handleFilterChange}
                   currentDrop={currentDrop}
                   setCurrentDrop={setCurrentDrop}
                   setActualDrop={setActualDrop}
@@ -262,7 +334,9 @@ const CaseStudies = () => {
               <div className={style.filter}>
                 <Dropdown
                   option={dateRange}
-                  setOption={setDateRange}
+                  filters={filters}
+                  setFilters={setFilters}
+                  handleFilterChange={handleFilterChange}
                   currentDrop={currentDrop}
                   setCurrentDrop={setCurrentDrop}
                   setActualDrop={setActualDrop}
@@ -305,11 +379,14 @@ const CaseStudies = () => {
                 type="text"
                 placeholder="Search "
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  handleSearch(e.target.value);
+                }}
               />
             </div>
           </div>
-          {reportsQuery?.isLoading || filterQuery?.isLoading || isLoading ? (
+          {filterQuery?.isLoading || isLoading ? (
             <div className={style.reports}>
               <div className={style.skeleton}></div>
               <div className={style.skeleton}></div>
@@ -320,15 +397,15 @@ const CaseStudies = () => {
             </div>
           ) : (
             <div className={style.reports}>
-              {results?.length >= 1 &&
-                results?.map((report: any, index: any) => (
-                  <div className={style.report} key={index}>
+              {reports?.length > 0 &&
+                reports.slice(0, visibleReports).map((report) => (
+                  <div className={style.report} key={report._id}>
                     <div className={style.date}>
                       {/* <p>{formatDate(report?.attributes?.created)}</p> */}
                       <p>
-                        {report?.attributes?.field_publication_date &&
+                        {report?.publication_date &&
                           format(
-                            new Date(report.attributes.field_publication_date),
+                            new Date(report.publication_date),
                             "dd MMM yyyy"
                           )}
                       </p>
@@ -337,45 +414,27 @@ const CaseStudies = () => {
                       <Image
                         width={100}
                         height={100}
-                        src={
-                          report?.attributes?.field_image?.attributes?.uri?.url
-                            ? siteUrl +
-                              report?.attributes?.field_image?.attributes?.uri
-                                ?.url
-                            : Empty
-                        }
+                        src={report?.Image ? siteUrl + report?.Image : Empty}
                         alt="report"
                       />
                       {/* <Image src={Empty} alt="report" /> */}
                       <div className={style.reTag}>
-                        <p>{report?.attributes?.field_type || "Reports"}</p>
+                        <p>{report?.type || "Reports"}</p>
                       </div>
                     </div>
                     <h3>
-                      {report?.attributes?.title.length > 30
-                        ? report?.attributes?.title?.substr(0, 30) + "..."
-                        : report?.attributes?.title}
+                      {report?.title.length > 30
+                        ? report?.title?.slice(0, 30) + "..."
+                        : report?.title}
                     </h3>
-                    {report?.attributes?.field_d?.attributes?.uri.url && (
+                    {report?.file && (
                       <div className={style.reBtns}>
                         <button className={style.viewBtn}>
-                          <a
-                            target="_blank"
-                            href={
-                              siteUrl +
-                              report?.attributes?.field_d?.attributes?.uri.url
-                            }
-                          >
+                          <a target="_blank" href={siteUrl + report?.file}>
                             View report
                           </a>
                         </button>
-                        <a
-                          target="_blank"
-                          href={
-                            siteUrl +
-                            report?.attributes?.field_d?.attributes?.uri.url
-                          }
-                        >
+                        <a target="_blank" href={siteUrl + report?.file}>
                           <button
                             className={style.downloadBtn}
                             type="button"
@@ -400,18 +459,22 @@ const CaseStudies = () => {
             </div>
           )}
 
-          {/* {showMore && ( */}
-
-          {/* )} */}
-          {results?.length === 0 && (
+          {reports?.length === 0 && (
             <div className={style.moreBtn}>
               <p className="">No results found</p>
             </div>
           )}
 
-          <div className={style.moreBtn}>
-            <button onClick={loadMore}>Load more</button>
-          </div>
+          {visibleReports < totalReports && (
+            <div className={style.moreBtn}>
+              <button
+                //onClick={loadMore}
+                onClick={handleLoadMore}
+              >
+                Load more
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </>

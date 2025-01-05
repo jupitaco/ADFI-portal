@@ -4,6 +4,7 @@ import { formatLargeNumber } from "@/app/[locale]/utils/format";
 import YearRangeSlider from "./RangeSlider";
 
 import style from "../Indicator.module.scss";
+import { useTranslations } from "next-intl";
 
 interface DataPoint {
   year: number;
@@ -127,7 +128,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const handleYearRangeChange = (data: RegionData[]) => {
     setFilteredData(data);
   };
-
+  const t = useTranslations("SingleIndicator");
   return (
     <>
       <div className={style.chartContainer}>
@@ -142,11 +143,11 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
               }}
             />
             <span style={{ color: "#213738" }} className="text-xs">
-              Chart labels
+              {t("labels")}
             </span>
           </div>
 
-          <div className="ml-8 mb-4 text-xs text-gray-600">Value</div>
+          <div className="ml-8 mb-4 text-xs text-gray-600">{t("value")}</div>
           {yGridLines && xGridLines ? (
             <svg width={width} height={height} className="overflow-visible">
               <g transform={`translate(${margin.left}, ${margin.top})`}>

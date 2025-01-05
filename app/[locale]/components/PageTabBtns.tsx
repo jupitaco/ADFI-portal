@@ -1,18 +1,20 @@
-'use client';
-import { handleScroll } from '@/lib/utils';
-import React from 'react';
+"use client";
+import { handleScroll } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import React from "react";
 
-const PageTabBtns = ({ data }: { data: { id: string; title: string }[] }) => {
+const PageTabBtns = ({ data }: any) => {
+  const t = useTranslations("HowtoGuide");
   return (
     <>
-      {data?.map(({ id, title }) => (
+      {data?.map((tab: any, i: number) => (
         <a
-          key={id}
-          href={id}
-          className='border border-grayish-200 bg-grayish-150 p-2'
-          onClick={(e) => handleScroll(e, id)}
+          key={tab.id}
+          href={tab.id}
+          className="border border-grayish-200 bg-grayish-150 p-2"
+          onClick={(e) => handleScroll(e, tab.id)}
         >
-          {title}
+          {t(`tabs.${i}.title`)}
         </a>
       ))}
     </>

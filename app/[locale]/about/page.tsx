@@ -15,6 +15,7 @@ import { publicRequest } from "../utils/requestMethods";
 import { CircularProgress } from "@mui/material";
 
 import style from "../Generic.module.scss";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function page() {
   const [showModal, setShowModal] = useState(false);
@@ -30,9 +31,13 @@ export default function page() {
     }, 1500);
   }, []);
 
+  const t = useTranslations("About");
+  const g = useTranslations("General");
+  const locale = useLocale();
+
   const endpoint = `jsonapi/node/about_page`;
   const aboutQuery = useQuery({
-    queryKey: ["aboutPage"],
+    queryKey: ["aboutPage", locale],
     queryFn: async () =>
       await publicRequest.get(endpoint).then((res: any) => {
         return res.data;
@@ -42,9 +47,15 @@ export default function page() {
 
   useEffect(() => {
     if (aboutQuery?.data?.data) {
-      setAboutPageData(aboutQuery?.data?.data[0].attributes);
+      if (locale === "en") {
+        setAboutPageData(aboutQuery?.data?.data[0].attributes);
+      } else if (locale === "fr") {
+        setAboutPageData(aboutQuery?.data?.data[1].attributes);
+      } else if (locale === "pt") {
+        setAboutPageData(aboutQuery?.data?.data[2].attributes);
+      }
     }
-  }, [aboutQuery?.data?.data]);
+  }, [aboutQuery?.data?.data, locale]);
 
   return (
     <>
@@ -57,7 +68,7 @@ export default function page() {
           <ShowScroll />
           <article className="w-full lg:w-6/12 space-y-5 pl-20">
             <h2 className="text-2xl lg:text-4xl text-pryColor font-semibold w-3/4">
-              {aboutPageData?.field_about_hero_title || "Loading..."}
+              {aboutPageData?.field_about_hero_title || g("load")}
             </h2>
             <p>
               {/* Welcome to the DFI Database produced by ADFI. Learn more about the
@@ -66,7 +77,7 @@ export default function page() {
               Financial Inclusion Facility. This is your starting point for
               understanding the status quo of Digital Financial Inclusion (DFI)
               across the African continent.{" "} */}
-              {aboutPageData?.field_about_hero_body || "Loading..."}
+              {aboutPageData?.field_about_hero_body || g("load")}
             </p>
 
             <Button className="bg-secColor">
@@ -91,11 +102,13 @@ export default function page() {
         {aboutQuery?.isLoading ? (
           <div className={style.loadingBx}>
             <CircularProgress color="inherit" size="50px" />
-            <p className="mt-4">Data Loading...</p>
+            <p className="mt-4">{g("load")}</p>
           </div>
         ) : (
           <section className="container py-10  ">
-            <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
+            <h5 className="text-xl font-medium text-pryColor">
+              {g("pageGuide")}
+            </h5>
             <div className="space-x-2 my-5">
               <a
                 href="#digital"
@@ -157,7 +170,7 @@ export default function page() {
                     className="size-[120px] mx-auto"
                   />
                   <figcaption className="text-xs text-center font-semibold">
-                    Digital Infrastructure
+                    {t("infra")}
                   </figcaption>
                 </figure>
                 <figure className="flex flex-col  gap-3 ">
@@ -167,7 +180,7 @@ export default function page() {
                     className="size-[120px] mx-auto"
                   />
                   <figcaption className="text-xs text-center font-semibold">
-                    Policy and Regulation
+                    {t("policy")}
                   </figcaption>
                 </figure>
                 <figure className="flex flex-col  gap-3 ">
@@ -177,7 +190,7 @@ export default function page() {
                     className="size-[120px] mx-auto"
                   />
                   <figcaption className="text-xs text-center font-semibold">
-                    Digital Products and Innovation
+                    {t("products")}
                   </figcaption>
                 </figure>
               </div>

@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import style from "./Country.module.scss";
 
 import SearchMultiTagInput from "./MultiSearchCustom";
@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import {
   capitalizeFirstLetter,
   cleanString,
+  cleanUrlPath,
   convertFieldName,
   formatNumber,
 } from "@/app/[locale]/utils/format";
@@ -25,10 +26,12 @@ import {
   exportToPNG,
   exportToXML,
 } from "@/app/[locale]/utils/exports";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import DataTableSingle from "./DataTableSingle";
 import DataTableMulti from "./DataTableMulti";
+import { IndicatorContext } from "../../context/IndicatorContext";
+import { useRouter } from "@/i18n/routing";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -82,6 +85,8 @@ const SingleCountry = () => {
   const [placeText, setPlaceText] = useState(t(`placeHolder`));
   const [tags, setTags] = useState<SearchResult[]>([]);
   const [exportData, setExportData] = useState<any>([]);
+  const [currentLang, setCurrentLang] = useState<any>("english");
+  const [indicatorsList, setIndicatorsList] = useState<any>([]);
 
   const sidebarRef = useRef<HTMLDivElement>(null);
 
@@ -516,7 +521,63 @@ const SingleCountry = () => {
     }
   };
 
+  const locale = useLocale();
+  useEffect(() => {
+    if (locale === "en") {
+      setCurrentLang("english");
+      // setCurrentLang2("english");
+    } else if (locale === "fr") {
+      setCurrentLang("french");
+      // setCurrentLang2("french");
+    } else if (locale === "pt") {
+      setCurrentLang("portuguese");
+      // setCurrentLang2("portuguese");
+    }
+  }, [locale]);
+
   //console.log("country digital", countryOneDigital);
+
+  const indQuery = useQuery({
+    queryKey: ["indicatorsGrouped"],
+    queryFn: async () =>
+      await customPublicRequest
+        .get(`adfistreamone/indicators-ids-names/sorted`)
+        .then((res: any) => {
+          return res?.data;
+        }),
+  });
+  console.log("indi query", indQuery?.data);
+
+  function combineSubItems(data: any) {
+    // Combine all the sub-items into a single array
+    const combinedArray = Object.values(data).flat();
+
+    return combinedArray;
+  }
+
+  useEffect(() => {
+    const indicators = indQuery?.data && combineSubItems(indQuery?.data);
+    //console.log("indicators>>>", indicators);
+
+    setIndicatorsList(indicators);
+  }, [indQuery?.data]);
+  console.log("indicatorsList", indicatorsList);
+
+  const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
+  const router = useRouter();
+  const indicatorSelect = (indicator: any) => {
+    setIndicatorState({
+      ...indicatorState,
+      title: convertFieldName(indicator).replace(/\//g, "_"),
+    });
+    localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    //alert(convertFieldName(indicator));
+    router.push(
+      `/indicator/${cleanUrlPath(
+        convertFieldName(indicator).replace(/\//g, "_")
+      )}` as "/indicator/:slug"
+    );
+  };
 
   return (
     <>
@@ -786,17 +847,16 @@ const SingleCountry = () => {
                     {t("explore")}
                   </p>
                   <ul>
-                    <li>Population size</li>
-                    <li>GDP per capita (constant 2015 US$)</li>
-                    <li>Access to electricity (% of population)</li>
-                    <li>Measure of data connectivity</li>
-                    <li>Mobile money regulatory index</li>
-                    <li>Financial inclusion strategy</li>
-                    <li>Number of ATMs</li>
-                    <li>Total number of active agents</li>
-                    <li>Ownership of debit / credit cards</li>
-                    <li>Measure of data connectivity</li>
-                    <li>Number of POS machines</li>
+                    {indicatorsList?.slice(0, 10).map((result: any) => (
+                      <li key={result?.english}>
+                        <div
+                          style={{ cursor: "pointer" }}
+                          onClick={() => indicatorSelect(result?.english)}
+                        >
+                          {result && convertFieldName(result?.[currentLang])}
+                        </div>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>

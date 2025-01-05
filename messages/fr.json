@@ -1,7 +1,8 @@
 {
   "General": {
     "topBtn": "Retour en haut",
-    "load": "Chargement des données..."
+    "load": "Chargement des données...",
+    "pageGuide": "Guide de page"
   },
   "Header": {
     "navLinks": [
@@ -208,11 +209,82 @@
   "SingleIndicator": {
     "tabletitle": "Pays sélectionnés et leurs données",
     "tableSubtitle": "Voici une liste des pays sélectionnés et leurs données pour l'indicateur choisi.",
-    "placeText": "Recherchez et comparez des indicateurs à travers l'Afrique, entre les pays et plus encore."
+    "placeText": "Recherchez et comparez des indicateurs à travers l'Afrique, entre les pays et plus encore.",
+    "line": "Graphique linéaire",
+    "bar": "Diagramme à barres",
+    "map": "Carte",
+    "table": "Voir sous forme de tableau",
+    "share": "Partager",
+    "details": "Détails",
+    "value": "Valeur",
+    "labels": "Étiquettes du graphique"
+  },
+  "About": {
+    "infra": "Infrastructure numérique",
+    "policy": "Policy and Regulation",
+    "products": "Produits numériques et innovations"
   },
   "Case studies": {
     "title": "Études de cas et rapports",
     "subtitle": "Tous les rapports, guides, études de cas pour tous les profils de pays et leurs auteurs peuvent être consultés",
     "here": "ici"
+  },
+  "HowtoGuide": {
+    "title": "Guide pratique",
+    "subtitle": "Ce guide vous aidera à utiliser efficacement le portail de données ADFI pour explorer les indicateurs liés à l'inclusion financière numérique en Afrique. Il couvre les fonctionnalités essentielles, fournit des instructions étape par étape et propose des conseils pour tirer le meilleur parti du portail.",
+    "tabs": [
+      {
+        "title": "Get Started"
+      },
+      {
+        "title": "Key Features"
+      },
+      {
+        "title": "Search Bar"
+      },
+      {
+        "title": "Countries and regions"
+      },
+      {
+        "title": "Indicators"
+      },
+      {
+        "title": "Comparative analysis"
+      },
+      {
+        "title": "Charts"
+      },
+      {
+        "title": "Downloading"
+      },
+      {
+        "title": "Sharing"
+      }
+    ]
+  },
+  "SubscribeModal": {
+    "title": "Restez informé avec l'ADFI",
+    "description": "Obtenez les dernières perspectives et mises à jour sur l'inclusion financière numérique en Afrique. Restez à jour avec des données sur les pays et les indicateurs à travers le continent, directement envoyées dans votre boîte de réception.",
+    "email": "Adresse e-mail",
+    "req": "Informations requises",
+    "btn": "Abonnez-vous à notre newsletter",
+    "subscribed": "Abonné !",
+    "thanks": "Merci de vous être abonné ! Vous recevrez désormais les dernières mises à jour sur l'inclusion financière numérique en Afrique directement dans votre boîte de réception.",
+    "expl": "Continuez à explorer"
+  },
+  "ContactModal": {
+    "title": "Contactez-nous",
+    "first": "Prénom",
+    "last": "Nom de famille",
+    "email": "Adresse e-mail",
+    "phone": "Numéro de téléphone",
+    "org": "Nom de l'organisation",
+    "job": "Votre poste",
+    "msg": "Votre message",
+    "req": "Informations requises",
+    "btn": "Envoyer le message",
+    "received": "Message reçu!",
+    "thanks": "Merci de nous avoir contactés ! Notre équipe répondra dans les 24 heures. En attendant, continuez à explorer notre site web pour plus d'informations sur les données.",
+    "expl": "Continuez à explorer"
   }
 }
