@@ -10,6 +10,7 @@ import Info from "./info.svg";
 import { publicRequest } from "@/app/[locale]/utils/requestMethods";
 import axios from "axios";
 import { CircularProgress } from "@mui/material";
+import { useTranslations } from "next-intl";
 
 const overlayFunc = {
   hidden: {
@@ -85,6 +86,8 @@ const ContactUs = (props: any) => {
     }
   };
 
+  const t = useTranslations("ContactModal");
+
   return (
     <>
       <div className={style.container}>
@@ -109,7 +112,7 @@ const ContactUs = (props: any) => {
           {!received ? (
             <>
               <div className={style.top}>
-                <h3>Contact us</h3>
+                <h3>{t("title")}</h3>
                 <Image onClick={props?.handleClose} src={Close} alt="close" />
               </div>
 
@@ -117,13 +120,14 @@ const ContactUs = (props: any) => {
                 <div className={style.fieldRow}>
                   <div className={style.field}>
                     <p>
-                      First name <span>*</span>
+                      {t("first")}
+                      <span>*</span>
                     </p>
                     <input type="text" />
                   </div>
                   <div className={style.field}>
                     <p>
-                      Last name <span>*</span>
+                      {t("last")} <span>*</span>
                     </p>
                     <input type="text" />
                   </div>
@@ -131,30 +135,30 @@ const ContactUs = (props: any) => {
                 <div className={style.fieldRow}>
                   <div className={style.field}>
                     <p>
-                      Email address <span>*</span>
+                      {t("email")} <span>*</span>
                     </p>
                     <input type="text" />
                   </div>
                   <div className={style.field}>
                     <p>
-                      Phone number <span>*</span>
+                      {t("phone")} <span>*</span>
                     </p>
                     <input type="text" />
                   </div>
                 </div>
                 <div className={style.fieldRow}>
                   <div className={style.field}>
-                    <p>Name of organization</p>
+                    <p>{t("org")}</p>
                     <input type="text" />
                   </div>
                   <div className={style.field}>
-                    <p>Your job title</p>
+                    <p>{t("job")}</p>
                     <input type="text" />
                   </div>
                 </div>
                 <div className={style.fieldSe}>
                   <p>
-                    Your message <span>*</span>
+                    {t("msg")} <span>*</span>
                   </p>
                   <textarea
                   //className={style.field}
@@ -179,7 +183,7 @@ const ContactUs = (props: any) => {
                       />
                     </svg>
                     <p className="ml-1 text-xs color-gray font-light">
-                      Required information ( <span>*</span> )
+                      {t("req")} ( <span>*</span> )
                     </p>
                   </div>
                   <div className={style.btmBtn}>
@@ -187,7 +191,7 @@ const ContactUs = (props: any) => {
                       {isLoading ? (
                         <CircularProgress color="inherit" size={20} />
                       ) : (
-                        "Send message"
+                        t("btn")
                       )}
                     </button>
                   </div>
@@ -200,13 +204,9 @@ const ContactUs = (props: any) => {
                 <div className={style.successTop}>
                   <Image src={Success} alt="success" />
                 </div>
-                <h3>Message received!</h3>
-                <p>
-                  Thank you for reaching out! Our team will respond within 24
-                  hours. In the meantime, keep exploring our website for more
-                  data insights
-                </p>
-                <button>Continue exploring</button>
+                <h3>{t("received")}</h3>
+                <p>{t("thanks")}</p>
+                <button>{t("expl")}</button>
                 <div className={style.countdown}>
                   <Image src={Info} alt="info" />
                   <p>This message will close in </p>

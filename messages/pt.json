@@ -1,7 +1,8 @@
 {
   "General": {
     "topBtn": "Voltar ao topo",
-    "load": "Carregando dados..."
+    "load": "Carregando dados...",
+    "pageGuide": "Guia de páginas"
   },
   "Header": {
     "navLinks": [
@@ -208,11 +209,48 @@
   "SingleIndicator": {
     "tabletitle": "Países selecionados e seus dados",
     "tableSubtitle": "Aqui está uma lista dos países selecionados e seus dados para o indicador selecionado.",
-    "placeText": "Pesquise e compare indicadores em toda a África, entre países e muito mais."
+    "placeText": "Pesquise e compare indicadores em toda a África, entre países e muito mais.",
+    "line": "Gráfico de linha",
+    "bar": "Gráfico de barras",
+    "map": "Mapa",
+    "table": "Visualizar como tabela",
+    "value": "Rótulos do gráfico",
+    "share": "Compartilhar",
+    "details": "Detalhes"
+  },
+  "About": {
+    "infra": "Infraestrutura digital",
+    "policy": "Politique et réglementation",
+    "products": "Produtos digitais e inovações"
   },
   "Case studies": {
     "title": "Estudos de Casos e Relatórios",
     "subtitle": "Todos os relatórios, guias, estudos de caso para todos os perfis de países e respectivos autores podem ser consultados",
     "here": "aqui"
+  },
+  "SubscribeModal": {
+    "title": "Mantenha-se informado com o ADFI",
+    "description": "Obtenha as últimas perspectivas e atualizações sobre a inclusão financeira digital na África. Fique à frente com dados sobre países e indicadores de todo o continente, entregues diretamente na sua caixa de entrada.",
+    "email": "Endereço de e-mail",
+    "req": "Informações obrigatórias",
+    "btn": "Inscreva-se na nossa newsletter",
+    "subscribed": "Inscrito!",
+    "thanks": "Obrigado por se inscrever! Agora, você receberá as últimas atualizações sobre a inclusão financeira digital na África diretamente na sua caixa de entrada.",
+    "expl": "Continue explorando"
+  },
+  "ContactModal": {
+    "title": "Contate-nos",
+    "first": "Primeiro nome",
+    "last": "Sobrenome",
+    "email": "Endereço de e-mail",
+    "phone": "Número de telefone",
+    "org": "Nome da organização",
+    "job": "Seu cargo",
+    "msg": "Sua mensagem",
+    "req": "Informações obrigatórias",
+    "btn": "Enviar mensagem",
+    "received": "Mensagem recebida!",
+    "thanks": "Obrigado por entrar em contato! Nossa equipe responderá dentro de 24 horas. Enquanto isso, continue explorando nosso site para mais insights sobre dados.",
+    "expl": "Continue explorando"
   }
 }

@@ -7,6 +7,7 @@ import { CircularProgress } from "@mui/material";
 import Success from "./gif.gif";
 
 import Info from "./info.svg";
+import { useTranslations } from "next-intl";
 
 const SubForm = ({
   received,
@@ -41,24 +42,21 @@ const SubForm = ({
     //setErr(formattedMessage)
     return formattedMessage ? formattedMessage : null;
   };
+  const t = useTranslations("SubscribeModal");
   return (
     <>
       {status !== "success" ? (
         <>
           <div className={style.top}>
-            <h3>Stay informed with ADFI</h3>
+            <h3>{t("title")}</h3>
             <Image onClick={handleClose} src={Close} alt="close" />
           </div>
 
           <form className={style.contactForm} onSubmit={handleSubmit}>
-            <p className={style.startp}>
-              Get the latest insights and updates on Africa's digital financial
-              inclusion. Stay ahead with data on countries and indicators across
-              the continent—delivered directly to your inbox.
-            </p>
+            <p className={style.startp}>{t("description")}</p>
             <div className={style.fieldSe}>
               <p>
-                Email address <span>*</span>
+                {t("email")} <span>*</span>
               </p>
               <input
                 type="email"
@@ -82,7 +80,7 @@ const SubForm = ({
                   />
                 </svg>
                 <p className="ml-1 text-xs color-gray font-light">
-                  Required information ( <span>*</span> )
+                  {t("req")} ( <span>*</span> )
                 </p>
               </div>
               <div className={style.btmBtn}>
@@ -90,7 +88,7 @@ const SubForm = ({
                   {status === "sending" ? (
                     <CircularProgress color="inherit" size={20} />
                   ) : (
-                    "Subscribe to our Newsletter"
+                    t("btn")
                   )}
                 </button>
               </div>
@@ -103,13 +101,10 @@ const SubForm = ({
             <div className={style.successTop}>
               <Image src={Success} alt="success" />
             </div>
-            <h3>Subscribed!</h3>
-            <p>
-              Thank you for subscribing! You’ll now receive the latest updates
-              on Africa's digital financial inclusion directly in your inbox
-            </p>
+            <h3>{t("subscribed")}</h3>
+            <p>{t("thanks")}</p>
 
-            <button onClick={handleClose}>Continue exploring</button>
+            <button onClick={handleClose}>{t("expl")}</button>
             <div className={style.countdown}>
               <Image src={Info} alt="info" />
               <p>This message will close in </p>

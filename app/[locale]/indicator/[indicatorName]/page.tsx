@@ -1,5 +1,5 @@
 "use client";
-import React, { useContext, useEffect, useState } from "react";
+import React, { use, useContext, useEffect, useState } from "react";
 import style from "./Indicator.module.scss";
 import SearchMultiTagInput from "./MultiSearch";
 import { CircularProgress } from "@mui/material";
@@ -57,7 +57,7 @@ import {
   exportAsXML,
 } from "../exports";
 import ShowScroll from "@/app/[locale]/components/ShowScroll";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { IndicatorContext } from "../../context/IndicatorContext";
 
@@ -99,6 +99,8 @@ const SingleIndicator = () => {
   const [barChartData, setBarChartData] = useState<any>([]);
   const [mapData, setMapData] = useState<any>([]);
   const [indiResult, setIndiResult] = useState<any>();
+  const [indicatorsList, setIndicatorsList] = useState<any>([]);
+  const [currentLang, setCurrentLang] = useState<any>("english");
   const param = convertFieldName(useParams()?.indicatorName.toString());
   const currentIndicator = capitalizeFirstLetter(
     convertLinkUrl(convertFieldName(param))
@@ -107,6 +109,21 @@ const SingleIndicator = () => {
   const [procTableData, setProcTableData] = useState<any[]>([]);
   const c = useTranslations("SingleCountry");
   const t = useTranslations("SingleIndicator");
+  const g = useTranslations("General");
+
+  const locale = useLocale();
+  useEffect(() => {
+    if (locale === "en") {
+      setCurrentLang("english");
+      // setCurrentLang2("english");
+    } else if (locale === "fr") {
+      setCurrentLang("french");
+      // setCurrentLang2("french");
+    } else if (locale === "pt") {
+      setCurrentLang("portuguese");
+      // setCurrentLang2("portuguese");
+    }
+  }, [locale]);
 
   const router = useRouter();
 
@@ -427,6 +444,7 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
+  console.log("tableQuery", tableQuery?.data);
 
   // new transform function
   function transformData(data: any, excludedCountries: any) {
@@ -544,20 +562,37 @@ const SingleIndicator = () => {
     }
   }, [locations, mapYear]);
 
-  console.log("map data", mapData);
-  console.log("map data", mapData);
+  // console.log("map data", mapData);
+  // console.log("map data", mapData);
 
-  const allIndicatorsQuery = useQuery({
-    queryKey: ["a_indicators"],
+  //console.log("allIndicators", allIndicatorsQuery?.data);
+
+  const indQuery = useQuery({
+    queryKey: ["indicatorsGrouped"],
     queryFn: async () =>
       await customPublicRequest
-        .get(
-          `drupalconnection/indicators/fetch-first-indicators?title="Algeria"`
-        )
+        .get(`adfistreamone/indicators-ids-names/sorted`)
         .then((res: any) => {
-          return res;
+          return res?.data;
         }),
   });
+  //console.log("indi query", indQuery?.data);
+
+  function combineSubItems(data: any) {
+    // Combine all the sub-items into a single array
+    const combinedArray = Object.values(data).flat();
+
+    return combinedArray;
+  }
+
+  useEffect(() => {
+    const indicators = indQuery?.data && combineSubItems(indQuery?.data);
+    //console.log("indicators>>>", indicators);
+
+    setIndicatorsList(indicators);
+  }, [indQuery?.data]);
+  //console.log("indicatorsList", indicatorsList);
+
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
 
   const indicatorSelect = (indicator: any) => {
@@ -831,7 +866,7 @@ const SingleIndicator = () => {
                   {tableQuery?.isLoading && (
                     <div className={style.loadingBx}>
                       <CircularProgress color="inherit" size="50px" />
-                      <p className="mt-4">Data Loading...</p>
+                      <p className="mt-4">{g("load")}</p>
                     </div>
                   )}
                   {procTableData &&
@@ -938,29 +973,31 @@ const SingleIndicator = () => {
                 </p>
                 <ul>
                   {/* <li>Population size</li> */}
-                  {allIndicatorsQuery?.data?.data &&
+                  {/* {allIndicatorsQuery?.data?.data &&
                     Object.entries(allIndicatorsQuery.data.data)
                       .slice(0, 10)
                       .map(([key, value]) => (
                         <li key={key}>
-                          {/* <Link
-                            href={
-                              `/indicator/${cleanUrlPath(
-                                key
-                              )}` as "/indicator/:slug"
-                            }
-                          >
-                            {convertFieldName(key)}
-                          </Link> */}
+                          
                           <div
                             style={{ cursor: "pointer" }}
                             onClick={() => indicatorSelect(key)}
                           >
                             {convertFieldName(key)}
                           </div>
-                          {/* {key} */}
+                          
                         </li>
-                      ))}
+                      ))} */}
+                  {indicatorsList?.slice(0, 10).map((result: any) => (
+                    <li key={result?.english}>
+                      <div
+                        style={{ cursor: "pointer" }}
+                        onClick={() => indicatorSelect(result?.english)}
+                      >
+                        {result && convertFieldName(result?.[currentLang])}
+                      </div>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>

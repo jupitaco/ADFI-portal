@@ -1,7 +1,8 @@
 {
   "General": {
     "topBtn": "Back to top",
-    "load": "Data Loading..."
+    "load": "Data Loading...",
+    "pageGuide": "Page guide"
   },
   "Header": {
     "navLinks": [
@@ -211,11 +212,48 @@
   "SingleIndicator": {
     "tabletitle": "Selected countries and their data",
     "tableSubtitle": "Here is a list of selected countries and their data for the selected indicator.",
-    "placeText": "Search and compare indicators across Africa, between countries, and more"
+    "placeText": "Search and compare indicators across Africa, between countries, and more",
+    "line": "Line chart",
+    "bar": "Bar chart",
+    "map": "Map",
+    "table": "View as Table",
+    "value": "Chart labels",
+    "share": "Share",
+    "details": "Details"
+  },
+  "About": {
+    "infra": "Digital Infrastructure",
+    "policy": "Policy and Regulation",
+    "products": "Digital Products and Innovations"
   },
   "Case studies": {
     "title": "Case studies & reports",
     "subtitle": "All reports, guides, case studies for all country profiles and their authors are found ",
     "here": "here"
+  },
+  "SubscribeModal": {
+    "title": "Stay informed with ADFI",
+    "description": "Get the latest insights and updates on Africa's digital financial inclusion. Stay ahead with data on countries and indicators across the continent—delivered directly to your inbox.",
+    "email": "Email address",
+    "req": "Required information",
+    "btn": "Subscribe to our Newsletter",
+    "subscribed": "Subscribed!",
+    "thanks": "Thank you for subscribing! You’ll now receive the latest updates on Africa's digital financial inclusion directly in your inbox",
+    "expl": "Continue exploring"
+  },
+  "ContactModal": {
+    "title": "Contact us",
+    "first": "First name",
+    "last": "Last name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "org": "Name of organization",
+    "job": "Your job title",
+    "msg": "Your message",
+    "req": "Required information",
+    "btn": "Send message",
+    "received": "Message received!",
+    "thanks": "Thank you for reaching out! Our team will respond within 24 hours. In the meantime, keep exploring our website for more data insights",
+    "expl": "Continue exploring"
   }
 }
