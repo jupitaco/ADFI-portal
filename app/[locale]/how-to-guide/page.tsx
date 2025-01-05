@@ -4,6 +4,7 @@ import Link from "next/link";
 import React from "react";
 import PageTabBtns from "../components/PageTabBtns";
 import ShowScroll from "../components/ShowScroll";
+import { useTranslations } from "next-intl";
 
 const tabData = [
   {
@@ -45,6 +46,8 @@ const tabData = [
 ];
 
 export default function page() {
+  const t = useTranslations("HowtoGuide");
+  const g = useTranslations("General");
   return (
     <main className="mt-24 text-pryColor">
       <section
@@ -54,14 +57,9 @@ export default function page() {
         <ShowScroll />
         <article className="w-full lg:w-6/12 space-y-5 pl-20">
           <h2 className="text-2xl lg:text-5xl text-pryColor font-semibold">
-            How-to guide
+            {t("title")}
           </h2>
-          <p>
-            This guide will help you effectively use the ADFI Data Portal to
-            explore indicators related to digital financial inclusion in Africa.
-            It covers essential features, provides step-by-step instructions,
-            and offers tips for making the most of the portal.
-          </p>
+          <p>{t("subtitle")}</p>
         </article>
         <figure className="flex-1">
           <Image src={allImages.guideHero} alt="" className="!w-full !h-full" />
@@ -69,7 +67,7 @@ export default function page() {
       </section>
 
       <section className="container py-10  ">
-        <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
+        <h5 className="text-xl font-medium text-pryColor">{g("pageGuide")}</h5>
         <div className="space-x-2 my-5">
           <PageTabBtns data={tabData} />
         </div>

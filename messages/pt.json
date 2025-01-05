@@ -214,9 +214,10 @@
     "bar": "Gráfico de barras",
     "map": "Mapa",
     "table": "Visualizar como tabela",
-    "value": "Rótulos do gráfico",
     "share": "Compartilhar",
-    "details": "Detalhes"
+    "details": "Detalhes",
+    "value": "Valor",
+    "labels": "Rótulos do gráfico"
   },
   "About": {
     "infra": "Infraestrutura digital",
@@ -227,6 +228,39 @@
     "title": "Estudos de Casos e Relatórios",
     "subtitle": "Todos os relatórios, guias, estudos de caso para todos os perfis de países e respectivos autores podem ser consultados",
     "here": "aqui"
+  },
+  "HowtoGuide": {
+    "title": "Guia prático",
+    "subtitle": "Este guia ajudará você a usar eficazmente o Portal de Dados ADFI para explorar os indicadores relacionados à inclusão financeira digital na África. Ele cobre recursos essenciais, oferece instruções passo a passo e fornece dicas para aproveitar ao máximo o portal.",
+    "tabs": [
+      {
+        "title": "Get Started"
+      },
+      {
+        "title": "Key Features"
+      },
+      {
+        "title": "Search Bar"
+      },
+      {
+        "title": "Countries and regions"
+      },
+      {
+        "title": "Indicators"
+      },
+      {
+        "title": "Comparative analysis"
+      },
+      {
+        "title": "Charts"
+      },
+      {
+        "title": "Downloading"
+      },
+      {
+        "title": "Sharing"
+      }
+    ]
   },
   "SubscribeModal": {
     "title": "Mantenha-se informado com o ADFI",

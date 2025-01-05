@@ -691,7 +691,7 @@ const SingleIndicator = () => {
                           : style.chartsTab
                       } }`}
                       >
-                        <p>Line chart</p>
+                        <p>{t("line")}</p>
                       </div>
                       <div
                         onClick={() => setCurrentChart("bar")}
@@ -702,7 +702,7 @@ const SingleIndicator = () => {
                         : style.chartsTab
                     } }`}
                       >
-                        <p>Bar chart</p>
+                        <p>{t("bar")}</p>
                       </div>
 
                       <div
@@ -714,7 +714,7 @@ const SingleIndicator = () => {
                         : style.chartsTab
                     } }`}
                       >
-                        <p>Map</p>
+                        <p>{t("map")}</p>
                       </div>
                       <div
                         onClick={() => setCurrentChart("table")}
@@ -725,7 +725,7 @@ const SingleIndicator = () => {
                       : style.chartsTab
                   } }`}
                       >
-                        <p>View as Table</p>
+                        <p>{t("table")}</p>
                       </div>
                     </div>
                     <div className={style.chartsBtns}>
@@ -735,11 +735,11 @@ const SingleIndicator = () => {
                         }
                       >
                         <Image src={Share} alt="share" />
-                        Share
+                        {t("share")}
                       </button>
                       <button onClick={() => setCurrentModal("Details")}>
                         <Image src={Info} alt="share" />
-                        Details
+                        {t("details")}
                       </button>
                     </div>
                   </div>
@@ -750,7 +750,7 @@ const SingleIndicator = () => {
                         className={style.loadingBx}
                       >
                         <CircularProgress color="inherit" size="50px" />
-                        <p className="mt-4">Data Loading...</p>
+                        <p className="mt-4">{g("load")}</p>
                       </div>
                     ))}
                   {currentChart === "line" &&

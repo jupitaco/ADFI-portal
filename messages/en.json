@@ -217,9 +217,10 @@
     "bar": "Bar chart",
     "map": "Map",
     "table": "View as Table",
-    "value": "Chart labels",
     "share": "Share",
-    "details": "Details"
+    "details": "Details",
+    "value": "Value",
+    "labels": "Chart labels"
   },
   "About": {
     "infra": "Digital Infrastructure",
@@ -230,6 +231,39 @@
     "title": "Case studies & reports",
     "subtitle": "All reports, guides, case studies for all country profiles and their authors are found ",
     "here": "here"
+  },
+  "HowtoGuide": {
+    "title": "How-to guide",
+    "subtitle": "This guide will help you effectively use the ADFI Data Portal to explore indicators related to digital financial inclusion in Africa. It covers essential features, provides step-by-step instructions, and offers tips for making the most of the portal.",
+    "tabs": [
+      {
+        "title": "Get Started"
+      },
+      {
+        "title": "Key Features"
+      },
+      {
+        "title": "Search Bar"
+      },
+      {
+        "title": "Countries and regions"
+      },
+      {
+        "title": "Indicators"
+      },
+      {
+        "title": "Comparative analysis"
+      },
+      {
+        "title": "Charts"
+      },
+      {
+        "title": "Downloading"
+      },
+      {
+        "title": "Sharing"
+      }
+    ]
   },
   "SubscribeModal": {
     "title": "Stay informed with ADFI",
