@@ -1,5 +1,5 @@
 "use client";
-import React, { use, useContext, useEffect, useState } from "react";
+import React, { use, useContext, useEffect, useMemo, useState } from "react";
 import style from "./Indicator.module.scss";
 import SearchMultiTagInput from "./MultiSearch";
 import { CircularProgress } from "@mui/material";
@@ -82,7 +82,7 @@ interface Props {
   continent: string;
 }
 
-const SingleIndicator = () => {
+function SingleIndicator() {
   const [tags, setTags] = useState<any>([]);
   const [placeText, setPlaceText] = useState(
     "Search and compare indicators across Africa, between countries, and more"
@@ -330,88 +330,182 @@ const SingleIndicator = () => {
   }
 
   // Query for additional locations
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  const latestLocation = locations?.at(-1) ?? "";
-  const encodedLocation = encodeURIComponent(latestLocation).replace(
-    /%20/g,
-    " "
-  );
+  // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  // const latestLocation = locations?.at(-1) ?? "";
+  // const encodedLocation = encodeURIComponent(latestLocation).replace(
+  //   /%20/g,
+  //   " "
+  // );
   //const additionalIndicatorEndpoint = `${baseUrl}jsonapi/node/countries_regions?filter[title][value]=${encodedLocation}&filter[title][operator]=CONTAINS`;
-  const additionalEndpointInd = `drupalconnection/indicators/all-groups/search/process-data?keyword=${IndicatorTitle}&title=${encodedLocation}`;
+  // const additionalEndpointInd = `drupalconnection/indicators/all-groups/search/process-data?keyword=${IndicatorTitle}&title=${encodedLocation}`;
+  // const additionalQuery = useQuery({
+  //   queryKey: ["multipleIndicators", locations],
+  //   queryFn: async () =>
+  //     await customPublicRequest(additionalEndpointInd).then((res: any) => {
+  //       return res?.data;
+  //     }),
+  // });
+  // console.log("add>>>", additionalQuery);
 
-  const additionalQuery = useQuery({
-    queryKey: ["multipleIndicators", locations],
-    queryFn: async () =>
-      await customPublicRequest(additionalEndpointInd).then((res: any) => {
-        return res?.data;
-      }),
-  });
-  //console.log("add>>>", additionalQuery?.data);
+  const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
 
-  useEffect(() => {
-    if (additionalQuery?.data) {
-      const structuredData = transformKeywordData(
-        additionalQuery?.data,
-        IndicatorTitle?.toLowerCase() || "",
-        latestLocation
+  // function useTransformedData(inputData: any, colors: any) {
+  //   let colorIndex = 0;
+
+  //   return inputData.map((countryData: any) => {
+  //     const color = colors[colorIndex];
+  //     colorIndex = (colorIndex + 1) % colors.length;
+
+  //     return {
+  //       region: countryData.country,
+  //       color: color,
+  //       data: Object.entries(countryData.data)
+  //         .slice(0, -1)
+  //         .map(([year, value]: [string, any]) => ({
+  //           year: parseInt(year, 10),
+  //           value: value ? parseInt(value?.replace(/[^0-9]/g, ""), 10) : null,
+  //         })),
+  //     };
+  //   });
+  // }
+
+  function transMorphData(inputData: any, colors: any) {
+    let colorIndex = 0;
+
+    return inputData.map((countryData: any) => {
+      const color = colors[colorIndex];
+      colorIndex = (colorIndex + 1) % colors.length;
+
+      // Transform the data into the required format
+      const transformMData = Object.entries(countryData.data).map(
+        ([year, value]: [string, any]) => ({
+          year: parseInt(year, 10),
+          value: value ? parseInt(value.replace(/[^0-9]/g, ""), 10) : null,
+        })
       );
 
-      setFetchResults((prev) => [...prev, structuredData]);
-    }
-  }, [additionalQuery?.data]);
+      // Remove years with null values from the end (2024, 2023, 2022)
+      const filteredData = [];
+      for (let i = transformMData.length - 1; i >= 0; i--) {
+        const { year, value } = transformMData[i];
+        if (value !== null || year < 2022) {
+          filteredData.unshift(transformMData[i]);
+        }
+      }
+
+      return {
+        region: countryData.country,
+        color: color,
+        data: filteredData,
+      };
+    });
+  }
+
+  const chartObj = {
+    indicatorName: underscores(IndicatorTitle || "Population"), // IndicatorTitle,
+    countryList: locations,
+  };
+  const chartsMutation = useMutation({
+    mutationFn: async () =>
+      customPublicRequest?.post(
+        `/adfistreamone/values/for-each-year/arranged-for-each-country`,
+        chartObj
+      ),
+    onError: (err: any) => {
+      console.log("err", err);
+    },
+    onSuccess: (res: any) => {
+      console.log("current data", res?.data);
+      const actualFormat = transMorphData(res?.data, colors);
+      console.log("structured!!!!!!>>", actualFormat);
+      actualFormat[0]?.data && setChartData(actualFormat);
+      // const barChartDataRe = res?.data?.map((array: any) => {
+      //   // Get country name from first item
+      //   const countryName = array[0]?.country;
+
+      //   // Get most recent entry (last item in array)
+      //   const mostRecentData = array[array.length - 1];
+
+      //   //console.log("array <>", array);
+      //   return {
+      //     country: countryName,
+      //     value: mostRecentData?.value,
+      //     color: colors[fetchResults.indexOf(array) % colors.length],
+      //     otherData: array,
+      //   };
+      // });
+      // console.log("barChartDataRe", barChartDataRe);
+      // setBarChartData(barChartDataRe);
+    },
+  });
 
   useEffect(() => {
-    if (fetchResults) {
-      const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
+    chartsMutation.mutate();
+  }, [locations, tags]);
 
-      const formattedData = fetchResults?.map((array, arrayIndex) => {
-        // Get country name from first item in array
-        const countryName = array[0]?.countryName;
+  // useEffect(() => {
+  //   if (additionalQuery?.data) {
+  //     const structuredData = transformKeywordData(
+  //       additionalQuery?.data,
+  //       IndicatorTitle?.toLowerCase() || "",
+  //       latestLocation
+  //     );
 
-        // Get color based on array index
-        const color = colors[arrayIndex % colors.length];
+  //     setFetchResults((prev) => [...prev, structuredData]);
+  //     // console.log("fetchResults", fetchResults);
+  //   }
+  // }, [additionalQuery?.data]);
 
-        // Format data array with year and value
-        const data = array.map((item: any) => ({
-          year: parseInt(item.year),
-          value: item.value,
-        }));
-        //
-        // console.log("tf data", data);
+  // useEffect(() => {
+  //   if (fetchResults) {
+  //     const formattedData = fetchResults?.map((array, arrayIndex) => {
+  //       // Get country name from first item in array
+  //       const countryName = array[0]?.countryName;
 
-        return {
-          region: countryName,
-          color: color,
-          data: data,
-        };
-      });
-      setChartData(formattedData);
-      console.log("formattedData", formattedData);
+  //       // Get color based on array index
+  //       const color = colors[arrayIndex % colors.length];
 
-      const barChartDataRe = fetchResults?.map((array) => {
-        // Get country name from first item
-        const countryName = array[0]?.countryName;
+  //       // Format data array with year and value
+  //       const data = array.map((item: any) => ({
+  //         year: parseInt(item.year),
+  //         value: item.value,
+  //       }));
+  //       //
+  //       // console.log("tf data", data);
 
-        // Get most recent entry (last item in array)
-        const mostRecentData = array[array.length - 1];
+  //       return {
+  //         region: countryName,
+  //         color: color,
+  //         data: data,
+  //       };
+  //     });
+  //     setChartData(formattedData);
+  //     // console.log("formattedData", formattedData);
 
-        //console.log("array <>", array);
+  //     const barChartDataRe = fetchResults?.map((array) => {
+  //       // Get country name from first item
+  //       const countryName = array[0]?.countryName;
 
-        return {
-          country: countryName,
-          value: mostRecentData?.value,
-          color: colors[fetchResults.indexOf(array) % colors.length],
-          otherData: array,
-        };
-      });
+  //       // Get most recent entry (last item in array)
+  //       const mostRecentData = array[array.length - 1];
 
-      //console.log("barChartDataRe >", barChartDataRe);
+  //       //console.log("array <>", array);
 
-      setBarChartData(barChartDataRe);
-    }
-  }, [fetchResults, locations]);
+  //       return {
+  //         country: countryName,
+  //         value: mostRecentData?.value,
+  //         color: colors[fetchResults.indexOf(array) % colors.length],
+  //         otherData: array,
+  //       };
+  //     });
 
-  console.log("barChartData", barChartData);
+  //     //console.log("barChartDataRe >", barChartDataRe);
+
+  //     setBarChartData(barChartDataRe);
+  //   }
+  // }, [fetchResults, locations]);
+
+  //console.log("barChartData", barChartData);
 
   const indicatorInfoQuery = useQuery({
     queryKey: ["indicatorInfo"],
@@ -444,7 +538,7 @@ const SingleIndicator = () => {
         return res?.data;
       }),
   });
-  console.log("tableQuery", tableQuery?.data);
+  //console.log("tableQuery", tableQuery?.data);
 
   // new transform function
   function transformData(data: any, excludedCountries: any) {
@@ -1006,6 +1100,6 @@ const SingleIndicator = () => {
       </div>
     </>
   );
-};
+}
 
 export default SingleIndicator;

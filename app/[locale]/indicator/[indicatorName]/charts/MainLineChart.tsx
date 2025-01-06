@@ -131,7 +131,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     setFilteredData(data);
   };
 
-  console.log("chart data", chartData);
+  chartData[0]?.data?.length < 1 && console.log("chart data", chartData);
 
   const t = useTranslations("SingleIndicator");
   return (
