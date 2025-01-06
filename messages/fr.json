@@ -234,33 +234,43 @@
     "subtitle": "Ce guide vous aidera à utiliser efficacement le portail de données ADFI pour explorer les indicateurs liés à l'inclusion financière numérique en Afrique. Il couvre les fonctionnalités essentielles, fournit des instructions étape par étape et propose des conseils pour tirer le meilleur parti du portail.",
     "tabs": [
       {
-        "title": "Get Started"
+        "title": "Commencer"
       },
       {
-        "title": "Key Features"
+        "title": "Fonctionnalités clés"
       },
       {
-        "title": "Search Bar"
+        "title": "Barre de recherche"
       },
       {
-        "title": "Countries and regions"
+        "title": "Pays et régions"
       },
       {
-        "title": "Indicators"
+        "title": "Indicateurs"
       },
       {
-        "title": "Comparative analysis"
+        "title": "Analyse comparative"
       },
       {
-        "title": "Charts"
+        "title": "Graphiques"
       },
       {
-        "title": "Downloading"
+        "title": "Téléchargement"
       },
       {
-        "title": "Sharing"
+        "title": "Partage"
       }
-    ]
+    ],
+    "started": "Getting started",
+    "startedItems": [
+      "Accéder au portail : Visitez [URL du portail] pour commencer votre exploration.",
+      "Familiarisez-vous : Prenez le temps d'examiner la présentation du portail et les options de navigation."
+    ],
+    "keyFeats": "Key features and how to use them",
+    "keyFeatsItems": {
+      "0": "Search bar",
+      "1": "Countries and regions"
+    }
   },
   "SubscribeModal": {
     "title": "Restez informé avec l'ADFI",

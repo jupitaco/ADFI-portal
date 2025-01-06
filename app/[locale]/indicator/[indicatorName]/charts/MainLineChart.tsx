@@ -5,6 +5,8 @@ import YearRangeSlider from "./RangeSlider";
 
 import style from "../Indicator.module.scss";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
+import noData from "./noData.svg";
 
 interface DataPoint {
   year: number;
@@ -128,202 +130,223 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const handleYearRangeChange = (data: RegionData[]) => {
     setFilteredData(data);
   };
+
+  console.log("chart data", chartData);
+
   const t = useTranslations("SingleIndicator");
   return (
     <>
-      <div className={style.chartContainer}>
-        <div className="relative bg-white">
-          <div className="absolute right-4 top-0 flex items-center gap-2">
-            <Switch
-              checked={showLabels}
-              onCheckedChange={setShowLabels}
-              className="bg-gray-200"
-              style={{
-                backgroundColor: "#367347",
-              }}
-            />
-            <span style={{ color: "#213738" }} className="text-xs">
-              {t("labels")}
-            </span>
-          </div>
+      {chartData[0]?.data?.length > 0 ? (
+        <>
+          <div className={style.chartContainer}>
+            <div className="relative bg-white">
+              <div className="absolute right-4 top-0 flex items-center gap-2">
+                <Switch
+                  checked={showLabels}
+                  onCheckedChange={setShowLabels}
+                  className="bg-gray-200"
+                  style={{
+                    backgroundColor: "#367347",
+                  }}
+                />
+                <span style={{ color: "#213738" }} className="text-xs">
+                  {t("labels")}
+                </span>
+              </div>
 
-          <div className="ml-8 mb-4 text-xs text-gray-600">{t("value")}</div>
-          {yGridLines && xGridLines ? (
-            <svg width={width} height={height} className="overflow-visible">
-              <g transform={`translate(${margin.left}, ${margin.top})`}>
-                {/* Grid lines */}
-                {yGridLines.map((value, i) => (
-                  <g key={i}>
-                    <line
-                      x1={0}
-                      y1={yScale(value)}
-                      x2={innerWidth}
-                      y2={yScale(value)}
-                      stroke="#e5e7eb"
-                      strokeDasharray="2,2"
-                    />
-                    <text
-                      x={-10}
-                      y={yScale(value)}
-                      textAnchor="end"
-                      alignmentBaseline="middle"
-                      className="text-xs text-gray-600 animate-fadeIn"
-                    >
-                      {value ? formatLargeNumber(value) : ""}
-                    </text>
-                  </g>
-                ))}
-                {yGridLines.length === 0 && (
-                  <div className={style.noData}>
-                    <p>No data</p>
-                  </div>
-                )}
+              <div className="ml-8 mb-4 text-xs text-gray-600">
+                {t("value")}
+              </div>
 
-                {xGridLines.map((year) => (
-                  <g key={year}>
-                    <text
-                      x={xScale(year)}
-                      y={innerHeight + 30}
-                      textAnchor="middle"
-                      className="text-xs text-gray-600 animate-fadeIn"
-                    >
-                      {year ? year : ""}
-                    </text>
-                  </g>
-                ))}
-
-                {/* Trend lines */}
-                {chartData.map((region) => {
-                  const pathLength = 1000;
-                  return (
-                    <g key={region.region}>
-                      <path
-                        d={generatePathD(region.data)}
-                        fill="none"
-                        stroke={region.color}
-                        strokeWidth="2"
-                        strokeDasharray="8, 4, 1, 4"
-                        style={{
-                          strokeDasharray: isAnimating
-                            ? `${pathLength}`
-                            : "8, 4, 1, 4",
-                          strokeDashoffset: isAnimating ? pathLength : 0,
-                          //transition: "stroke-dashoffset 2s ease-in-out",
-                        }}
-                      />
-
-                      {showLabels && region?.region && (
-                        <g
-                          className="mt-4"
-                          transform={`translate(${innerWidth - 100}, ${yScale(
-                            region?.data[region?.data?.length - 1]?.value
-                          )})`}
-                        >
-                          <rect
-                            x={0}
-                            y={-10}
-                            width={80} // You can make this dynamic if needed
-                            height={30} // You can make this dynamic if needed
-                            fill="white"
-                            stroke={region.color}
-                            strokeWidth="1"
-                            style={{ transition: "all 0.3s ease" }} // Optional: adds a smooth transition for resizing
-                          />
-                          <text
-                            x={40}
-                            y={9}
-                            textAnchor="middle"
-                            fill={region.color}
-                            className="text-xs font-medium"
-                          >
-                            {region.region.length > 10
-                              ? `${region.region.substring(0, 10)}...`
-                              : region.region}
-                          </text>
-                        </g>
-                      )}
-
-                      {/* Hover points */}
-                      {region.data.map((point) => (
-                        <circle
-                          key={`${point.year}-${point.value}`}
-                          cx={xScale(point.year)}
-                          cy={yScale(point.value)}
-                          r="6"
-                          fill="transparent"
-                          stroke="transparent"
-                          className="cursor-pointer"
-                          onMouseEnter={() =>
-                            setHoveredPoint({
-                              region: region.region,
-                              point,
-                              color: region.color,
-                              x: xScale(point.year),
-                              y: yScale(point.value),
-                            })
-                          }
-                          onMouseLeave={() => setHoveredPoint(null)}
+              {yGridLines && xGridLines ? (
+                <svg width={width} height={height} className="overflow-visible">
+                  <g transform={`translate(${margin.left}, ${margin.top})`}>
+                    {/* Grid lines */}
+                    {yGridLines.map((value, i) => (
+                      <g key={i}>
+                        <line
+                          x1={0}
+                          y1={yScale(value)}
+                          x2={innerWidth}
+                          y2={yScale(value)}
+                          stroke="#e5e7eb"
+                          strokeDasharray="2,2"
                         />
-                      ))}
-                    </g>
-                  );
-                })}
+                        <text
+                          x={-10}
+                          y={yScale(value)}
+                          textAnchor="end"
+                          alignmentBaseline="middle"
+                          className="text-xs text-gray-600 animate-fadeIn"
+                        >
+                          {value ? formatLargeNumber(value) : ""}
+                        </text>
+                      </g>
+                    ))}
+                    {yGridLines.length === 0 && (
+                      <div className={style.noData}>
+                        <p>No data</p>
+                      </div>
+                    )}
 
-                {/* Hover tooltip */}
-                {hoveredPoint && (
-                  <g
-                    transform={`translate(${hoveredPoint.x}, ${
-                      hoveredPoint.y - 20
-                    })`}
-                    className="z-10"
-                  >
-                    <rect
-                      x={-60}
-                      y={-40}
-                      width={120}
-                      height={50}
-                      fill="white"
-                      stroke="#e5e7eb"
-                      strokeWidth="1"
-                      rx="4"
-                    />
-                    <text
-                      x={0}
-                      y={-20}
-                      textAnchor="middle"
-                      className="text-xs text-gray-500"
-                      style={{ fontWeight: "300" }}
-                    >
-                      {hoveredPoint.region} ({hoveredPoint.point.year})
-                    </text>
-                    <text
-                      x={0}
-                      y={1}
-                      textAnchor="middle"
-                      className="text-sm font-medium"
-                      fill={hoveredPoint?.color}
-                    >
-                      {hoveredPoint?.point?.value > 1e6
-                        ? formatLargeNumber(hoveredPoint?.point?.value)
-                        : hoveredPoint?.point?.value?.toFixed(1)}
-                    </text>
+                    {xGridLines.map((year) => (
+                      <g key={year}>
+                        <text
+                          x={xScale(year)}
+                          y={innerHeight + 30}
+                          textAnchor="middle"
+                          className="text-xs text-gray-600 animate-fadeIn"
+                        >
+                          {year ? year : ""}
+                        </text>
+                      </g>
+                    ))}
+
+                    {/* Trend lines */}
+                    {chartData.map((region) => {
+                      const pathLength = 1000;
+                      return (
+                        <g key={region.region}>
+                          <path
+                            d={generatePathD(region.data)}
+                            fill="none"
+                            stroke={region.color}
+                            strokeWidth="2"
+                            strokeDasharray="8, 4, 1, 4"
+                            style={{
+                              strokeDasharray: isAnimating
+                                ? `${pathLength}`
+                                : "8, 4, 1, 4",
+                              strokeDashoffset: isAnimating ? pathLength : 0,
+                              //transition: "stroke-dashoffset 2s ease-in-out",
+                            }}
+                          />
+
+                          {showLabels && region?.region && (
+                            <g
+                              className="mt-4"
+                              transform={`translate(${
+                                innerWidth - 100
+                              }, ${yScale(
+                                region?.data[region?.data?.length - 1]?.value
+                              )})`}
+                            >
+                              <rect
+                                x={0}
+                                y={-10}
+                                width={80} // You can make this dynamic if needed
+                                height={30} // You can make this dynamic if needed
+                                fill="white"
+                                stroke={region.color}
+                                strokeWidth="1"
+                                style={{ transition: "all 0.3s ease" }} // Optional: adds a smooth transition for resizing
+                              />
+                              <text
+                                x={40}
+                                y={9}
+                                textAnchor="middle"
+                                fill={region.color}
+                                className="text-xs font-medium"
+                              >
+                                {region.region.length > 10
+                                  ? `${region.region.substring(0, 10)}...`
+                                  : region.region}
+                              </text>
+                            </g>
+                          )}
+
+                          {/* Hover points */}
+                          {region.data.map((point) => (
+                            <circle
+                              key={`${point.year}-${point.value}`}
+                              cx={xScale(point.year)}
+                              cy={yScale(point.value)}
+                              r="6"
+                              fill="transparent"
+                              stroke="transparent"
+                              className="cursor-pointer"
+                              onMouseEnter={() =>
+                                setHoveredPoint({
+                                  region: region.region,
+                                  point,
+                                  color: region.color,
+                                  x: xScale(point.year),
+                                  y: yScale(point.value),
+                                })
+                              }
+                              onMouseLeave={() => setHoveredPoint(null)}
+                            />
+                          ))}
+                        </g>
+                      );
+                    })}
+
+                    {/* Hover tooltip */}
+                    {hoveredPoint && (
+                      <g
+                        transform={`translate(${hoveredPoint.x}, ${
+                          hoveredPoint.y - 20
+                        })`}
+                        className="z-10"
+                      >
+                        <rect
+                          x={-60}
+                          y={-40}
+                          width={120}
+                          height={50}
+                          fill="white"
+                          stroke="#e5e7eb"
+                          strokeWidth="1"
+                          rx="4"
+                        />
+                        <text
+                          x={0}
+                          y={-20}
+                          textAnchor="middle"
+                          className="text-xs text-gray-500"
+                          style={{ fontWeight: "300" }}
+                        >
+                          {hoveredPoint.region} ({hoveredPoint.point.year})
+                        </text>
+                        <text
+                          x={0}
+                          y={1}
+                          textAnchor="middle"
+                          className="text-sm font-medium"
+                          fill={hoveredPoint?.color}
+                        >
+                          {hoveredPoint?.point?.value > 1e6
+                            ? formatLargeNumber(hoveredPoint?.point?.value)
+                            : hoveredPoint?.point?.value?.toFixed(1)}
+                        </text>
+                      </g>
+                    )}
                   </g>
-                )}
-              </g>
-            </svg>
-          ) : (
-            <div className={style.noData}>
-              <p>No data</p>
+                </svg>
+              ) : (
+                <div className={style.noData}>
+                  <p>No Data</p>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </div>
-      <div className={style.chartsBottom}>
-        <YearRangeSlider
-          formattedData={chartData}
-          onYearRangeChange={handleYearRangeChange}
-        />
-      </div>
+          </div>
+          <div className={style.chartsBottom}>
+            <YearRangeSlider
+              formattedData={chartData}
+              onYearRangeChange={handleYearRangeChange}
+            />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className={style.noData}>
+            <div className={style.ndBx}>
+              <Image src={noData} alt="No Data" />
+              <p>No data available</p>
+            </div>
+          </div>
+        </>
+      )}
     </>
   );
 };
