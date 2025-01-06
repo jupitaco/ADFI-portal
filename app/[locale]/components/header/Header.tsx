@@ -174,11 +174,14 @@ const Header = () => {
     }
   }, [locale]);
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+  // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   //const endpoint = `jsonapi/node/database_reports`;
 
+  // Debounce the search query
+  const debouncedQuery = useDebounce(searchQuery, 400);
+
   const countriesQuery = useQuery({
-    queryKey: ["h_countries", searchQuery.length >= 1],
+    queryKey: ["countriesSearch", searchQuery],
     queryFn: async () =>
       await customPublicRequest(
         `adfistreamone/countries-names/wildcard/search?query=${searchQuery}`
@@ -191,7 +194,7 @@ const Header = () => {
   //   : "";
 
   const indicatorsQuery = useQuery({
-    queryKey: ["h_indicators", searchQuery],
+    queryKey: ["indicatorsSearch", searchQuery],
     queryFn: async () =>
       await customPublicRequest(
         `adfistreamone/indicator/wildcard/search?query=${searchQuery}`
@@ -199,13 +202,14 @@ const Header = () => {
         return res?.data;
       }),
   });
-  // searchQuery && countriesQuery
-  //   ? console.log("indicators", indicatorsQuery?.data)
-  //   : "";
 
-  // Debounce the search query
-  const debouncedQuery = useDebounce(searchQuery, 400);
+  const filterCountries = (countries: string[]) => {
+    // First remove duplicates using Array.from() for better compatibility
+    const uniqueCountries = Array.from(new Set(countries));
 
+    // Then filter out excluded countries
+    return uniqueCountries;
+  };
   // Memoize the fetch function
   const fetchResults = useCallback(
     async (searchQuery: string) => {
@@ -219,29 +223,29 @@ const Header = () => {
         const countriesData: [] = await countriesQuery?.data;
         const indicatorsData: [] = await indicatorsQuery?.data;
 
-        const filterCountries = (countries: string[]) => {
-          const excludedCountries = [
-            "East African",
-            "East Africa",
-            "Southern Africa",
-            "Africa",
-            "West Africa",
-            "Central Africa",
-            "Central Republic African",
-          ];
+        // const filterCountries = (countries: string[]) => {
+        //   const excludedCountries = [
+        //     "East African",
+        //     "East Africa",
+        //     "Southern Africa",
+        //     "Africa",
+        //     "West Africa",
+        //     "Central Africa",
+        //     "Central Republic African",
+        //   ];
 
-          // First remove duplicates using Array.from() for better compatibility
-          const uniqueCountries = Array.from(new Set(countries));
+        //   // First remove duplicates using Array.from() for better compatibility
+        //   const uniqueCountries = Array.from(new Set(countries));
 
-          // Then filter out excluded countries
-          return uniqueCountries.filter(
-            (country) =>
-              !excludedCountries.some((excluded) =>
-                country.toLowerCase().includes(excluded.toLowerCase())
-              )
-          );
-        };
-        //const filteredCountries = filterCountries(countriesData);
+        //   // Then filter out excluded countries
+        //   return uniqueCountries.filter(
+        //     (country) =>
+        //       !excludedCountries.some((excluded) =>
+        //         country.toLowerCase().includes(excluded.toLowerCase())
+        //       )
+        //   );
+        // };
+        // const filteredCountries = filterCountries(countriesData);
 
         // console.log("indicators data", indicatorsData);
 
@@ -420,26 +424,13 @@ const Header = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{ fontWeight: "300" }}
               />
-              {searchQuery && searchQuery.length > 0 && (
+              {searchQuery && (
                 <div className={style.searchDrop}>
                   {countriesQuery.isLoading || indicatorsQuery.isLoading ? (
                     <div className="p-2 text-black">Loading...</div>
                   ) : results.length > 0 ? (
                     <>
                       {results.map((result: any, index: any) => (
-                        // <Link
-                        //   href={
-                        //     result.type === "country"
-                        //       ? (`/country/${result.name}` as "/country/:slug")
-                        //       : (`/indicator/${encodeURIComponent(
-                        //           result.indicatorName
-                        //         )}` as "/indicator/:slug")
-                        //   }
-                        //   key={`${result.type}-${
-                        //     result.name || result.indicatorName
-                        //   }-${index}`}
-                        //   className={style.result}
-                        // >
                         <div
                           onClick={
                             result.type === "country" ||
@@ -464,7 +455,9 @@ const Header = () => {
                         // </Link>
                       ))}
                     </>
-                  ) : results.length === 0 ? (
+                  ) : !countriesQuery.isLoading &&
+                    !indicatorsQuery.isLoading &&
+                    results.length === 0 ? (
                     <div className="p-2" style={{ color: "#000" }}>
                       No results found
                     </div>

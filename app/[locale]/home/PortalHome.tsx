@@ -404,7 +404,9 @@ const PortalHome = () => {
                           </div>
                         ))}
                       </>
-                    ) : results.length === 0 ? (
+                    ) : !countriesQuery.isLoading &&
+                      !indicatorsQuery.isLoading &&
+                      results.length === 0 ? (
                       <div className="p-2">No results found</div>
                     ) : null}
                   </div>
