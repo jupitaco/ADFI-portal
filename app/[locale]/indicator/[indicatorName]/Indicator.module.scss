@@ -493,6 +493,24 @@
   }
 }
 
+.noData {
+  height: 100%;
+  min-height: 30vh;
+  @include flexRegular(column, center);
+}
+.ndBx {
+  // border: 1px solid #dee5ed;
+  padding: 7em 0;
+  p {
+    text-align: center;
+    font-weight: 300;
+    font-size: 14px;
+    color: #525252;
+    line-height: 22px;
+    margin-top: -20px;
+  }
+}
+
 @media (max-width: 840px) {
   .searchBox {
     width: 100%;

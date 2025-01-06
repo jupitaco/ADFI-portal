@@ -263,7 +263,12 @@
       {
         "title": "Sharing"
       }
-    ]
+    ],
+    "started": "Getting started",
+    "startedItems": {
+      "0": "Access the Portal: Visit [Portal URL] to begin your exploration.",
+      "1": "Familiarise Yourself: Take a moment to review the portal's layout and navigation options."
+    }
   },
   "SubscribeModal": {
     "title": "Stay informed with ADFI",

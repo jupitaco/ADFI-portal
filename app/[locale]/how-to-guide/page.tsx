@@ -1,7 +1,8 @@
+"use client";
 import { allImages } from "@/public/images/allImages";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect } from "react";
 import PageTabBtns from "../components/PageTabBtns";
 import ShowScroll from "../components/ShowScroll";
 import { useTranslations } from "next-intl";
@@ -46,8 +47,19 @@ const tabData = [
 ];
 
 export default function page() {
+  useEffect(() => {
+    console.log("Component mounted");
+  }, []);
+
   const t = useTranslations("HowtoGuide");
   const g = useTranslations("General");
+
+  // console.log("items>>>", t(`startedItems.${0}`));
+  // console.log("items>>>", t("started"));
+
+  // const startedItems = JSON.parse(t("startedItems"));
+  // console.log("startedItems>>>", startedItems);
+
   return (
     <main className="mt-24 text-pryColor">
       <section
@@ -75,16 +87,19 @@ export default function page() {
 
         <article id="Getstarted" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-            Getting started
+            {t("started")}
           </h3>
           <ul className="list-disc pl-5 space-y-3 mt-5">
-            <li>
+            {Array.from({ length: 2 }, (_, index) => (
+              <li key={index}>{t(`startedItems.${index}`)}</li>
+            ))}
+            {/* <li>
               Access the Portal: Visit [Portal URL] to begin your exploration.
             </li>
             <li>
               Familiarise Yourself: Take a moment to review the portal's layout
               and navigation options.
-            </li>
+            </li> */}
           </ul>
         </article>
 
