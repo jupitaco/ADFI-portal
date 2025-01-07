@@ -68,6 +68,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     d.data.map((point) => point.value)
   );
 
+  console.log("all values", allValues);
+
   const minYear = Math.min(...allYears);
   const maxYear = Math.max(...allYears);
 
@@ -78,20 +80,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const maxValue = Math.ceil(Math.max(...allValues) / 10) * 10;
 
   // let step, minValue, maxValue;
-
-  // if (maxVal > 10000000) {
-  //   step = 10000000;
-  //   minValue = Math.floor(minVal / 10000000) * 10000000;
-  //   maxValue = Math.ceil(maxVal / 10000000) * 10000000;
-  // } else if (maxVal > 10000) {
-  //   step = 10000;
-  //   minValue = Math.floor(minVal / 10000) * 10000;
-  //   maxValue = Math.ceil(maxVal / 10000) * 10000;
-  // } else {
-  //   step = 10;
-  //   minValue = Math.floor(minVal / 10) * 10;
-  //   maxValue = Math.ceil(maxVal / 10) * 10;
-  // }
 
   const xScale = (x: number) => {
     const paddingFactor = 0.98;
@@ -114,13 +102,54 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     return <div className={style.loader}>Loading chart data...</div>;
   }
 
+  // Calculate the step size for the grid based on a meaningful range
+  const range = maxValue - minValue;
+  let step;
+
+  // Choose a step size based on the magnitude of the range
+  if (range < 100) {
+    step = 10; // Step in tens
+  } else if (range < 1000) {
+    step = 100; // Step in hundreds
+  } else if (range < 10000) {
+    step = 1000; // Step in thousands
+  } else if (range < 100000) {
+    step = 10000; // Step in tens of thousands
+  } else if (range < 1000000) {
+    step = 100000; // Step in hundreds of thousands
+  } else if (range < 10000000) {
+    step = 1000000; // Step in millions
+  } else if (range < 100000000) {
+    step = 10000000; // Step in tens of millions
+  } else if (range < 1000000000) {
+    step = 100000000; // Step in hundreds of millions
+  } else {
+    step = 1000000000; // Step in billions
+  }
   // const yGridLines = [];
   // for (let i = minValue; i <= maxValue; i += step) {
   //   yGridLines.push(i);
   // }
+  // const yGridLines = Array.from(
+  //   { length: 8 },
+  //   (_, i) => minValue + i * ((maxValue - minValue) / 7)
+  // );
+  // const yGridLines = Array.from({ length: 8 }, (_, i) => {
+  //   // Calculate the step size
+  //   const step = (maxValue - minValue) / 7;
+  //   // Calculate the grid line value and round it to the nearest multiple of step
+  //   return Math.round((minValue + i * step) / step) * step;
+  // });
+  // const yGridLines = Array.from(
+  //   { length: step >= 100000000 ? 5 : 8 },
+  //   (_, i) => Math.round((minValue + i * step) / step) * step
+  // );
+  const numValues = 12; // You can adjust this to control how many intervals you want
+
   const yGridLines = Array.from(
-    { length: 8 },
-    (_, i) => minValue + i * ((maxValue - minValue) / 7)
+    { length: numValues },
+    (_, i) =>
+      Math.round((minValue + i * (range / (numValues - 1))) / step) * step
   );
   const xGridLines = Array.from(
     { length: 8 },
