@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { forwardRef, useEffect, useState } from "react";
 import style from "./Modal.module.scss";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -126,6 +126,7 @@ const Share = (props: any) => {
           initial="hidden"
           animate="visible"
           exit="exit"
+          ref={props?.ref}
         >
           <div className={style.top}>
             <h3>Share chart as a widget</h3>

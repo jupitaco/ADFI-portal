@@ -1,4 +1,5 @@
 import { writeFile, utils } from "xlsx";
+import { toPng } from "html-to-image";
 
 export const exportAsCSV = (data: any) => {
   const csvHeader = "Region,Year,Value\n";
@@ -111,4 +112,29 @@ export const exportAsPNG = (
     link.click();
     URL.revokeObjectURL(link.href);
   });
+};
+
+export const exportCompAsPNG = async (
+  elementId: string,
+  fileName: string
+): Promise<void> => {
+  try {
+    const element = document.getElementById(elementId);
+
+    if (!element) {
+      throw new Error(`No element found with ID: ${elementId}`);
+    }
+
+    const dataUrl = await toPng(element);
+
+    // Create a download link and trigger the download
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (error) {
+    console.error("Error exporting component as PNG:", error);
+  }
 };
