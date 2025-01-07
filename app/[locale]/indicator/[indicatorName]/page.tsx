@@ -1,5 +1,5 @@
 "use client";
-import React, { use, useContext, useEffect, useMemo, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import style from "./Indicator.module.scss";
 import SearchMultiTagInput from "./MultiSearch";
 import { CircularProgress } from "@mui/material";
@@ -89,6 +89,7 @@ function SingleIndicator() {
   );
   const [location, setLocation] = useState<any>("Nigeria");
   const [locations, setLocations] = useState<any>([]);
+  const [addLocation, setAddLocation] = useState<any>(0);
   const [regions, setRegions] = useState<any>([]);
   const [fetchResults, setFetchResults] = useState<any[]>([]);
   const [currentChart, setCurrentChart] = useState<string>("line");
@@ -429,7 +430,11 @@ function SingleIndicator() {
   }
 
   const chartObj = {
-    indicatorName: underscores(IndicatorTitle || "Population"), // IndicatorTitle,
+    indicatorName: IndicatorTitle
+      ? underscores(
+          IndicatorTitle === "population" ? "Population" : IndicatorTitle
+        )
+      : "Population", // IndicatorTitle,
     countryList: locations,
   };
   const chartsMutation = useMutation({
@@ -444,18 +449,37 @@ function SingleIndicator() {
     onSuccess: (res: any) => {
       //console.log("current data", res?.data);
       const lineData = trLineData(res?.data, colors);
-      //console.log("structured!!!!!!>>", lineData);
+      console.log("structured!!!!!!>>", lineData);
       lineData[0]?.data && setChartData(lineData);
+
+      // locations.length > 0 && lineData[0]?.data
+      //   ? setChartData([...chartData, lineData])
+      //   : locations.length < 0 && lineData[0]?.data
+      //   ? lineData[0]?.data && setChartData(lineData)
+      //   : "";
 
       const barData = trBarData(res?.data, colors);
       console.log("barData", barData);
       barData[0]?.otherData && setBarChartData(barData);
+      // if (locations.length > 0) {
+      //   lineData[0]?.data && setChartData([...chartData, barData]);
+      // } else {
+      //   barData[0]?.otherData && setBarChartData(barData);
+      // }
     },
   });
 
+  const prevLocationsLength = useRef(locations.length);
+  const prevTagsLength = useRef(tags.length);
+
   useEffect(() => {
+    // if (
+    //   tags.length > prevTagsLength.current &&
+    //   locations.length > prevLocationsLength
+    // ) {
     chartsMutation.mutate();
-  }, [locations, tags]);
+    //}
+  }, [addLocation]);
 
   // useEffect(() => {
   //   if (additionalQuery?.data) {
@@ -753,6 +777,10 @@ function SingleIndicator() {
                 setLocations={setLocations}
                 regions={regions}
                 setRegions={setRegions}
+                chartData={chartData}
+                setChartData={setChartData}
+                addLocation={addLocation}
+                setAddLocation={setAddLocation}
                 placeText={placeText}
                 setPlaceText={setPlaceText}
               />

@@ -103,7 +103,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
   const generatePathD = (points: DataPoint[]) => {
     return points
-      .map(
+      ?.map(
         (point, i) =>
           `${i === 0 ? "M" : "L"} ${xScale(point.year)} ${yScale(point.value)}`
       )
