@@ -35,6 +35,10 @@ interface Props {
   setPlaceText: React.Dispatch<React.SetStateAction<string>>;
   tags: SearchResult[];
   setTags: React.Dispatch<React.SetStateAction<SearchResult[]>>;
+  chartData: any;
+  setChartData: React.Dispatch<React.SetStateAction<any>>;
+  addLocation: any;
+  setAddLocation: React.Dispatch<React.SetStateAction<any>>;
 }
 
 const useDebounce = <T,>(value: T, delay: number): T => {
@@ -64,6 +68,10 @@ const SearchMultiTagInput: React.FC<Props> = ({
   setLocations,
   regions,
   setRegions,
+  chartData,
+  setChartData,
+  addLocation,
+  setAddLocation,
 }) => {
   //const [tags, setTags] = useState<SearchResult[]>([]);
   const [inputValue, setInputValue] = useState("");
@@ -162,13 +170,19 @@ const SearchMultiTagInput: React.FC<Props> = ({
         setLocations([...locations, result[currentLang]]);
         setRegions([...regions, result[currentLang]]);
       }
-
+      setAddLocation(addLocation + 1);
       setInputValue("");
       setResults([]);
     }
   };
 
-  console.log("locations", locations);
+  const remChartData = (prevData: any, indexToRemove: number) => {
+    const updatedData = prevData.filter(
+      (_: any, index: any) => index !== indexToRemove
+    );
+    console.log("After update:", updatedData);
+    return updatedData;
+  };
 
   const removeTag = (indexToRemove: number) => {
     // If removing default country tag, replace it immediately
@@ -176,15 +190,29 @@ const SearchMultiTagInput: React.FC<Props> = ({
     //   setTags([{ type: "country", title: currentCountry }, ...tags.slice(1)]);
     //   return;
     // }
+
     setTags(tags.filter((_, index) => index !== indexToRemove));
     setLocations(
       locations.filter((_: any, index: any) => index !== indexToRemove)
     );
+
+    // setChartData((prevData: any) =>
+    //   prevData.filter((item: any) => item.region !== currentCountry)
+    // );
+
+    console.log("Before update:", chartData);
+    const removedData = remChartData(chartData, indexToRemove);
+    setChartData(removedData);
   };
+
+  // console.log("tags", tags);
+  console.log("new chartData", chartData);
 
   const clearAll = () => {
     // Reset to just the default country tag
     setTags([{ type: "country", title: currentCountry }]);
+    setLocations([]);
+    setChartData([]);
     setInputValue("");
     setResults([]);
   };
