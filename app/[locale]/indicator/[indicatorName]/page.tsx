@@ -369,7 +369,7 @@ function SingleIndicator() {
   //   });
   // }
 
-  function transMorphData(inputData: any, colors: any) {
+  function trLineData(inputData: any, colors: any) {
     let colorIndex = 0;
 
     return inputData.map((countryData: any) => {
@@ -401,6 +401,33 @@ function SingleIndicator() {
     });
   }
 
+  function trBarData(inputData: any, colors: any) {
+    return inputData.map((countryData: any, index: any) => {
+      const { country, data } = countryData;
+
+      // Convert the data object into an array of { year, value } pairs
+      const allData = Object.entries(data).map(
+        ([year, value]: [string, any]) => ({
+          year: parseInt(year, 10),
+          value: value ? parseInt(value.replace(/[^0-9]/g, ""), 10) : null,
+        })
+      );
+
+      // Find the most recent year with a non-null value
+      const mostRecentData = allData
+        .slice()
+        .reverse()
+        .find((entry) => entry.value !== null);
+
+      return {
+        country: country,
+        value: mostRecentData?.value || null,
+        color: colors[index % colors.length],
+        otherData: allData,
+      };
+    });
+  }
+
   const chartObj = {
     indicatorName: underscores(IndicatorTitle || "Population"), // IndicatorTitle,
     countryList: locations,
@@ -415,27 +442,14 @@ function SingleIndicator() {
       console.log("err", err);
     },
     onSuccess: (res: any) => {
-      console.log("current data", res?.data);
-      const actualFormat = transMorphData(res?.data, colors);
-      console.log("structured!!!!!!>>", actualFormat);
-      actualFormat[0]?.data && setChartData(actualFormat);
-      // const barChartDataRe = res?.data?.map((array: any) => {
-      //   // Get country name from first item
-      //   const countryName = array[0]?.country;
+      //console.log("current data", res?.data);
+      const lineData = trLineData(res?.data, colors);
+      //console.log("structured!!!!!!>>", lineData);
+      lineData[0]?.data && setChartData(lineData);
 
-      //   // Get most recent entry (last item in array)
-      //   const mostRecentData = array[array.length - 1];
-
-      //   //console.log("array <>", array);
-      //   return {
-      //     country: countryName,
-      //     value: mostRecentData?.value,
-      //     color: colors[fetchResults.indexOf(array) % colors.length],
-      //     otherData: array,
-      //   };
-      // });
-      // console.log("barChartDataRe", barChartDataRe);
-      // setBarChartData(barChartDataRe);
+      const barData = trBarData(res?.data, colors);
+      console.log("barData", barData);
+      barData[0]?.otherData && setBarChartData(barData);
     },
   });
 
