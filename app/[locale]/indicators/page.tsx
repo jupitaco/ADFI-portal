@@ -187,7 +187,7 @@ const Indicators = () => {
                     {indQuery?.data?.financial_inclusion &&
                       indQuery?.data?.financial_inclusion.map((indi: any) => (
                         <div
-                          key={indi}
+                          key={indi?.english}
                           onClick={() => indicatorSelect(indi?.english)}
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
@@ -207,7 +207,7 @@ const Indicators = () => {
                       indQuery?.data?.digital_infrastructure.map(
                         (indi: any) => (
                           <div
-                            key={indi}
+                            key={indi?.english}
                             onClick={() => indicatorSelect(indi?.english)}
                           >
                             <p>
@@ -229,7 +229,7 @@ const Indicators = () => {
                     {indQuery?.data?.policy_and_regulation &&
                       indQuery?.data?.policy_and_regulation.map((indi: any) => (
                         <div
-                          key={indi}
+                          key={indi?.english}
                           onClick={() => indicatorSelect(indi?.english)}
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
@@ -248,7 +248,7 @@ const Indicators = () => {
                     {indQuery?.data?.msme_development &&
                       indQuery?.data?.msme_development.map((indi: any) => (
                         <div
-                          key={indi}
+                          key={indi?.english}
                           onClick={() => indicatorSelect(indi?.english)}
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
@@ -268,7 +268,7 @@ const Indicators = () => {
                       indQuery?.data?.socio_economic_overview.map(
                         (indi: any) => (
                           <div
-                            key={indi}
+                            key={indi?.english}
                             onClick={() => indicatorSelect(indi?.english)}
                           >
                             <p>
