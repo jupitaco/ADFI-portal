@@ -163,13 +163,13 @@ const SearchMultiTagInput: React.FC<Props> = ({
       !tags.some((tag) => tag.title === result[currentLang])
     ) {
       //setTags([...tags, { title: result[currentLang] }]); // Corrected: Create tag object
-      if (result?.type === "country") {
-        setTags([...tags, { type: result?.type, title: result[currentLang] }]);
-        setLocations([...locations, result[currentLang]]);
-      } else if (result?.type === "region") {
-        setLocations([...locations, result[currentLang]]);
-        setRegions([...regions, result[currentLang]]);
-      }
+      // if (result?.type === "country") {
+      setTags([...tags, { type: result?.type, title: result[currentLang] }]);
+      setLocations([...locations, result[currentLang]]);
+      // } else if (result?.type === "region") {
+      //   setLocations([...locations, result[currentLang]]);
+      //   setRegions([...regions, result[currentLang]]);
+      // }
       setAddLocation(addLocation + 1);
       setInputValue("");
       setResults([]);

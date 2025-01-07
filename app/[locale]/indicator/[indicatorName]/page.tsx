@@ -55,11 +55,13 @@ import {
   exportAsExcel,
   exportAsPNG,
   exportAsXML,
+  exportCompAsPNG,
 } from "../exports";
 import ShowScroll from "@/app/[locale]/components/ShowScroll";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { IndicatorContext } from "../../context/IndicatorContext";
+import ChartPng from "./modals/chartPng";
 
 interface SearchResult {
   type: "country" | "indicator" | "region";
@@ -111,6 +113,10 @@ function SingleIndicator() {
   const c = useTranslations("SingleCountry");
   const t = useTranslations("SingleIndicator");
   const g = useTranslations("General");
+
+  const chartRef = useRef<any>(null);
+
+  //console.log("chart ref", document.getElementById("shareChartBox"));
 
   const locale = useLocale();
   useEffect(() => {
@@ -381,7 +387,12 @@ function SingleIndicator() {
       const transformMData = Object.entries(countryData.data).map(
         ([year, value]: [string, any]) => ({
           year: parseInt(year, 10),
-          value: value ? parseInt(value.replace(/[^0-9]/g, ""), 10) : null,
+          value:
+            typeof value === "string" && value
+              ? parseInt(value.replace(/[^0-9]/g, ""), 10)
+              : typeof value === "number"
+              ? value
+              : null,
         })
       );
 
@@ -410,7 +421,13 @@ function SingleIndicator() {
       const allData = Object.entries(data).map(
         ([year, value]: [string, any]) => ({
           year: parseInt(year, 10),
-          value: value ? parseInt(value.replace(/[^0-9]/g, ""), 10) : null,
+          // value: value ? parseInt(value.replace(/[^0-9]/g, ""), 10) : null,
+          value:
+            typeof value === "string" && value
+              ? parseInt(value.replace(/[^0-9]/g, ""), 10)
+              : typeof value === "number"
+              ? value
+              : null,
         })
       );
 
@@ -428,19 +445,20 @@ function SingleIndicator() {
       };
     });
   }
+  console.log("locations", locations);
 
   const chartObj = {
     indicatorName: IndicatorTitle
       ? underscores(
           IndicatorTitle === "population" ? "Population" : IndicatorTitle
         )
-      : "Population", // IndicatorTitle,
+      : "Population",
     countryList: locations,
   };
   const chartsMutation = useMutation({
     mutationFn: async () =>
       customPublicRequest?.post(
-        `/adfistreamone/values/for-each-year/arranged-for-each-country`,
+        `adfistreamone/values/for-each-year/arranged/country-and-region`,
         chartObj
       ),
     onError: (err: any) => {
@@ -760,12 +778,14 @@ function SingleIndicator() {
             handleClose={handleClose}
             location={location}
             param={param}
+            ref={chartRef}
           />
         ) : (
           ""
         )}
       </AnimatePresence>
       <div className={style.container}>
+        <ChartPng chartData={chartData} isLoading={isLoading} />
         <div className={style.content} id="top">
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
@@ -1097,7 +1117,14 @@ function SingleIndicator() {
                     <circle cx="2.5" cy="2" r="2" fill="#E5E5E5" />
                   </svg>
 
-                  <p onClick={() => chartData && exportAsPNG(chartData)}>PNG</p>
+                  {/* <p onClick={() => chartData && exportAsPNG(chartData)}>PNG</p> */}
+                  <p
+                    onClick={() =>
+                      exportCompAsPNG("shareChartBox", "chart.png")
+                    }
+                  >
+                    PNG
+                  </p>
                 </div>
               </div>
               <div className={style.explore}>

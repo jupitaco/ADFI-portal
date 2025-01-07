@@ -68,7 +68,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     d.data.map((point) => point.value)
   );
 
-  console.log("all values", allValues);
+  // console.log("all values", allValues);
 
   const minYear = Math.min(...allYears);
   const maxYear = Math.max(...allYears);
@@ -167,7 +167,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     <>
       {chartData[0]?.data?.length > 0 ? (
         <>
-          <div className={style.chartContainer}>
+          <div id="shareChartBox" className={style.chartContainer}>
             <div className="relative bg-white">
               <div className="absolute right-4 top-0 flex items-center gap-2">
                 <Switch
