@@ -218,6 +218,25 @@ const CaseStudies = () => {
   // });
   //console.log("search query", searchQuery?.data);
 
+  const types = ["Reports", "Case studies", "Guides"];
+  const publishers = [
+    "AFDB",
+    "AFDB and African Export-Impo",
+    "AfricaNenda",
+    "World Bank",
+    "GSMA",
+    "UNDP",
+    "IFC",
+    "Mckinsey & Company",
+    "Better than Cash",
+  ];
+  const sectors = [
+    "Digital Financial Infrastructure",
+    "Agriculture",
+    "Cybersecurity",
+    "African Development Bank Group Publication",
+  ];
+
   return (
     <>
       <div className={style.container} onClick={() => setCurrentDrop("")}>
@@ -276,8 +295,8 @@ const CaseStudies = () => {
             <div className={style.filtersBox}>
               <div className={style.filter}>
                 <Dropdown
-                  value="Type"
-                  options={["Reports", "Case Studies", "Guides"]}
+                  value={t("type")}
+                  options={types}
                   content="Regular"
                   option={filters.type}
                   filters={filters}
@@ -297,18 +316,8 @@ const CaseStudies = () => {
                   currentDrop={currentDrop}
                   setCurrentDrop={setCurrentDrop}
                   setActualDrop={setActualDrop}
-                  value="Publisher"
-                  options={[
-                    "AFDB",
-                    "AFDB and African Export-Impo",
-                    "AfricaNenda",
-                    "World Bank",
-                    "GSMA",
-                    "UNDP",
-                    "IFC",
-                    "Mckinsey & Company",
-                    "Better than Cash",
-                  ]}
+                  value={t("pb")}
+                  options={publishers}
                   content="Multi"
                 />
               </div>
@@ -321,17 +330,12 @@ const CaseStudies = () => {
                   currentDrop={currentDrop}
                   setCurrentDrop={setCurrentDrop}
                   setActualDrop={setActualDrop}
-                  value="Sector"
-                  options={[
-                    "Digital Financial Infrastructure",
-                    "Agriculture",
-                    "Cybersecurity",
-                    "African Development Bank Group Publication",
-                  ]}
+                  value={t("sec")}
+                  options={sectors}
                   content="Multi"
                 />
               </div>
-              <div className={style.filter}>
+              {/* <div className={style.filter}>
                 <Dropdown
                   option={dateRange}
                   filters={filters}
@@ -351,7 +355,7 @@ const CaseStudies = () => {
                   ]}
                   content="Regular"
                 />
-              </div>
+              </div> */}
             </div>
             <div className={style.searchBox}>
               <svg
@@ -377,7 +381,7 @@ const CaseStudies = () => {
               </svg>
               <input
                 type="text"
-                placeholder="Search "
+                placeholder={t("search")}
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);

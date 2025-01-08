@@ -227,7 +227,33 @@
   "Case studies": {
     "title": "Estudos de Casos e Relatórios",
     "subtitle": "Todos os relatórios, guias, estudos de caso para todos os perfis de países e respectivos autores podem ser consultados",
-    "here": "aqui"
+    "here": "aqui",
+    "search": "Pesquisa",
+    "type": "Tipo",
+    "typeOptions": {
+      "0": "Relatórios",
+      "1": "Estudos de caso",
+      "2": "Guias"
+    },
+    "pb": "Publicador",
+    "pbOptions": {
+      "0": "AFDB",
+      "1": "AFDB e Banco Africano de Importação e Exportação",
+      "2": "AfricaNenda",
+      "3": "Banco Mundial",
+      "4": "GSMA",
+      "5": "UNDP",
+      "6": "IFC",
+      "7": "Mckinsey & Company",
+      "8": "Melhor que o dinheiro"
+    },
+    "sec": "Setor",
+    "secOptions": {
+      "0": "Infraestrutura financeira digital",
+      "1": "Agricultura",
+      "2": "Cibersegurança",
+      "3": "Publicação do Grupo do Banco Africano de Desenvolvimento"
+    }
   },
   "HowtoGuide": {
     "title": "Guia prático",

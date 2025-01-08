@@ -25,7 +25,7 @@ const DataSlider = () => {
     //fade: true,
     arrows: false,
     infinite: true,
-    autoplay: false,
+    autoplay: true,
     speed: 600,
     autoplaySpeed: 3000,
     slidesToShow: 1,

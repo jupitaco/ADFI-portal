@@ -230,7 +230,34 @@
   "Case studies": {
     "title": "Case studies & reports",
     "subtitle": "All reports, guides, case studies for all country profiles and their authors are found ",
-    "here": "here"
+    "here": "here",
+    "search": "Search",
+    "type": "Type",
+    "typeOptions": {
+      "0": "Reports",
+      "1": "Case studies",
+      "2": "Guides"
+    },
+    "typeOptionsl": ["Reports", "Case studies", "Guides"],
+    "pb": "Publisher",
+    "pbOptions": {
+      "0": "AFDB",
+      "1": "AFDB and African Export-Impo",
+      "2": "AfricaNenda",
+      "3": "World Bank",
+      "4": "GSMA",
+      "5": "UNDP",
+      "6": "IFC",
+      "7": "Mckinsey & Company",
+      "8": "Better than Cash"
+    },
+    "sec": "Sector",
+    "secOptions": {
+      "0": "Digital Financial Infrastructure",
+      "1": "Agriculture",
+      "2": "Cybersecurity",
+      "3": "African Development Bank Group Publication"
+    }
   },
   "HowtoGuide": {
     "title": "How-to guide",

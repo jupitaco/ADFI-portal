@@ -35,7 +35,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     y: number;
   } | null>(null);
 
-  const width = 480;
+  const width = 435;
   const height = 300;
   const margin = { top: 20, right: 120, bottom: 40, left: 30 };
   const innerWidth = width - margin.left - margin.right;
@@ -148,7 +148,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
       Math.round((minValue + i * (range / (numValues - 1))) / step) * step
   );
   const xGridLines = Array.from(
-    { length: 8 },
+    { length: 7 },
     (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 7)
   );
 
