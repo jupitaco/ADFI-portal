@@ -178,7 +178,7 @@
   }
 }
 .boxBody {
-  // border: 2px solid red;
+  //border: 2px solid red;
   height: 411px;
   padding-bottom: 0px;
   overflow-x: scroll;
@@ -213,11 +213,13 @@
 }
 
 .singleIndicator {
-  padding: 1.25em;
+  padding: 1.25em 0 1.25em 25px;
+  //border: 1px solid red;
   overflow: hidden;
 }
 .indicatorTxt {
-  margin-top: 1.5em;
+  margin-top: 1em;
+  width: 90%;
   h3 {
     font-size: 16px;
     color: $lightGreen;

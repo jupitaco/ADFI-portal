@@ -3,6 +3,7 @@ import style from "./Drop.module.scss";
 import Image from "next/image";
 
 import drop from "./assets/drop.svg";
+import { useTranslations } from "next-intl";
 
 interface DropdownProps {
   value: string;
@@ -64,6 +65,8 @@ const Dropdown = ({
     handleDrop();
   };
 
+  const t = useTranslations("Case studies");
+
   return (
     <>
       <div className={style.container}>
@@ -116,7 +119,7 @@ const Dropdown = ({
                 />
               </div>
             )} */}
-            {options.map((option) => (
+            {options.map((option, i) => (
               <div
                 onClick={(e) => {
                   e.stopPropagation();
@@ -126,7 +129,11 @@ const Dropdown = ({
                 }}
                 className={style.dropItem}
               >
-                {option}
+                {options[0] === "Reports"
+                  ? t(`typeOptions.${i}`)
+                  : options[0] === "AFDB"
+                  ? t(`pbOptions.${i}`)
+                  : t(`secOptions.${i}`)}
               </div>
             ))}
           </div>
