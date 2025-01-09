@@ -934,37 +934,39 @@ function SingleIndicator() {
                     chartData.length >= 1 && (
                       <>
                         <MainBarChart chartData={barChartData} />
-                        <div className={style.chartsBottom}>
-                          <div className="w-full max-w-4xl">
-                            <div className="relative">
-                              <div className="flex items-center">
+                        {locations.length < 1 && (
+                          <div className={style.chartsBottom}>
+                            <div className="w-full max-w-4xl">
+                              <div className="relative">
                                 <div className="flex items-center">
-                                  <div className="flex items-center text-xs font-normal text-gray-700 ml-10">
-                                    <p>{mapYear}</p>
+                                  <div className="flex items-center">
+                                    <div className="flex items-center text-xs font-normal text-gray-700 ml-10">
+                                      <p>{mapYear}</p>
+                                    </div>
                                   </div>
-                                </div>
-                                <Slider.Root
-                                  defaultValue={[2010]}
-                                  min={2010}
-                                  max={2023}
-                                  step={1}
-                                  value={[barYear]}
-                                  onValueChange={handleBarYearChange}
-                                  className="relative flex w-full touch-none select-none items-center h-1 ml-24 mr-12"
-                                >
-                                  <Slider.Track className="relative h-1.5 w-full grow rounded-full bg-gray-200">
-                                    <Slider.Range className="absolute h-full rounded-full bg-green-700" />
-                                  </Slider.Track>
-                                  <Slider.Thumb className="block h-4 w-4 rounded-full border bg-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
-                                </Slider.Root>
+                                  <Slider.Root
+                                    defaultValue={[2010]}
+                                    min={2010}
+                                    max={2023}
+                                    step={1}
+                                    value={[barYear]}
+                                    onValueChange={handleBarYearChange}
+                                    className="relative flex w-full touch-none select-none items-center h-1 ml-24 mr-12"
+                                  >
+                                    <Slider.Track className="relative h-1.5 w-full grow rounded-full bg-gray-200">
+                                      <Slider.Range className="absolute h-full rounded-full bg-green-700" />
+                                    </Slider.Track>
+                                    <Slider.Thumb className="block h-4 w-4 rounded-full border bg-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
+                                  </Slider.Root>
 
-                                <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
-                                  <p>2023</p>
+                                  <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
+                                    <p>2023</p>
+                                  </div>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        </div>
+                        )}
                       </>
                     )}
                   {currentChart === "map" && mapData && (
