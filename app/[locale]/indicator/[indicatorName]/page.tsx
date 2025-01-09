@@ -62,6 +62,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { IndicatorContext } from "../../context/IndicatorContext";
 import ChartPng from "./modals/chartPng";
+import YearRangeSlider from "./charts/RangeSlider";
 
 interface SearchResult {
   type: "country" | "indicator" | "region";
@@ -110,6 +111,8 @@ function SingleIndicator() {
   );
   const [indicatorParam, setIndicatorParam] = useState("");
   const [procTableData, setProcTableData] = useState<any[]>([]);
+  const [mapYear, setMapYear] = useState(2010);
+  const [barYear, setBarYear] = useState(2022);
   const c = useTranslations("SingleCountry");
   const t = useTranslations("SingleIndicator");
   const g = useTranslations("General");
@@ -182,14 +185,61 @@ function SingleIndicator() {
         }),
   });
 
+  function transformDataOptimized(
+    data: { totalValue: number; year: string }[]
+  ): {
+    region: string;
+    color: string;
+    data: { year: number; countryName: string; value: number }[];
+  }[] {
+    if (!Array.isArray(data)) {
+      console.error("Error: Input data is not an array.");
+      return [];
+    }
+
+    const filteredData = data.filter(
+      (item) => typeof item.year === "string" && !isNaN(Number(item.year))
+    );
+
+    const groupedData: { [key: string]: number } = {};
+    for (let i = 0; i < filteredData.length; i++) {
+      const item = filteredData[i];
+      const year = Number(item.year);
+      groupedData[year] = (groupedData[year] || 0) + item.totalValue;
+    }
+
+    const transformedData: {
+      region: string;
+      color: string;
+      data: { year: number; countryName: string; value: number }[];
+    } = {
+      region: "Africa", // Replace with the actual region name if needed
+      color: "#367347", // Replace with the desired color
+      data: [],
+    };
+
+    for (const year in groupedData) {
+      transformedData.data.push({
+        year: Number(year),
+        countryName: "Africa", // Replace with the actual region name if needed
+        value: groupedData[year],
+      });
+    }
+
+    return [transformedData];
+  }
+
   const transformedBarData = (data: any, region = "Africa") => {
     const mostRecentData = data?.at(-1);
+    const yearData = data?.find((entry: any) => entry.year === barYear);
 
     return [
       {
-        year: mostRecentData?.year, // Most recent year
+        //year: mostRecentData?.year, // Most recent year
+        year: barYear,
         region: "Africa", // Default region or provided region
-        value: mostRecentData?.value, // Value from the most recent year
+        //value: mostRecentData?.value, // Value from the most recent year
+        value: yearData?.value || null, // Value for the specified year or null if not found
         otherData: transformDataOptimized(afrQuery?.data)[0]?.data, // Original data
       },
     ];
@@ -247,53 +297,11 @@ function SingleIndicator() {
       transformDataOptimized(afrQuery?.data)[0]?.data
     );
     // console.log("barData >>>>", barData);
+    console.log("bar year", barYear);
+
     setBarChartData(barData);
-  }, [afrQuery?.data]);
+  }, [afrQuery?.data, barYear]);
   console.log("afrQuery", afrQuery);
-
-  function transformDataOptimized(
-    data: { totalValue: number; year: string }[]
-  ): {
-    region: string;
-    color: string;
-    data: { year: number; countryName: string; value: number }[];
-  }[] {
-    if (!Array.isArray(data)) {
-      console.error("Error: Input data is not an array.");
-      return [];
-    }
-
-    const filteredData = data.filter(
-      (item) => typeof item.year === "string" && !isNaN(Number(item.year))
-    );
-
-    const groupedData: { [key: string]: number } = {};
-    for (let i = 0; i < filteredData.length; i++) {
-      const item = filteredData[i];
-      const year = Number(item.year);
-      groupedData[year] = (groupedData[year] || 0) + item.totalValue;
-    }
-
-    const transformedData: {
-      region: string;
-      color: string;
-      data: { year: number; countryName: string; value: number }[];
-    } = {
-      region: "Africa", // Replace with the actual region name if needed
-      color: "#367347", // Replace with the desired color
-      data: [],
-    };
-
-    for (const year in groupedData) {
-      transformedData.data.push({
-        year: Number(year),
-        countryName: "Africa", // Replace with the actual region name if needed
-        value: groupedData[year],
-      });
-    }
-
-    return [transformedData];
-  }
 
   interface YearData2 {
     [year: string]: string;
@@ -445,7 +453,7 @@ function SingleIndicator() {
       };
     });
   }
-  console.log("locations", locations);
+  //console.log("locations", locations);
 
   const chartObj = {
     indicatorName: IndicatorTitle
@@ -654,8 +662,9 @@ function SingleIndicator() {
     setProcTableData(transformedData);
   }, [tableQuery?.data]);
   //console.log("history newww", procTableData[1]?.historicalData);
-
-  const [mapYear, setMapYear] = useState(2010);
+  const handleBarYearChange = (newValue: any) => {
+    setBarYear(newValue[0]);
+  };
 
   const handleYearChange = (newValue: any) => {
     setMapYear(newValue[0]);
@@ -939,8 +948,8 @@ function SingleIndicator() {
                                   min={2010}
                                   max={2023}
                                   step={1}
-                                  value={[mapYear]}
-                                  onValueChange={handleYearChange}
+                                  value={[barYear]}
+                                  onValueChange={handleBarYearChange}
                                   className="relative flex w-full touch-none select-none items-center h-1 ml-24 mr-12"
                                 >
                                   <Slider.Track className="relative h-1.5 w-full grow rounded-full bg-gray-200">
