@@ -9,6 +9,7 @@ import {
 } from "@/app/[locale]/utils/requestMethods";
 import { cleanAndUniqueTitles } from "@/app/[locale]/utils/format";
 import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -59,6 +60,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
   //const [tags, setTags] = useState<SearchResult[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
+  const [currentLang, setCurrentLang] = useState("englishName");
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const TAG_LIMIT = 2;
 
@@ -74,12 +76,19 @@ const SearchMultiTagInput: React.FC<Props> = ({
     }
   }, [currentCountry]);
 
-  // func
-  // Debounce the search query
-  const debouncedQuery = useDebounce(inputValue, 400);
+  const locale = useLocale();
+  useEffect(() => {
+    if (locale === "en") {
+      setCurrentLang("englishName");
+    } else if (locale === "fr") {
+      setCurrentLang("french");
+    } else if (locale === "pt") {
+      setCurrentLang("portuguese");
+    }
+  }, [locale]);
 
   const countriesQuery = useQuery({
-    queryKey: ["h_countries", inputValue],
+    queryKey: ["i_countries", inputValue],
     queryFn: async () =>
       await customPublicRequest(
         `adfistreamone/countries-names/wildcard/search?query=${inputValue}`
@@ -87,80 +96,26 @@ const SearchMultiTagInput: React.FC<Props> = ({
         return res?.data;
       }),
   });
+  console.log("countries <> Query", countriesQuery?.data);
 
-  //console.log("countries_ <<Query", countriesQuery);
+  // Debounce the search query
+  const debouncedQuery = useDebounce(inputValue, 400);
 
   // Memoize the fetch function
   const fetchResults = useCallback(
-    async (inputValue: string) => {
-      if (!inputValue) {
+    async (searchQuery: string) => {
+      if (!searchQuery) {
         setResults([]);
         return;
       }
-      console.log("searchQuery", inputValue);
-
-      try {
-        const countriesData: JsonApiResponse = await countriesQuery?.data;
-        //const indicatorsData: JsonApiResponse = await indicatorsQuery?.data;
-
-        const combinedResults: SearchResult[] = [
-          ...cleanAndUniqueTitles(countriesData, "country"),
-        ]
-          .filter((item) =>
-            item.title.toLowerCase().includes(inputValue.toLowerCase())
-          )
-          .sort((a, b) => a.title.localeCompare(b.title));
-        console.log("combinedResults", combinedResults);
-
-        setResults(combinedResults);
-      } catch (error) {
-        console.error("Error fetching search results:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [countriesQuery?.data]
-  );
-
-  // Memoize the fetch function
-  const fetchResultss = useCallback(
-    async (inputValue: string) => {
-      if (!inputValue) {
-        setResults([]);
-        return;
-      }
-      //console.log("searchQuery", searchQuery);
 
       try {
         const countriesData: [] = await countriesQuery?.data;
 
-        const filterCountries = (countries: string[]) => {
-          const excludedCountries = [
-            "East African",
-            "East Africa",
-            "Southern Africa",
-            "Africa",
-            "West Africa",
-            "Central Africa",
-            "Central Republic African",
-          ];
+        console.log("countriesData", countriesData);
 
-          // First remove duplicates using Array.from() for better compatibility
-          const uniqueCountries = Array.from(new Set(countries));
-
-          // Then filter out excluded countries
-          return uniqueCountries.filter(
-            (country) =>
-              !excludedCountries.some((excluded) =>
-                country.toLowerCase().includes(excluded.toLowerCase())
-              )
-          );
-        };
-        const filteredCountries = filterCountries(countriesData);
-
-        console.log("filteredCountries", filteredCountries);
-
-        //setResults(filteredCountries);
+        //setResults(combinedResults);
+        setResults(countriesData);
       } catch (error) {
         console.error("Error fetching search results:", error);
       } finally {
@@ -172,17 +127,21 @@ const SearchMultiTagInput: React.FC<Props> = ({
 
   // Effect that triggers on debounced query changes
   useEffect(() => {
-    const fetch = fetchResults(debouncedQuery);
-    console.log("fetch", fetch);
-    fetchResultss(debouncedQuery);
+    fetchResults(debouncedQuery);
   }, [debouncedQuery, fetchResults]);
 
-  const addTag = (result: SearchResult) => {
+  // func
+  // Debounce the search query
+
+  //console.log("countries_ <<Query", countriesQuery);
+  // Memoize the fetch function
+
+  const addTag = (result: any) => {
     if (
       tags.length < TAG_LIMIT &&
-      !tags.some((tag) => tag.title === result.title)
+      !tags.some((tag) => tag.title === result[currentLang])
     ) {
-      setTags([...tags, result]);
+      setTags([...tags, { type: result?.type, title: result[currentLang] }]);
       setInputValue("");
       setResults([]);
     }
@@ -290,17 +249,17 @@ const SearchMultiTagInput: React.FC<Props> = ({
             <div className={style.searchDrop}>
               {countriesQuery.isLoading ? (
                 <div className="p-2">Loading...</div>
-              ) : results.length > 0 ? (
+              ) : results && results?.length > 0 ? (
                 <>
-                  {results.map((result, index) => (
+                  {results.map((result: any, index: any) => (
                     <div
-                      key={`${result.type}-${result.title}-${index}`}
+                      key={`${result.type}-${result.englishName}-${index}`}
                       className={style.result}
                       onClick={() => addTag(result)}
                     >
-                      <p>{result.title}</p>
+                      <p>{result && result?.[currentLang]}</p>
                       <div className={style.resTag}>
-                        <p>{result.type}</p>
+                        <p>{result && result.type}</p>
                       </div>
                     </div>
                   ))}

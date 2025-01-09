@@ -9,7 +9,6 @@ import {
   cleanString,
   cleanUrlPath,
   convertFieldName,
-  formatNumber,
 } from "@/app/[locale]/utils/format";
 import Link from "next/link";
 
@@ -32,6 +31,7 @@ import DataTableSingle from "./DataTableSingle";
 import DataTableMulti from "./DataTableMulti";
 import { IndicatorContext } from "../../context/IndicatorContext";
 import { useRouter } from "@/i18n/routing";
+import { exportCompAsPNG } from "../../indicator/exports";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -57,6 +57,7 @@ const SingleCountry = () => {
   const t = useTranslations("SingleCountry");
   const currentCountry = capitalizeFirstLetter(param);
   const [secondCountry, setSecondCountry] = useState<any>("");
+  const [isLoading, setIsLoading] = useState(true);
   //
   const [countryOneFull, setCountryOneFull] = useState<any>();
   // second entity tags
@@ -67,12 +68,12 @@ const SingleCountry = () => {
   const [countryTwoPolicy, setCountryTwoPolicy] = useState<any>();
   const [countryTwoMsme, setCountryTwoMsme] = useState<any>();
   // combined tags
-  const [socialCombined, setSocialCombined] = useState<any>();
-  const [digitalCombined, setDigitalCombined] = useState<any>();
-  const [financialCombined, setFinancialCombined] = useState<any>();
-  const [paymentCombined, setPaymentCombined] = useState<any>();
-  const [policyCombined, setPolicyCombined] = useState<any>();
-  const [MsmeCombined, setMsmeCombined] = useState<any>();
+  // const [socialCombined, setSocialCombined] = useState<any>();
+  // const [digitalCombined, setDigitalCombined] = useState<any>();
+  // const [financialCombined, setFinancialCombined] = useState<any>();
+  // const [paymentCombined, setPaymentCombined] = useState<any>();
+  // const [policyCombined, setPolicyCombined] = useState<any>();
+  // const [MsmeCombined, setMsmeCombined] = useState<any>();
   // export groups
   const [socialExport, setSocialExport] = useState<any>();
   const [digitalExport, setDigitalExport] = useState<any>();
@@ -93,6 +94,10 @@ const SingleCountry = () => {
   const countryMain = `${currentCountry.replaceAll("_", " ")} `;
   const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
 
+  const [countries, setCountries] = useState([
+    convertFieldName(countryMain.trim()) || "Nigeria",
+  ]);
+
   // //
   function restructureData(inputData: any) {
     // Deep update the indicators object while preserving the input structure
@@ -109,26 +114,116 @@ const SingleCountry = () => {
   }
 
   function consolidateIndicators(inputData: any) {
-    inputData.forEach((countryData: any) => {
+    inputData.forEach((countryData: any, countryIndex: number) => {
       Object.keys(countryData.groups).forEach((groupName) => {
+        // Check if group data is an array
+        const groupData = countryData.groups[groupName];
+
+        if (!Array.isArray(groupData)) {
+          console.error(
+            `Group data for ${groupName} is not an array:`,
+            groupData
+          );
+          return; // Skip this group since it is not valid
+        }
+
         // Consolidate all entries into one indicators array
-        const consolidatedIndicators = countryData.groups[groupName].map(
-          (entry: any) => ({
+        const consolidatedIndicators = groupData.map((entry: any) => {
+          return {
             year: entry.year,
             ...entry.indicators,
-          })
-        );
+          };
+        });
 
         // Replace the group data with the consolidated indicators array
         countryData.groups[groupName] = { indicators: consolidatedIndicators };
       });
     });
+  }
 
-    return inputData;
+  function cleanValue(value: any): any {
+    if (typeof value === "string") {
+      // Remove special symbols and leading zeros
+      return value
+        .replace(/[^0-9.]/g, "") // Remove non-numeric characters except dots
+        .replace(/^0+/, ""); // Remove leading zeros
+    }
+    return value; // Return the value unchanged if it's not a string
+  }
+
+  function convertGroupsToYearlyDataDynamic(data: any[]) {
+    // return data.map((countryData) => {
+    //   const transformedGroups = Object.keys(countryData.groups).reduce(
+    //     (acc: any, groupName) => {
+    //       const groupData = countryData.groups[groupName];
+
+    //       // Transform the group data
+    //       const transformedData = Object.keys(groupData).map((year) => {
+    //         const cleanedData = Object.fromEntries(
+    //           Object.entries(groupData[year]).map(([key, value]) => [
+    //             key,
+    //             cleanValue(value),
+    //           ])
+    //         );
+
+    //         return {
+    //           title: `${countryData.country}-${year}`,
+    //           //year: year,
+    //           ...cleanedData,
+    //         };
+    //       });
+
+    //       // Include the transformed data in the group
+    //       acc[groupName] = transformedData;
+    //       return acc;
+    //     },
+    //     {}
+    //   );
+
+    //   return {
+    //     ...countryData,
+    //     groups: transformedGroups,
+    //   };
+    // });
+
+    return data.map((countryData) => {
+      const transformedGroups = Object.keys(countryData.groups).reduce(
+        (acc: any, groupName) => {
+          const groupData = countryData.groups[groupName];
+
+          // Transform the group data specific to this group
+          const transformedData = Object.keys(groupData).map((year) => {
+            const cleanedData = Object.fromEntries(
+              Object.entries(groupData[year]).map(([key, value]) => [
+                key,
+                cleanValue(value),
+              ])
+            );
+
+            return {
+              title: `${countryData.country}-${year}`,
+              //year: year,
+              ...cleanedData,
+            };
+          });
+
+          // Assign the transformed data back to the group
+          acc[groupName] = transformedData;
+          return acc;
+        },
+        {}
+      );
+
+      return {
+        ...countryData,
+        groups: transformedGroups,
+      };
+    });
   }
 
   const indiObj = {
-    countries: [convertFieldName(countryMain.trim()) || "Nigeria"],
+    countries,
+    //countries: ["Western_Africa"],
   };
 
   const indiMutation = useMutation({
@@ -141,16 +236,18 @@ const SingleCountry = () => {
       console.log("err", err);
     },
     onSuccess: (res: any) => {
-      console.log("current data", res?.data);
-      const structured = consolidateIndicators(res?.data);
+      console.log("current data mutation", res?.data);
+      setIsLoading(false);
+      const structured = convertGroupsToYearlyDataDynamic(res?.data);
       console.log("structured>>", structured);
       setCountryOneFull(structured);
     },
   });
 
   useEffect(() => {
+    //alert("run");
     indiMutation.mutate();
-  }, [countryMain]);
+  }, [indiMutation.mutate, secondCountry]);
 
   // //
   const socialQuery = useQuery({
@@ -284,29 +381,23 @@ const SingleCountry = () => {
 
   useEffect(() => {
     if (tags.length > 1) {
-      setSecondCountry(tags[1]?.title);
       //console.log("second country", tags[1]?.title);
+      setSecondCountry(tags[1]?.title);
+
+      setCountries((prevCountries) => [...prevCountries, tags[1]?.title]);
       // second country Queries if it exists
     } else {
       setSecondCountry("");
     }
   }, [tags]);
 
-  const isLoading = {
-    priority1: socialQuery.isLoading || policyQuery.isLoading,
-    priority2: paymentQuery.isLoading || msmeQuery.isLoading,
-    priority3: financialQuery.isLoading || digitalQuery.isLoading,
-  };
-
+  // console.log("wanted data countryOneSocial .....", countryOneSocial);
+  // console.log("countryOneStructure 1", countryOneFull);
+  // console.log(
+  //   "countryOneStructure",
+  //   countryOneFull && countryOneFull[0]?.groups?.socio_economic_overview
+  // );
   const countryOneSocial = socialQuery?.data ? socialQuery?.data : {};
-  console.log("wanted data countryOneSocial .....", countryOneSocial);
-  console.log("countryOneStructure 1", countryOneFull);
-  console.log(
-    "countryOneStructure",
-    countryOneFull &&
-      countryOneFull[0]?.groups?.socio_economic_overview?.indicators
-  );
-
   const countryOneDigital = digitalQuery?.data ? digitalQuery?.data : {};
   const countryOneFinancial = financialQuery?.data ? financialQuery?.data : {};
   const countryOnePayments = paymentQuery?.data ? paymentQuery?.data : {};
@@ -314,194 +405,183 @@ const SingleCountry = () => {
   //console.log("policy", policyQuery?.data);
   const countryOneMsme = msmeQuery?.data ? msmeQuery?.data : {};
 
-  // Country Two Social
-  useEffect(() => {
-    setCountryTwoSocial(
-      socialQueryCountry2?.data ? socialQueryCountry2?.data : {}
+  const countryOneTitle = countryMain;
+
+  const processFields = (data: any) => {
+    // Sort by year descending
+    const sortedData = [...data].sort((a, b) => {
+      const yearA = parseInt(a.title.split("-")[1]);
+      const yearB = parseInt(b.title.split("-")[1]);
+      return yearB - yearA;
+    });
+
+    // Get field names excluding title
+    const fieldNames = Object.keys(sortedData[0] || {}).filter(
+      (key) => key !== "title"
     );
-  }, [tags, secondCountry, socialQueryCountry2?.data]);
 
-  // Country Two Digital
-  useEffect(() => {
-    setCountryTwoDigital(digitalQuery2?.data ? digitalQuery2?.data : {});
-  }, [tags, secondCountry, digitalQuery2?.data]);
+    // Process each field
+    return fieldNames.map((fieldName) => {
+      // Find most recent non-empty value and year
+      const recentEntry = sortedData.find((item) => item[fieldName]);
+      const recentYear = recentEntry ? recentEntry.title.split("-")[1] : "";
+      const recentValue = recentEntry ? recentEntry[fieldName] : "";
 
-  // Country Two Financial
-  useEffect(() => {
-    setCountryTwoFinancial(financialQuery2?.data ? financialQuery2?.data : {});
-  }, [tags, secondCountry, financialQuery2?.data]);
+      // Get historical data for trend
+      const historicalData = sortedData.map((item) => ({
+        year: item.title.split("-")[1],
+        value: item[fieldName] || 0,
+      }));
 
-  // Country Two Payments
-  useEffect(() => {
-    setCountryTwoPayment(paymentQuery2?.data ? paymentQuery2?.data : {});
-  }, [tags, secondCountry, paymentQuery2?.data]);
-
-  // Country Two Policy
-  useEffect(() => {
-    setCountryTwoPolicy(policyQuery2?.data ? policyQuery2?.data : {});
-    // console.log("policy", policyQuery2?.data);
-  }, [tags, secondCountry, policyQuery2?.data]);
-
-  // Country Two MsME
-  useEffect(() => {
-    setCountryTwoMsme(msmeQuery2.data ? msmeQuery2?.data : {});
-  }, [tags, secondCountry, msmeQuery2?.data]);
-
-  const countryOneTitle = countryOneSocial?.title
-    ? cleanString(countryOneSocial?.title)
-    : currentCountry;
+      return {
+        fieldName,
+        recentYear,
+        recentValue,
+        //historicalData,
+      };
+    });
+  };
 
   // Exports
   const handleView = (view: string) => {
     setCurrentView(view);
     if (secondCountry !== "") {
-      const socialResult = socialCombined
-        ? socialCombined?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [
-              countryOneSocial[field] || "N/A",
-              countryTwoSocial[field] || "N/A",
-            ],
-          }))
-        : null;
-      setSocialExport(socialResult);
+      const socioCombined = [
+        ...countryOneFull[0]?.groups?.socio_economic_overview,
+        countryOneFull[1]?.groups?.socio_economic_overview,
+      ];
+      // const socialResult = socioCombined
+      //   ? socioCombined?.map((field: string) => ({
+      //       field: convertFieldName(field),
+      //       values: [
+      //         countryOneSocial[field] || "N/A",
+      //         countryTwoSocial[field] || "N/A",
+      //       ],
+      //     }))
+      //   : null;
+      setSocialExport(processFields(socioCombined));
 
-      const financialResult = financialCombined
-        ? financialCombined?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [
-              countryOneFinancial[field] || "N/A",
-              countryTwoFinancial[field] || "N/A",
-            ],
-          }))
-        : null;
-      setFinancialExport(financialResult);
+      const finCombined = [
+        ...countryOneFull[0]?.groups?.financial_inclusion,
+        countryOneFull[1]?.groups?.financial_inclusion,
+      ];
+      // const financialResult = financialCombined
+      //   ? financialCombined?.map((field: string) => ({
+      //       field: convertFieldName(field),
+      //       values: [
+      //         countryOneFinancial[field] || "N/A",
+      //         countryTwoFinancial[field] || "N/A",
+      //       ],
+      //     }))
+      //   : null;
+      setFinancialExport(processFields(finCombined));
 
-      const digitalResult = digitalCombined
-        ? digitalCombined?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [
-              countryOneDigital[field] || "N/A",
-              countryTwoDigital[field] || "N/A",
-            ],
-          }))
-        : null;
-      setDigitalExport(digitalResult);
+      const digCombined = [
+        ...countryOneFull[0]?.digital_infrastructure,
+        countryOneFull[1]?.groups?.digital_infrastructure,
+      ];
+      // const digitalResult = digitalCombined
+      //   ? digitalCombined?.map((field: string) => ({
+      //       field: convertFieldName(field),
+      //       values: [
+      //         countryOneDigital[field] || "N/A",
+      //         countryTwoDigital[field] || "N/A",
+      //       ],
+      //     }))
+      //   : null;
+      setDigitalExport(processFields(digCombined));
 
-      const paymentResult = paymentCombined
-        ? paymentCombined?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [
-              countryOnePayments[field] || "N/A",
-              countryTwoPayment[field] || "N/A",
-            ],
-          }))
-        : null;
-      setPaymentExport(paymentResult);
+      // const paymentResult = paymentCombined
+      //   ? paymentCombined?.map((field: string) => ({
+      //       field: convertFieldName(field),
+      //       values: [
+      //         countryOnePayments[field] || "N/A",
+      //         countryTwoPayment[field] || "N/A",
+      //       ],
+      //     }))
+      //   : null;
+      // setPaymentExport(paymentResult);
 
-      const policyResult = policyCombined
-        ? policyCombined?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [
-              countryOnePolicy[field] || "N/A",
-              countryTwoPolicy[field] || "N/A",
-            ],
-          }))
-        : null;
-      setPolicyExport(policyResult);
+      const polCombined = [
+        ...countryOneFull[0]?.policy_and_regulation,
+        countryOneFull[1]?.groups?.policy_and_regulation,
+      ];
+      // const policyResult = policyCombined
+      //   ? policyCombined?.map((field: string) => ({
+      //       field: convertFieldName(field),
+      //       values: [
+      //         countryOnePolicy[field] || "N/A",
+      //         countryTwoPolicy[field] || "N/A",
+      //       ],
+      //     }))
+      //   : null;
+      setPolicyExport(processFields(polCombined));
 
-      const msmeResult = MsmeCombined
-        ? MsmeCombined?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [
-              countryOneMsme[field] || "N/A",
-              countryTwoMsme[field] || "N/A",
-            ],
-          }))
-        : null;
-      setMsmeExport(msmeResult);
+      const msmCombined = [
+        ...countryOneFull[0]?.msme_development,
+        countryOneFull[1]?.groups?.msme_development,
+      ];
+      // const msmeResult = MsmeCombined
+      //   ? MsmeCombined?.map((field: string) => ({
+      //       field: convertFieldName(field),
+      //       values: [
+      //         countryOneMsme[field] || "N/A",
+      //         countryTwoMsme[field] || "N/A",
+      //       ],
+      //     }))
+      //   : null;
+      setMsmeExport(msmCombined);
     } else {
-      const socialFull = Array.from(
-        new Set([...Object.keys(countryOneSocial)])
+      // const socialFull = Array.from(
+      //   new Set([
+      //     ...Object.keys(countryOneFull[0]?.groups?.socio_economic_overview),
+      //   ])
+      // );
+      const socialResult = processFields(
+        countryOneFull[0]?.groups?.socio_economic_overview
       );
-      const socialResult = socialFull
-        ? socialFull?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [countryOneSocial[field] || "N/A"],
-          }))
-        : null;
       setSocialExport(socialResult);
 
-      const financialFull = Array.from(
-        new Set([...Object.keys(countryOneFinancial)])
+      const financialResult = processFields(
+        countryOneFull[0]?.groups?.financial_inclusion
       );
-      const financialResult = financialFull
-        ? financialFull?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [countryOneFinancial[field] || "N/A"],
-          }))
-        : null;
       setFinancialExport(financialResult);
 
-      const digitalFull = Array.from(
-        new Set([...Object.keys(countryOneDigital)])
+      const digitalResult = processFields(
+        countryOneFull[0]?.groups?.digital_infrastructure
       );
-      const digitalResult = digitalCombined
-        ? digitalCombined?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [countryOneDigital[field] || "N/A"],
-          }))
-        : null;
       setDigitalExport(digitalResult);
 
-      const paymentFull = Array.from(
-        new Set([...Object.keys(countryOnePayments)])
-      );
-      const paymentResult = paymentFull
-        ? paymentFull?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [countryOnePayments[field] || "N/A"],
-          }))
-        : null;
-      setPaymentExport(paymentResult);
+      //setPaymentExport(paymentResult);
 
-      const policyFull = Array.from(
-        new Set([...Object.keys(countryOnePolicy)])
+      const policyResult = processFields(
+        countryOneFull[0]?.groups?.policy_and_regulation
       );
-      const policyResult = policyFull
-        ? policyFull?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [countryOnePolicy[field] || "N/A"],
-          }))
-        : null;
       setPolicyExport(policyResult);
 
-      const MsmeFull = Array.from(new Set([...Object.keys(countryOneMsme)]));
-      const msmeResult = MsmeFull
-        ? MsmeFull?.map((field: string) => ({
-            field: convertFieldName(field),
-            values: [countryOneMsme[field] || "N/A"],
-          }))
-        : null;
-      setMsmeExport(msmeResult);
+      const msmeResult = processFields(
+        countryOneFull[0]?.groups?.msme_development
+      );
+      setPolicyExport(msmeResult);
     }
 
     if (view === "All") {
       //setExportData() the array of objects
       //Combine data dynamically
       const allObjects = [
-        socialExport,
-        digitalExport,
-        financialExport,
-        paymentExport,
-        policyExport,
-        MsmeExport,
+        ...socialExport,
+        ...digitalExport,
+        ...financialExport,
+
+        ...policyExport,
+        ...MsmeExport,
       ];
-      const combinedResult = Object.keys(socialExport).map((key) => ({
-        field: key,
-        values: allObjects.map((obj) => obj[key]),
-      }));
+      // const combinedResult = Object.keys(socialExport).map((key) => ({
+      //   field: key,
+      //   values: allObjects.map((obj) => obj[key]),
+      // }));
       // console.log("combined result", combinedResult);
+      setExportData(allObjects);
     } else if (view === "Socio-economic") {
       setExportData(socialExport);
     } else if (view === "Digital") {
@@ -546,7 +626,7 @@ const SingleCountry = () => {
           return res?.data;
         }),
   });
-  console.log("indi query", indQuery?.data);
+  //console.log("indi query", indQuery?.data);
 
   function combineSubItems(data: any) {
     // Combine all the sub-items into a single array
@@ -561,7 +641,7 @@ const SingleCountry = () => {
 
     setIndicatorsList(indicators);
   }, [indQuery?.data]);
-  console.log("indicatorsList", indicatorsList);
+  //console.log("indicatorsList", indicatorsList);
 
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
   const router = useRouter();
@@ -584,83 +664,79 @@ const SingleCountry = () => {
       <div className={style.container}>
         {/* <ExportableReport /> */}
 
-        {isLoading?.priority1 ? (
-          <div className={style.loadingBx}>
-            <CircularProgress color="inherit" size="50px" />
-            <p className="mt-4"> {g("load")}</p>
-          </div>
-        ) : (
-          <div className={style.content}>
-            <div className={style.top} id="topBar">
-              <div className={style.searchContainer}>
-                <SearchMultiTagInput
-                  currentCountry={convertFieldName(countryOneTitle)}
-                  tags={tags}
-                  setTags={setTags}
-                  placeText={placeText}
-                  setPlaceText={setPlaceText}
-                />
+        <div className={style.content}>
+          <div className={style.top} id="topBar">
+            <div className={style.searchContainer}>
+              <SearchMultiTagInput
+                currentCountry={convertFieldName(countryOneTitle)}
+                tags={tags}
+                setTags={setTags}
+                placeText={placeText}
+                setPlaceText={setPlaceText}
+              />
+            </div>
+            <div className={style.title}>
+              <div>
+                <h2>
+                  {convertFieldName(countryOneTitle)}
+                  {secondCountry !== "" ? ", " + secondCountry : ""}
+                </h2>
+                {/* <p>Data availability: 98 / 104 metrics available (94.23%)</p> */}
               </div>
-              <div className={style.title}>
-                <div>
-                  <h2>
-                    {convertFieldName(countryOneTitle)}
-                    {secondCountry !== "" ? ", " + secondCountry : ""}
-                  </h2>
-                  {/* <p>Data availability: 98 / 104 metrics available (94.23%)</p> */}
-                </div>
-                <Link
-                  href="https://www.adfi.org/news-resources/projects"
-                  target="_blank"
-                  className={style.titleBtn}
-                >
-                  <button>{t("seeWork")}</button>
-                </Link>
+              <Link
+                href="https://www.adfi.org/news-resources/projects"
+                target="_blank"
+                className={style.titleBtn}
+              >
+                <button>{t("seeWork")}</button>
+              </Link>
+            </div>
+            <div className={style.tabs}>
+              <div className={style.tab} onClick={() => handleView("All")}>
+                {t("all")}
               </div>
-              <div className={style.tabs}>
-                <div className={style.tab} onClick={() => handleView("All")}>
-                  {t("all")}
-                </div>
-                <div
-                  className={style.tab}
-                  //onClick={() => setCurrentView("Socio-economic")}
-                  onClick={() => handleView("Socio-economic")}
-                >
-                  {t("socio")}
-                </div>
-                <div
-                  className={style.tab}
-                  onClick={() => handleView("Digital")}
-                >
-                  {t("dig")}
-                </div>
-                <div
-                  className={style.tab}
-                  onClick={() => handleView("Financial")}
-                >
-                  {t("fin")}
-                </div>
-                {/* <div
+              <div
+                className={style.tab}
+                //onClick={() => setCurrentView("Socio-economic")}
+                onClick={() => handleView("Socio-economic")}
+              >
+                {t("socio")}
+              </div>
+              <div className={style.tab} onClick={() => handleView("Digital")}>
+                {t("dig")}
+              </div>
+              <div
+                className={style.tab}
+                onClick={() => handleView("Financial")}
+              >
+                {t("fin")}
+              </div>
+              {/* <div
                   className={style.tab}
                   onClick={() => handleView("Payments")}
                 >
                   Payments
                 </div> */}
-                <div className={style.tab} onClick={() => handleView("Policy")}>
-                  {t("pol")}
-                </div>
-                <div
-                  className={style.tab}
-                  onClick={() => handleView("Development")}
-                >
-                  {t("msm")}
-                </div>
+              <div className={style.tab} onClick={() => handleView("Policy")}>
+                {t("pol")}
+              </div>
+              <div
+                className={style.tab}
+                onClick={() => handleView("Development")}
+              >
+                {t("msm")}
               </div>
             </div>
-
+          </div>
+          {isLoading || indiMutation.isPending ? (
+            <div className={style.loadingBx}>
+              <CircularProgress color="inherit" size="50px" />
+              <p className="mt-4"> {g("load")}</p>
+            </div>
+          ) : (
             <div className="flex mt-6 relative">
               <div className={style.info}>
-                <div className={style.tablesBox}>
+                <div className={style.tablesBox} id="countryTable">
                   {(currentView === "All" ||
                     currentView === "Socio-economic") && (
                     <div
@@ -669,19 +745,24 @@ const SingleCountry = () => {
                       <h3>{t("socio")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
-                          data1={countryOneSocial}
-                          data2={countryTwoSocial}
+                          data1={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.socio_economic_overview
+                          }
+                          data2={
+                            countryOneFull &&
+                            countryOneFull[1]?.groups?.socio_economic_overview
+                          }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
                         />
                       ) : (
                         <DataTableSingle
-                          // data={
-                          //   countryOneFull &&
-                          //   countryOneFull[0]?.groups?.socio_economic_overview
-                          //     ?.indicators
-                          // }
-                          data={countryOneSocial}
+                          data={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.socio_economic_overview
+                          }
+                          //data={countryOneSocial}
                         />
                       )}
                     </div>
@@ -694,13 +775,24 @@ const SingleCountry = () => {
                       <h3>{t("dig")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
-                          data1={countryOneDigital}
-                          data2={countryTwoDigital}
+                          data1={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.digital_infrastructure
+                          }
+                          data2={
+                            countryOneFull &&
+                            countryOneFull[1]?.groups?.digital_infrastructure
+                          }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
                         />
                       ) : (
-                        <DataTableSingle data={countryOneDigital} />
+                        <DataTableSingle
+                          data={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.digital_infrastructure
+                          }
+                        />
                       )}
                     </div>
                   )}
@@ -712,18 +804,29 @@ const SingleCountry = () => {
                       <h3>{t("fin")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
-                          data1={countryOneFinancial}
-                          data2={countryTwoFinancial}
+                          data1={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.financial_inclusion
+                          }
+                          data2={
+                            countryOneFull &&
+                            countryOneFull[1]?.groups?.financial_inclusion
+                          }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
                         />
                       ) : (
-                        <DataTableSingle data={countryOneFinancial} />
+                        <DataTableSingle
+                          data={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.financial_inclusion
+                          }
+                        />
                       )}
                     </div>
                   )}
 
-                  {(currentView === "All" || currentView === "Payments") && (
+                  {/* {(currentView === "All" || currentView === "Payments") && (
                     <div
                       className={`animate__animated animate__fadeInUp ${style.tableBox}`}
                     >
@@ -739,7 +842,7 @@ const SingleCountry = () => {
                         <DataTableSingle data={countryOnePayments} />
                       )}
                     </div>
-                  )}
+                  )} */}
 
                   {(currentView === "All" || currentView === "Policy") && (
                     <div
@@ -748,13 +851,24 @@ const SingleCountry = () => {
                       <h3>{t("pol")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
-                          data1={countryOnePolicy}
-                          data2={countryTwoPolicy}
+                          data1={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.policy_and_regulation
+                          }
+                          data2={
+                            countryOneFull &&
+                            countryOneFull[1]?.groups?.policy_and_regulation
+                          }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
                         />
                       ) : (
-                        <DataTableSingle data={countryOnePolicy} />
+                        <DataTableSingle
+                          data={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.policy_and_regulation
+                          }
+                        />
                       )}
                     </div>
                   )}
@@ -766,13 +880,24 @@ const SingleCountry = () => {
                       <h3>{t("msm")}</h3>
                       {secondCountry !== "" ? (
                         <DataTableMulti
-                          data1={countryOneMsme}
-                          data2={countryTwoMsme}
+                          data1={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.msme_development
+                          }
+                          data2={
+                            countryOneFull &&
+                            countryOneFull[1]?.groups?.msme_development
+                          }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
                         />
                       ) : (
-                        <DataTableSingle data={countryOneMsme} />
+                        <DataTableSingle
+                          data={
+                            countryOneFull &&
+                            countryOneFull[0]?.groups?.msme_development
+                          }
+                        />
                       )}
                     </div>
                   )}
@@ -836,7 +961,14 @@ const SingleCountry = () => {
                       <circle cx="2.5" cy="2" r="2" fill="#E5E5E5" />
                     </svg>
 
-                    <p onClick={() => exportToPNG(exportData)}>PNG</p>
+                    {/* <p onClick={() => exportToPNG(exportData)}>PNG</p> */}
+                    <p
+                      onClick={() =>
+                        exportCompAsPNG("countryTable", "tableData.png")
+                      }
+                    >
+                      PNG
+                    </p>
                   </div>
                 </div>
                 <div className={style.explore}>
@@ -861,8 +993,8 @@ const SingleCountry = () => {
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </>
   );
