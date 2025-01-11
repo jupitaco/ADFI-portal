@@ -295,7 +295,19 @@
     "startedItems": {
       "0": "Access the Portal: Visit [Portal URL] to begin your exploration.",
       "1": "Familiarise Yourself: Take a moment to review the portal's layout and navigation options."
-    }
+    },
+    "keyFeats": "Key features and how to use them",
+    "keyFeatsItems": {
+      "0": "Search bar",
+      "1": "Countries and regions",
+      "2": "Indicators",
+      "3": "Comparative analysis",
+      "4": "Charts",
+      "5": "Downloading",
+      "6": "Sharing"
+    },
+    "searchB": "Search Bar",
+    "searchBTxt": "The quickest way to find data is by using the search bar at the top of the Data Portal homepage. You can search for specific indicators, countries or regions, or topics. As you type, the search bar will suggest matching results - select one to view the relevant data immediately."
   },
   "SubscribeModal": {
     "title": "Stay informed with ADFI",

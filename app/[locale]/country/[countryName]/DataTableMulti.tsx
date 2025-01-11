@@ -121,6 +121,16 @@ const DataTableMulti: React.FC<IndicatorTrendsProps> = ({
   //     return <div>No data available</div>;
   //   }
 
+  function cleanValue(value: any): any {
+    if (typeof value === "string") {
+      // Remove special symbols and leading zeros
+      return value
+        .replace(/[^0-9.]/g, "") // Remove non-numeric characters except dots
+        .replace(/^0+/, ""); // Remove leading zeros
+    }
+    return value; // Return the value unchanged if it's not a string
+  }
+
   const processFields = () => {
     if (
       !Array.isArray(data1) ||
@@ -160,7 +170,7 @@ const DataTableMulti: React.FC<IndicatorTrendsProps> = ({
       return {
         name: countryName,
         recentYear: recentEntry ? recentEntry.title.split("-")[1] : "",
-        recentValue: recentEntry ? recentEntry[fieldName] : "",
+        recentValue: recentEntry ? cleanValue(recentEntry[fieldName]) : "",
         historicalData: validHistoricalData,
       };
     };
@@ -175,6 +185,10 @@ const DataTableMulti: React.FC<IndicatorTrendsProps> = ({
   };
 
   const processedFields = processFields();
+  console.log(
+    "processedFields>>",
+    typeof processedFields[0]?.countries[0]?.recentValue
+  );
 
   const t = useTranslations("SingleCountry");
 
@@ -203,14 +217,20 @@ const DataTableMulti: React.FC<IndicatorTrendsProps> = ({
               <div className="flex justify-between">
                 <p className="flex">
                   <Image className="mr-1" src={green} alt="green" />
-                  {country1Name} -
+                  {/* {typeof field.countries[0].recentValue === "number"
+                    ? field.countries[1].name
+                    : field.countries[0].name}{" "} */}
+                  {field.countries[0].name} -
                 </p>
                 <p>{field.countries[0].recentYear || "N/A"}</p>
               </div>
               <div className="flex justify-between">
                 <p className="flex">
                   <Image className="mr-1" src={purple} alt="purple" />
-                  {country2Name} -
+                  {/* {typeof field.countries[0].recentValue === "number"
+                    ? field.countries[0].name
+                    : field.countries[1].name}{" "} */}
+                  {field.countries[1].name} -
                 </p>
                 <p>{field.countries[1].recentYear || "N/A"}</p>
               </div>
@@ -228,15 +248,15 @@ const DataTableMulti: React.FC<IndicatorTrendsProps> = ({
 
             <div className={style.chart}>
               <LineChart
-                width={100}
+                width={150}
                 height={91}
-                margin={{ top: 5, right: 5, bottom: 5, left: 5 }}
+                margin={{ top: 5, right: 0, bottom: 5, left: 40 }}
               >
                 <YAxis hide domain={["auto", "auto"]} />
                 {field.countries.map((country, i) => (
                   <Line
                     key={i}
-                    type="monotone"
+                    type="natural"
                     data={country.historicalData}
                     dataKey="value"
                     stroke={i === 0 ? "#367347" : "#A83EFB"}

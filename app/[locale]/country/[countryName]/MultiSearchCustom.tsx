@@ -31,6 +31,8 @@ interface Props {
   setPlaceText: React.Dispatch<React.SetStateAction<string>>;
   tags: SearchResult[];
   setTags: React.Dispatch<React.SetStateAction<SearchResult[]>>;
+  countries: string[];
+  setCountries: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
 const useDebounce = <T,>(value: T, delay: number): T => {
@@ -56,6 +58,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
   setPlaceText,
   tags,
   setTags,
+  countries,
+  setCountries,
 }) => {
   //const [tags, setTags] = useState<SearchResult[]>([]);
   const [inputValue, setInputValue] = useState("");
@@ -96,7 +100,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
         return res?.data;
       }),
   });
-  console.log("countries <> Query", countriesQuery?.data);
+  //console.log("countries <> Query", countriesQuery?.data);
 
   // Debounce the search query
   const debouncedQuery = useDebounce(inputValue, 400);
@@ -154,6 +158,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
       return;
     }
     setTags(tags.filter((_, index) => index !== indexToRemove));
+    setCountries(countries.filter((_, index) => index !== indexToRemove));
   };
 
   const clearAll = () => {

@@ -6,9 +6,11 @@ import SearchMultiTagInput from "./MultiSearchCustom";
 import { useParams } from "next/navigation";
 import {
   capitalizeFirstLetter,
+  capitalizeWords,
   cleanString,
   cleanUrlPath,
   convertFieldName,
+  toCamelCase,
 } from "@/app/[locale]/utils/format";
 import Link from "next/link";
 
@@ -60,20 +62,7 @@ const SingleCountry = () => {
   const [isLoading, setIsLoading] = useState(true);
   //
   const [countryOneFull, setCountryOneFull] = useState<any>();
-  // second entity tags
-  const [countryTwoSocial, setCountryTwoSocial] = useState<any>();
-  const [countryTwoDigital, setCountryTwoDigital] = useState<any>();
-  const [countryTwoFinancial, setCountryTwoFinancial] = useState<any>();
-  const [countryTwoPayment, setCountryTwoPayment] = useState<any>();
-  const [countryTwoPolicy, setCountryTwoPolicy] = useState<any>();
-  const [countryTwoMsme, setCountryTwoMsme] = useState<any>();
-  // combined tags
-  // const [socialCombined, setSocialCombined] = useState<any>();
-  // const [digitalCombined, setDigitalCombined] = useState<any>();
-  // const [financialCombined, setFinancialCombined] = useState<any>();
-  // const [paymentCombined, setPaymentCombined] = useState<any>();
-  // const [policyCombined, setPolicyCombined] = useState<any>();
-  // const [MsmeCombined, setMsmeCombined] = useState<any>();
+
   // export groups
   const [socialExport, setSocialExport] = useState<any>();
   const [digitalExport, setDigitalExport] = useState<any>();
@@ -92,131 +81,225 @@ const SingleCountry = () => {
   const sidebarRef = useRef<HTMLDivElement>(null);
 
   const countryMain = `${currentCountry.replaceAll("_", " ")} `;
+  const countryFormat = capitalizeWords(countryMain);
   const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
 
   const [countries, setCountries] = useState([
-    convertFieldName(countryMain.trim()) || "Nigeria",
+    convertFieldName(countryFormat.trim()) || "Nigeria",
   ]);
 
-  // //
-  function restructureData(inputData: any) {
-    // Deep update the indicators object while preserving the input structure
-    inputData.forEach((countryData: any) => {
-      Object.keys(countryData.groups).forEach((groupName) => {
-        countryData.groups[groupName].forEach((entry: any) => {
-          // Merge the year into the indicators
-          entry.indicators = { year: entry.year, ...entry.indicators };
-        });
-      });
-    });
+  // function consolidateIndicators(inputData: any) {
+  //   inputData.forEach((countryData: any, countryIndex: number) => {
+  //     Object.keys(countryData.groups).forEach((groupName) => {
+  //       // Check if group data is an array
+  //       const groupData = countryData.groups[groupName];
 
-    return inputData; // Return the modified input data
-  }
+  //       if (!Array.isArray(groupData)) {
+  //         console.error(
+  //           `Group data for ${groupName} is not an array:`,
+  //           groupData
+  //         );
+  //         return; // Skip this group since it is not valid
+  //       }
 
-  function consolidateIndicators(inputData: any) {
-    inputData.forEach((countryData: any, countryIndex: number) => {
-      Object.keys(countryData.groups).forEach((groupName) => {
-        // Check if group data is an array
-        const groupData = countryData.groups[groupName];
+  //       // Consolidate all entries into one indicators array
+  //       const consolidatedIndicators = groupData.map((entry: any) => {
+  //         return {
+  //           year: entry.year,
+  //           ...entry.indicators,
+  //         };
+  //       });
 
-        if (!Array.isArray(groupData)) {
-          console.error(
-            `Group data for ${groupName} is not an array:`,
-            groupData
-          );
-          return; // Skip this group since it is not valid
-        }
+  //       // Replace the group data with the consolidated indicators array
+  //       countryData.groups[groupName] = { indicators: consolidatedIndicators };
+  //     });
+  //   });
+  // }
 
-        // Consolidate all entries into one indicators array
-        const consolidatedIndicators = groupData.map((entry: any) => {
-          return {
-            year: entry.year,
-            ...entry.indicators,
-          };
-        });
+  // function convertGroupsToYearlyDataDynamic(data: any[]) {
+  //   // return data.map((countryData) => {
+  //   //   const transformedGroups = Object.keys(countryData.groups).reduce(
+  //   //     (acc: any, groupName) => {
+  //   //       const groupData = countryData.groups[groupName];
 
-        // Replace the group data with the consolidated indicators array
-        countryData.groups[groupName] = { indicators: consolidatedIndicators };
-      });
-    });
-  }
+  //   //       // Transform the group data
+  //   //       const transformedData = Object.keys(groupData).map((year) => {
+  //   //         const cleanedData = Object.fromEntries(
+  //   //           Object.entries(groupData[year]).map(([key, value]) => [
+  //   //             key,
+  //   //             cleanValue(value),
+  //   //           ])
+  //   //         );
 
-  function cleanValue(value: any): any {
-    if (typeof value === "string") {
-      // Remove special symbols and leading zeros
-      return value
-        .replace(/[^0-9.]/g, "") // Remove non-numeric characters except dots
-        .replace(/^0+/, ""); // Remove leading zeros
-    }
-    return value; // Return the value unchanged if it's not a string
-  }
+  //   //         return {
+  //   //           title: `${countryData.country}-${year}`,
+  //   //           //year: year,
+  //   //           ...cleanedData,
+  //   //         };
+  //   //       });
+
+  //   //       // Include the transformed data in the group
+  //   //       acc[groupName] = transformedData;
+  //   //       return acc;
+  //   //     },
+  //   //     {}
+  //   //   );
+
+  //   //   return {
+  //   //     ...countryData,
+  //   //     groups: transformedGroups,
+  //   //   };
+  //   // });
+
+  //   return data.map((countryData) => {
+  //     const transformedGroups = Object.keys(countryData.groups).reduce(
+  //       (acc: any, groupName) => {
+  //         const groupData = countryData.groups[groupName];
+
+  //         // Transform the group data specific to this group
+  //         const transformedData = Object.keys(groupData).map((year) => {
+  //           const cleanedData = Object.fromEntries(
+  //             Object.entries(groupData[year]).map(([key, value]) => [
+  //               key,
+  //               cleanValue(value),
+  //             ])
+  //           );
+
+  //           return {
+  //             title: `${countryData.country}-${year}`,
+  //             //year: year,
+  //             ...cleanedData,
+  //           };
+  //         });
+
+  //         // Assign the transformed data back to the group
+  //         acc[groupName] = transformedData;
+  //         return acc;
+  //       },
+  //       {}
+  //     );
+
+  //     return {
+  //       ...countryData,
+  //       groups: transformedGroups,
+  //     };
+  //   });
+  // }
 
   function convertGroupsToYearlyDataDynamic(data: any[]) {
-    // return data.map((countryData) => {
-    //   const transformedGroups = Object.keys(countryData.groups).reduce(
-    //     (acc: any, groupName) => {
-    //       const groupData = countryData.groups[groupName];
+    return data.map((country) => {
+      const { country: countryName, groups } = country;
+      const transformedGroups: any = {};
 
-    //       // Transform the group data
-    //       const transformedData = Object.keys(groupData).map((year) => {
-    //         const cleanedData = Object.fromEntries(
-    //           Object.entries(groupData[year]).map(([key, value]) => [
-    //             key,
-    //             cleanValue(value),
-    //           ])
-    //         );
+      Object.keys(groups).forEach((groupName) => {
+        const groupData: [] = groups[groupName];
+        const transformedData: any = [];
 
-    //         return {
-    //           title: `${countryData.country}-${year}`,
-    //           //year: year,
-    //           ...cleanedData,
-    //         };
-    //       });
-
-    //       // Include the transformed data in the group
-    //       acc[groupName] = transformedData;
-    //       return acc;
-    //     },
-    //     {}
-    //   );
-
-    //   return {
-    //     ...countryData,
-    //     groups: transformedGroups,
-    //   };
-    // });
-
-    return data.map((countryData) => {
-      const transformedGroups = Object.keys(countryData.groups).reduce(
-        (acc: any, groupName) => {
-          const groupData = countryData.groups[groupName];
-
-          // Transform the group data specific to this group
-          const transformedData = Object.keys(groupData).map((year) => {
-            const cleanedData = Object.fromEntries(
-              Object.entries(groupData[year]).map(([key, value]) => [
-                key,
-                cleanValue(value),
-              ])
+        Object.entries(groupData).forEach(([year, indicators]) => {
+          // Handle cases where groupData might not be in a consistent format
+          if (typeof indicators === "object" && !Array.isArray(indicators)) {
+            // Transform indicators into an array of key-value pairs
+            const indicatorsArray = Object.entries(indicators).map(
+              ([key, value]) => {
+                // Clean value: Remove special symbols and leading zeros
+                const cleanedValue =
+                  typeof value === "string"
+                    ? value.replace(/[^\d.]/g, "").replace(/^0+/, "")
+                    : value;
+                return { key, value: cleanedValue || "" };
+              }
             );
 
-            return {
-              title: `${countryData.country}-${year}`,
-              //year: year,
-              ...cleanedData,
+            // Create the transformed entry
+            const transformedEntry = {
+              title: `${countryName}-${year}`,
+              year: parseInt(year, 10), // Ensure year is a number
+              indicators: indicatorsArray,
             };
-          });
 
-          // Assign the transformed data back to the group
-          acc[groupName] = transformedData;
-          return acc;
-        },
-        {}
-      );
+            transformedData.push(transformedEntry);
+          }
+        });
+
+        transformedGroups[groupName] = transformedData;
+      });
 
       return {
-        ...countryData,
+        country: countryName,
         groups: transformedGroups,
+      };
+    });
+  }
+  type Indicators = {
+    [key: string]: string;
+  };
+
+  type YearData = {
+    year: string;
+    indicators: Indicators;
+  };
+
+  type GroupData = {
+    [groupName: string]: YearData[];
+  };
+
+  type CountryData = {
+    country: string;
+    groups: GroupData;
+  };
+
+  type TransformedData = {
+    title: string;
+    [key: string]: string;
+  };
+
+  type EnhancedGroupData = {
+    original: YearData[];
+    transformed: TransformedData[];
+  };
+
+  type EnhancedCountryData = {
+    country: string;
+    groups: {
+      [groupName: string]: EnhancedGroupData;
+    };
+  };
+
+  function transformDataWithOriginal(
+    inputData: CountryData[]
+  ): EnhancedCountryData[] {
+    return inputData.map((countryData) => {
+      const enhancedGroups: { [groupName: string]: EnhancedGroupData } = {};
+
+      // Process each group separately
+      for (const [groupName, groupData] of Object.entries(countryData.groups)) {
+        const transformedGroupData: TransformedData[] = [];
+
+        // Transform data for this group
+        for (const yearData of groupData) {
+          const title = `${countryData.country}-${yearData.year}`;
+
+          const transformedEntry: TransformedData = {
+            title,
+            ...yearData.indicators,
+          };
+
+          transformedGroupData.push(transformedEntry);
+        }
+
+        // Sort transformed data by title
+        transformedGroupData.sort((a, b) => a.title.localeCompare(b.title));
+
+        // Store both original and transformed data for this group
+        enhancedGroups[groupName] = {
+          original: groupData,
+          transformed: transformedGroupData,
+        };
+      }
+
+      return {
+        country: countryData.country,
+        groups: enhancedGroups,
       };
     });
   }
@@ -238,8 +321,9 @@ const SingleCountry = () => {
     onSuccess: (res: any) => {
       console.log("current data mutation", res?.data);
       setIsLoading(false);
-      const structured = convertGroupsToYearlyDataDynamic(res?.data);
-      console.log("structured>>", structured);
+      //const structured = convertGroupsToYearlyDataDynamic(res?.data);
+      const structured = transformDataWithOriginal(res?.data);
+      //console.log("structured>>", structured);
       setCountryOneFull(structured);
     },
   });
@@ -249,189 +333,86 @@ const SingleCountry = () => {
     indiMutation.mutate();
   }, [indiMutation.mutate, secondCountry]);
 
-  // //
-  const socialQuery = useQuery({
-    queryKey: ["socio_economic_overview"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/socio_economic_overview?title=${countryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-  });
-  //console.log("soc query", socialQuery?.data);
-
-  const socialQueryCountry2 = useQuery({
-    queryKey: ["socio_economic_overview_2", secondCountry],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/socio_economic_overview?title=${secondCountryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-  });
-  // //
-
-  // //
-  const digitalQuery = useQuery({
-    queryKey: ["digital"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/digital_infrastructure?title=${countryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-  });
-  const digitalQuery2 = useQuery({
-    queryKey: ["digital_2", secondCountry],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/digital_infrastructure?title=${secondCountryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-  });
-  // //
-
-  // Priority 2: Financial and Payments (fetch after Socio and Digital succeed)
-  const financialQuery = useQuery({
-    queryKey: ["financial"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/financial_inclusion?title=${countryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!socialQuery.data && !!digitalQuery.data,
-  });
-  const financialQuery2 = useQuery({
-    queryKey: ["financial_2", secondCountry],
-    queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/financial_inclusion?title=${secondCountryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!socialQueryCountry2.data && !!digitalQuery2.data,
-  });
-
-  const paymentQuery = useQuery({
-    queryKey: ["payment"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/payments?title=${countryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!socialQuery.data && !!digitalQuery.data,
-  });
-  const paymentQuery2 = useQuery({
-    queryKey: ["payment_2", secondCountry],
-    queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/payments?title=${secondCountryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!socialQueryCountry2.data && !!digitalQuery2.data,
-  });
-
-  // Priority 3: Policy and MSME (fetch last)
-  const policyQuery = useQuery({
-    queryKey: ["policy_regulation"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/policy_and_regulation?title=${countryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!financialQuery.data && !!paymentQuery.data,
-  });
-  const policyQuery2 = useQuery({
-    queryKey: ["policy_regulation_2", secondCountry],
-    queryFn: async () =>
-      await publicRequest
-        .get(`api/group/policy_and_regulation?title=${secondCountryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!financialQuery2.data && !!paymentQuery2.data,
-  });
-
-  const msmeQuery = useQuery({
-    queryKey: ["msme"],
-    queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/msme_development?title=${countryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!financialQuery.data && !!paymentQuery.data,
-  });
-  const msmeQuery2 = useQuery({
-    queryKey: ["msme_2", secondCountry],
-    queryFn: async () =>
-      await publicRequest
-        .get(`/api/group/msme_development?title=${secondCountryMain}`)
-        .then((res: any) => {
-          return res?.data;
-        }),
-    enabled: !!financialQuery2.data && !!paymentQuery2.data,
-  });
-
   useEffect(() => {
     if (tags.length > 1) {
       //console.log("second country", tags[1]?.title);
       setSecondCountry(tags[1]?.title);
 
-      setCountries((prevCountries) => [...prevCountries, tags[1]?.title]);
-      // second country Queries if it exists
+      setCountries((prevCountries) => [
+        ...prevCountries,
+        capitalizeWords(tags[1]?.title),
+      ]);
     } else {
       setSecondCountry("");
     }
   }, [tags]);
 
-  // console.log("wanted data countryOneSocial .....", countryOneSocial);
-  // console.log("countryOneStructure 1", countryOneFull);
-  // console.log(
-  //   "countryOneStructure",
-  //   countryOneFull && countryOneFull[0]?.groups?.socio_economic_overview
-  // );
-  const countryOneSocial = socialQuery?.data ? socialQuery?.data : {};
-  const countryOneDigital = digitalQuery?.data ? digitalQuery?.data : {};
-  const countryOneFinancial = financialQuery?.data ? financialQuery?.data : {};
-  const countryOnePayments = paymentQuery?.data ? paymentQuery?.data : {};
-  const countryOnePolicy = policyQuery?.data ? policyQuery?.data : {};
-  //console.log("policy", policyQuery?.data);
-  const countryOneMsme = msmeQuery?.data ? msmeQuery?.data : {};
-
   const countryOneTitle = countryMain;
 
   const processFields = (data: any) => {
-    // Sort by year descending
+    function cleanValue(value: any): any {
+      if (typeof value === "string") {
+        // Remove special symbols and leading zeros
+        return value
+          .replace(/[^0-9.]/g, "") // Remove non-numeric characters except dots
+          .replace(/^0+/, ""); // Remove leading zeros
+      }
+      return value; // Return the value unchanged if it's not a string
+    }
+
+    // Sort by year descending first
     const sortedData = [...data].sort((a, b) => {
       const yearA = parseInt(a.title.split("-")[1]);
       const yearB = parseInt(b.title.split("-")[1]);
       return yearB - yearA;
     });
 
-    // Get field names excluding title
-    const fieldNames = Object.keys(sortedData[0] || {}).filter(
-      (key) => key !== "title"
-    );
+    // Get all possible field names from all entries
+    const fieldNames = new Set<string>();
+    sortedData.forEach((entry) => {
+      Object.keys(entry).forEach((key) => {
+        if (key !== "title") {
+          fieldNames.add(key);
+        }
+      });
+    });
+
+    // Convert Set to Array
+    const uniqueFieldNames = Array.from(fieldNames);
 
     // Process each field
-    return fieldNames.map((fieldName) => {
+    return uniqueFieldNames.map((fieldName) => {
       // Find most recent non-empty value and year
-      const recentEntry = sortedData.find((item) => item[fieldName]);
+      // const recentEntry =
+      //   sortedData &&
+      //   sortedData.find(
+      //     (item) => item[fieldName] && item[fieldName]?.trim() !== ""
+      //   );
+      const recentEntry =
+        Array.isArray(sortedData) &&
+        fieldName &&
+        sortedData.find(
+          (item) =>
+            typeof item[fieldName] === "string" ||
+            (typeof item[fieldName] === "number" && item[fieldName] !== null) ||
+            0 ||
+            ""
+        );
       const recentYear = recentEntry ? recentEntry.title.split("-")[1] : "";
-      const recentValue = recentEntry ? recentEntry[fieldName] : "";
+      const recentValue = recentEntry
+        ? cleanValue(recentEntry[fieldName]) || ""
+        : "";
+
+      //console.log("rec field", recentEntry);
 
       // Get historical data for trend
-      const historicalData = sortedData.map((item) => ({
-        year: item.title.split("-")[1],
-        value: item[fieldName] || 0,
-      }));
+      const historicalData = sortedData
+        .map((item) => ({
+          year: item.title.split("-")[1],
+          value: (item && cleanValue(item[fieldName])) || "0",
+        }))
+        .slice(1) // Removes the first item (latest data)
+        .reverse(); // Reverses the array
 
       return {
         fieldName,
@@ -445,161 +426,11 @@ const SingleCountry = () => {
   // Exports
   const handleView = (view: string) => {
     setCurrentView(view);
-    if (secondCountry !== "") {
-      const socioCombined = [
-        ...countryOneFull[0]?.groups?.socio_economic_overview,
-        countryOneFull[1]?.groups?.socio_economic_overview,
-      ];
-      // const socialResult = socioCombined
-      //   ? socioCombined?.map((field: string) => ({
-      //       field: convertFieldName(field),
-      //       values: [
-      //         countryOneSocial[field] || "N/A",
-      //         countryTwoSocial[field] || "N/A",
-      //       ],
-      //     }))
-      //   : null;
-      setSocialExport(processFields(socioCombined));
-
-      const finCombined = [
-        ...countryOneFull[0]?.groups?.financial_inclusion,
-        countryOneFull[1]?.groups?.financial_inclusion,
-      ];
-      // const financialResult = financialCombined
-      //   ? financialCombined?.map((field: string) => ({
-      //       field: convertFieldName(field),
-      //       values: [
-      //         countryOneFinancial[field] || "N/A",
-      //         countryTwoFinancial[field] || "N/A",
-      //       ],
-      //     }))
-      //   : null;
-      setFinancialExport(processFields(finCombined));
-
-      const digCombined = [
-        ...countryOneFull[0]?.digital_infrastructure,
-        countryOneFull[1]?.groups?.digital_infrastructure,
-      ];
-      // const digitalResult = digitalCombined
-      //   ? digitalCombined?.map((field: string) => ({
-      //       field: convertFieldName(field),
-      //       values: [
-      //         countryOneDigital[field] || "N/A",
-      //         countryTwoDigital[field] || "N/A",
-      //       ],
-      //     }))
-      //   : null;
-      setDigitalExport(processFields(digCombined));
-
-      // const paymentResult = paymentCombined
-      //   ? paymentCombined?.map((field: string) => ({
-      //       field: convertFieldName(field),
-      //       values: [
-      //         countryOnePayments[field] || "N/A",
-      //         countryTwoPayment[field] || "N/A",
-      //       ],
-      //     }))
-      //   : null;
-      // setPaymentExport(paymentResult);
-
-      const polCombined = [
-        ...countryOneFull[0]?.policy_and_regulation,
-        countryOneFull[1]?.groups?.policy_and_regulation,
-      ];
-      // const policyResult = policyCombined
-      //   ? policyCombined?.map((field: string) => ({
-      //       field: convertFieldName(field),
-      //       values: [
-      //         countryOnePolicy[field] || "N/A",
-      //         countryTwoPolicy[field] || "N/A",
-      //       ],
-      //     }))
-      //   : null;
-      setPolicyExport(processFields(polCombined));
-
-      const msmCombined = [
-        ...countryOneFull[0]?.msme_development,
-        countryOneFull[1]?.groups?.msme_development,
-      ];
-      // const msmeResult = MsmeCombined
-      //   ? MsmeCombined?.map((field: string) => ({
-      //       field: convertFieldName(field),
-      //       values: [
-      //         countryOneMsme[field] || "N/A",
-      //         countryTwoMsme[field] || "N/A",
-      //       ],
-      //     }))
-      //   : null;
-      setMsmeExport(msmCombined);
-    } else {
-      // const socialFull = Array.from(
-      //   new Set([
-      //     ...Object.keys(countryOneFull[0]?.groups?.socio_economic_overview),
-      //   ])
-      // );
-      const socialResult = processFields(
-        countryOneFull[0]?.groups?.socio_economic_overview
-      );
-      setSocialExport(socialResult);
-
-      const financialResult = processFields(
-        countryOneFull[0]?.groups?.financial_inclusion
-      );
-      setFinancialExport(financialResult);
-
-      const digitalResult = processFields(
-        countryOneFull[0]?.groups?.digital_infrastructure
-      );
-      setDigitalExport(digitalResult);
-
-      //setPaymentExport(paymentResult);
-
-      const policyResult = processFields(
-        countryOneFull[0]?.groups?.policy_and_regulation
-      );
-      setPolicyExport(policyResult);
-
-      const msmeResult = processFields(
-        countryOneFull[0]?.groups?.msme_development
-      );
-      setPolicyExport(msmeResult);
-    }
-
-    if (view === "All") {
-      //setExportData() the array of objects
-      //Combine data dynamically
-      const allObjects = [
-        ...socialExport,
-        ...digitalExport,
-        ...financialExport,
-
-        ...policyExport,
-        ...MsmeExport,
-      ];
-      // const combinedResult = Object.keys(socialExport).map((key) => ({
-      //   field: key,
-      //   values: allObjects.map((obj) => obj[key]),
-      // }));
-      // console.log("combined result", combinedResult);
-      setExportData(allObjects);
-    } else if (view === "Socio-economic") {
-      setExportData(socialExport);
-    } else if (view === "Digital") {
-      setExportData(digitalExport);
-      // console.log("digital export>", digitalExport);
-    } else if (view === "Financial") {
-      setExportData(financialExport);
-      // console.log("financial export>", financialExport);
-    } else if (view === "Payments") {
-      setExportData(paymentExport);
-      // console.log("payment export>", paymentExport);
-    } else if (view === "Policy") {
-      setExportData(policyExport);
-      // console.log("policy export>", policyExport);
-    } else if (view === "Development") {
-      setExportData(MsmeExport);
-    }
   };
+
+  // useEffect(() => {
+
+  // }, [])
 
   const locale = useLocale();
   useEffect(() => {
@@ -659,6 +490,12 @@ const SingleCountry = () => {
     );
   };
 
+  // countryOneFull &&
+  //   console.log(
+  //     "actual",
+  //     countryOneFull[0]?.groups?.socio_economic_overview.transformed
+  //   );
+
   return (
     <>
       <div className={style.container}>
@@ -673,6 +510,8 @@ const SingleCountry = () => {
                 setTags={setTags}
                 placeText={placeText}
                 setPlaceText={setPlaceText}
+                countries={countries}
+                setCountries={setCountries}
               />
             </div>
             <div className={style.title}>
@@ -748,10 +587,12 @@ const SingleCountry = () => {
                           data1={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.socio_economic_overview
+                              ?.transformed
                           }
                           data2={
                             countryOneFull &&
                             countryOneFull[1]?.groups?.socio_economic_overview
+                              ?.transformed
                           }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
@@ -761,6 +602,7 @@ const SingleCountry = () => {
                           data={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.socio_economic_overview
+                              ?.transformed
                           }
                           //data={countryOneSocial}
                         />
@@ -778,10 +620,12 @@ const SingleCountry = () => {
                           data1={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.digital_infrastructure
+                              ?.transformed
                           }
                           data2={
                             countryOneFull &&
                             countryOneFull[1]?.groups?.digital_infrastructure
+                              ?.transformed
                           }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
@@ -791,6 +635,7 @@ const SingleCountry = () => {
                           data={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.digital_infrastructure
+                              ?.transformed
                           }
                         />
                       )}
@@ -807,10 +652,12 @@ const SingleCountry = () => {
                           data1={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.financial_inclusion
+                              ?.transformed
                           }
                           data2={
                             countryOneFull &&
                             countryOneFull[1]?.groups?.financial_inclusion
+                              ?.transformed
                           }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
@@ -820,6 +667,7 @@ const SingleCountry = () => {
                           data={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.financial_inclusion
+                              ?.transformed
                           }
                         />
                       )}
@@ -854,10 +702,12 @@ const SingleCountry = () => {
                           data1={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.policy_and_regulation
+                              ?.transformed
                           }
                           data2={
                             countryOneFull &&
                             countryOneFull[1]?.groups?.policy_and_regulation
+                              ?.transformed
                           }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
@@ -867,6 +717,7 @@ const SingleCountry = () => {
                           data={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.policy_and_regulation
+                              ?.transformed
                           }
                         />
                       )}
@@ -883,10 +734,12 @@ const SingleCountry = () => {
                           data1={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.msme_development
+                              ?.transformed
                           }
                           data2={
                             countryOneFull &&
                             countryOneFull[1]?.groups?.msme_development
+                              ?.transformed
                           }
                           country1Name={countryOneTitle}
                           country2Name={secondCountry}
@@ -896,6 +749,7 @@ const SingleCountry = () => {
                           data={
                             countryOneFull &&
                             countryOneFull[0]?.groups?.msme_development
+                              ?.transformed
                           }
                         />
                       )}

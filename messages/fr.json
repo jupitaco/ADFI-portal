@@ -292,11 +292,18 @@
       "Accéder au portail : Visitez [URL du portail] pour commencer votre exploration.",
       "Familiarisez-vous : Prenez le temps d'examiner la présentation du portail et les options de navigation."
     ],
-    "keyFeats": "Key features and how to use them",
+    "keyFeats": " Principales caractéristiques et comment les utiliser",
     "keyFeatsItems": {
-      "0": "Search bar",
-      "1": "Countries and regions"
-    }
+      "0": "Barre de recherche",
+      "1": "Pays et régions",
+      "2": "Indicateurs",
+      "3": "Analyse comparative",
+      "4": "Graphiques",
+      "5": "Téléchargement",
+      "6": "Partage"
+    },
+    "searchB": "Barre de recherche",
+    "searchBTxt": "Le moyen le plus rapide de trouver des données est d'utiliser la barre de recherche située en haut de la page d'accueil du portail de données. Vous pouvez rechercher par indicateur spécifique, par pays ou région, ou par sujet. Au fur et à mesure que vous tapez, la barre de recherche vous propose des résultats correspondants - sélectionnez-en un pour afficher immédiatement les données pertinentes."
   },
   "SubscribeModal": {
     "title": "Restez informé avec l'ADFI",

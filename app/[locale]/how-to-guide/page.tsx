@@ -93,42 +93,25 @@ export default function page() {
             {Array.from({ length: 2 }, (_, index) => (
               <li key={index}>{t(`startedItems.${index}`)}</li>
             ))}
-            {/* <li>
-              Access the Portal: Visit [Portal URL] to begin your exploration.
-            </li>
-            <li>
-              Familiarise Yourself: Take a moment to review the portal's layout
-              and navigation options.
-            </li> */}
           </ul>
         </article>
 
         <article id="Features" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-            Key features and how to use them
+            {t("keyFeats")}
           </h3>
           <ul className=" list-decimal pl-5 space-y-3 mt-5">
-            <li>Search bar </li>
-            <li>Countries and regions</li>
-            <li>Indicators</li>
-            <li>Comparative analysis</li>
-            <li>Charts</li>
-            <li>Downloading</li>
-            <li>Sharing</li>
+            {Array.from({ length: 7 }, (_, index) => (
+              <li key={index}>{t(`keyFeatsItems.${index}`)}</li>
+            ))}
           </ul>
         </article>
 
         <article id="Search" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
-            Search Bar
+            {t("searchB")}
           </h3>
-          <p>
-            The quickest way to find data is by using the search bar at the top
-            of the Data Portal homepage. You can search for specific indicators,
-            countries or regions, or topics. As you type, the search bar will
-            suggest matching results - select one to view the relevant data
-            immediately.
-          </p>
+          <p>{t("searchBTxt")}</p>
 
           <figure className="w-8/12 mx-auto my-5">
             <Image src={allImages.search} alt="" />
