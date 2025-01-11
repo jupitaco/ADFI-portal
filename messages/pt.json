@@ -291,7 +291,19 @@
     "startedItems": [
       "Aceder ao Portal: Visite [URL do Portal] para iniciar a sua exploração.",
       "Familiarize-se: Reserve um momento para rever o esquema do portal e as opções de navegação."
-    ]
+    ],
+    "keyFeats": "Key features and how to use them",
+    "keyFeatsItems": {
+      "0": "Barra de pesquisa",
+      "1": "Países e regiões",
+      "2": "Indicadores",
+      "3": "Análise comparativa",
+      "4": "Gráficos",
+      "5": "Descarregamento",
+      "6": "Partilhar"
+    },
+    "searchB": "Barra de pesquisa",
+    "searchBTxt": "A forma mais rápida de encontrar dados é utilizar a barra de pesquisa no topo da página inicial do Portal de Dados. Pode procurar indicadores específicos, países ou regiões, ou tópicos. À medida que escreve, a barra de pesquisa sugere resultados correspondentes - selecione um para ver imediatamente os dados relevantes."
   },
   "SubscribeModal": {
     "title": "Mantenha-se informado com o ADFI",

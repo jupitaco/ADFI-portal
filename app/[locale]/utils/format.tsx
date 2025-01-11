@@ -65,9 +65,16 @@ export function toCamelCase(str: string): string {
     .replace(/\s+/g, "");
 }
 
-// export const capitalizeFirstLetter = (value: string) => {
-//   return value.charAt(0).toUpperCase() + value.slice(1);
-// };
+export function capitalizeWords(str: string) {
+  if (typeof str !== "string") {
+    throw new TypeError("Input must be a string");
+  }
+
+  return str
+    .split(" ") // Split the string into an array of words
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) // Capitalize the first letter and make the rest lowercase
+    .join(" "); // Join the words back into a single string
+}
 
 export function capitalizeFirstLetter(str: string): string {
   if (str.length === 0) {

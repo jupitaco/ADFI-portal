@@ -46,7 +46,7 @@ export const exportToCSV = (dataToExport: any) => {
 
     downloadFile(csvContent, "adfiData.csv", "text/csv");
   } catch (error) {
-    console.error("Error exporting to CSV:", error);
+    console.error("Error exporting to CSV:", dataToExport);
     alert("Failed to export CSV. Please try again.");
   }
 };
@@ -107,7 +107,7 @@ export const exportToExcel = (dataToExport: any) => {
     );
   } catch (error) {
     console.error("Error exporting to Excel:", error);
-    alert("Failed to export Excsel file. Please try again.");
+    alert("Failed to export Excel file. Please try again.");
   }
 };
 
