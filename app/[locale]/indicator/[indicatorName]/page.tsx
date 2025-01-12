@@ -702,7 +702,7 @@ function SingleIndicator() {
     onSuccess: (res: any) => {
       //queryClient.invalidateQueries({ queryKey: ["userCourses"] });
       console.log("map res 1", res?.data);
-      setMapData([]);
+
       setMapData(res?.data);
     },
   });
