@@ -48,7 +48,11 @@ const MapMain = (props: any) => {
           userSelect: "none", // Prevent text selection during drag
         }}
       >
-        <MapOne mapData={props.mapData} translation={translation} />
+        <MapOne
+          mapData={props.mapData}
+          translation={translation}
+          // isLoading={props?.isLoading}
+        />
       </div>
     </>
   );

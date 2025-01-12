@@ -10,23 +10,24 @@ import toolImg from "./tool.svg";
 import style from "./Charts.module.scss";
 import Image from "next/image";
 import { formatLargeNumber } from "@/app/[locale]/utils/format";
+import { CircularProgress } from "@mui/material";
 
 const MapOne = (props: any) => {
   //const [tooltipContent, setTooltipContent] = useState("");
-  // function getAfricanCountries(geojsonData: any) {
-  //   // List of ISO codes for African countries
+  function getAfricanCountries(geojsonData: any) {
+    // List of ISO codes for African countries
 
-  //   // Filter the GeoJSON data by checking if the country's ISO code is in the list
-  //   return {
-  //     type: "FeatureCollection",
-  //     features: geojsonData.features.filter((country: { id: string }) =>
-  //       africanCountryCodes.includes(country.id)
-  //     ),
-  //   };
-  // }
+    // Filter the GeoJSON data by checking if the country's ISO code is in the list
+    return {
+      type: "FeatureCollection",
+      features: geojsonData.features.filter((country: { id: string }) =>
+        africanCountryCodes.includes(country.id)
+      ),
+    };
+  }
 
-  //const allCountriesGeoJSON = countries;
-  // const africanCountries = getAfricanCountries(allCountriesGeoJSON);
+  const allCountriesGeoJSON = countries;
+  const africanCountries = getAfricanCountries(allCountriesGeoJSON);
 
   const [projectionScale, setProjectionScale] = useState(426);
 
@@ -40,7 +41,7 @@ const MapOne = (props: any) => {
     setProjectionScale((prevScale) => Math.max(25, prevScale - 25)); // Prevents scale from going below 5
   };
 
-  //console.log("values", props?.mapData?.features);
+  console.log("values", props?.mapData?.features);
 
   // function extractMinMaxValues(features: any): {
   //   minValue: number | null;
@@ -75,7 +76,7 @@ const MapOne = (props: any) => {
     //   "items"
     // );
 
-    // Log features with values
+    // //Log features with values
     // console.log(
     //   "📊 Features with values:",
     //   features &&
@@ -154,12 +155,57 @@ const MapOne = (props: any) => {
   const result = extractMinMaxValues(props?.mapData?.features);
   //console.log("🎯 Final output:", result);
 
+  // function cleanGeoJSONValues(geoJSON: any) {
+  //   // Create a deep copy to avoid mutating the original data
+  //   const cleanedData = JSON.parse(JSON.stringify(geoJSON));
+
+  // GeoJSON types
+  interface GeoJSONFeature {
+    type: "Feature";
+    properties: {
+      name: string;
+      [key: string]: any;
+    };
+    geometry: {
+      type: string;
+      coordinates: number[][][];
+    };
+    id: string;
+    value?: string | null;
+  }
+
+  // Type for array of features
+  type GeoJSONFeatureArray = GeoJSONFeature[];
+
+  function cleanGeoJSONValues(
+    features: GeoJSONFeatureArray
+  ): GeoJSONFeatureArray {
+    // Create a deep copy to avoid mutating the original data
+    const cleanedFeatures: GeoJSONFeatureArray = JSON.parse(
+      JSON.stringify(features)
+    );
+
+    // Process each feature in the array
+    return cleanedFeatures.map((feature) => {
+      // Create a new object without the value property if it's null or undefined
+      const featureClone: GeoJSONFeature = { ...feature };
+      if (featureClone.value === null || featureClone.value === undefined) {
+        delete featureClone.value;
+      }
+      return featureClone;
+    });
+  }
+  const cleanedGeoJSON = cleanGeoJSONValues(props?.mapData?.features);
+  console.log("reg", props?.mapData?.features);
+
+  console.log("cleanedGeoJSON", cleanedGeoJSON);
+
   return (
     <>
       <ResponsiveChoroplethCanvas
         data={data}
-        // features={allCountriesGeoJSON?.features}
-        features={props?.mapData?.features}
+        //features={allCountriesGeoJSON?.features}
+        features={cleanedGeoJSON}
         margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
         //colors="RdBu"
         colors="BuGn"
