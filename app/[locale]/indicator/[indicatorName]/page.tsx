@@ -702,6 +702,7 @@ function SingleIndicator() {
     onSuccess: (res: any) => {
       //queryClient.invalidateQueries({ queryKey: ["userCourses"] });
       console.log("map res 1", res?.data);
+
       setMapData(res?.data);
     },
   });
@@ -712,14 +713,15 @@ function SingleIndicator() {
     //set map data
     if (mapQueryAll?.data && locations.length < 1) {
       setMapData(mapQueryAll?.data);
+      // setMapData([]);
     }
   }, [mapQueryAll?.data, mapYear]);
 
   useEffect(() => {
-    if (locations.length > 0) {
+    if (locations.length >= 1) {
       mapMutation.mutate();
     }
-  }, [locations, mapYear]);
+  }, [locations.length, mapYear]);
 
   // console.log("map data", mapData);
   // console.log("map data", mapData);
@@ -971,7 +973,10 @@ function SingleIndicator() {
                     )}
                   {currentChart === "map" && mapData && (
                     <>
-                      <MapMain mapData={mapData} />
+                      <MapMain
+                        mapData={mapData}
+                        // isLoading={mapMutation.isPending}
+                      />
                       <div className={style.chartsBottom}>
                         <div className="w-full max-w-4xl">
                           <div className="relative">

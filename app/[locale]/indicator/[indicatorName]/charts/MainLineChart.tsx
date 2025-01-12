@@ -193,6 +193,41 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const handleYearRangeChange = (data: RegionData[]) => {
     setFilteredData(data);
   };
+  const renderedGroups: any = [];
+  const x = innerWidth - 100;
+  const y = 0;
+  function checkAndAdjustOverlap(newG: any, x: any) {
+    for (const existingG of renderedGroups) {
+      const isOverlapping =
+        x < existingG.x + existingG.width &&
+        newG.x + newG.width > existingG.x &&
+        newG.y < existingG.y + existingG.height &&
+        newG.y + newG.height > existingG.y;
+
+      if (isOverlapping) {
+        // Adjust x position to avoid overlap
+        newG.x = existingG.x + existingG.width + 10; // Add some padding
+      }
+    }
+
+    renderedGroups.push(newG); // Add the new <g> position to the array
+    return newG.x;
+  }
+
+  // const x = innerWidth - 100;
+  // const y = yScale(region.data[region.data.length - 1]?.value);
+
+  // Define size for <g>
+  const gWidth = 80;
+  const gHeight = 30;
+
+  // Check and adjust for overlap
+  // const adjustedX = checkAndAdjustOverlap({
+
+  //   y,
+  //   width: gWidth,
+  //   height: gHeight,
+  // });
 
   //chartData[0]?.data?.length < 1 && console.log("chart data", chartData);
 
@@ -287,14 +322,12 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
                           {showLabels && region?.region && (
                             <g
-                              className="mt-4 cursor-pointer"
+                              className={style.label}
                               transform={`translate(${
-                                innerWidth - 100
+                                innerWidth - 50
                               }, ${yScale(
                                 region?.data[region?.data?.length - 1]?.value
                               )})`}
-                              // onMouseEnter={() => setShowTool(!showTool)}
-                              // onMouseLeave={() => setShowTool(!showTool)}
                               onMouseEnter={() =>
                                 setHoveredPoint({
                                   region: region.region,
@@ -318,14 +351,16 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                                 fill="white"
                                 stroke={region.color}
                                 strokeWidth="1"
-                                style={{ transition: "all 0.3s ease" }} // Optional: adds a smooth transition for resizing
+                                style={{
+                                  transition: "all 0.3s ease",
+                                }} // Optional: adds a smooth transition for resizing
                               />
                               <text
                                 x={40}
                                 y={9}
                                 textAnchor="middle"
                                 fill={region.color}
-                                className="text-xs font-medium"
+                                className="text-xs font-medium animate-fadeIn"
                               >
                                 {region.region.length > 10
                                   ? `${region.region.substring(0, 10)}...`
