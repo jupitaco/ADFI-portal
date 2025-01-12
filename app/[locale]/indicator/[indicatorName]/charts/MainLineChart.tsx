@@ -27,6 +27,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
   const [filteredData, setFilteredData] = useState<RegionData[]>(chartData);
+  //const [xGridLines, setXGridLines] = useState<any>();
+  const [numValues, setNumValues] = useState(12);
 
   //const [data, setData] = useState<RegionData[]>([]);
 
@@ -86,6 +88,10 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     return ((x - minYear) / (maxYear - minYear)) * (innerWidth * paddingFactor);
   };
 
+  // const yScale = (y: number) =>
+  //   innerHeight - ((y - minValue) / (maxValue - minValue)) * innerHeight;
+  // innerHeight = 400
+
   const yScale = (y: number) =>
     innerHeight - ((y - minValue) / (maxValue - minValue)) * innerHeight;
 
@@ -106,51 +112,79 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const range = maxValue - minValue;
   let step;
 
-  // Choose a step size based on the magnitude of the range
+  // Choose a step size based on the magnitude of the range -- tens
+  // if (range < 100) {
+  //   step = 10; // Step in tens
+  // } else if (range < 1000) {
+  //   step = 100; // Step in hundreds
+  // } else if (range < 10000) {
+  //   step = 1000; // Step in thousands
+  // } else if (range < 100000) {
+  //   step = 10000; // Step in tens of thousands
+  // } else if (range < 1000000) {
+  //   step = 100000; // Step in hundreds of thousands
+  // } else if (range < 10000000) {
+  //   step = 1000000; // Step in millions
+  // } else if (range < 100000000) {
+  //   step = 10000000; // Step in tens of millions
+  // } else if (range < 1000000000) {
+  //   step = 100000000; // Step in hundreds of millions
+  // } else {
+  //   step = 1000000000; // Step in billions
+  // }
+  // Choose a step size based on the magnitude of the range -- fives
   if (range < 100) {
-    step = 10; // Step in tens
+    //100
+    step = 5; // Step in tens
   } else if (range < 1000) {
+    //1,000
     step = 100; // Step in hundreds
   } else if (range < 10000) {
+    //10,000
     step = 1000; // Step in thousands
   } else if (range < 100000) {
+    //100,000
     step = 10000; // Step in tens of thousands
   } else if (range < 1000000) {
-    step = 100000; // Step in hundreds of thousands
+    //1,000,000
+    step = 50000; // Step in hundreds of thousands
   } else if (range < 10000000) {
-    step = 1000000; // Step in millions
+    //10,000,000
+    step = 500000; // Step in millions
   } else if (range < 100000000) {
+    //100,000,000
     step = 10000000; // Step in tens of millions
+  } else if (range < 300000000) {
+    //300,000,000
+    step = 20000000; // Step in tens of millions
   } else if (range < 1000000000) {
-    step = 100000000; // Step in hundreds of millions
+    //1,000,000,000
+    step = 50000000; // Step in hundreds of millions
   } else {
-    step = 1000000000; // Step in billions
+    //10,000,000,000
+    step = 200000000; // Step in billions
   }
-  // const yGridLines = [];
-  // for (let i = minValue; i <= maxValue; i += step) {
-  //   yGridLines.push(i);
-  // }
-  // const yGridLines = Array.from(
-  //   { length: 8 },
-  //   (_, i) => minValue + i * ((maxValue - minValue) / 7)
-  // );
-  // const yGridLines = Array.from({ length: 8 }, (_, i) => {
-  //   // Calculate the step size
-  //   const step = (maxValue - minValue) / 7;
-  //   // Calculate the grid line value and round it to the nearest multiple of step
-  //   return Math.round((minValue + i * step) / step) * step;
-  // });
-  // const yGridLines = Array.from(
-  //   { length: step >= 100000000 ? 5 : 8 },
-  //   (_, i) => Math.round((minValue + i * step) / step) * step
-  // );
-  const numValues = 12; // You can adjust this to control how many intervals you want
+
+  console.log("currentRage ? > ", Math.ceil(range / step));
+
+  //const numValues = 12; // You can adjust this to control how many intervals you want
+
+  useEffect(() => {
+    //setNumValues(Math.ceil(range / step));
+    if (range < 100) {
+      //setNumValues(Math.ceil(range / step));
+      setNumValues(16);
+    } else {
+      setNumValues(12);
+    }
+  }, []);
 
   const yGridLines = Array.from(
     { length: numValues },
     (_, i) =>
       Math.round((minValue + i * (range / (numValues - 1))) / step) * step
   );
+
   const xGridLines = Array.from(
     { length: 8 },
     (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 7)
@@ -160,7 +194,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     setFilteredData(data);
   };
 
-  chartData[0]?.data?.length < 1 && console.log("chart data", chartData);
+  //chartData[0]?.data?.length < 1 && console.log("chart data", chartData);
 
   const t = useTranslations("SingleIndicator");
   return (
@@ -218,7 +252,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                       </div>
                     )}
 
-                    {xGridLines.map((year) => (
+                    {xGridLines.map((year: any) => (
                       <g key={year}>
                         <text
                           x={xScale(year)}
@@ -253,12 +287,28 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
                           {showLabels && region?.region && (
                             <g
-                              className="mt-4"
+                              className="mt-4 cursor-pointer"
                               transform={`translate(${
                                 innerWidth - 100
                               }, ${yScale(
                                 region?.data[region?.data?.length - 1]?.value
                               )})`}
+                              // onMouseEnter={() => setShowTool(!showTool)}
+                              // onMouseLeave={() => setShowTool(!showTool)}
+                              onMouseEnter={() =>
+                                setHoveredPoint({
+                                  region: region.region,
+                                  point: region.data[region.data.length - 1],
+                                  color: region.color,
+                                  x: xScale(
+                                    region.data[region.data.length - 1].year
+                                  ),
+                                  y: yScale(
+                                    region.data[region.data.length - 1].value
+                                  ),
+                                })
+                              }
+                              onMouseLeave={() => setHoveredPoint(null)}
                             >
                               <rect
                                 x={0}
