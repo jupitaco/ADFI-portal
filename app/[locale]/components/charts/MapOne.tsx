@@ -14,20 +14,20 @@ import { CircularProgress } from "@mui/material";
 
 const MapOne = (props: any) => {
   //const [tooltipContent, setTooltipContent] = useState("");
-  function getAfricanCountries(geojsonData: any) {
-    // List of ISO codes for African countries
+  // function getAfricanCountries(geojsonData: any) {
+  //   // List of ISO codes for African countries
 
-    // Filter the GeoJSON data by checking if the country's ISO code is in the list
-    return {
-      type: "FeatureCollection",
-      features: geojsonData.features.filter((country: { id: string }) =>
-        africanCountryCodes.includes(country.id)
-      ),
-    };
-  }
+  //   // Filter the GeoJSON data by checking if the country's ISO code is in the list
+  //   return {
+  //     type: "FeatureCollection",
+  //     features: geojsonData.features.filter((country: { id: string }) =>
+  //       africanCountryCodes.includes(country.id)
+  //     ),
+  //   };
+  // }
 
-  const allCountriesGeoJSON = countries;
-  const africanCountries = getAfricanCountries(allCountriesGeoJSON);
+  // const allCountriesGeoJSON = countries;
+  // const africanCountries = getAfricanCountries(allCountriesGeoJSON);
 
   const [projectionScale, setProjectionScale] = useState(426);
 

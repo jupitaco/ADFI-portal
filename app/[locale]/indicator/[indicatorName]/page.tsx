@@ -721,7 +721,7 @@ function SingleIndicator() {
     if (locations.length >= 1) {
       mapMutation.mutate();
     }
-  }, [indicatorParam, locations.length, mapYear]);
+  }, [locations.length, mapYear]);
 
   // console.log("map data", mapData);
   // console.log("map data", mapData);
