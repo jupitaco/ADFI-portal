@@ -57,8 +57,11 @@ const AfricanCountriesChart = ({ chartData }: any) => {
 
   // Calculate scales
   const maxValue = Math.ceil(Math.max(...data.map((d) => d.value)));
+  const minValue = Math.floor(Math.min(...data.map((d) => d.value)));
   const barWidth = (innerWidth / data.length) * 0.7;
   const barSpacing = (innerWidth / data.length) * 0.3;
+
+  //const maxValue = Math.ceil(Math.max(...allValues) / 10) * 10;
 
   // const maxVal = Math.ceil(Math.max(...data.map((d) => d.value)));
   // const minVal = Math.ceil(Math.max(...data.map((d) => d.value)));
@@ -78,13 +81,51 @@ const AfricanCountriesChart = ({ chartData }: any) => {
   //   minValue = Math.floor(minVal / 10) * 10;
   //   maxValue = Math.ceil(maxVal / 10) * 10;
   // }
+  const range = maxValue - minValue;
+
+  const calculateStep = (range: number) => {
+    if (range < 100) {
+      return 5; // Step in tens
+    } else if (range < 1000) {
+      return 100; // Step in hundreds
+    } else if (range < 10000) {
+      return 1000; // Step in thousands
+    } else if (range < 100000) {
+      return 10000; // Step in tens of thousands
+    } else if (range < 1000000) {
+      return 50000; // Step in hundreds of thousands
+    } else if (range < 10000000) {
+      return 500000; // Step in millions
+    } else if (range < 100000000) {
+      return 10000000; // Step in tens of millions
+    } else if (range < 300000000) {
+      return 20000000; // Step in tens of millions
+    } else if (range < 1000000000) {
+      return 50000000; // Step in hundreds of millions
+    } else {
+      return 200000000; // Step in billions
+    }
+  };
+
+  const generateYTicks = (range: number, maxValue: number) => {
+    const step = calculateStep(range);
+    const yTicks = [];
+    for (let value = minValue; value <= maxValue; value += step) {
+      yTicks.push(value);
+    }
+    return yTicks;
+  };
+
+  //const yTicks = generateYTicks(range, maxValue);
+  const step = calculateStep(range);
 
   // Generate Y-axis ticks
-  const yTicks = Array.from({ length: 8 }, (_, i) => (i * maxValue) / 7);
-  // const yTicks = [];
-  // for (let i = minValue; i <= maxValue; i += step) {
-  //   yTicks.push(i);
-  // }
+  // const yTicks = Array.from({ length: 8 }, (_, i) => (i * maxValue) / 7);
+  const yTicks = Array.from(
+    { length: 12 },
+    (_, i) => Math.round((minValue + i * (range / 11)) / step) * step
+  );
+
   return (
     <div className="relative bg-white ">
       <div className="ml-8 mb-4 text-xs text-#525252">Value</div>
