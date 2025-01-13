@@ -43,19 +43,59 @@ export default function page() {
         return res.data;
       }),
   });
-  console.log("aboutQuery", aboutQuery?.data?.data[0]);
+  console.log("aboutQuery", aboutQuery?.data?.data);
 
   useEffect(() => {
-    if (aboutQuery?.data?.data) {
-      if (locale === "en") {
-        setAboutPageData(aboutQuery?.data?.data[0].attributes);
-      } else if (locale === "fr") {
-        setAboutPageData(aboutQuery?.data?.data[1].attributes);
-      } else if (locale === "pt") {
-        setAboutPageData(aboutQuery?.data?.data[2].attributes);
+    document.querySelectorAll("a").forEach((link) => {
+      link.setAttribute("target", "_blank");
+    });
+    // const links = document.querySelectorAll("a"); // Select all <a> tags in the DOM
+    // links.forEach((link) => {
+    //   console.log("link?", link);
+
+    //   if (!link.target) {
+    //     link.setAttribute("target", "_blank"); // Add target="_blank" if not already set
+    //     link.setAttribute("rel", "noopener noreferrer"); // Add security attributes for external links
+    //   }
+    // });
+  }, [aboutQuery?.data?.data]);
+
+  function setAboutDataByLocale(data: any) {
+    // Find the correct data based on locale
+    const aboutPage = data?.find((item: any) => {
+      switch (locale) {
+        case "fr":
+          return item.attributes.title === "About Page French";
+        case "pt":
+          return item.attributes.title === "About Page Portugeuse";
+        case "en":
+          return item.attributes.title === "About page";
+        default:
+          return item.attributes.title === "About page"; // Fallback to default About Page
       }
+    });
+
+    // Set the state if we found matching data
+    if (aboutPage) {
+      setAboutPageData(aboutPage.attributes);
     }
-  }, [aboutQuery?.data?.data, locale]);
+  }
+
+  // useEffect(() => {
+  //   if (aboutQuery?.data?.data) {
+  //     if (locale === "en") {
+  //       setAboutPageData(aboutQuery?.data?.data[2].attributes);
+  //     } else if (locale === "fr") {
+  //       setAboutPageData(aboutQuery?.data?.data[1].attributes);
+  //     } else if (locale === "pt") {
+  //       setAboutPageData(aboutQuery?.data?.data[0].attributes);
+  //     }
+  //   }
+  // }, [aboutQuery?.data?.data, locale]);
+
+  useEffect(() => {
+    setAboutDataByLocale(aboutQuery?.data?.data);
+  }, [locale, aboutQuery?.data?.data]);
 
   return (
     <>

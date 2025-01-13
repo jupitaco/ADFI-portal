@@ -14,7 +14,8 @@ const PageTabBtns = ({ data }: any) => {
           className="border border-grayish-200 bg-grayish-150 p-2"
           onClick={(e) => handleScroll(e, tab.id)}
         >
-          {t(`tabs.${i}.title`)}
+          {/* {t(`tabs.${i}.title`)} */}
+          {tab.title}
         </a>
       ))}
     </>

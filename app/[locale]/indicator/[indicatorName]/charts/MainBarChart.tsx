@@ -126,6 +126,30 @@ const AfricanCountriesChart = ({ chartData }: any) => {
     (_, i) => Math.round((minValue + i * (range / 11)) / step) * step
   );
 
+  //console.log("data....", data);
+
+  function sortByCountry(data: any) {
+    //return [...data].sort((a, b) => a.country.localeCompare(b.country));
+    return [...data].sort((a, b) => {
+      // Get location value (either country or region) for a
+      const locationA = a.country ?? a.region ?? "";
+
+      // Get location value (either country or region) for b
+      const locationB = b.country ?? b.region ?? "";
+
+      // Handle cases where both locations might be empty
+      if (!locationA && !locationB) return 0;
+      if (!locationA) return 1; // Move empty values to the end
+      if (!locationB) return -1; // Move empty values to the end
+
+      return locationA.localeCompare(locationB);
+    });
+  }
+
+  const sorted = sortByCountry(data);
+
+  console.log("hoveredBar", hoveredBar);
+
   return (
     <div className="relative bg-white ">
       <div className="ml-8 mb-4 text-xs text-#525252">Value</div>
@@ -165,31 +189,8 @@ const AfricanCountriesChart = ({ chartData }: any) => {
           ))}
 
           {/* Bars */}
-          {data.map((d, i) => (
+          {sorted.map((d, i) => (
             <g key={d.country || d.region}>
-              {/* <rect
-                x={i * (barWidth + barSpacing)}
-                y={innerHeight}
-                width={barWidth}
-                height={0}
-                fill="#367347"
-                className="cursor-pointer transition-all duration-300 ease-out"
-                style={{
-                  height: !isLoading ? innerHeight * (d.value / maxValue) : 0,
-                  y: !isLoading
-                    ? innerHeight * (1 - d.value / maxValue)
-                    : innerHeight,
-                  // y:innerHeight * (1 - d.value / maxValue),
-                  transitionDelay: `${i * 100}ms`,
-                  transform:
-                    hoveredBar?.country === d.country
-                      ? "scaleY(1.02)"
-                      : "scaleY(1)",
-                  transformOrigin: "bottom",
-                }}
-                onMouseEnter={() => setHoveredBar(d)}
-                onMouseLeave={() => setHoveredBar(null)}
-              /> */}
               <rect
                 x={i * (barWidth + barSpacing)}
                 y={
@@ -236,11 +237,11 @@ const AfricanCountriesChart = ({ chartData }: any) => {
             <g
               transform={`translate(
                 ${
-                  data.findIndex((d) => d.country === hoveredBar.country) *
+                  sorted.findIndex((d) => d.country === hoveredBar.country) *
                     (barWidth + barSpacing) +
                   barWidth / 2
                 }, 
-                ${innerHeight * (1 - hoveredBar.value / maxValue) - 20}
+                 ${innerHeight * (1 - hoveredBar.value / maxValue) - 20}
               )`}
               className="animate-fadeIn"
             >

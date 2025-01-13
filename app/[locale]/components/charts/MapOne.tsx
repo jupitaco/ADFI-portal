@@ -29,7 +29,7 @@ const MapOne = (props: any) => {
   // const allCountriesGeoJSON = countries;
   // const africanCountries = getAfricanCountries(allCountriesGeoJSON);
 
-  const [projectionScale, setProjectionScale] = useState(426);
+  const [projectionScale, setProjectionScale] = useState(366);
 
   //console.log("mapdata", props?.mapData);
 
@@ -153,7 +153,7 @@ const MapOne = (props: any) => {
   // const maxValue = Math.ceil(Math.max(...allValues) / 10) * 10;
   //console.log("🏁 Starting min/max extraction");
   const result = extractMinMaxValues(props?.mapData?.features);
-  //console.log("🎯 Final output:", result);
+  console.log("🎯 Final output:", result);
 
   // function cleanGeoJSONValues(geoJSON: any) {
   //   // Create a deep copy to avoid mutating the original data
@@ -196,9 +196,16 @@ const MapOne = (props: any) => {
     });
   }
   const cleanedGeoJSON = cleanGeoJSONValues(props?.mapData?.features);
-  console.log("reg", props?.mapData?.features);
+  // console.log("reg", props?.mapData?.features);
 
-  console.log("cleanedGeoJSON", cleanedGeoJSON);
+  // console.log("cleanedGeoJSON", cleanedGeoJSON);
+
+  function removeSpecialCharacters(input: any) {
+    if (typeof input !== "string") {
+      return input; // If it's not a string, return it as is.
+    }
+    return input.replace(/[^0-9.]/g, "");
+  }
 
   return (
     <>
@@ -266,7 +273,15 @@ const MapOne = (props: any) => {
                 <div className={style.toolTxt}>
                   <p> {(feature as any)?.properties?.name}</p>
 
-                  <h3> {formatLargeNumber((feature as any)?.value)}</h3>
+                  <h3>
+                    {" "}
+                    {/* {
+                      formatLargeNumber((feature as any)?.value)
+                    } */}
+                    {feature && feature?.value?.toString().includes("%")
+                      ? removeSpecialCharacters((feature as any)?.value) + "%"
+                      : formatLargeNumber((feature as any)?.value)}
+                  </h3>
                 </div>
               </div>
             )

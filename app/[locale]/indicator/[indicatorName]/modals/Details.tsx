@@ -46,6 +46,8 @@ const modalFunc = {
   },
 };
 const Details = (props: any) => {
+  console.log("props..", props);
+
   return (
     <>
       <div className={style.container}>
@@ -93,7 +95,7 @@ const Details = (props: any) => {
                 {props?.indicatorInfo?.limitations}
               </p>
             )}
-            {props?.indicatorInfo?.field_long_definition && (
+            {props?.indicatorInfo?.long_definition && (
               <p>Long definition: {props?.indicatorInfo?.long_definition}</p>
             )}
             {props?.indicatorInfo?.periodicity && (

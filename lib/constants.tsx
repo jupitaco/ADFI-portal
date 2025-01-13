@@ -1,6 +1,6 @@
-import { allImages } from '@/public/images/allImages';
-import Image from 'next/image';
-import formula from '@/public/images/formula.png';
+import { allImages } from "@/public/images/allImages";
+import Image from "next/image";
+import formula from "@/public/images/formula.png";
 import {
   AtmCalc,
   BankCalc,
@@ -24,18 +24,18 @@ import {
   SubCalc,
   UnregisteredCalc,
   ValCalc,
-} from '@/public/svgs/Exportsvgs';
+} from "@/public/svgs/Exportsvgs";
 
 export const sourceDBData = [
   {
     id: 1,
-    question: 'The World Bank, Global Findex Database',
+    question: "The World Bank, Global Findex Database",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq1} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq1} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Global Findex Database was first launched in 2011 by the World
           Bank, with funding from the Bill and Melinda Gates Foundation. The
           database is the most prominent demand-side (customer) survey for
@@ -54,7 +54,7 @@ export const sourceDBData = [
           and was gathered in 2021 and published in July 2022. The coverage of
           the Global Findex survey varies with each release, covering
           approximately 150,000 people in over 140 countries. In 2021,
-          approximately 128,000 people in 123 economies were surveyed.  <br />{' '}
+          approximately 128,000 people in 123 economies were surveyed.  <br />{" "}
           <br />
           Prior to the COVID-19 pandemic, the Global Findex conducted telephonic
           surveys. In localities where telephone coverage represents less than
@@ -73,13 +73,13 @@ export const sourceDBData = [
   },
   {
     id: 2,
-    question: 'GSMA, Mobile connectivity index',
+    question: "GSMA, Mobile connectivity index",
     answer: (
       <>
-        <figure className='faqFigure  my-5'>
-          <Image src={allImages.datafaq2} alt='' />
+        <figure className="faqFigure  my-5">
+          <Image src={allImages.datafaq2} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Mobile Connectivity Index (MCI) was established in 2015 by the
           GSMA to propel digital inclusion and mobile internet connectivity. The
           MCI indicators measure and track mobile internet connectivity enablers
@@ -108,9 +108,9 @@ export const sourceDBData = [
           country respectively.
           <br /> <br />
           The Index is constructed in accordance with best practice guidelines
-          of the OECD and European Commission's Joint Research Centre.{' '}
+          of the OECD and European Commission's Joint Research Centre.{" "}
         </p>
-        <div className='my-5'>
+        <div className="my-5">
           <IndexCal />
         </div>
 
@@ -122,17 +122,17 @@ export const sourceDBData = [
           <br />
           <br />
           The Index is constructed in accordance with best practice guidelines
-          of the OECD and European Commission's Joint Research Centre.{' '}
+          of the OECD and European Commission's Joint Research Centre.{" "}
         </p>
       </>
     ),
   },
   {
     id: 31,
-    question: 'Africanenda, State of Inclusive Instant Payment Systems Report',
+    question: "Africanenda, State of Inclusive Instant Payment Systems Report",
     answer: (
       <>
-        <p className='mt-10'>
+        <p className="mt-10">
           AfricaNenda is an initiative dedicated to promoting digital payment
           systems across the African continent to drive inclusive growth and
           financial inclusion. The organization produces an annual report called
@@ -158,10 +158,10 @@ export const sourceDBData = [
   },
   {
     id: 32,
-    question: 'FSD Network, Finscope Survey',
+    question: "FSD Network, Finscope Survey",
     answer: (
       <>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Finscope Survey is a comprehensive research initiative that
           provides valuable insights into financial behavior, access, and usage
           across various demographics in African countries. Launched by FinMark
@@ -192,13 +192,13 @@ export const sourceDBData = [
   },
   {
     id: 3,
-    question: 'The World Bank, Development Indicators Database',
+    question: "The World Bank, Development Indicators Database",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq3} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq3} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The World Bank's World Development Indicators (WDI) provide current
           global development data sourced from reputable entities. With over
           1,500 time series indicators covering 217 economies and more than 40
@@ -206,7 +206,7 @@ export const sourceDBData = [
           topics, including poverty, inequality, population dynamics, education,
           labor, health, gender, environment, and the economy. This extensive
           dataset, with many indicators dating back over 60 years, is an
-          invaluable resource for policymakers, researchers, and analysts.{' '}
+          invaluable resource for policymakers, researchers, and analysts.{" "}
           <br /> <br />
           The WDI represents decades of collaborative effort, involving field
           workers conducting censuses and household surveys, as well as national
@@ -225,13 +225,13 @@ export const sourceDBData = [
   },
   {
     id: 4,
-    question: 'The World Economic Forum, Global Competitiveness Index',
+    question: "The World Economic Forum, Global Competitiveness Index",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq4} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq4} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Global Competitiveness Index (GCI) by the World Economic Forum
           (WEF) is concerned with sustainable economic growth and prosperity.
           The GCI is the WEF’s contribution to assist policymakers, researchers
@@ -253,13 +253,13 @@ export const sourceDBData = [
   },
   {
     id: 5,
-    question: 'Atlantic Council, Central Bank Digital Currency Tracker',
+    question: "Atlantic Council, Central Bank Digital Currency Tracker",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq5} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq5} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Central Bank Digital Currency (CBDC) Tracker was first launched in
           2020 and updated in 2021 by the Atlantic Council’s GeoEconomics
           Centre. The GeoEconomics Centre aims to shape a better global economic
@@ -282,13 +282,13 @@ export const sourceDBData = [
   },
   {
     id: 6,
-    question: 'The International Monetary Fund, Financial Access Survey (FAS)',
+    question: "The International Monetary Fund, Financial Access Survey (FAS)",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq6} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq6} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           Launched in 2009, the International Monetary Fund’s Financial Access
           Survey (FAS) is the leading supply-side data source for financial
           inclusion, providing annual data on the access to and use of financial
@@ -314,13 +314,13 @@ export const sourceDBData = [
   },
   {
     id: 7,
-    question: 'GSMA, Mobile Money Deployment Tracker',
+    question: "GSMA, Mobile Money Deployment Tracker",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq7} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq7} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Mobile Money Deployment Tracker by the GSMA was launched in 2010
           as a global directory of live mobile money services. The GSMA Mobile
           Money programme makes use of primary and secondary sources and updates
@@ -328,7 +328,7 @@ export const sourceDBData = [
           In order for a mobile service to be included in the Mobile Money
           Tracker, it needs to fulfil 4 criterion:
         </p>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>The mobile money service must be available to the unbanked.</li>
           <li>
             The mobile money service must enable the user to transfer money and
@@ -353,19 +353,19 @@ export const sourceDBData = [
   },
   {
     id: 8,
-    question: 'The World Bank, Identification For Development',
+    question: "The World Bank, Identification For Development",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq8} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq8} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Identification for Development (ID4D) initiative was launched by
           the World Bank in 2015. ID4D engages in digital ID and civil
           registration ecosystems which facilitate increased access to superior
           services and enable all people to exercise their rights. ID4D reports
           are published annually. The purpose of the ID4D dataset is to estimate
-          the number of individuals without proof of legal identity. <br />{' '}
+          the number of individuals without proof of legal identity. <br />{" "}
           <br />
           ID4D compiles quantitative data across 151 countries and based on
           official data from ID authorities, UNICEF birth registration data as
@@ -389,13 +389,13 @@ export const sourceDBData = [
   },
   {
     id: 9,
-    question: 'Standard & Poor, Global Financial Literacy Survey',
+    question: "Standard & Poor, Global Financial Literacy Survey",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq9} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq9} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           In 2014, Standard and Poor (S&P) released the S&P Global FinLit Survey
           in collaboration with the World Bank Research Development Group,
           Gallup Inc. and the Global Financial Literacy Excellence. The S&P
@@ -420,13 +420,13 @@ export const sourceDBData = [
   },
   {
     id: 10,
-    question: 'The World Bank, Jobs Indicators',
+    question: "The World Bank, Jobs Indicators",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq3} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq3} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The World Bank's Global Jobs Indicators Database (JOIN) is a
           comprehensive resource for labour market data, covering 168 countries
           and 1,802 surveys. This database provides more than 100 nationally
@@ -452,13 +452,13 @@ export const sourceDBData = [
   },
   {
     id: 11,
-    question: 'The World Bank, Poverty And Inequality Platform',
+    question: "The World Bank, Poverty And Inequality Platform",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq10} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq10} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The World Bank's Poverty and Inequality Platform (PIP) is a
           comprehensive interactive tool for accessing global poverty and
           inequality data. PIP is the result of a close collaboration between
@@ -485,13 +485,13 @@ export const sourceDBData = [
   },
   {
     id: 12,
-    question: 'GSMA, Mobile Money Regulatory Index',
+    question: "GSMA, Mobile Money Regulatory Index",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq11} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq11} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Mobile Money Regulatory Index (MMRI) was established in 2018 by
           the GSMA to measure the effectiveness of national mobile money
           regulatory frameworks. The MMRI is concerned with the regulatory
@@ -514,13 +514,13 @@ export const sourceDBData = [
   },
   {
     id: 13,
-    question: 'The World Bank, Global Fintech-Enabling Regulations Database',
+    question: "The World Bank, Global Fintech-Enabling Regulations Database",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq12} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq12} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Global Fintech-Enabling Regulations Database was launched in 2021
           by the World Bank. The Database is a curated catalogue of enabling
           laws, regulations and guidelines for digital financial services and
@@ -543,13 +543,13 @@ export const sourceDBData = [
   },
   {
     id: 14,
-    question: 'African Development Bank, African Information Highway',
+    question: "African Development Bank, African Information Highway",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq13} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq13} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           Following the African Union Summit in 2012, The Africa Information
           Highway (AIH) was developed by the Statistics Department of the
           African Development Bank (AfDB) to significantly increase public
@@ -565,7 +565,7 @@ export const sourceDBData = [
           variety of topically-specific portals, which includes among others:
         </p>
 
-        <ul className='list-disc pl-5 space-y-4 my-6'>
+        <ul className="list-disc pl-5 space-y-4 my-6">
           <li>African Economic Outlook</li>
           <li>Socio-economic Indicators Database</li>
           <li>Africa Infrastructure Databases</li>
@@ -587,13 +587,13 @@ export const sourceDBData = [
   },
   {
     id: 15,
-    question: 'GSMA, Mobile Money Prevalence Index',
+    question: "GSMA, Mobile Money Prevalence Index",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq14} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq14} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The Mobile Money Prevalence Index (MMPI) was established in 2021 by
           the GSMA to measure the level of mobile-led financial inclusion at the
           country-level. The MMPI is based on primary and secondary data, and
@@ -606,21 +606,21 @@ export const sourceDBData = [
           that one component cannot be compensated by movement in another, and
           is calculated as follows:
         </p>
-        <figure className='faqFigure my-5'>
-          <Image src={formula} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={formula} alt="" />
         </figure>
       </>
     ),
   },
   {
     id: 16,
-    question: 'SME Finance Forum, MSME Finance Gap Database',
+    question: "SME Finance Forum, MSME Finance Gap Database",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq15} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq15} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The MSME Finance Gap Database was initially developed in 2010, and
           then updated in 2018, to estimate the unmet demand for financing from
           micro, small, and medium enterprises in developing countries. It
@@ -632,9 +632,9 @@ export const sourceDBData = [
           MSME finance on a global scale.  <br /> <br /> The methodology follows
           a 3 step approach:
         </p>
-        <ul className='flex flex-col gap-4 mb-6'>
+        <ul className="flex flex-col gap-4 mb-6">
           <li>
-            {' '}
+            {" "}
             1. Benchmarking: Benchmarks the prototypical financing environment
             where MSME credit markets function with minimal imperfections. This
             includes Australia, Canada, Denmark, Germany, the United Kingdom,
@@ -663,13 +663,13 @@ export const sourceDBData = [
   },
   {
     id: 17,
-    question: 'The World Bank, Education Statistics',
+    question: "The World Bank, Education Statistics",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq16} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq16} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The World Bank's Education Statistics (EdStats) database is a
           comprehensive resource for global education data, covering over 200
           countries and territories. Developed by the World Bank Education Group
@@ -693,20 +693,20 @@ export const sourceDBData = [
   },
   {
     id: 18,
-    question: 'The World Bank, Health Nutrition And Population',
+    question: "The World Bank, Health Nutrition And Population",
     answer: (
       <>
-        <figure className='faqFigure my-5'>
-          <Image src={allImages.datafaq17} alt='' />
+        <figure className="faqFigure my-5">
+          <Image src={allImages.datafaq17} alt="" />
         </figure>
-        <p className='mt-10'>
+        <p className="mt-10">
           The World Bank's Health, Nutrition and Population Statistics (HNP)
           database is a comprehensive resource for global health and demographic
           data developed by the World Bank's Development Economics Data Group
           (DECDG) and Health, Nutrition and Population Global Practice. The
           database includes about 470 indicators covering a wide range of topics
           such as demography, health financing, health system, immunisation,
-          infectious diseases, nutrition, population andreproductive health.{' '}
+          infectious diseases, nutrition, population andreproductive health.{" "}
           <br /> <br />
           The Health, Nutrition and Population Statistics (HNP) database serves
           as a vital tool for policymakers, researchers, and development
@@ -724,15 +724,15 @@ export const sourceDBData = [
 export const dataToLookFor = [
   {
     id: 1,
-    question: 'Indicies',
+    question: "Indices",
     answer: (
       <>
         <p>
           An index number is a way of measuring the relative change of a
-          composite group of related variables.{' '}
+          composite group of related variables.{" "}
         </p>
 
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             Indexes can be really useful to decision makers as they can express
             a multi-dimensional issue in a single number.
@@ -740,7 +740,7 @@ export const dataToLookFor = [
           <li>
             However, indices can also be misleading and require judgements,
             often subjective, on what indicators matter and how much they matter
-            to a particular issue.{' '}
+            to a particular issue.{" "}
           </li>
           <li>
             Therefore, you should always interrogate the underlying indicators
@@ -752,7 +752,7 @@ export const dataToLookFor = [
   },
   {
     id: 2,
-    question: 'Survey Data',
+    question: "Survey Data",
     answer: (
       <>
         <p>
@@ -763,7 +763,7 @@ export const dataToLookFor = [
           of mobile money transactions.
         </p>
 
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             Administrative data is useful for understanding big picture trends.
             They are also useful benchmarks when looking at smaller subsections
@@ -788,7 +788,7 @@ export const dataToLookFor = [
   },
   {
     id: 3,
-    question: 'Administrative Data',
+    question: "Administrative Data",
     answer: (
       <>
         <p>
@@ -799,7 +799,7 @@ export const dataToLookFor = [
           of mobile money transactions.
         </p>
 
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             Administrative data is useful for understanding big picture trends.
             They are also useful benchmarks when looking at smaller subsections
@@ -838,10 +838,10 @@ export const dataToLookFor = [
 export const DemographicsData = [
   {
     id: 1,
-    question: 'Population Size',
+    question: "Population Size",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> A large or growing population can put strain on a
             country’s resources and infrastructure. However, it also indicates
@@ -868,9 +868,9 @@ export const DemographicsData = [
             Division's World Population Prospects database.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Development Indicators Database
             </span>
           </li>
@@ -880,10 +880,10 @@ export const DemographicsData = [
   },
   {
     id: 2,
-    question: 'Rural population (% of total population)',
+    question: "Rural population (% of total population)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b>Rural populations are less likely to have access to
             basic infrastructure and services, and are more likely to
@@ -893,10 +893,10 @@ export const DemographicsData = [
             products and distribution models to service this segment
             profitability.
           </li>
-          <li className='flex items-center'>
-            <b>Calculation:</b>{' '}
+          <li className="flex items-center">
+            <b>Calculation:</b>{" "}
             <span>
-              {' '}
+              {" "}
               <GeoCalc />
             </span>
           </li>
@@ -911,10 +911,10 @@ export const DemographicsData = [
             United Nations World Urbanisation Prospects.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -924,20 +924,20 @@ export const DemographicsData = [
   },
   {
     id: 3,
-    question: 'Population, female (% of total population)',
+    question: "Population, female (% of total population)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b>Women usually face higher rates of exclusion from
             the formal economy, from public services, and from private services.
             Understanding the share of the population that is female is critical
             to gender-intentional analysis and policy design.
           </li>
-          <li className='flex items-center'>
-            <b>Calculation:</b>{' '}
+          <li className="flex items-center">
+            <b>Calculation:</b>{" "}
             <span>
-              {' '}
+              {" "}
               <GeoPop />
             </span>
           </li>
@@ -956,10 +956,10 @@ export const DemographicsData = [
             distributions.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -969,10 +969,10 @@ export const DemographicsData = [
   },
   {
     id: 4,
-    question: 'GDP Per Capita',
+    question: "GDP Per Capita",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview:</b>GDP per capita is an indicator of average standards
             of living, individual income, and a country’s relative economic well
@@ -980,10 +980,10 @@ export const DemographicsData = [
             likely to be able to afford to pay for financial services, and more
             likely to demand a wider variety of financial services.
           </li>
-          <li className='flex items-center'>
-            <b>Calculation:</b>{' '}
+          <li className="flex items-center">
+            <b>Calculation:</b>{" "}
             <span>
-              {' '}
+              {" "}
               <GeoGDP />
             </span>
           </li>
@@ -999,10 +999,10 @@ export const DemographicsData = [
             indicator is expressed in current U.S. dollars.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1012,10 +1012,10 @@ export const DemographicsData = [
   },
   {
     id: 5,
-    question: 'Employment in agriculture (% of total employment)',
+    question: "Employment in agriculture (% of total employment)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview:</b>The agriculture sector is a critical source of
             employment in Africa. The sector is largely female smallholder
@@ -1040,10 +1040,10 @@ export const DemographicsData = [
             occupation.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1056,19 +1056,19 @@ export const DemographicsData = [
 export const electricityData = [
   {
     id: 1,
-    question: 'Access to Electricity (% of population)',
+    question: "Access to Electricity (% of population)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Electricity is needed to power devices and run key
             infrastructure of financial institutions’ distribution networks,
             like branches.
           </li>
-          <li className='flex items-center'>
-            <b>Calculation:</b>{' '}
+          <li className="flex items-center">
+            <b>Calculation:</b>{" "}
             <span>
-              {' '}
+              {" "}
               <ElectricityCalc />
             </span>
           </li>
@@ -1086,9 +1086,9 @@ export const electricityData = [
             as an estimate.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Development Indicators Database
             </span>
           </li>
@@ -1101,10 +1101,10 @@ export const electricityData = [
 export const literacyData = [
   {
     id: 1,
-    question: 'Literacy rate as a % of population',
+    question: "Literacy rate as a % of population",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b>To access financial services independently, people
             need to be able to read, understand and respond to the services
@@ -1112,10 +1112,10 @@ export const literacyData = [
             read and write basic statements.
           </li>
 
-          <li className='flex items-center'>
-            <b>Calculation:</b>{' '}
+          <li className="flex items-center">
+            <b>Calculation:</b>{" "}
             <span>
-              {' '}
+              {" "}
               <LiteracyCalc />
             </span>
           </li>
@@ -1130,9 +1130,9 @@ export const literacyData = [
             using the Global Age-Specific Literacy Projection Model (GALP).
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Development Indicators Database
             </span>
           </li>
@@ -1143,10 +1143,10 @@ export const literacyData = [
   {
     id: 2,
     question:
-      'Can use a mobile money account without help from anyone, including a mobile money agent (% age 15+)',
+      "Can use a mobile money account without help from anyone, including a mobile money agent (% age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b>Digital Financial Service uptake is impacted by the
             degree to which people are willing and able to use them. This
@@ -1154,7 +1154,7 @@ export const literacyData = [
             digitally literate enough to use digital financial services
             independently.
           </li>
-          <li className='flex items-center'>
+          <li className="flex items-center">
             <b>Calculation:</b> The percentage of respondents who report that
             they can use a mobile money account without help.
           </li>
@@ -1166,10 +1166,10 @@ export const literacyData = [
             release.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1179,10 +1179,10 @@ export const literacyData = [
   },
   {
     id: 3,
-    question: 'Digital Skills among active population (1-7)',
+    question: "Digital Skills among active population (1-7)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Digital skills are a critical enabler of Digital
             Financial Inclusion. The extent to which an economy is digitally
@@ -1210,10 +1210,10 @@ export const literacyData = [
             of a 90% confidence interval are corrected.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1223,10 +1223,10 @@ export const literacyData = [
   },
   {
     id: 4,
-    question: '% of adults who are financially literate',
+    question: "% of adults who are financially literate",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview:</b> An understanding of basic financial concepts is a
             precursor to informed consumer decision making across the financial
@@ -1277,10 +1277,10 @@ export const literacyData = [
             financially literate.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1293,10 +1293,10 @@ export const literacyData = [
 export const identityData = [
   {
     id: 1,
-    question: 'Unregistered Population',
+    question: "Unregistered Population",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> This measure looks at the share of the population
             without some proof of legal identity. Verifiable identification is
@@ -1309,10 +1309,10 @@ export const identityData = [
             definition of population, which counts all residents regardless of
             legal status or citizenship.
           </li>
-          <li className='flex items-center'>
-            <b>Calculation:</b>{' '}
+          <li className="flex items-center">
+            <b>Calculation:</b>{" "}
             <span>
-              {' '}
+              {" "}
               <UnregisteredCalc />
             </span>
           </li>
@@ -1328,9 +1328,9 @@ export const identityData = [
             UN World Population Prospects (2017 edition).
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Development Indicators Database
             </span>
           </li>
@@ -1340,17 +1340,17 @@ export const identityData = [
   },
   {
     id: 2,
-    question: 'Digitised ID System',
+    question: "Digitised ID System",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Digital ID systems can help improve access to
             identity services and verifiable identity by reducing the need for
             physical documentation and streamlining customer due diligence
             processes.
           </li>
-          <li className='flex items-center'>
+          <li className="flex items-center">
             <b>Calculation:</b> This is a binary variable where 1 indicates that
             a country has a digitised ID system and 0 indicates that a country
             does not have a digitised ID system.
@@ -1367,10 +1367,10 @@ export const identityData = [
             reports.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1380,10 +1380,10 @@ export const identityData = [
   },
   {
     id: 3,
-    question: 'Fingerprint and/or Iris Biometrics Collected',
+    question: "Fingerprint and/or Iris Biometrics Collected",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Biometric systems can verify identity using
             fingerprints, retina or even your voice. These systems are accurate
@@ -1405,10 +1405,10 @@ export const identityData = [
             media reports, and research reports.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1421,10 +1421,10 @@ export const identityData = [
 export const internetAccessData = [
   {
     id: 1,
-    question: 'Access to the Internet',
+    question: "Access to the Internet",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> This measures the percentage of households with
             internet access through either fixed or mobile networks. It
@@ -1434,10 +1434,10 @@ export const internetAccessData = [
           </li>
 
           <li>
-            <div className='flex items-center gap-4'>
-              <b>Calculation:</b>{' '}
+            <div className="flex items-center gap-4">
+              <b>Calculation:</b>{" "}
               <span>
-                {' '}
+                {" "}
                 <InternetCalc />
               </span>
             </div>
@@ -1451,9 +1451,9 @@ export const internetAccessData = [
             access.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Development Indicators Database
             </span>
           </li>
@@ -1463,10 +1463,10 @@ export const internetAccessData = [
   },
   {
     id: 2,
-    question: '3G Coverage (% of population)',
+    question: "3G Coverage (% of population)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Mobile network coverage is expanding in Africa and
             providing more communities with reliable access to the internet.
@@ -1475,10 +1475,10 @@ export const internetAccessData = [
             allows people to use internet-enabled mobile services, like digital
             financial services.
           </li>
-          <li className='flex items-center'>
-            <b>Calculation:</b>{' '}
+          <li className="flex items-center">
+            <b>Calculation:</b>{" "}
             <span>
-              {' '}
+              {" "}
               <CoverageCalc />
             </span>
           </li>
@@ -1498,10 +1498,10 @@ export const internetAccessData = [
             estimated population with mobile coverage.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1512,20 +1512,20 @@ export const internetAccessData = [
   {
     id: 3,
     question:
-      'Data-only mobile-broadband basket (2GB) as a % of monthly GNI per capita',
+      "Data-only mobile-broadband basket (2GB) as a % of monthly GNI per capita",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> This metric looks at the minimum cost required for
             a consumer to purchase data that allows access to digital services.
             The UN Broadband Commission set an affordability target of below 2%
             of monthly GNI per capita for entry-level broadband services.
           </li>
-          <li className='flex items-center'>
-            <b>Calculation:</b>{' '}
+          <li className="flex items-center">
+            <b>Calculation:</b>{" "}
             <span>
-              {' '}
+              {" "}
               <MobileCalc />
             </span>
           </li>
@@ -1542,10 +1542,10 @@ export const internetAccessData = [
             2021 onward, increasing the bundle threshold from 1.5GB to 2GB
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1555,17 +1555,17 @@ export const internetAccessData = [
   },
   {
     id: 4,
-    question: 'Average Mobile Download Speed (index, 0-100)',
+    question: "Average Mobile Download Speed (index, 0-100)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> This measures the ability of a person to
             effectively use online services. The faster the internet speed
             (upload and download), the faster requests and services can be
             delivered. This is measured in Megabytes per Second (Mbps)
           </li>
-          <li className='flex items-center'>
+          <li className="flex items-center">
             <b>Calculation:</b> Mbps is Normalised using the min-max method. See
             GSMA for more information.
           </li>
@@ -1581,10 +1581,10 @@ export const internetAccessData = [
             taking internet speed tests on the Ookla platform.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1597,10 +1597,10 @@ export const internetAccessData = [
 export const deviceAccessData = [
   {
     id: 3,
-    question: 'Mobile cellular subscriptions (per 100 people)',
+    question: "Mobile cellular subscriptions (per 100 people)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Access to a mobile device is fundamental to
             accessing digital financial services. Mobile cellular subscriptions
@@ -1611,10 +1611,10 @@ export const deviceAccessData = [
             equate to the number of users.
           </li>
           <li>
-            <div className='flex items-center'>
-              <b>Calculation:</b>{' '}
+            <div className="flex items-center">
+              <b>Calculation:</b>{" "}
               <span>
-                {' '}
+                {" "}
                 <SubCalc />
               </span>
             </div>
@@ -1632,10 +1632,10 @@ export const deviceAccessData = [
             included.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1645,10 +1645,10 @@ export const deviceAccessData = [
   },
   {
     id: 1,
-    question: 'Own a mobile phone (% age 15+)',
+    question: "Own a mobile phone (% age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Mobile devices are a foundational channel for
             accessing digital financial services through USSD, web browsers or
@@ -1666,9 +1666,9 @@ export const deviceAccessData = [
             phone (% age 15+)”.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Development Indicators Database
             </span>
           </li>
@@ -1679,17 +1679,17 @@ export const deviceAccessData = [
   {
     id: 4,
     question:
-      'Reason for not having a mobile money account: do not have their own mobile phone (% without an account, age 15+)',
+      "Reason for not having a mobile money account: do not have their own mobile phone (% without an account, age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Mobile money, and the mobile devices these
             services are accessed through, are the backbone to financial
             inclusion across Africa. This metric shows the extent to which not
             having a mobile phone is a barrier to the uptake of mobile money.
           </li>
-          <li className='flex items-center'>
+          <li className="flex items-center">
             <b>Calculation:</b> Among respondents who report having no mobile
             money account, the percentage who report not having a mobile money
             account because they do not have their own mobile phone.
@@ -1703,10 +1703,10 @@ export const deviceAccessData = [
             for the first time in 2021.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1717,10 +1717,10 @@ export const deviceAccessData = [
   {
     id: 2,
     question:
-      'Cost of Cheapest Internet-enabled Device (% of monthly GDP per capita)',
+      "Cost of Cheapest Internet-enabled Device (% of monthly GDP per capita)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> This metric looks at the minimum cost required for
             a consumer to purchase a device that allows access to digital
@@ -1729,10 +1729,10 @@ export const deviceAccessData = [
             services that these devices enable.
           </li>
           <li>
-            <div className='flex items-center gap-4'>
-              <b>Calculation:</b>{' '}
+            <div className="flex items-center gap-4">
+              <b>Calculation:</b>{" "}
               <span>
-                {' '}
+                {" "}
                 <CheapestCalc />
               </span>
             </div>
@@ -1749,10 +1749,10 @@ export const deviceAccessData = [
             distribution of a country.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>World Bank </span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>World Bank </span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Development Indicators Database
             </span>
           </li>
@@ -1765,10 +1765,10 @@ export const deviceAccessData = [
 export const financialServiceData = [
   {
     id: 1,
-    question: 'Number of ATMs per 100,000 adults',
+    question: "Number of ATMs per 100,000 adults",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> The number of ATMs per 100,000 adults has been
             endorsed by the G20 as one of their financial indicators. G20
@@ -1778,10 +1778,10 @@ export const financialServiceData = [
             providers such as banks.
           </li>
           <li>
-            <div className='flex items-center'>
-              <b>Calculation:</b>{' '}
+            <div className="flex items-center">
+              <b>Calculation:</b>{" "}
               <span>
-                {' '}
+                {" "}
                 <AtmCalc />
               </span>
             </div>
@@ -1800,11 +1800,11 @@ export const financialServiceData = [
             their financial institution.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
-              International Monetary Fund{' '}
-            </span>{' '}
-            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
+              International Monetary Fund{" "}
+            </span>{" "}
+            ● <span style={{ color: "#397DC1" }}> Financial Access Survey</span>
           </li>
         </ul>
       </>
@@ -1812,10 +1812,10 @@ export const financialServiceData = [
   },
   {
     id: 2,
-    question: 'Number of commercial bank branches per 100,000 adults',
+    question: "Number of commercial bank branches per 100,000 adults",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> The number of commercial bank branches per 100,000
             adults has been endorsed by the G20 as one of their financial
@@ -1825,10 +1825,10 @@ export const financialServiceData = [
             providers such as banks.
           </li>
           <li>
-            <div className='flex items-center'>
-              <b>Calculation:</b>{' '}
+            <div className="flex items-center">
+              <b>Calculation:</b>{" "}
               <span>
-                {' '}
+                {" "}
                 <BankCalc />
               </span>
             </div>
@@ -1847,11 +1847,11 @@ export const financialServiceData = [
             services or computer terminals are classified as branches.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
-              International Monetary Fund{' '}
-            </span>{' '}
-            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
+              International Monetary Fund{" "}
+            </span>{" "}
+            ● <span style={{ color: "#397DC1" }}> Financial Access Survey</span>
           </li>
         </ul>
       </>
@@ -1860,10 +1860,10 @@ export const financialServiceData = [
   {
     id: 3,
     question:
-      'Number of registered mobile money agent outlets per 100,000 adults',
+      "Number of registered mobile money agent outlets per 100,000 adults",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> The number of registered mobile money agent
             outlets per 100,000 adults is endorsed by the G20 as one of their
@@ -1873,10 +1873,10 @@ export const financialServiceData = [
             flexible means of reaching consumers.
           </li>
           <li>
-            <div className='flex items-center'>
-              <b>Calculation:</b>{' '}
+            <div className="flex items-center">
+              <b>Calculation:</b>{" "}
               <span>
-                {' '}
+                {" "}
                 <MobileMoneyCalc />
               </span>
             </div>
@@ -1893,11 +1893,11 @@ export const financialServiceData = [
             these areas.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
-              International Monetary Fund{' '}
-            </span>{' '}
-            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
+              International Monetary Fund{" "}
+            </span>{" "}
+            ● <span style={{ color: "#397DC1" }}> Financial Access Survey</span>
           </li>
         </ul>
       </>
@@ -1905,10 +1905,10 @@ export const financialServiceData = [
   },
   {
     id: 4,
-    question: 'Mobile money agent outlets: active per 100,000 adults',
+    question: "Mobile money agent outlets: active per 100,000 adults",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> This metric refers to the number of registered
             mobile money agent outlets who are active in the country. Mobile
@@ -1918,10 +1918,10 @@ export const financialServiceData = [
             conjunction with the number of registered mobile money agents.
           </li>
           <li>
-            <div className='flex items-center'>
-              <b>Calculation:</b>{' '}
+            <div className="flex items-center">
+              <b>Calculation:</b>{" "}
               <span>
-                {' '}
+                {" "}
                 <MoneyAgentCalc />
               </span>
             </div>
@@ -1938,11 +1938,11 @@ export const financialServiceData = [
             these areas.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
-              International Monetary Fund{' '}
-            </span>{' '}
-            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
+              International Monetary Fund{" "}
+            </span>{" "}
+            ● <span style={{ color: "#397DC1" }}> Financial Access Survey</span>
           </li>
         </ul>
       </>
@@ -1953,10 +1953,10 @@ export const financialServiceData = [
 export const availabilityServiceData = [
   {
     id: 1,
-    question: 'Number of Mobile Money Products Available',
+    question: "Number of Mobile Money Products Available",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Mobile money is considered to be a catalytic
             facilitator of digital financial inclusion and financial
@@ -1980,9 +1980,9 @@ export const availabilityServiceData = [
             receiving international remittances; cash-in; cash-out.
           </li>
           <li>
-            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b> <span style={{ color: "#397DC1" }}>GSMA</span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Mobile Money Deployment Tracker
             </span>
           </li>
@@ -1992,10 +1992,10 @@ export const availabilityServiceData = [
   },
   {
     id: 2,
-    question: 'Number of Fintech Startups',
+    question: "Number of Fintech Startups",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> FinTechs can design and deliver innovative
             financial services and stimulate competition in the financial
@@ -2020,10 +2020,10 @@ export const availabilityServiceData = [
             technology is the core operation of the business.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>Disrupt Africa</span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
-              {' '}
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>Disrupt Africa</span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
+              {" "}
               Finnovating For Africa Report
             </span>
           </li>
@@ -2036,10 +2036,10 @@ export const availabilityServiceData = [
 export const uptakeData = [
   {
     id: 1,
-    question: 'Account (% Age 15+)',
+    question: "Account (% Age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> The proportion of adults in the country who own an
             account is endorsed by the G20 as one of their financial indicators.
@@ -2063,9 +2063,9 @@ export const uptakeData = [
             interpreted alongside the metric ‘Active Account (% age 15+)’.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2073,10 +2073,10 @@ export const uptakeData = [
   },
   {
     id: 2,
-    question: 'Active Account (% Age 15+)',
+    question: "Active Account (% Age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> The proportion of adults in the country with an
             active account is endorsed by the G20 as one of their financial
@@ -2100,9 +2100,9 @@ export const uptakeData = [
             ‘Account (% age 15+)’.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2110,10 +2110,10 @@ export const uptakeData = [
   },
   {
     id: 3,
-    question: 'Mobile Money Account (% Age 15+)',
+    question: "Mobile Money Account (% Age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Mobile money is defined by the FAS as a
             pay-as-you-go digital medium of exchange and store of value. A
@@ -2147,9 +2147,9 @@ export const uptakeData = [
             over-the-counter service.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2158,10 +2158,10 @@ export const uptakeData = [
   {
     id: 4,
     question:
-      'SME Deposit Accounts (As a % of Non-financial Corporation Borrowers)',
+      "SME Deposit Accounts (As a % of Non-financial Corporation Borrowers)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Small and Medium Enterprises (SMEs) are a key
             source of economic activity in Africa. Financial services can
@@ -2170,7 +2170,7 @@ export const uptakeData = [
             measures the proportion of deposit accounts owned by SMEs.
           </li>
           <li>
-            <div className='flex items-center gap-3'>
+            <div className="flex items-center gap-3">
               <b>Calculation:</b>
               <SMEDepoCalc />
             </div>
@@ -2190,9 +2190,9 @@ export const uptakeData = [
             individuals in the household sector.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2201,10 +2201,10 @@ export const uptakeData = [
   {
     id: 5,
     question:
-      'SME Loan Accounts (As a % of Non-financial Corporation Borrowers)',
+      "SME Loan Accounts (As a % of Non-financial Corporation Borrowers)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> SMEs with access to credit are more likely to
             withstand economic downturns and invest in growing their operations.
@@ -2214,7 +2214,7 @@ export const uptakeData = [
             from the reporting institutions.
           </li>
           <li>
-            <div className='flex items-center gap-3'>
+            <div className="flex items-center gap-3">
               <b>Calculation:</b>
               <SMELoanCalc />
             </div>
@@ -2232,11 +2232,11 @@ export const uptakeData = [
             Overdraft accounts are included as a loan account.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
               International Monetary Fund
-            </span>{' '}
-            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+            </span>{" "}
+            ● <span style={{ color: "#397DC1" }}> Financial Access Survey</span>
           </li>
         </ul>
       </>
@@ -2247,10 +2247,10 @@ export const uptakeData = [
 export const finServData = [
   {
     id: 1,
-    question: 'Mobile Money Transactions Per 100,000 Adults',
+    question: "Mobile Money Transactions Per 100,000 Adults",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> This metric indicates the volume of mobile money
             transactions conducted in a country and makes this comparable with
@@ -2261,7 +2261,7 @@ export const finServData = [
             indicators.
           </li>
           <li>
-            <div className='flex items-center gap-3'>
+            <div className="flex items-center gap-3">
               <b>Calculation:</b>
               <MobileTransCalc />
             </div>
@@ -2279,12 +2279,12 @@ export const finServData = [
             defines adults as individuals 15 years or older.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
               International Monetary Fund
-            </span>{' '}
-            ●{' '}
-            <span style={{ color: '#397DC1' }}> Financial Access Survey </span>
+            </span>{" "}
+            ●{" "}
+            <span style={{ color: "#397DC1" }}> Financial Access Survey </span>
           </li>
         </ul>
       </>
@@ -2292,10 +2292,10 @@ export const finServData = [
   },
   {
     id: 2,
-    question: 'Value of Mobile Money Transactions (% of GDP)',
+    question: "Value of Mobile Money Transactions (% of GDP)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> This metric indicates the value of mobile money
             transactions conducted in a country and makes this comparable with
@@ -2304,7 +2304,7 @@ export const finServData = [
             intensity of mobile money use, or a combination of the two.
           </li>
           <li>
-            <div className='flex items-center gap-3'>
+            <div className="flex items-center gap-3">
               <b>Calculation:</b>
               <ValCalc />
             </div>
@@ -2322,11 +2322,11 @@ export const finServData = [
             defines adults as individuals 15 years or older.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
               International Monetary Fund
-            </span>{' '}
-            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+            </span>{" "}
+            ● <span style={{ color: "#397DC1" }}> Financial Access Survey</span>
           </li>
         </ul>
       </>
@@ -2334,10 +2334,10 @@ export const finServData = [
   },
   {
     id: 3,
-    question: 'Saved Any Money (% Age 15+)',
+    question: "Saved Any Money (% Age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Savings provide consumers with finances that can
             be accessed to pursue economic opportunities or overcome economic
@@ -2359,9 +2359,9 @@ export const finServData = [
             age 15+)”
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2369,10 +2369,10 @@ export const finServData = [
   },
   {
     id: 4,
-    question: 'Saved at a financial institution (% age15+)',
+    question: "Saved at a financial institution (% age15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Savings provide consumers with finances that can
             be accessed to pursue economic opportunities or overcome economic
@@ -2397,9 +2397,9 @@ export const finServData = [
             <b>Notes:</b>
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2408,10 +2408,10 @@ export const finServData = [
   {
     id: 5,
     question:
-      'Saved at a financial institution or using a mobile money account (% age 15+)',
+      "Saved at a financial institution or using a mobile money account (% age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> A notable proportion of households in Africa do
             not use traditional financial institutions which can make it
@@ -2437,9 +2437,9 @@ export const finServData = [
             mobile money account.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2447,10 +2447,10 @@ export const finServData = [
   },
   {
     id: 6,
-    question: 'Number of life insurance policies per 1,000 adults',
+    question: "Number of life insurance policies per 1,000 adults",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Consumers may demand a wider variety of financial
             products as economies mature and financial inclusion deepens. This
@@ -2460,7 +2460,7 @@ export const finServData = [
             financial inclusion in a country.
           </li>
           <li>
-            <div className='flex items-center gap-3'>
+            <div className="flex items-center gap-3">
               <b>Calculation:</b> <InsuranceCalc />
             </div>
           </li>
@@ -2474,11 +2474,11 @@ export const finServData = [
             or unit-linked insurance), and personal accident policies
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
               International Monetary Fund
-            </span>{' '}
-            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+            </span>{" "}
+            ● <span style={{ color: "#397DC1" }}> Financial Access Survey</span>
           </li>
         </ul>
       </>
@@ -2486,10 +2486,10 @@ export const finServData = [
   },
   {
     id: 7,
-    question: 'Number of non-life insurance policies per 1,000 adults',
+    question: "Number of non-life insurance policies per 1,000 adults",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Consumers may demand a wider variety of financial
             products as economies mature and financial inclusion deepens. This
@@ -2498,7 +2498,7 @@ export const finServData = [
             of financial inclusion in a country.
           </li>
           <li>
-            <div className='flex items-center gap-3'>
+            <div className="flex items-center gap-3">
               <b>Calculation:</b> <NumPolicyCalc />
             </div>
           </li>
@@ -2512,11 +2512,11 @@ export const finServData = [
             many others.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>
               International Monetary Fund
-            </span>{' '}
-            ● <span style={{ color: '#397DC1' }}> Financial Access Survey</span>
+            </span>{" "}
+            ● <span style={{ color: "#397DC1" }}> Financial Access Survey</span>
           </li>
         </ul>
       </>
@@ -2524,10 +2524,10 @@ export const finServData = [
   },
   {
     id: 7,
-    question: 'Made or Received A Digital Payment (% Age 15+)',
+    question: "Made or Received A Digital Payment (% Age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Payments is a foundational financial service and
             area where digitisation has led to significant value for consumers
@@ -2558,9 +2558,9 @@ export const finServData = [
             metric by gender, and income.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2569,10 +2569,10 @@ export const finServData = [
   {
     id: 8,
     question:
-      'Received Government Payments: Through A [Channel] (% Payment Recipients, Age 15+)',
+      "Received Government Payments: Through A [Channel] (% Payment Recipients, Age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> The number of people that receive a government
             payment through mobile phone gives an indication of the
@@ -2597,9 +2597,9 @@ export const finServData = [
             cash only, to a card and into a financial institution account.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2608,10 +2608,10 @@ export const finServData = [
   {
     id: 9,
     question:
-      'Received Payments for Agricultural Products: Through A [Channel] (% Payment Recipients, Age 15+)',
+      "Received Payments for Agricultural Products: Through A [Channel] (% Payment Recipients, Age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> The agricultural sector is core to Africa’s
             economy and the livelihoods of the majority of Africans. The
@@ -2641,9 +2641,9 @@ export const finServData = [
             value payments, or different consumer segments.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2652,10 +2652,10 @@ export const finServData = [
   {
     id: 10,
     question:
-      'Sent or received domestic remittances: through a [channel] (% of senders and recipients, age 15+)',
+      "Sent or received domestic remittances: through a [channel] (% of senders and recipients, age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Remittances are a critical source of income for
             many people in low income countries. Greater inclusion in digital
@@ -2684,9 +2684,9 @@ export const finServData = [
             different consumer segments.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2694,10 +2694,10 @@ export const finServData = [
   },
   {
     id: 11,
-    question: 'Borrowed any money (% age 15+)',
+    question: "Borrowed any money (% age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Credit provides consumers with access to resources
             that allow them to pursue economic opportunities and overcome
@@ -2720,9 +2720,9 @@ export const finServData = [
             year(% age 15+)”
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2730,10 +2730,10 @@ export const finServData = [
   },
   {
     id: 12,
-    question: 'Borrowed from a Financial Institution (% Age 15+)',
+    question: "Borrowed from a Financial Institution (% Age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Credit provides consumers with access to resources
             that allow them to pursue economic opportunities and overcome
@@ -2756,9 +2756,9 @@ export const finServData = [
             <b>Notes:</b>
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2767,10 +2767,10 @@ export const finServData = [
   {
     id: 13,
     question:
-      'Borrowed any money from a formal financial institution or using a mobile money account (% age 15+)',
+      "Borrowed any money from a formal financial institution or using a mobile money account (% age 15+)",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> A notable proportion of households in Africa do
             not use traditional financial institutions which can make it
@@ -2795,9 +2795,9 @@ export const finServData = [
             a mobile money account.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}> Global Findex Database</span>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}> Global Findex Database</span>
           </li>
         </ul>
       </>
@@ -2805,10 +2805,10 @@ export const finServData = [
   },
   {
     id: 14,
-    question: 'Data Protection',
+    question: "Data Protection",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Consumers using digital financial services often
             have to provide personal information. They also create transactional
@@ -2832,9 +2832,9 @@ export const finServData = [
             <b>Notes:</b> This data is current to July 2021.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               The Global Fintech-Enabling Regulations Database
             </span>
           </li>
@@ -2844,10 +2844,10 @@ export const finServData = [
   },
   {
     id: 15,
-    question: 'Eligibility Of Non-banks To Offer E-money/Mobile Money Services',
+    question: "Eligibility Of Non-banks To Offer E-money/Mobile Money Services",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Regulation that allows non-banks to offer
             e-money/mobile money services can stimulate competition and
@@ -2893,8 +2893,8 @@ export const finServData = [
             dimension of the Mobile Money Regulatory Index.
           </li>
           <li>
-            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b> <span style={{ color: "#397DC1" }}>GSMA</span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Mobile Money Regulatory Index
             </span>
           </li>
@@ -2904,10 +2904,10 @@ export const finServData = [
   },
   {
     id: 16,
-    question: 'KYC Requirements',
+    question: "KYC Requirements",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Know-Your-Customer (KYC) requirements are
             important to the integrity of the financial system. They are the
@@ -2945,8 +2945,8 @@ export const finServData = [
             dimension.
           </li>
           <li>
-            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b> <span style={{ color: "#397DC1" }}>GSMA</span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Mobile Money Regulatory Index
             </span>
           </li>
@@ -2956,10 +2956,10 @@ export const finServData = [
   },
   {
     id: 17,
-    question: 'Cybersecurity Regulation',
+    question: "Cybersecurity Regulation",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> While digital payments are driving financial
             inclusion across the continent, it is opening up the opportunity for
@@ -2981,9 +2981,9 @@ export const finServData = [
             <b>Notes:</b> This data is current to July 2021.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               The Global Fintech-Enabling Regulations Database
             </span>
           </li>
@@ -2993,10 +2993,10 @@ export const finServData = [
   },
   {
     id: 18,
-    question: 'Financial Inclusion Strategy',
+    question: "Financial Inclusion Strategy",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> A financial inclusion strategy demonstrates
             intentionality toward meeting financial inclusion targets,
@@ -3031,8 +3031,8 @@ export const finServData = [
             1% in the overall Mobile Money Regulatory Index.
           </li>
           <li>
-            <b>Sources:</b> <span style={{ color: '#397DC1' }}>GSMA</span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b> <span style={{ color: "#397DC1" }}>GSMA</span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               Mobile Money Regulatory Index
             </span>
           </li>
@@ -3042,10 +3042,10 @@ export const finServData = [
   },
   {
     id: 19,
-    question: 'Retail CBDC Research and Feasibility',
+    question: "Retail CBDC Research and Feasibility",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> Central Bank Digital Currencies (CBDC) could
             improve digital financial inclusion by providing consumers with a
@@ -3080,10 +3080,10 @@ export const finServData = [
   },
   {
     id: 20,
-    question: 'Innovation Facilitators',
+    question: "Innovation Facilitators",
     answer: (
       <>
-        <ul className='list-disc pl-5 space-y-4 mt-3'>
+        <ul className="list-disc pl-5 space-y-4 mt-3">
           <li>
             <b>Overview: </b> The rapid pace of innovation in financial service
             can result in a gap between the appropriateness of financial service
@@ -3110,9 +3110,9 @@ export const finServData = [
             have innovation facilitators.
           </li>
           <li>
-            <b>Sources:</b>{' '}
-            <span style={{ color: '#397DC1' }}>The World Bank</span> ●{' '}
-            <span style={{ color: '#397DC1' }}>
+            <b>Sources:</b>{" "}
+            <span style={{ color: "#397DC1" }}>The World Bank</span> ●{" "}
+            <span style={{ color: "#397DC1" }}>
               The Global Fintech-Enabling Regulations Database
             </span>
           </li>

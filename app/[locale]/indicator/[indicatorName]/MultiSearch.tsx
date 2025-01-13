@@ -112,7 +112,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
         return res?.data;
       }),
   });
-  console.log("countries <> Query", countriesQuery?.data);
+  //console.log("countries <> Query", countriesQuery?.data);
 
   // Debounce the search query
   const debouncedQuery = useDebounce(inputValue, 400);
@@ -128,7 +128,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
       try {
         const countriesData: [] = await countriesQuery?.data;
 
-        console.log("countriesData", countriesData);
+        //console.log("countriesData", countriesData);
 
         //setResults(combinedResults);
         setResults(countriesData);
@@ -180,7 +180,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
     const updatedData = prevData.filter(
       (_: any, index: any) => index !== indexToRemove
     );
-    console.log("After update:", updatedData);
+    // console.log("After update:", updatedData);
     return updatedData;
   };
 
@@ -200,13 +200,13 @@ const SearchMultiTagInput: React.FC<Props> = ({
     //   prevData.filter((item: any) => item.region !== currentCountry)
     // );
 
-    console.log("Before update:", chartData);
+    //console.log("Before update:", chartData);
     const removedData = remChartData(chartData, indexToRemove);
     setChartData(removedData);
   };
 
   // console.log("tags", tags);
-  console.log("new chartData", chartData);
+  //console.log("new chartData", chartData);
 
   const clearAll = () => {
     // Reset to just the default country tag
