@@ -165,7 +165,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     step = 200000000; // Step in billions
   }
 
-  console.log("currentRage ? > ", Math.ceil(range / step));
+  //console.log("currentRage ? > ", Math.ceil(range / step));
 
   //const numValues = 12; // You can adjust this to control how many intervals you want
 

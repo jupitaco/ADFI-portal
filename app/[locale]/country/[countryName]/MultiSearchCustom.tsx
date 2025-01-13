@@ -7,7 +7,10 @@ import {
   customPublicRequest,
   publicRequest,
 } from "@/app/[locale]/utils/requestMethods";
-import { cleanAndUniqueTitles } from "@/app/[locale]/utils/format";
+import {
+  capitalizeWords,
+  cleanAndUniqueTitles,
+} from "@/app/[locale]/utils/format";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 
@@ -182,7 +185,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
           <div className={style.groupTags}>
             {tags.map((tag, index) => (
               <div key={index} className={style.groupTag}>
-                <span>{tag.title}</span>
+                <span>{capitalizeWords(tag.title)}</span>
                 {/* Only show remove button if it's not the default country tag */}
                 {!(index === 0 && tag.title === currentCountry) ? (
                   <button

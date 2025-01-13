@@ -288,6 +288,8 @@ function SingleIndicator() {
   useEffect(() => {
     // if (afrQuery?.data) {}
     //const africaData: any = transformRegionData(afrQuery.data);
+    console.log("afrQuery >", afrQuery?.data);
+
     const africaData: any = transformDataOptimized(afrQuery?.data);
     console.log("africaData", africaData);
 
@@ -364,25 +366,27 @@ function SingleIndicator() {
 
   const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
 
-  // function useTransformedData(inputData: any, colors: any) {
-  //   let colorIndex = 0;
+  function transformStrValue(value: string | number | null): number | null {
+    // If value is null, return null
+    if (value === null) return null;
 
-  //   return inputData.map((countryData: any) => {
-  //     const color = colors[colorIndex];
-  //     colorIndex = (colorIndex + 1) % colors.length;
+    // If value is already a number, return it
+    if (typeof value === "number") return value;
 
-  //     return {
-  //       region: countryData.country,
-  //       color: color,
-  //       data: Object.entries(countryData.data)
-  //         .slice(0, -1)
-  //         .map(([year, value]: [string, any]) => ({
-  //           year: parseInt(year, 10),
-  //           value: value ? parseInt(value?.replace(/[^0-9]/g, ""), 10) : null,
-  //         })),
-  //     };
-  //   });
-  // }
+    // If value is a string
+    if (typeof value === "string") {
+      // Remove any non-numeric characters except decimal points and minus signs
+      const cleanedValue = value.replace(/[^0-9.-]/g, "");
+
+      // Parse the cleaned string to a float
+      const parsedValue = parseFloat(cleanedValue);
+
+      // Return null if parsing resulted in NaN, otherwise return the parsed number
+      return isNaN(parsedValue) ? null : parsedValue;
+    }
+
+    return null;
+  }
 
   function trLineData(inputData: any, colors: any) {
     let colorIndex = 0;
@@ -395,14 +399,17 @@ function SingleIndicator() {
       const transformMData = Object.entries(countryData.data).map(
         ([year, value]: [string, any]) => ({
           year: parseInt(year, 10),
-          value:
-            typeof value === "string" && value
-              ? parseInt(value.replace(/[^0-9]/g, ""), 10)
-              : typeof value === "number"
-              ? value
-              : null,
+          // value:
+          //   typeof value === "string" && value
+          //     ? parseFloat(value.replace(/[^0-9]/g, ""))
+          //     : typeof value === "number"
+          //     ? value
+          //     : null,
+          value: transformStrValue(value),
         })
       );
+
+      console.log("transformMData ---", transformMData);
 
       // Remove years with null values from the end (2024, 2023, 2022)
       const filteredData = [];
@@ -473,7 +480,7 @@ function SingleIndicator() {
       console.log("err", err);
     },
     onSuccess: (res: any) => {
-      //console.log("current data", res?.data);
+      console.log("current data", res?.data);
       const lineData = trLineData(res?.data, colors);
       console.log("structured!!!!!!>>", lineData);
       lineData[0]?.data && setChartData(lineData);
@@ -485,7 +492,7 @@ function SingleIndicator() {
       //   : "";
 
       const barData = trBarData(res?.data, colors);
-      console.log("barData", barData);
+      //console.log("barData", barData);
       barData[0]?.otherData && setBarChartData(barData);
       // if (locations.length > 0) {
       //   lineData[0]?.data && setChartData([...chartData, barData]);
@@ -701,7 +708,7 @@ function SingleIndicator() {
     },
     onSuccess: (res: any) => {
       //queryClient.invalidateQueries({ queryKey: ["userCourses"] });
-      console.log("map res 1", res?.data);
+      //console.log("map res 1", res?.data);
 
       setMapData(res?.data);
     },

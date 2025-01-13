@@ -1,5 +1,16 @@
+@import "../mixin";
+@import "../variables";
+
 .about {
   color: #525252;
+  article {
+    p {
+      a {
+        color: $lightGreen;
+        font-weight: 500;
+      }
+    }
+  }
 }
 .list {
   ul {

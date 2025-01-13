@@ -230,7 +230,7 @@ const ChartPng = ({ chartData, isLoading = false }: MultiregionChartProps) => {
                   <g
                     className="mt-4"
                     transform={`translate(${innerWidth - 10}, ${yScale(
-                      region.data[region.data.length - 1].value
+                      region?.data[region?.data?.length - 1]?.value
                     )})`}
                   >
                     <rect
