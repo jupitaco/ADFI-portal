@@ -208,7 +208,7 @@ const CaseStudies = () => {
   });
   filterQuery?.data && console.log("case studies filter", filterQuery?.data);
   // old search
-  const searchEndpoint = `drupalconnection/reports/title/search?titleKeyword=${searchTerm}`;
+  //const searchEndpoint = `drupalconnection/reports/title/search?titleKeyword=${searchTerm}`;
   // const searchQuery = useQuery({
   //   queryKey: ["caseStudiesSearch", searchTerm.length >= 3],
   //   queryFn: async () =>
@@ -217,6 +217,14 @@ const CaseStudies = () => {
   //     }),
   // });
   //console.log("search query", searchQuery?.data);
+
+  const clearFilters = () => {
+    setFilters({
+      publisher: "",
+      sector: "",
+      type: "",
+    });
+  };
 
   const types = ["Reports", "Case studies", "Guides"];
   const publishers = [
@@ -335,6 +343,10 @@ const CaseStudies = () => {
                   content="Multi"
                 />
               </div>
+              <div className={style.filter}>
+                <button onClick={() => clearFilters()}>Clear Filters</button>
+              </div>
+
               {/* <div className={style.filter}>
                 <Dropdown
                   option={dateRange}
@@ -402,7 +414,7 @@ const CaseStudies = () => {
           ) : (
             <div className={style.reports}>
               {reports?.length > 0 &&
-                reports.slice(0, visibleReports).map((report) => (
+                reports.slice(1, visibleReports).map((report) => (
                   <div className={style.report} key={report._id}>
                     <div className={style.date}>
                       {/* <p>{formatDate(report?.attributes?.created)}</p> */}

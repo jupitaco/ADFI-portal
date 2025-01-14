@@ -153,12 +153,16 @@
 
   border: 1px solid #dee5ed;
   max-height: 475px;
+  max-width: 420px;
+}
+.box3 {
+  overflow-y: hidden !important;
 }
 .boxTop {
   padding: 20px;
   border: 1px solid #dee5ed;
   @include flexRegular(row, space-between);
-
+  height: 65px;
   font-weight: 500;
   font-size: 16px;
   background: #f9f9f9;
@@ -216,9 +220,10 @@
   padding: 1.25em 0 1.25em 25px;
   //border: 1px solid red;
   overflow: hidden;
+  @include flexRegular(row, center);
 }
 .indicatorTxt {
-  margin-top: 1em;
+  margin-top: 0.8em;
   width: 90%;
   h3 {
     font-size: 16px;

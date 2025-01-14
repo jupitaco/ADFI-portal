@@ -73,7 +73,7 @@ const Details = (props: any) => {
             <Image onClick={props?.handleClose} src={Close} alt="close" />
           </div>
           <div className={style.detailsContent}>
-            <p>{props?.indicatorInfo?.input_metric_short_def}</p>
+            <p>{props?.indicatorInfo?.long_definition}</p>
             {/* <p>ID: </p> */}
             {props?.indicatorInfo?.source && (
               <p>Source: {props?.indicatorInfo?.source}</p>

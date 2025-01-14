@@ -57,7 +57,8 @@
     "box3Btn": "Ver os dados",
     "population": "População",
     "populationtxt": "A população total é baseada na definição de fato da população, que conta todos os residentes, independentemente do status legal ou da cidadania. Os valores apresentados são estimativas de meio de ano.",
-    "access": "Acesso à eletricidade"
+    "access": "Acesso à eletricidade",
+    "accessTxt": "O acesso à eletricidade é a porcentagem da população com acesso à eletricidade. Os dados de eletrificação são coletados da indústria..."
   },
   "PostsWidget": {
     "title": "Mantenha-se atualizado com as postagens do blog do ADFI",

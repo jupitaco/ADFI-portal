@@ -19,7 +19,44 @@ interface MultiregionChartProps {
   isLoading?: boolean;
 }
 
+function useResponsiveDimensions() {
+  const [dimensions, setDimensions] = useState(() => {
+    const containerWidth = Math.min(window.innerWidth * 0.8, 500); // Max width of 500
+    const containerHeight = Math.min(window.innerHeight * 0.6, 400); // Max height of 400
+    const margin = { top: 20, right: 120, bottom: 40, left: 30 };
+    return {
+      width: containerWidth,
+      height: containerHeight,
+      margin,
+      innerWidth: containerWidth - margin.left - margin.right,
+      innerHeight: containerHeight - margin.top - margin.bottom,
+    };
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const containerWidth = Math.min(window.innerWidth * 0.8, 500); // Max width of 500
+      const containerHeight = Math.min(window.innerHeight * 0.6, 100); // Max height of 400
+      const margin = { top: 20, right: 120, bottom: 40, left: 30 };
+      setDimensions({
+        width: containerWidth,
+        height: containerHeight,
+        margin,
+        innerWidth: containerWidth - margin.left - margin.right,
+        innerHeight: containerHeight - margin.top - margin.bottom,
+      });
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return dimensions;
+}
 const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
+  // const { width, height, innerWidth, innerHeight, margin } =
+  //   useResponsiveDimensions();
+
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
   const [filteredData, setFilteredData] = useState<RegionData[]>(chartData);
@@ -35,9 +72,9 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     y: number;
   } | null>(null);
 
-  const width = 435;
-  const height = 300;
-  const margin = { top: 20, right: 120, bottom: 40, left: 30 };
+  const width = 450;
+  const height = 240;
+  const margin = { top: 25, right: 70, bottom: 40, left: 90 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -140,7 +177,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   //   { length: step >= 100000000 ? 5 : 8 },
   //   (_, i) => Math.round((minValue + i * step) / step) * step
   // );
-  const numValues = 12; // You can adjust this to control how many intervals you want
+  const numValues = 10; // You can adjust this to control how many intervals you want
 
   const yGridLines = Array.from(
     { length: numValues },
@@ -158,8 +195,15 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
   return (
     <>
-      <div className={style.chartContainer}>
-        <div className="relative bg-white">
+      <div className={style.chartContainersm}>
+        <div
+          className="relative bg-white w-half overflow-hidden"
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
           {/* <div className="absolute right-4 top-0 flex items-center gap-2">
             <Switch
               checked={showLabels}
@@ -194,7 +238,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                       y={yScale(value)}
                       textAnchor="end"
                       alignmentBaseline="middle"
-                      className="text-xs text-gray-600 animate-fadeIn"
+                      className="text-gray-600 animate-fadeIn"
+                      style={{ fontSize: "7px", color: "#213738" }}
                     >
                       {value ? formatLargeNumber(value) : ""}
                     </text>
@@ -212,7 +257,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                       x={xScale(year)}
                       y={innerHeight + 30}
                       textAnchor="middle"
-                      className="text-xs text-gray-600 animate-fadeIn"
+                      className="text-xxs text-white animate-fadeIn "
+                      style={{ fontSize: "7px", color: "#213738" }}
                     >
                       {year ? year : ""}
                     </text>
@@ -242,14 +288,14 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                       {showLabels && region?.region && (
                         <g
                           className="mt-4"
-                          transform={`translate(${innerWidth - 100}, ${yScale(
+                          transform={`translate(${innerWidth - 50}, ${yScale(
                             region?.data[region?.data?.length - 1]?.value
                           )})`}
                         >
                           <rect
                             x={0}
                             y={-10}
-                            width={80} // You can make this dynamic if needed
+                            width={50} // You can make this dynamic if needed
                             height={30} // You can make this dynamic if needed
                             fill="white"
                             stroke={region.color}
@@ -257,11 +303,12 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                             style={{ transition: "all 0.3s ease" }} // Optional: adds a smooth transition for resizing
                           />
                           <text
-                            x={40}
+                            x={25}
                             y={9}
                             textAnchor="middle"
                             fill={region.color}
                             className="text-xs font-medium"
+                            style={{ fontSize: "10px" }}
                           >
                             {region.region.length > 10
                               ? `${region.region.substring(0, 10)}...`

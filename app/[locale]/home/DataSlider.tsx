@@ -166,7 +166,7 @@ const DataSlider = () => {
             />
           </div>
         </div>
-        <div className={style.boxBody}>
+        <div className={style.boxBody + " " + style.box3}>
           <Slider
             {...slideSettings}
             //ref={(slider) => {customSlider = slider}}
@@ -200,11 +200,7 @@ const DataSlider = () => {
                 )}
               <div className={style.indicatorTxt}>
                 <h3>{t("access")}</h3>
-                {/* <p>
-                  Female population between the ages 15 to 64. Population is
-                  based on the de facto definition of population, which counts
-                  all residents regardless of legal status or citizenship.
-                </p> */}
+                <p>{t("accessTxt")}</p>
               </div>
             </div>
           </Slider>
