@@ -74,6 +74,15 @@
   @include gridRegular(1%);
   grid-template-columns: repeat(4, 24%);
 }
+.filter {
+  button {
+    @include btnRegular(100%);
+    height: 46px;
+    font-size: 0.85em;
+    margin-left: 1em;
+  }
+}
+
 .scrollBtn {
   position: fixed;
   z-index: 1;

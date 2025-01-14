@@ -57,7 +57,8 @@
     "box3Btn": "Voir les données",
     "population": "Population",
     "populationtxt": "La population totale est basée sur la définition de facto de la population, qui compte tous les résidents, indépendamment de leur statut légal ou de leur citoyenneté. Les valeurs affichées sont des estimations à mi-année.",
-    "access": "Accès à l'électricité"
+    "access": "Accès à l'électricité",
+    "accessTxt": "L'accès à l'électricité correspond au pourcentage de la population ayant accès à l'électricité. Les données sur l'électrification sont collectées auprès de l'industrie..."
   },
   "PostsWidget": {
     "title": "Restez informé avec les articles de blog d'ADFI",

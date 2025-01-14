@@ -56,8 +56,9 @@
     "box3": "See the most searched indicators",
     "box3Btn": "See data",
     "population": "Population",
-    "populationtxt": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
-    "access": "Access to electricity"
+    "populationtxt": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship...",
+    "access": "Access to electricity",
+    "accessTxt": "Access to electricity is the percentage of population with access to electricity. Electrification data are collected from industry..."
   },
   "PostsWidget": {
     "title": "Stay updated with ADFI blog posts",
