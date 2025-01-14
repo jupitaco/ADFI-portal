@@ -414,64 +414,69 @@ const CaseStudies = () => {
           ) : (
             <div className={style.reports}>
               {reports?.length > 0 &&
-                reports.slice(1, visibleReports).map((report) => (
-                  <div className={style.report} key={report._id}>
-                    <div className={style.date}>
-                      {/* <p>{formatDate(report?.attributes?.created)}</p> */}
-                      <p>
-                        {report?.publication_date &&
-                          format(
-                            new Date(report.publication_date),
-                            "dd MMM yyyy"
-                          )}
-                      </p>
-                    </div>
-                    <div className={style.imgBox}>
-                      <Image
-                        width={100}
-                        height={100}
-                        src={report?.Image ? siteUrl + report?.Image : Empty}
-                        alt="report"
-                      />
-                      {/* <Image src={Empty} alt="report" /> */}
-                      <div className={style.reTag}>
-                        <p>{report?.type || "Reports"}</p>
+                reports.slice(0, visibleReports).map(
+                  (report) =>
+                    report.file && (
+                      <div className={style.report} key={report._id}>
+                        <div className={style.date}>
+                          {/* <p>{formatDate(report?.attributes?.created)}</p> */}
+                          <p>
+                            {report?.publication_date &&
+                              format(
+                                new Date(report.publication_date),
+                                "dd MMM yyyy"
+                              )}
+                          </p>
+                        </div>
+                        <div className={style.imgBox}>
+                          <Image
+                            width={100}
+                            height={100}
+                            src={
+                              report?.Image ? siteUrl + report?.Image : Empty
+                            }
+                            alt="report"
+                          />
+                          {/* <Image src={Empty} alt="report" /> */}
+                          <div className={style.reTag}>
+                            <p>{report?.type || "Reports"}</p>
+                          </div>
+                        </div>
+                        <h3>
+                          {report?.title.length > 30
+                            ? report?.title?.slice(0, 30) + "..."
+                            : report?.title}
+                        </h3>
+                        {report?.file && (
+                          <div className={style.reBtns}>
+                            <button className={style.viewBtn}>
+                              <a target="_blank" href={siteUrl + report?.file}>
+                                View report
+                              </a>
+                            </button>
+                            <a target="_blank" href={siteUrl + report?.file}>
+                              <button
+                                className={style.downloadBtn}
+                                type="button"
+                                // onClick={() =>
+                                //   handleDownload(
+                                //     report?.attributes?.field_d?.attributes?.uri.url
+                                //   )
+                                // }
+                              >
+                                <Image
+                                  className="mr-1"
+                                  src={download}
+                                  alt="download"
+                                />
+                                Download
+                              </button>{" "}
+                            </a>
+                          </div>
+                        )}
                       </div>
-                    </div>
-                    <h3>
-                      {report?.title.length > 30
-                        ? report?.title?.slice(0, 30) + "..."
-                        : report?.title}
-                    </h3>
-                    {report?.file && (
-                      <div className={style.reBtns}>
-                        <button className={style.viewBtn}>
-                          <a target="_blank" href={siteUrl + report?.file}>
-                            View report
-                          </a>
-                        </button>
-                        <a target="_blank" href={siteUrl + report?.file}>
-                          <button
-                            className={style.downloadBtn}
-                            type="button"
-                            // onClick={() =>
-                            //   handleDownload(
-                            //     report?.attributes?.field_d?.attributes?.uri.url
-                            //   )
-                            // }
-                          >
-                            <Image
-                              className="mr-1"
-                              src={download}
-                              alt="download"
-                            />
-                            Download
-                          </button>{" "}
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                ))}
+                    )
+                )}
             </div>
           )}
 
