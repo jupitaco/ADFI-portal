@@ -1,5 +1,5 @@
 "use client";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { use, useContext, useEffect, useRef, useState } from "react";
 import style from "./Country.module.scss";
 
 import SearchMultiTagInput from "./MultiSearchCustom";
@@ -34,6 +34,7 @@ import DataTableMulti from "./DataTableMulti";
 import { IndicatorContext } from "../../context/IndicatorContext";
 import { useRouter } from "@/i18n/routing";
 import { exportCompAsPNG } from "../../indicator/exports";
+import { CountryContext } from "../../context/CountryContext";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -84,8 +85,18 @@ const SingleCountry = () => {
   const countryFormat = capitalizeWords(countryMain);
   const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
 
+  const [CountryState] = useContext(CountryContext);
+  console.log("CountryState", CountryState);
+  const countryObj: any =
+    typeof window !== "undefined"
+      ? localStorage.getItem("selectedCountry")
+      : null;
+  const parsedd = JSON.parse(countryObj);
+  console.log("countryObj", parsedd?.french);
+
   const [countries, setCountries] = useState([
-    convertFieldName(countryFormat.trim()) || "Nigeria",
+    //convertFieldName(countryFormat.trim()) || "Nigeria",
+    parsedd?.englishName,
   ]);
 
   // function consolidateIndicators(inputData: any) {
@@ -505,7 +516,15 @@ const SingleCountry = () => {
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
               <SearchMultiTagInput
-                currentCountry={convertFieldName(countryOneTitle)}
+                currentCountry={
+                  locale === "en"
+                    ? parsedd?.englishName
+                    : locale === "fr"
+                    ? parsedd?.french
+                    : locale === "pt"
+                    ? parsedd?.portuguese
+                    : ""
+                }
                 tags={tags}
                 setTags={setTags}
                 placeText={placeText}
@@ -517,7 +536,15 @@ const SingleCountry = () => {
             <div className={style.title}>
               <div>
                 <h2>
-                  {convertFieldName(capitalizeWords(countryOneTitle))}
+                  {/* {CountryState?.en} */}
+                  {locale === "en"
+                    ? capitalizeWords(parsedd?.englishName)
+                    : locale === "fr"
+                    ? parsedd?.french
+                    : locale === "pt"
+                    ? parsedd?.portuguese
+                    : ""}
+                  {/* {convertFieldName(capitalizeWords(countryOneTitle))} */}
                   {secondCountry !== "" ? ", " + secondCountry : ""}
                 </h2>
                 {/* <p>Data availability: 98 / 104 metrics available (94.23%)</p> */}

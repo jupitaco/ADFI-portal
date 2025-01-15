@@ -1,14 +1,15 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import style from "./Countries.module.scss";
 import { CircularProgress } from "@mui/material";
 
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { useQuery } from "@tanstack/react-query";
 import { cleanString, cleanUrlPath } from "../utils/format";
 import ShowScroll from "../components/ShowScroll";
 import { useLocale, useTranslations } from "next-intl";
 import { customPublicRequest } from "../utils/requestMethods";
+import { CountryContext } from "../context/CountryContext";
 
 interface Country {
   attributes: {
@@ -34,6 +35,8 @@ const Countries = () => {
   const t = useTranslations("Countries");
   const g = useTranslations("General");
 
+  const router = useRouter();
+
   const countriesQuery = useQuery({
     queryKey: ["allCountries"],
     queryFn: async () =>
@@ -44,6 +47,29 @@ const Countries = () => {
       }),
   });
   console.log("countriesQuery", countriesQuery?.data?.data);
+
+  const [CountryState, setCountryState] = useContext<any>(CountryContext);
+  typeof window !== "undefined"
+    ? localStorage.removeItem("selectedCountry")
+    : null;
+
+  const countrySelect = (country: any) => {
+    console.log("country", country);
+
+    // setCountryState({
+    //   en: country?.englishName,
+    //   fr: country?.french,
+    //   pt: country?.portuguese,
+    // });
+    localStorage.setItem("selectedCountry", JSON.stringify(country));
+    // alert(country[currentLang]);
+
+    router.push(
+      `/country/${
+        country?.englishName && cleanUrlPath(country.englishName)
+      }` as "/country/:slug"
+    );
+  };
 
   const filterCountries = (countries: string[]) => {
     // const excludedCountries = [
@@ -130,7 +156,7 @@ const Countries = () => {
     {}
   );
 
-  console.log("groupedTitles", groupedTitles);
+  //console.log("groupedTitles", groupedTitles);
 
   return (
     <div className={style.container}>
@@ -199,19 +225,20 @@ const Countries = () => {
                       <h4>{letter}</h4>
                       <div className={style.countries}>
                         {titles.map((title: any) => (
-                          <Link
+                          <div
                             // href={`/country/${cleanUrlPath(title)}`}
-                            href={
-                              `/country/${
-                                title?.englishName &&
-                                cleanUrlPath(title?.englishName)
-                              }` as "/country/:slug"
-                            }
+                            // href={
+                            //   `/country/${
+                            //     title?.englishName &&
+                            //     cleanUrlPath(title?.englishName)
+                            //   }` as "/country/:slug"
+                            // }
+                            onClick={() => countrySelect(title)}
                           >
                             <p key={title?.englishName}>
                               {title?.[currentLang]}
                             </p>
-                          </Link>
+                          </div>
                         ))}
                       </div>
                     </div>
