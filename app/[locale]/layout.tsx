@@ -17,6 +17,7 @@ import { getMessages } from "next-intl/server";
 //import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { CountryContextProvider } from "./context/CountryContext";
 
 export const metadata: Metadata = {
   title: "ADFI Portal",
@@ -43,14 +44,16 @@ export default async function RootLayout({
     <html lang={locale}>
       <ReactQueryProvider>
         <IndicatorContextProvider>
-          <body>
-            <NextIntlClientProvider messages={messages}>
-              <Header />
-              {children}
-              <Subscribe />
-              <Footer />
-            </NextIntlClientProvider>
-          </body>
+          <CountryContextProvider>
+            <body>
+              <NextIntlClientProvider messages={messages}>
+                <Header />
+                {children}
+                <Subscribe />
+                <Footer />
+              </NextIntlClientProvider>
+            </body>
+          </CountryContextProvider>
         </IndicatorContextProvider>
       </ReactQueryProvider>
     </html>
