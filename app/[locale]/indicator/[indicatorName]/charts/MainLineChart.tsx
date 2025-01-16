@@ -372,7 +372,21 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                               }, ${yScale(
                                 region?.data[region?.data?.length - 1]?.value
                               )})`}
-                              onMouseEnter={() =>
+                              // onMouseEnter={() =>
+                              //   setHoveredPoint({
+                              //     region: region.region,
+                              //     point: region.data[region.data.length - 1],
+                              //     color: region.color,
+                              //     x: xScale(
+                              //       region.data[region.data.length - 1].year
+                              //     ),
+                              //     y: yScale(
+                              //       region.data[region.data.length - 1].value
+                              //     ),
+                              //   })
+                              //   //region.data.length > 1 ? setShowLabels(false) : setShowLabels(true)
+                              // }
+                              onMouseEnter={() => {
                                 setHoveredPoint({
                                   region: region.region,
                                   point: region.data[region.data.length - 1],
@@ -383,9 +397,11 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                                   y: yScale(
                                     region.data[region.data.length - 1].value
                                   ),
-                                })
-                              }
-                              onMouseLeave={() => setHoveredPoint(null)}
+                                });
+                              }}
+                              onMouseLeave={() => {
+                                setHoveredPoint(null);
+                              }}
                             >
                               <rect
                                 x={0}

@@ -9,7 +9,11 @@ import RightOn from "./assets/righton.svg";
 
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest } from "../utils/requestMethods";
-import { reverseConvertedFieldnames } from "../utils/format";
+import {
+  convertFieldName,
+  reverseConvertedFieldnames,
+  underscores,
+} from "../utils/format";
 import MainLineChart from "./charts/LineChart";
 //import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -19,6 +23,10 @@ const DataSlider = () => {
   const [slideIndex, setSlideIndex] = useState(0);
   const [chartData1, setChartData1] = useState<any>();
   const [chartData2, setChartData2] = useState<any>();
+  const [chartData3, setChartData3] = useState<any>();
+  const [chartData4, setChartData4] = useState<any>();
+  const [chartData5, setChartData5] = useState<any>();
+
   const customSlider = useRef<Slider | null>(null);
   const slideSettings = {
     dots: false,
@@ -65,19 +73,14 @@ const DataSlider = () => {
   const endpoint1 = `adfistreamone/indicator/africa/aggregate?indicatorName=Population`;
   const endpoint2 = `adfistreamone/indicator/africa/aggregate?indicatorName=Access_to_electricity`;
   // individual fetch
-  const indiQuery1 = useQuery({
-    queryKey: ["afr1"],
+  const indiQueryM = useQuery({
+    queryKey: ["afrFive"],
     queryFn: async () =>
-      await customPublicRequest.get(endpoint1).then((res: any) => {
-        return res?.data;
-      }),
-  });
-  const indiQuery2 = useQuery({
-    queryKey: ["afr2"],
-    queryFn: async () =>
-      await customPublicRequest.get(endpoint2).then((res: any) => {
-        return res?.data;
-      }),
+      await customPublicRequest
+        .get(`/adfistreamone/indicator-search/top-five`)
+        .then((res: any) => {
+          return res?.data;
+        }),
   });
 
   function transformDataOptimized(
@@ -124,15 +127,50 @@ const DataSlider = () => {
     return [transformedData];
   }
 
-  useEffect(() => {
-    const popData: any = transformDataOptimized(indiQuery1?.data);
-    console.log("popData", popData);
-    setChartData1(popData || []);
+  //console.log("indi new > ", indiQueryM?.data[0]?.aggregatedValues);
 
-    const electData: any = transformDataOptimized(indiQuery2?.data);
-    console.log("electData", electData);
-    setChartData2(electData || []);
-  }, [indiQuery1.data, indiQuery2.data]);
+  // useEffect(() => {
+  //   const popData: any = transformDataOptimized(indiQuery1?.data);
+
+  //   console.log("uncut Data", indiQuery1?.data);
+  //   // console.log("popData", popData);
+  //   setChartData1(popData || []);
+
+  //   const electData: any = transformDataOptimized(indiQuery2?.data);
+  //   //console.log("electData", electData);
+  //   setChartData2(electData || []);
+  // }, [indiQuery1.data, indiQuery2.data]);
+
+  useEffect(() => {
+    //const popData: any = transformDataOptimized(indiQuery1?.data);
+    console.log("main Data", indiQueryM?.data);
+    if (indiQueryM?.data?.length >= 1) {
+      const data1: any = transformDataOptimized(
+        indiQueryM?.data[0]?.aggregatedValues
+      );
+      setChartData1(data1 || []);
+
+      const data2: any = transformDataOptimized(
+        indiQueryM?.data[1]?.aggregatedValues
+      );
+      setChartData2(data2 || []);
+
+      const data3: any = transformDataOptimized(
+        indiQueryM?.data[2]?.aggregatedValues
+      );
+      setChartData3(data3 || []);
+
+      const data4: any = transformDataOptimized(
+        indiQueryM?.data[3]?.aggregatedValues
+      );
+      setChartData4(data4 || []);
+
+      const data5: any = transformDataOptimized(
+        indiQueryM?.data[4]?.aggregatedValues
+      );
+      setChartData5(data5 || []);
+    }
+  }, [indiQueryM.data]);
 
   const router = useRouter();
   const handleIndicator = () => {
@@ -174,33 +212,91 @@ const DataSlider = () => {
           >
             <div className={style.singleIndicator}>
               <div className={style.chartBx}>
-                {indiQuery1?.isLoading && (
+                {indiQueryM?.isLoading && (
                   <div className={style.loader}>Loading...</div>
                 )}
                 {chartData1 &&
                   chartData1.length >= 1 &&
-                  !indiQuery1?.isLoading && (
+                  !indiQueryM?.isLoading && (
                     <MainLineChart chartData={chartData1} />
                   )}
               </div>
 
               <div className={style.indicatorTxt}>
-                <h3>{t("population")}</h3>
-                <p>{t("populationtxt")}</p>
+                {/* <h3>{t("population")}</h3> */}
+                <h3>
+                  {indiQueryM?.data &&
+                    convertFieldName(indiQueryM?.data[0]?.indicator)}
+                </h3>
+                {/* <p>{t("populationtxt")}</p> */}
               </div>
             </div>
             <div className={style.singleIndicator}>
-              {indiQuery2?.isLoading && (
+              {indiQueryM?.isLoading && (
                 <div className={style.loader}>Loading...</div>
               )}
               {chartData2 &&
                 chartData2.length >= 1 &&
-                !indiQuery2?.isLoading && (
+                !indiQueryM?.isLoading && (
                   <MainLineChart chartData={chartData2} />
                 )}
               <div className={style.indicatorTxt}>
-                <h3>{t("access")}</h3>
-                <p>{t("accessTxt")}</p>
+                <h3>
+                  {indiQueryM?.data &&
+                    convertFieldName(indiQueryM?.data[1]?.indicator)}
+                </h3>
+                {/* <p>{t("accessTxt")}</p> */}
+              </div>
+            </div>
+            <div className={style.singleIndicator}>
+              {indiQueryM?.isLoading && (
+                <div className={style.loader}>Loading...</div>
+              )}
+              {chartData3 &&
+                chartData3.length >= 1 &&
+                !indiQueryM?.isLoading && (
+                  <MainLineChart chartData={chartData3} />
+                )}
+              <div className={style.indicatorTxt}>
+                <h3>
+                  {indiQueryM?.data &&
+                    convertFieldName(indiQueryM?.data[2]?.indicator)}
+                </h3>
+                {/* <p>{t("accessTxt")}</p> */}
+              </div>
+            </div>
+            <div className={style.singleIndicator}>
+              {indiQueryM?.isLoading && (
+                <div className={style.loader}>Loading...</div>
+              )}
+              {chartData4 &&
+                chartData4.length >= 1 &&
+                !indiQueryM?.isLoading && (
+                  <MainLineChart chartData={chartData4} />
+                )}
+              <div className={style.indicatorTxt}>
+                <h3>
+                  {indiQueryM?.data &&
+                    convertFieldName(indiQueryM?.data[3]?.indicator)}
+                </h3>
+                {/* <p>{t("accessTxt")}</p> */}
+              </div>
+            </div>
+            <div className={style.singleIndicator}>
+              {indiQueryM?.isLoading && (
+                <div className={style.loader}>Loading...</div>
+              )}
+              {chartData5 &&
+                chartData5.length >= 1 &&
+                !indiQueryM?.isLoading && (
+                  <MainLineChart chartData={chartData5} />
+                )}
+              <div className={style.indicatorTxt}>
+                <h3>
+                  {indiQueryM?.data &&
+                    convertFieldName(indiQueryM?.data[4]?.indicator)}
+                </h3>
+                {/* <p>{t("accessTxt")}</p> */}
               </div>
             </div>
           </Slider>

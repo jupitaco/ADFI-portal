@@ -33,9 +33,11 @@ const MultiregionChart = ({
     y: number;
   } | null>(null);
 
-  const width = 670;
-  const height = 380;
-  const margin = { top: 40, right: 180, bottom: 40, left: 80 };
+  // const width = 670;
+  // const height = 380;
+  const width = 650;
+  const height = 360;
+  const margin = { top: 40, right: 120, bottom: 40, left: 40 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -208,7 +210,8 @@ const MultiregionChart = ({
                 y={yScale(value)}
                 textAnchor="end"
                 alignmentBaseline="middle"
-                className="text-xs text-gray-600 animate-fadeIn"
+                className=" text-gray-600 animate-fadeIn"
+                style={{ fontSize: "10px" }}
               >
                 {formatLargeNumber(value)}
               </text>
@@ -218,10 +221,11 @@ const MultiregionChart = ({
           {xGridLines.map((year) => (
             <g key={year}>
               <text
-                x={xScale(year)}
+                x={xScale(year) / 1.04}
                 y={innerHeight + 30}
                 textAnchor="middle"
-                className="text-xs text-gray-600 animate-fadeIn"
+                className=" text-gray-600 animate-fadeIn"
+                style={{ fontSize: "10px" }}
               >
                 {year}
               </text>
@@ -258,18 +262,19 @@ const MultiregionChart = ({
                     <rect
                       x={0}
                       y={-15}
-                      width={80}
-                      height={30}
+                      width={50}
+                      height={25}
                       fill="white"
                       stroke={region.color}
                       strokeWidth="1"
                     />
                     <text
-                      x={40}
-                      y={5}
+                      x={25}
+                      y={2}
                       textAnchor="middle"
                       fill={region.color}
-                      className="text-sm font-medium"
+                      className=" font-medium"
+                      style={{ fontSize: "10px" }}
                     >
                       {region.region}
                     </text>
@@ -331,12 +336,12 @@ const MultiregionChart = ({
                 x={0}
                 y={1}
                 textAnchor="middle"
-                className="text-sm font-medium"
+                className="text-xs font-medium"
                 fill={hoveredPoint.color}
               >
-                {hoveredPoint.point.value > 1e6
-                  ? formatLargeNumber(hoveredPoint.point.value)
-                  : hoveredPoint.point.value.toFixed(1)}
+                {hoveredPoint.point.value && hoveredPoint?.point?.value > 1e6
+                  ? formatLargeNumber(hoveredPoint?.point?.value)
+                  : hoveredPoint?.point?.value?.toFixed(1)}
               </text>
             </g>
           )}

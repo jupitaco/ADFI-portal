@@ -185,7 +185,7 @@ const PortalHome = () => {
 
         //const filteredCountries = filterCountries(countriesData);
 
-        console.log("indicators data", indicatorsData);
+        //console.log("indicators data", indicatorsData);
 
         const indicatorsWithType =
           indicatorsData?.map((item: any) => ({
@@ -196,7 +196,7 @@ const PortalHome = () => {
         // Combine the arrays
         const combinedResults = [...countriesData, ...indicatorsWithType];
 
-        console.log("combinedResults", combinedResults);
+        //console.log("combinedResults", combinedResults);
 
         setResults(combinedResults);
       } catch (error) {
@@ -247,18 +247,32 @@ const PortalHome = () => {
           return res?.data;
         }),
   });
-  console.log("indi query", indQuery?.data);
+  //console.log("indi query", indQuery?.data);
 
+  // function combineSubItems(data: any) {
+  //   // Combine all the sub-items into a single array //
+  //   const combinedArray = Object.values(data).flat();
+
+  //   return combinedArray;
+  // }
+  //data[currentLang]
   function combineSubItems(data: any) {
     // Combine all the sub-items into a single array
     const combinedArray = Object.values(data).flat();
+
+    // Sort the array alphabetically based on data[currentLang]
+    combinedArray.sort((a: any, b: any) => {
+      const aValue = a[currentLang]?.toString().toLowerCase() || "";
+      const bValue = b[currentLang]?.toString().toLowerCase() || "";
+      return aValue.localeCompare(bValue);
+    });
 
     return combinedArray;
   }
 
   useEffect(() => {
     const indicators = indQuery?.data && combineSubItems(indQuery?.data);
-    console.log("indicators", indicators);
+    //console.log("indicators", indicators);
 
     setIndicatorsList(indicators);
   }, [indQuery?.data]);
@@ -276,7 +290,7 @@ const PortalHome = () => {
 
   useEffect(() => {
     setReports(reportsQuery?.data?.data?.reports);
-    console.log("reports", reportsQuery?.data?.data?.reports);
+    //console.log("reports", reportsQuery?.data?.data?.reports);
   }, [reportsQuery?.data]);
 
   useEffect(() => {
