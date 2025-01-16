@@ -6,6 +6,7 @@ import React, { useEffect } from "react";
 import PageTabBtns from "../components/PageTabBtns";
 import ShowScroll from "../components/ShowScroll";
 import { useTranslations } from "next-intl";
+import { useQuery } from "@tanstack/react-query";
 
 const tabData = [
   {
@@ -54,11 +55,31 @@ export default function page() {
   const t = useTranslations("HowtoGuide");
   const g = useTranslations("General");
 
-  // console.log("items>>>", t(`startedItems.${0}`));
-  // console.log("items>>>", t("started"));
+  const allCountriesEndpoint = `https://adfiportal.online/jsonapi/node/countries_regions`;
+  const fetchAllPages = async (path: string): Promise<any[]> => {
+    let results: any = [];
+    let nextUrl = `${path}?page[limit]=999`;
 
-  // const startedItems = JSON.parse(t("startedItems"));
-  // console.log("startedItems>>>", startedItems);
+    while (nextUrl) {
+      const response = await fetch(nextUrl);
+      const data: any = await response.json();
+      results = [...results, ...data.data];
+      nextUrl = data.links?.next?.href;
+    }
+    //console.log("results", results);
+
+    return results;
+  };
+
+  const testCountriesQuery = useQuery({
+    queryKey: ["testCountries"],
+    queryFn: async () =>
+      await fetchAllPages(allCountriesEndpoint).then((res: any) => {
+        return res;
+      }),
+  });
+
+  console.log("testCountriesQuery ---", testCountriesQuery);
 
   return (
     <main className="mt-24 text-pryColor">

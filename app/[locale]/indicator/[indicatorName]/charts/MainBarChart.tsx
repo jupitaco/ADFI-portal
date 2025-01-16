@@ -31,7 +31,8 @@ const AfricanCountriesChart = ({ chartData }: any) => {
   // Chart dimensions
   const width = 900;
   const height = 500;
-  const margin = { top: 40, right: 40, bottom: 60, left: 60 };
+  const margin = { top: 50, right: 40, bottom: 30, left: 60 };
+  //const margin = { top: 40, right: 120, bottom: 40, left: 70 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -91,7 +92,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
     } else if (range < 10000) {
       return 1000; // Step in thousands
     } else if (range < 100000) {
-      return 10000; // Step in tens of thousands
+      return 5000; // Step in tens of thousands
     } else if (range < 1000000) {
       return 50000; // Step in hundreds of thousands
     } else if (range < 10000000) {
@@ -152,7 +153,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
 
   return (
     <div className="relative bg-white ">
-      <div className="ml-8 mb-4 text-xs text-#525252">Value</div>
+      <div className="mt-4 ml-4 mb-11 text-xs text-#525252">Value</div>
 
       <svg width={width} height={height} className="overflow-visible">
         <g transform={`translate(${margin.left}, ${margin.top})`}>

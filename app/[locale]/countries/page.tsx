@@ -249,17 +249,17 @@ const Countries = () => {
                   <h4>{t("regions")}</h4>
 
                   {regionsList.map((region: any) => (
-                    <Link
-                      href={
-                        `/country/${cleanUrlPath(
-                          region?.englishName
-                        )}` as "/country/:slug"
-                      }
-                      //href={`/`}
+                    <div
+                      // href={
+                      //   `/country/${cleanUrlPath(
+                      //     region?.englishName
+                      //   )}` as "/country/:slug"
+                      // }
+                      onClick={() => countrySelect(region)}
                       className={style.region}
                     >
                       <p>{region?.[currentLang]}</p>
-                    </Link>
+                    </div>
                   ))}
 
                   {/* <Link href="/country/central_africa">

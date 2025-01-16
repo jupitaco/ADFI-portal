@@ -538,7 +538,7 @@ const SingleCountry = () => {
                 <h2>
                   {/* {CountryState?.en} */}
                   {locale === "en"
-                    ? capitalizeWords(parsedd?.englishName)
+                    ? parsedd && capitalizeWords(parsedd?.englishName)
                     : locale === "fr"
                     ? parsedd?.french
                     : locale === "pt"

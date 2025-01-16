@@ -29,6 +29,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const [filteredData, setFilteredData] = useState<RegionData[]>(chartData);
   //const [xGridLines, setXGridLines] = useState<any>();
   const [numValues, setNumValues] = useState(12);
+  const [pathData, setPathData] = useState<any>();
 
   //const [data, setData] = useState<RegionData[]>([]);
 
@@ -43,7 +44,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
   const width = 1000;
   const height = 500;
-  const margin = { top: 40, right: 120, bottom: 40, left: 70 };
+  const margin = { top: 30, right: 120, bottom: 40, left: 70 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -104,6 +105,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
       .join(" ");
   };
 
+  //console.log("genphd", generatePathD);
+
   if (loading) {
     return <div className={style.loader}>Loading chart data...</div>;
   }
@@ -138,13 +141,13 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     step = 5; // Step in tens
   } else if (range < 1000) {
     //1,000
-    step = 100; // Step in hundreds
+    step = 50; // Step in hundreds
   } else if (range < 10000) {
     //10,000
     step = 1000; // Step in thousands
   } else if (range < 100000) {
     //100,000
-    step = 10000; // Step in tens of thousands
+    step = 5000; // Step in tens of thousands
   } else if (range < 1000000) {
     //1,000,000
     step = 50000; // Step in hundreds of thousands
@@ -252,7 +255,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                 </span>
               </div>
 
-              <div className="ml-8 mb-4 text-xs text-gray-600">
+              <div className="ml-8 mb-7 text-xs text-gray-600">
                 {t("value")}
               </div>
 
@@ -270,6 +273,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                           stroke="#e5e7eb"
                           strokeDasharray="2,2"
                         />
+
                         <text
                           x={-10}
                           y={yScale(value)}
@@ -277,7 +281,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                           alignmentBaseline="middle"
                           className="text-xs text-gray-600 animate-fadeIn"
                         >
-                          {value ? formatLargeNumber(value) : ""}
+                          {value ? formatLargeNumber(value) : ""}{" "}
+                          {/* {yScale(value)} */}
                         </text>
                       </g>
                     ))}
@@ -301,8 +306,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                     ))}
 
                     {/* Trend lines */}
-                    {chartData.map((region) => {
-                      const pathLength = 1000;
+                    {filteredData.map((region) => {
+                      const pathLength = 0;
                       return (
                         <g key={region.region}>
                           <path
@@ -316,7 +321,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                                 ? `${pathLength}`
                                 : "8, 4, 1, 4",
                               strokeDashoffset: isAnimating ? pathLength : 0,
-                              //transition: "stroke-dashoffset 2s ease-in-out",
+                              transition: "stroke-dashoffset 2s ease-in-out",
                             }}
                           />
 

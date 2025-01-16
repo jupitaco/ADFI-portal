@@ -291,18 +291,18 @@ function SingleIndicator() {
     console.log("afrQuery >", afrQuery?.data);
 
     const africaData: any = transformDataOptimized(afrQuery?.data);
-    console.log("africaData", africaData);
+    //console.log("africaData", africaData);
 
-    setChartData(africaData || []);
+    locations.length < 1 && setChartData(africaData || []);
 
     const barData = transformedBarData(
       transformDataOptimized(afrQuery?.data)[0]?.data
     );
-    // console.log("barData >>>>", barData);
+    console.log("barData >>>>", barData);
     console.log("bar year", barYear);
 
     setBarChartData(barData);
-  }, [afrQuery?.data, barYear]);
+  }, [afrQuery?.data, barYear, locations.length]);
   console.log("afrQuery", afrQuery);
 
   interface YearData2 {
@@ -452,9 +452,14 @@ function SingleIndicator() {
         .reverse()
         .find((entry) => entry.value !== null);
 
+      const yearData = allData?.find((entry: any) => entry.year === barYear);
+
+      //console.log("yearData??", yearData);
+
       return {
         country: country,
-        value: mostRecentData?.value || null,
+        year: yearData?.year || null,
+        value: yearData?.value || null,
         color: colors[index % colors.length],
         otherData: allData,
       };
@@ -465,7 +470,11 @@ function SingleIndicator() {
   const chartObj = {
     indicatorName: IndicatorTitle
       ? underscores(
-          IndicatorTitle === "population" ? "Population" : IndicatorTitle
+          IndicatorTitle === "population"
+            ? "Population"
+            : IndicatorTitle === "atms"
+            ? "ATMs"
+            : IndicatorTitle
         )
       : "Population",
     countryList: locations,
@@ -492,7 +501,7 @@ function SingleIndicator() {
       //   : "";
 
       const barData = trBarData(res?.data, colors);
-      //console.log("barData", barData);
+      console.log("barData main", barData);
       barData[0]?.otherData && setBarChartData(barData);
       // if (locations.length > 0) {
       //   lineData[0]?.data && setChartData([...chartData, barData]);
@@ -512,7 +521,7 @@ function SingleIndicator() {
     // ) {
     chartsMutation.mutate();
     //}
-  }, [addLocation]);
+  }, [addLocation, barYear, locations.length]);
 
   // useEffect(() => {
   //   if (additionalQuery?.data) {
@@ -943,39 +952,39 @@ function SingleIndicator() {
                     chartData.length >= 1 && (
                       <>
                         <MainBarChart chartData={barChartData} />
-                        {locations.length < 1 && (
-                          <div className={style.chartsBottom}>
-                            <div className="w-full max-w-4xl">
-                              <div className="relative">
+                        {/* {locations.length < 1 && ( */}
+                        <div className={style.chartsBottom}>
+                          <div className="w-full max-w-4xl">
+                            <div className="relative">
+                              <div className="flex items-center">
                                 <div className="flex items-center">
-                                  <div className="flex items-center">
-                                    <div className="flex items-center text-xs font-normal text-gray-700 ml-10">
-                                      <p>{mapYear}</p>
-                                    </div>
+                                  <div className="flex items-center text-xs font-normal text-gray-700 ml-10">
+                                    <p>{mapYear}</p>
                                   </div>
-                                  <Slider.Root
-                                    defaultValue={[2010]}
-                                    min={2010}
-                                    max={2023}
-                                    step={1}
-                                    value={[barYear]}
-                                    onValueChange={handleBarYearChange}
-                                    className="relative flex w-full touch-none select-none items-center h-1 ml-24 mr-12"
-                                  >
-                                    <Slider.Track className="relative h-1.5 w-full grow rounded-full bg-gray-200">
-                                      <Slider.Range className="absolute h-full rounded-full bg-green-700" />
-                                    </Slider.Track>
-                                    <Slider.Thumb className="block h-4 w-4 rounded-full border bg-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
-                                  </Slider.Root>
+                                </div>
+                                <Slider.Root
+                                  defaultValue={[2010]}
+                                  min={2010}
+                                  max={2023}
+                                  step={1}
+                                  value={[barYear]}
+                                  onValueChange={handleBarYearChange}
+                                  className="relative flex w-full touch-none select-none items-center h-1 ml-24 mr-12"
+                                >
+                                  <Slider.Track className="relative h-1.5 w-full grow rounded-full bg-gray-200">
+                                    <Slider.Range className="absolute h-full rounded-full bg-green-700" />
+                                  </Slider.Track>
+                                  <Slider.Thumb className="block h-4 w-4 rounded-full border bg-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
+                                </Slider.Root>
 
-                                  <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
-                                    <p>2023</p>
-                                  </div>
+                                <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
+                                  <p>2023</p>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        )}
+                        </div>
+                        {/* )} */}
                       </>
                     )}
                   {currentChart === "map" && mapData && (
