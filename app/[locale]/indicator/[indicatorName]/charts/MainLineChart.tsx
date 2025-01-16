@@ -42,12 +42,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     y: number;
   } | null>(null);
 
-  const width = 1000;
-  const height = 500;
-  const margin = { top: 30, right: 120, bottom: 40, left: 70 };
-  const innerWidth = width - margin.left - margin.right;
-  const innerHeight = height - margin.top - margin.bottom;
-
   useEffect(() => {
     setFilteredData(chartData);
     // filtered
@@ -82,6 +76,17 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const minValue = Math.floor(Math.min(...allValues) / 10) * 10;
   const maxValue = Math.ceil(Math.max(...allValues) / 10) * 10;
 
+  const range = maxValue - minValue;
+
+  const width = 1000;
+  const height = 500;
+  const margin =
+    range > 1000 && range < 5000
+      ? { top: 90, right: 130, bottom: 60, left: 70 }
+      : { top: 30, right: 120, bottom: 40, left: 70 };
+  const innerWidth = width - margin.left - margin.right;
+  const innerHeight = height - margin.top - margin.bottom;
+
   // let step, minValue, maxValue;
 
   const xScale = (x: number) => {
@@ -112,7 +117,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   }
 
   // Calculate the step size for the grid based on a meaningful range
-  const range = maxValue - minValue;
+
   let step;
 
   // Choose a step size based on the magnitude of the range -- tens
@@ -142,6 +147,9 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   } else if (range < 1000) {
     //1,000
     step = 50; // Step in hundreds
+  } else if (range < 5000) {
+    //10,000
+    step = 500;
   } else if (range < 10000) {
     //10,000
     step = 1000; // Step in thousands
@@ -263,29 +271,60 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                 <svg width={width} height={height} className="overflow-visible">
                   <g transform={`translate(${margin.left}, ${margin.top})`}>
                     {/* Grid lines */}
-                    {yGridLines.map((value, i) => (
-                      <g key={i}>
-                        <line
-                          x1={0}
-                          y1={yScale(value)}
-                          x2={innerWidth}
-                          y2={yScale(value)}
-                          stroke="#e5e7eb"
-                          strokeDasharray="2,2"
-                        />
 
-                        <text
-                          x={-10}
-                          y={yScale(value)}
-                          textAnchor="end"
-                          alignmentBaseline="middle"
-                          className="text-xs text-gray-600 animate-fadeIn"
+                    {yGridLines.map((value, i) =>
+                      range > 1000 && range < 5000 ? (
+                        <g
+                          key={i}
+                          style={{ border: "1px solid red", marginTop: "50px" }}
                         >
-                          {value ? formatLargeNumber(value) : ""}{" "}
-                          {/* {yScale(value)} */}
-                        </text>
-                      </g>
-                    ))}
+                          <line
+                            x1={0}
+                            y1={yScale(value - 10)}
+                            x2={innerWidth}
+                            y2={yScale(value - 10)}
+                            stroke="#e5e7eb"
+                            strokeDasharray="2,2"
+                          />
+
+                          <text
+                            x={-10}
+                            y={yScale(value - 10)}
+                            textAnchor="end"
+                            alignmentBaseline="middle"
+                            className="text-xs text-gray-600 animate-fadeIn"
+                          >
+                            {value ? formatLargeNumber(value) : ""}{" "}
+                            {/* {yScale(value)} */}
+                          </text>
+                        </g>
+                      ) : (
+                        <g
+                          key={i}
+                          style={{ border: "1px solid red", marginTop: "50px" }}
+                        >
+                          <line
+                            x1={0}
+                            y1={yScale(value)}
+                            x2={innerWidth}
+                            y2={yScale(value)}
+                            stroke="#e5e7eb"
+                            strokeDasharray="2,2"
+                          />
+
+                          <text
+                            x={-10}
+                            y={yScale(value)}
+                            textAnchor="end"
+                            alignmentBaseline="middle"
+                            className="text-xs text-gray-600 animate-fadeIn"
+                          >
+                            {value ? formatLargeNumber(value) : ""}{" "}
+                            {/* {yScale(value)} */}
+                          </text>
+                        </g>
+                      )
+                    )}
                     {yGridLines.length === 0 && (
                       <div className={style.noData}>
                         <p>No data</p>
