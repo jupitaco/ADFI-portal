@@ -26,6 +26,8 @@ const downloadFile = (content: any, filename: any, mimeType: any) => {
 };
 
 export const exportToCSV = (dataToExport: any) => {
+  console.log("dataToExport", dataToExport);
+
   try {
     // Create CSV content with proper escaping
     const headers = Object.keys(dataToExport[0]);
@@ -52,6 +54,7 @@ export const exportToCSV = (dataToExport: any) => {
 };
 
 export const exportToXML = (dataToExport: any) => {
+  console.log("dataToExport", dataToExport);
   try {
     // Create well-formed XML with proper escaping
     const xmlContent = [
@@ -83,6 +86,7 @@ export const exportToXML = (dataToExport: any) => {
 };
 
 export const exportToExcel = (dataToExport: any) => {
+  console.log("dataToExport", dataToExport);
   try {
     const headers = Object.keys(dataToExport[0]);
     const excelContent = [

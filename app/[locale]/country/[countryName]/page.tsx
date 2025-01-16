@@ -10,6 +10,7 @@ import {
   cleanString,
   cleanUrlPath,
   convertFieldName,
+  formatNumber,
   toCamelCase,
 } from "@/app/[locale]/utils/format";
 import Link from "next/link";
@@ -86,7 +87,7 @@ const SingleCountry = () => {
   const secondCountryMain = `${secondCountry?.replaceAll("_", " ")} `;
 
   const [CountryState] = useContext(CountryContext);
-  console.log("CountryState", CountryState);
+  //console.log("CountryState", CountryState);
   const countryObj: any =
     typeof window !== "undefined"
       ? localStorage.getItem("selectedCountry")
@@ -315,51 +316,6 @@ const SingleCountry = () => {
     });
   }
 
-  const indiObj = {
-    countries,
-    //countries: ["Western_Africa"],
-  };
-
-  const indiMutation = useMutation({
-    mutationFn: async () =>
-      customPublicRequest?.post(
-        `adfistreamone/get-all-indicators/by-countries`,
-        indiObj
-      ),
-    onError: (err: any) => {
-      console.log("err", err);
-    },
-    onSuccess: (res: any) => {
-      console.log("current data mutation", res?.data);
-      setIsLoading(false);
-      //const structured = convertGroupsToYearlyDataDynamic(res?.data);
-      const structured = transformDataWithOriginal(res?.data);
-      //console.log("structured>>", structured);
-      setCountryOneFull(structured);
-    },
-  });
-
-  useEffect(() => {
-    //alert("run");
-    indiMutation.mutate();
-  }, [indiMutation.mutate, secondCountry]);
-
-  useEffect(() => {
-    if (tags.length > 1) {
-      //console.log("second country", tags[1]?.title);
-      setSecondCountry(tags[1]?.title);
-
-      setCountries((prevCountries) => [
-        ...prevCountries,
-        capitalizeWords(tags[1]?.title),
-      ]);
-    } else {
-      setSecondCountry("");
-    }
-  }, [tags]);
-
-  const countryOneTitle = countryMain;
-
   const processFields = (data: any) => {
     function cleanValue(value: any): any {
       if (typeof value === "string") {
@@ -426,22 +382,171 @@ const SingleCountry = () => {
         .reverse(); // Reverses the array
 
       return {
-        fieldName,
+        fieldName: convertFieldName(fieldName),
         recentYear,
-        recentValue,
+        recentValue: formatNumber(recentValue),
         //historicalData,
       };
     });
   };
 
+  const indiObj = {
+    countries,
+    //countries: ["Western_Africa"],
+  };
+
+  const indiMutation = useMutation({
+    mutationFn: async () =>
+      customPublicRequest?.post(
+        `adfistreamone/get-all-indicators/by-countries`,
+        indiObj
+      ),
+    onError: (err: any) => {
+      console.log("err", err);
+    },
+    onSuccess: (res: any) => {
+      console.log("current data mutation", res?.data);
+      setIsLoading(false);
+      //const structured = convertGroupsToYearlyDataDynamic(res?.data);
+      const structured = transformDataWithOriginal(res?.data);
+      //console.log("structured>>", structured);
+      setCountryOneFull(structured);
+      const exportedData =
+        secondCountry === ""
+          ? processFields(
+              structured[0]?.groups?.socio_economic_overview?.transformed
+            )
+          : [
+              ...processFields(
+                structured[0]?.groups?.socio_economic_overview?.transformed
+              ),
+              ...processFields(
+                structured[1]?.groups?.socio_economic_overview?.transformed
+              ),
+            ];
+
+      // console.log("exportData>>", exportData);
+
+      setExportData(exportedData);
+    },
+  });
+
+  console.log("exportData>>", exportData);
+
+  currentView === "Policy" &&
+    console.log(
+      "policy 1",
+      countryOneFull[0]?.groups?.policy_and_regulation?.transformed
+    );
+  currentView === "Policy" &&
+    console.log(
+      "policy 2",
+      countryOneFull[1]?.groups?.policy_and_regulation?.transformed
+    );
+
+  useEffect(() => {
+    //alert("run");
+    indiMutation.mutate();
+  }, [indiMutation.mutate, secondCountry]);
+
+  useEffect(() => {
+    if (tags.length > 1) {
+      //console.log("second country", tags[1]?.title);
+      setSecondCountry(tags[1]?.title);
+
+      setCountries((prevCountries) => [
+        ...prevCountries,
+        capitalizeWords(tags[1]?.title),
+      ]);
+    } else {
+      setSecondCountry("");
+    }
+  }, [tags]);
+
+  const countryOneTitle = countryMain;
+
   // Exports
   const handleView = (view: string) => {
     setCurrentView(view);
+    if (secondCountry !== "") {
+      const socioResult = [
+        ...processFields(
+          countryOneFull[0]?.groups?.socio_economic_overview?.transformed
+        ),
+        ...processFields(
+          countryOneFull[1]?.groups?.socio_economic_overview?.transformed
+        ),
+      ];
+      setSocialExport(socioResult);
+
+      const financialResult = [
+        ...processFields(
+          countryOneFull[0]?.groups?.financial_overview?.transformed
+        ),
+        ...processFields(
+          countryOneFull[1]?.groups?.financial_overview?.transformed
+        ),
+      ];
+      setFinancialExport(financialResult);
+
+      const digitalResult = [
+        ...processFields(
+          countryOneFull[0]?.groups?.digital_overview?.transformed
+        ),
+        ...processFields(
+          countryOneFull[1]?.groups?.digital_overview?.transformed
+        ),
+      ];
+      setDigitalExport(digitalResult);
+
+      const policyResult = [
+        ...processFields(
+          countryOneFull[0]?.groups?.policy_overview?.transformed
+        ),
+        ...processFields(
+          countryOneFull[1]?.groups?.policy_overview?.transformed
+        ),
+      ];
+      setPolicyExport(policyResult);
+
+      const msmeResult = [
+        ...processFields(countryOneFull[0]?.groups?.msme_overview?.transformed),
+        ...processFields(countryOneFull[1]?.groups?.msme_overview?.transformed),
+      ];
+      setMsmeExport(msmeResult);
+    } else {
+      setSocialExport(
+        processFields(
+          countryOneFull[0]?.groups?.socio_economic_overview?.transformed
+        )
+      );
+      setFinancialExport(
+        processFields(
+          countryOneFull[0]?.groups?.financial_overview?.transformed
+        )
+      );
+      setDigitalExport(
+        processFields(countryOneFull[0]?.groups?.digital_overview?.transformed)
+      );
+      setPolicyExport(
+        processFields(countryOneFull[0]?.groups?.policy_overview?.transformed)
+      );
+      setMsmeExport(
+        processFields(countryOneFull[0]?.groups?.msme_overview?.transformed)
+      );
+    }
+    if (view === "Socio-economic") {
+      setExportData(socialExport);
+    } else if (view === "Financial") {
+      setExportData(financialExport);
+    } else if (view === "Msme") {
+      setExportData(MsmeExport);
+    } else if (view === "Policy") {
+      setExportData(policyExport);
+    } else if (view === "Digital") {
+      setExportData(digitalExport);
+    }
   };
-
-  // useEffect(() => {
-
-  // }, [])
 
   const locale = useLocale();
   useEffect(() => {
