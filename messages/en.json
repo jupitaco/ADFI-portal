@@ -308,7 +308,52 @@
       "6": "Sharing"
     },
     "searchB": "Search Bar",
-    "searchBTxt": "The quickest way to find data is by using the search bar at the top of the Data Portal homepage. You can search for specific indicators, countries or regions, or topics. As you type, the search bar will suggest matching results - select one to view the relevant data immediately."
+    "searchBTxt": "The quickest way to find data is by using the search bar at the top of the Data Portal homepage. You can search for specific indicators, countries or regions, or topics. As you type, the search bar will suggest matching results - select one to view the relevant data immediately.",
+    "searchItems": {
+      "0": "Note: Only one indicator can be displayed at a time. However, you can add multiple countries for comparison.",
+      "1": "Reset: Click the exit icon next to the search box to clear your search and start fresh.",
+      "2": "Example: Search for &quotmobile money regulatory&quot to view the relevant data."
+    },
+    "countries": "Countries and regions",
+    "countryTxt": "The country and regions list feature allows you to explore data for individual African countries and regions, offering insights into financial inclusion, digital access, and other metrics. You can easily access country-specific and regional data and visualisations.",
+    "countryListTxt": "How to use the country list:",
+    "countryList": {
+      "0": "Navigate to the Countries and Regions tab from the homepage or top menu.",
+      "1": "Browse the alphabetical list or use the search bar to find a specific country or region.",
+      "2": "Select a country to view its profile, including key indicators, datasets, and visualisations.",
+      "3": "Filter data by choosing different indicators or adjusting the time period.",
+      "4": "Additional Resources: Some country or region pages may offer downloadable reports or case studies."
+    },
+    "indicators": "Indicators",
+    "indicatorTxt": "ADFI provides a wide range of indicators to track digital financial inclusion and other socio-economic factors across Africa.The indicators list allows users to focus on a specific metric or trend, and view its data across all available countries or regions.",
+    "indicatorListTxt": "How to use the indicators list:",
+    "indicatorList": {
+      "0": "Click on the Indicators tab from the homepage or top menu.",
+      "1": "Scroll through the alphabetical list or use the search function to find an indicator.",
+      "2": "Indicators are grouped by category for quicker navigation.",
+      "3": "Select an indicator to view corresponding data across various countries.",
+      "4": "Use filters to adjust the time range or countries displayed."
+    },
+    "comparative": "Comparative analysis",
+    "compTxt": "The comparative analysis feature allows you to compare data from multiple countries and regions side-by-side, making it easier to identify trends and contrasts.",
+    "compListTxt": "How to conduct a comparative analysis:",
+    "compList": {
+      "0": "Start by selecting Countries and Regions in the search bar on the homepage.",
+      "1": "Next, choose an indicator to compare (e.g., mobile data affordability, account ownership).",
+      "2": "The portal will generate comparison charts or tables automatically.",
+      "3": "Customise your comparison by adjusting the time range, chart type (e.g., bar or line charts), or filtering by country or region.",
+      "4": "You can also achieve this analysis by searching the indicator first, then searching and adding countries or regions."
+    },
+    "charts": "Charts",
+    "chartTxt": "Charts provide an interactive and visual representation of the data, helping users quickly understand patterns, trends, and relationships between variables.",
+    "chartListTxt": "How to view and customize charts:",
+    "chartList": {
+      "0": "Each country or indicator page automatically generates relevant charts.",
+      "1": "Hover over data points for specific values, zoom in, or adjust axes for deeper analysis.",
+      "2": "Customise by selecting or deselecting specific countries, indicators, or time periods.",
+      "3": "Use filters to focus on the most relevant data.",
+      "4": "Download or share charts using the options provided for each chart."
+    }
   },
   "SubscribeModal": {
     "title": "Stay informed with ADFI",

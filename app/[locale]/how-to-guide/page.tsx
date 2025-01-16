@@ -55,32 +55,6 @@ export default function page() {
   const t = useTranslations("HowtoGuide");
   const g = useTranslations("General");
 
-  const allCountriesEndpoint = `https://adfiportal.online/jsonapi/node/countries_regions`;
-  const fetchAllPages = async (path: string): Promise<any[]> => {
-    let results: any = [];
-    let nextUrl = `${path}?page[limit]=999`;
-
-    while (nextUrl) {
-      const response = await fetch(nextUrl);
-      const data: any = await response.json();
-      results = [...results, ...data.data];
-      nextUrl = data.links?.next?.href;
-    }
-    //console.log("results", results);
-
-    return results;
-  };
-
-  const testCountriesQuery = useQuery({
-    queryKey: ["testCountries"],
-    queryFn: async () =>
-      await fetchAllPages(allCountriesEndpoint).then((res: any) => {
-        return res;
-      }),
-  });
-
-  console.log("testCountriesQuery ---", testCountriesQuery);
-
   return (
     <main className="mt-24 text-pryColor">
       <section
@@ -140,7 +114,7 @@ export default function page() {
 
           <ul className=" list-disc pl-5 space-y-3 mt-5">
              
-            <li>
+            {/* <li>
               Note: Only one indicator can be displayed at a time. However, you
               can add multiple countries for comparison.{" "}
             </li>
@@ -151,23 +125,26 @@ export default function page() {
             <li>
               Example: Search for "mobile money regulatory" to view the relevant
               data
-            </li>
+            </li> */}
+            {Array.from({ length: 3 }, (_, index) => (
+              <li
+                key={index}
+                dangerouslySetInnerHTML={{
+                  __html: t(`searchItems.${index}`),
+                }}
+              ></li>
+            ))}
           </ul>
         </article>
 
         <article id="Countries" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
-            Countries and regions
+            {t("countries")}
           </h3>
-          <p>
-            The country and regions list feature allows you to explore data for
-            individual African countries and regions, offering insights into
-            financial inclusion, digital access, and other metrics. You can
-            easily access country-specific and regional data and visualisations.
-          </p>
-          <p className="mt-3">How to use the country list:</p>
+          <p>{t("countryTxt")}</p>
+          <p className="mt-3">{t("countryListTxt")}</p>
           <ul className=" list-disc pl-5 space-y-3 mt-1">
-            <li>
+            {/* <li>
               Navigate to the Countries and Regions tab from the homepage or top
               menu.
             </li>
@@ -186,13 +163,16 @@ export default function page() {
             <li>
               Additional Resources: Some country or region pages may offer
               downloadable reports or case studies.
-            </li>
+            </li> */}
+            {Array.from({ length: 5 }, (_, index) => (
+              <li key={index}>{t(`countryList.${index}`)}</li>
+            ))}
           </ul>
         </article>
 
         <article id="Indicators" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
-            Indicators
+            {t("indicators")}
           </h3>
           <ul className="my-5 flex items-center gap-2 text-xs">
             <li className="border border-grayish-200 bg-grayish-150 p-2">
@@ -215,27 +195,12 @@ export default function page() {
               MSME Development
             </li>
           </ul>
-          <p>
-            ADFI provides a wide range of indicators to track digital financial
-            inclusion and other socio-economic factors across Africa.The
-            indicators list allows users to focus on a specific metric or trend,
-            and view its data across all available countries or regions.
-          </p>
-          <p className="mt-3"> How to use the indicators list:</p>
+          <p>{t("indicatorTxt")}</p>
+          <p className="mt-3"> {t("indicatorListTxt")}</p>
           <ul className=" list-disc pl-5 space-y-3 mt-1">
-            <li>Click on the Indicators tab from the homepage or top menu.</li>
-            <li>
-              Scroll through the alphabetical list or use the search function to
-              find an indicator.
-            </li>
-            <li>Indicators are grouped by category for quicker navigation.</li>
-            <li>
-              Select an indicator to view corresponding data across various
-              countries.
-            </li>
-            <li>
-              Use filters to adjust the time range or countries displayed.
-            </li>
+            {Array.from({ length: 5 }, (_, index) => (
+              <li key={index}>{t(`indicatorList.${index}`)}</li>
+            ))}
           </ul>
         </article>
 

@@ -304,7 +304,52 @@
       "6": "Partage"
     },
     "searchB": "Barre de recherche",
-    "searchBTxt": "Le moyen le plus rapide de trouver des données est d'utiliser la barre de recherche située en haut de la page d'accueil du portail de données. Vous pouvez rechercher par indicateur spécifique, par pays ou région, ou par sujet. Au fur et à mesure que vous tapez, la barre de recherche vous propose des résultats correspondants - sélectionnez-en un pour afficher immédiatement les données pertinentes."
+    "searchBTxt": "Le moyen le plus rapide de trouver des données est d'utiliser la barre de recherche située en haut de la page d'accueil du portail de données. Vous pouvez rechercher par indicateur spécifique, par pays ou région, ou par sujet. Au fur et à mesure que vous tapez, la barre de recherche vous propose des résultats correspondants - sélectionnez-en un pour afficher immédiatement les données pertinentes.",
+    "searchItems": {
+      "0": "Note: Un seul indicateur peut être affiché à la fois. Toutefois, vous pouvez ajouter plusieurs pays à des fins de comparaison.",
+      "1": "Réinitialiser: Cliquez sur l'icône de la maison à côté du champ de recherche afin d’effacer votre recherche et repartir à zéro. ",
+      "2": "Exemple: La recherche de réglementation de l'argent mobile permet d'afficher les données correspondantes."
+    },
+    "countries": "Pays et régions",
+    "countryTxt": "La liste des pays et régions vous permet d'explorer les données relatives aux pays et régions d'Afrique, offrant un aperçu de l'inclusion financière, de l'accès au numérique et d'autres indicateurs. Vous pouvez facilement accéder à des données et à des visualisations spécifiques par pays ou par région.",
+    "countryListTxt": "Comment utiliser la liste des pays:",
+    "countryList": {
+      "0": "Naviguez vers l'onglet Pays et régions à partir de la page d'accueil ou du menu du haut.",
+      "1": "Parcourez la liste alphabétique ou utilisez la barre de recherche pour trouver un pays ou une région spécifique.",
+      "2": "Sélectionnez un pays pour afficher son profil, y compris les indicateurs clés, les ensembles de données et les visualisations.",
+      "3": "Filtrez les données en choisissant différents indicateurs ou en ajustant la période de temps.",
+      "4": "Ressources supplémentaires: Certaines pages nationales ou régionales peuvent proposer des rapports ou des études de cas téléchargeables."
+    },
+    "indicators": "Indicateurs",
+    "indicatorTxt": "L'ADFI fournit un large éventail d'indicateurs afin de suivre l'inclusion financière numérique et d'autres facteurs socio-économiques à travers l'Afrique. La liste des indicateurs permet aux utilisateurs de se concentrer sur une mesure ou une tendance spécifique, et de visualiser ses données à travers tous les pays ou régions disponibles.",
+    "indicatorListTxt": "Comment utiliser la liste des indicateurs:",
+    "indicatorList": {
+      "0": "Cliquez sur l'onglet Indicateurs de la page d'accueil ou du menu du haut.",
+      "1": "Faites défiler la liste alphabétique ou utilisez la fonction de recherche afin de trouver un indicateur.",
+      "2": "Les indicateurs sont regroupés par catégorie pour une navigation plus rapide.",
+      "3": "Sélectionnez un indicateur afin de consulter les données correspondantes dans différents pays.",
+      "4": "Utilisez les filtres pour ajuster la période ou les pays affichés."
+    },
+    "comparative": "Analyse comparative",
+    "compTxt": "La fonction d'analyse comparative vous permet de comparer les données de plusieurs pays et régions côte à côte, ce qui facilite l'identification des tendances et des contrastes.",
+    "compListTxt": "Comment effectuer une analyse comparative:",
+    "compList": {
+      "0": "Commencez par sélectionner Pays et Régions dans la barre de recherche de la page d'accueil.",
+      "1": "Ensuite, choisissez un indicateur à comparer (par exemple, l'accessibilité des données mobiles, la possession d'un compte).",
+      "2": "Le portail génère automatiquement des graphiques ou des tableaux de comparaison.",
+      "3": "Personnalisez votre comparaison en ajustant l'intervalle de temps, le type de graphique (par exemple, graphique à barres ou linéaire), ou en filtrant par pays ou région.",
+      "4": "Vous pouvez également réaliser cette analyse en recherchant d'abord l'indicateur, puis en recherchant et en ajoutant des pays ou des régions."
+    },
+    "charts": "Graphiques",
+    "chartTxt": "Les graphiques fournissent une représentation interactive et visuelle des données, aidant les utilisateurs à comprendre rapidement les modèles, les tendances et les relations entre les variables.",
+    "chartListTxt": "Comment afficher et personnaliser les graphiques:",
+    "chartList": {
+      "0": "Chaque page de pays ou d'indicateur génère automatiquement des graphiques pertinents.",
+      "1": "Survolez les points de données pour obtenir des valeurs spécifiques, zoomez ou ajustez les axes pour une analyse plus approfondie.",
+      "2": "Personnaliser en sélectionnant ou retirant des pays, des indicateurs ou des périodes spécifiques.",
+      "3": "Utilisez des filtres afin de vous concentrer sur les données les plus pertinentes.",
+      "4": "Téléchargez ou partagez les graphiques en utilisant les options fournies pour chaque graphique."
+    }
   },
   "SubscribeModal": {
     "title": "Restez informé avec l'ADFI",

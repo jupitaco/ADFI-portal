@@ -304,7 +304,52 @@
       "6": "Partilhar"
     },
     "searchB": "Barra de pesquisa",
-    "searchBTxt": "A forma mais rápida de encontrar dados é utilizar a barra de pesquisa no topo da página inicial do Portal de Dados. Pode procurar indicadores específicos, países ou regiões, ou tópicos. À medida que escreve, a barra de pesquisa sugere resultados correspondentes - selecione um para ver imediatamente os dados relevantes."
+    "searchBTxt": "A forma mais rápida de encontrar dados é utilizar a barra de pesquisa no topo da página inicial do Portal de Dados. Pode procurar indicadores específicos, países ou regiões, ou tópicos. À medida que escreve, a barra de pesquisa sugere resultados correspondentes - selecione um para ver imediatamente os dados relevantes.",
+    "searchItems": {
+      "0": "Nota: Só pode ser apresentado um indicador de cada vez. No entanto, é possível adicionar vários países para comparação.",
+      "1": "Reiniciar: Clique no ícone de início junto à caixa de pesquisa para limpar a pesquisa e começar de novo.",
+      "2": "Exemplo: Pesquise por  &quotmobile money regulatory&quot para ver os dados relevantes."
+    },
+    "countries": "Países e regiões",
+    "countryTxt": "A funcionalidade da lista de países e regiões permite-lhe explorar dados relativos a países e regiões africanos individuais, oferecendo informações sobre a inclusão financeira, o acesso digital e outras métricas. Pode aceder facilmente a dados e visualizações regionais e específicas de cada país.",
+    "countryListTxt": "Como utilizar a lista de países:",
+    "countryList": {
+      "0": "Navegue até ao separador Países e Regiões a partir da página inicial ou do menu superior.",
+      "1": "Navegue pela lista alfabética ou utilize a barra de pesquisa para encontrar um país ou região específicos.",
+      "2": "Selecione um país para ver o seu perfil, incluindo indicadores-chave, conjuntos de dados e visualizações.",
+      "3": "Filtre os dados selecionando diferentes indicadores ou ajustando o período de tempo.",
+      "4": "Recursos adicionais: Algumas páginas de países ou regiões podem oferecer relatórios ou estudos de caso descarregáveis."
+    },
+    "indicators": "Indicadores",
+    "indicatorTxt": "A ADFI fornece uma vasta gama de indicadores para acompanhar a inclusão financeira digital e outros factores socioeconómicos em África. A lista de indicadores permite que os utilizadores se concentrem numa métrica ou tendência específica e visualizem os seus dados em todos os países ou regiões disponíveis.",
+    "indicatorListTxt": "Como utilizar a lista de indicadores:",
+    "indicatorList": {
+      "0": "Clique no separador Indicadores na página inicial ou no menu superior.",
+      "1": "Percorra a lista alfabética ou utilize a função de pesquisa para encontrar um indicador.",
+      "2": "Os indicadores estão agrupados por categoria para uma navegação mais rápida.",
+      "3": "Selecione um indicador para visualizar os dados correspondentes em vários países.",
+      "4": "Utilize filtros para ajustar o intervalo de tempo ou os países apresentados."
+    },
+    "comparative": "Análise Comparativa",
+    "compTxt": "A funcionalidade de análise comparativa permite-lhe comparar dados de vários países e regiões lado a lado, facilitando a identificação de tendências e contrastes.",
+    "compListTxt": "Como efetuar uma análise comparativa:",
+    "compList": {
+      "0": "Comece por selecionar Países e Regiões na barra de pesquisa da página inicial.",
+      "1": "Em seguida, escolha um indicador para comparar (por exemplo, acessibilidade dos dados móveis, titularidade de uma conta).",
+      "2": "O portal gera automaticamente gráficos ou tabelas de comparação.",
+      "3": "Personalize a sua comparação ajustando o intervalo de tempo, o tipo de gráfico (por exemplo, gráficos de barras ou de linhas) ou filtrando por país ou região.",
+      "4": "Também é possível efetuar esta análise pesquisando primeiro o indicador e, em seguida, pesquisando e adicionando países ou regiões."
+    },
+    "charts": "Gráficos",
+    "chartTxt": "Os gráficos fornecem uma representação interactiva e visual dos dados, ajudando os utilizadores a compreender rapidamente padrões, tendências e relações entre variáveis.",
+    "chartListTxt": "Como visualizar e personalizar gráficos:",
+    "chartList": {
+      "0": "Cada página de país ou indicador gera automaticamente gráficos relevantes.",
+      "1": "Passe o cursor sobre os pontos de dados para obter valores específicos, aumente o zoom ou ajuste os eixos para uma análise mais profunda.",
+      "2": "Personalize selecionando ou anulando a seleção de países, indicadores ou períodos de tempo específicos.",
+      "3": "Utilize filtros para se concentrar nos dados mais relevantes.",
+      "4": "Descarregue ou partilhe os gráficos utilizando as opções fornecidas para cada gráfico."
+    }
   },
   "SubscribeModal": {
     "title": "Mantenha-se informado com o ADFI",
