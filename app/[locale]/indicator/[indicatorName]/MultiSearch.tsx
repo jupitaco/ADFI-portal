@@ -184,7 +184,15 @@ const SearchMultiTagInput: React.FC<Props> = ({
     return updatedData;
   };
 
-  const removeTag = (indexToRemove: number) => {
+  function removeLocation(array: any, title: any) {
+    const index = array.indexOf(title);
+    if (index !== -1) {
+      array.splice(index, 1);
+    }
+    return array;
+  }
+
+  const removeTag = (indexToRemove: number, title: string) => {
     // If removing default country tag, replace it immediately
     // if (indexToRemove === 0 && tags[0]?.title === currentCountry) {
     //   setTags([{ type: "country", title: currentCountry }, ...tags.slice(1)]);
@@ -192,21 +200,37 @@ const SearchMultiTagInput: React.FC<Props> = ({
     // }
 
     setTags(tags.filter((_, index) => index !== indexToRemove));
-    setLocations(
-      locations.filter((_: any, index: any) => index !== indexToRemove)
-    );
-
-    // setChartData((prevData: any) =>
-    //   prevData.filter((item: any) => item.region !== currentCountry)
+    // setLocations(
+    //   locations.filter((_: any, index: any) => index !== indexToRemove)
     // );
 
+    //console.log("current country", title);
+
+    const remLoc = removeLocation(locations, title);
+
+    //console.log("remLoc", remLoc);
+
+    setLocations(remLoc);
+
+    setChartData((prevData: any) =>
+      prevData.filter((item: any) => item.region !== title)
+    );
+
     //console.log("Before update:", chartData);
-    const removedData = remChartData(chartData, indexToRemove);
-    setChartData(removedData);
+
+    //const removedData = remChartData(chartData, indexToRemove);
+    // const removedData = chartData.filter((item: any) => item.region !== title);
+
+    // setChartData(removedData);
+    // setChartData((chartData: any) =>
+    //   chartData.filter((_: any, index: any) => index !== indexToRemove)
+    // );
+
+    //console.log("after update real:", removedData);
+    //console.log("after update state:", chartData);
   };
 
-  // console.log("tags", tags);
-  //console.log("new chartData", chartData);
+  //console.log("locations", locations);
 
   const clearAll = () => {
     // Reset to just the default country tag
@@ -235,7 +259,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
                 {/* Only show remove button if it's not the default country tag */}
                 {!(index === 0 && tag.title === currentCountry) ? (
                   <button
-                    onClick={() => removeTag(index)}
+                    onClick={() => removeTag(index, tag.title)}
                     className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
                   >
