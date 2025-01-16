@@ -185,15 +185,21 @@ const DataTableMulti: React.FC<IndicatorTrendsProps> = ({
   };
 
   const processedFields = processFields();
-  console.log(
-    "processedFields>>",
-    typeof processedFields[0]?.countries[0]?.recentValue
-  );
+  // console.log(
+  //   "processedFields>>",
+  //   typeof processedFields[0]?.countries[0]?.recentValue
+  // );
+  console.log("processedFields + >>", processedFields);
 
   const t = useTranslations("SingleCountry");
 
   if (!processedFields.length) {
-    return <div>{t("noData")}</div>;
+    return (
+      <div className="mt-6">
+        {/* {t("noData")} */}
+        Not enough data available.
+      </div>
+    );
   }
 
   return (

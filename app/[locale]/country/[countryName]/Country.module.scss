@@ -69,18 +69,24 @@
   margin: auto;
   position: relative;
   width: 100%;
+  width: 72%;
+  padding: 0 1em;
+  box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.06);
+  height: 62px;
+  transition: width 2s ease;
+  transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
   input {
     //transition: width 0.1s ease;
     margin: auto;
     @include inputRegular(100%);
-    padding-left: 8em;
+    //padding-left: 14em;
     // width: 47%;
     //max-width: 600px;
-    box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.06);
-    height: 62px;
-    transition: width 2s ease;
-    transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
-    width: 75%;
+    // box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.06);
+    // height: 62px;
+    // transition: width 2s ease;
+    // transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+    //width: 75%;
     //max-width: 700px;
     //background: pink;
     transition: width 2s ease;
@@ -109,22 +115,25 @@
 
 .groupTags {
   @include flexRegular(row, flex-start);
-  position: absolute;
+  // position: absolute;
+  position: relative;
   z-index: 1;
   //position: relative;
   //border: 1px solid #000;
-  left: 14%;
+  //left: 14%;
   //margin-left: 12.5%;
 }
 .groupTag {
   padding: 6px 8px;
-  margin-right: 1em;
+  margin-right: 0.5em;
   background: #1a3838f2;
   color: #fff;
   //@include flexRegular(row, flex-start);
   display: flex;
   font-size: 12px;
   font-weight: 300;
+  white-space: nowrap;
+
   cursor: pointer;
 }
 .tagBtn {
@@ -136,11 +145,12 @@
     background: #ffffff2a;
   }
 }
+
 .clearTag {
   cursor: pointer;
   z-index: 1;
   position: absolute;
-  right: 14%;
+  right: 4%;
   //border: 1px solid #000;
   //background: lavender;
 }
@@ -154,7 +164,7 @@
   z-index: 1;
   width: 95%;
   top: 4.5em;
-  width: 75%;
+  width: 100%;
   //left: 22%;
   //max-width: 700px;
   max-height: 300px;
