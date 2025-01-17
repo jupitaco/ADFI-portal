@@ -10,6 +10,7 @@ import RightOn from "./assets/righton.svg";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest } from "../utils/requestMethods";
 import {
+  cleanUrlPath,
   convertFieldName,
   reverseConvertedFieldnames,
   underscores,
@@ -174,12 +175,49 @@ const DataSlider = () => {
 
   const router = useRouter();
   const handleIndicator = () => {
-    if (slideIndex === 0) {
-      localStorage.setItem("currentIndicator", "population");
-      router.push("/indicator/population" as "/indicator/:slug");
-    } else {
-      localStorage.setItem("currentIndicator", "Access to electricity");
-      router.push("/indicator/access_to_electricity" as "/indicator/:slug");
+    if (indiQueryM?.data) {
+      const indicator1 = indiQueryM?.data[0]?.indicator;
+      const indicator2 = indiQueryM?.data[1]?.indicator;
+      const indicator3 = indiQueryM?.data[2]?.indicator;
+      const indicator4 = indiQueryM?.data[3]?.indicator;
+      const indicator5 = indiQueryM?.data[4]?.indicator;
+
+      if (slideIndex === 0) {
+        localStorage.setItem("currentIndicator", convertFieldName(indicator1));
+        router.push(
+          `/indicator/${cleanUrlPath(
+            convertFieldName(indicator1).replace(/\//g, "_")
+          )}` as "/indicator/:slug"
+        );
+      } else if (slideIndex === 1) {
+        localStorage.setItem("currentIndicator", convertFieldName(indicator2));
+        router.push(
+          `/indicator/${cleanUrlPath(
+            convertFieldName(indicator2).replace(/\//g, "_")
+          )}` as "/indicator/:slug"
+        );
+      } else if (slideIndex === 2) {
+        localStorage.setItem("currentIndicator", convertFieldName(indicator3));
+        router.push(
+          `/indicator/${cleanUrlPath(
+            convertFieldName(indicator3).replace(/\//g, "_")
+          )}` as "/indicator/:slug"
+        );
+      } else if (slideIndex === 3) {
+        localStorage.setItem("currentIndicator", convertFieldName(indicator4));
+        router.push(
+          `/indicator/${cleanUrlPath(
+            convertFieldName(indicator4).replace(/\//g, "_")
+          )}` as "/indicator/:slug"
+        );
+      } else if (slideIndex === 4) {
+        localStorage.setItem("currentIndicator", convertFieldName(indicator5));
+        router.push(
+          `/indicator/${cleanUrlPath(
+            convertFieldName(indicator5).replace(/\//g, "_")
+          )}` as "/indicator/:slug"
+        );
+      }
     }
   };
 
@@ -221,15 +259,23 @@ const DataSlider = () => {
                     <MainLineChart chartData={chartData1} />
                   )}
               </div>
-
-              <div className={style.indicatorTxt}>
-                {/* <h3>{t("population")}</h3> */}
-                <h3>
-                  {indiQueryM?.data &&
-                    convertFieldName(indiQueryM?.data[0]?.indicator)}
-                </h3>
-                {/* <p>{t("populationtxt")}</p> */}
-              </div>
+              {indiQueryM?.data && (
+                <div className={style.indicatorTxt}>
+                  {/* <h3>{t("population")}</h3> */}
+                  <h3>{convertFieldName(indiQueryM?.data[0]?.indicator)}</h3>
+                  {/* <p>{t("populationtxt")}</p> */}
+                  <p>
+                    {indiQueryM?.data[0]?.description.long_definition.substr(
+                      0,
+                      150
+                    )}
+                    {indiQueryM?.data[0]?.description.long_definition.length >=
+                    150
+                      ? "..."
+                      : " "}
+                  </p>
+                </div>
+              )}
             </div>
             <div className={style.singleIndicator}>
               {indiQueryM?.isLoading && (
@@ -240,13 +286,22 @@ const DataSlider = () => {
                 !indiQueryM?.isLoading && (
                   <MainLineChart chartData={chartData2} />
                 )}
-              <div className={style.indicatorTxt}>
-                <h3>
-                  {indiQueryM?.data &&
-                    convertFieldName(indiQueryM?.data[1]?.indicator)}
-                </h3>
-                {/* <p>{t("accessTxt")}</p> */}
-              </div>
+              {indiQueryM?.data && (
+                <div className={style.indicatorTxt}>
+                  <h3>{convertFieldName(indiQueryM?.data[1]?.indicator)}</h3>
+                  {/* <p>{t("accessTxt")}</p> */}
+                  <p>
+                    {indiQueryM?.data[1]?.description.long_definition.substr(
+                      0,
+                      150
+                    )}
+                    {indiQueryM?.data[1]?.description.long_definition.length >
+                    150
+                      ? "..."
+                      : " "}
+                  </p>
+                </div>
+              )}
             </div>
             <div className={style.singleIndicator}>
               {indiQueryM?.isLoading && (
@@ -257,13 +312,22 @@ const DataSlider = () => {
                 !indiQueryM?.isLoading && (
                   <MainLineChart chartData={chartData3} />
                 )}
-              <div className={style.indicatorTxt}>
-                <h3>
-                  {indiQueryM?.data &&
-                    convertFieldName(indiQueryM?.data[2]?.indicator)}
-                </h3>
-                {/* <p>{t("accessTxt")}</p> */}
-              </div>
+              {indiQueryM?.data && (
+                <div className={style.indicatorTxt}>
+                  <h3>{convertFieldName(indiQueryM?.data[2]?.indicator)}</h3>
+                  {/* <p>{t("accessTxt")}</p> */}
+                  <p>
+                    {indiQueryM?.data[2]?.description.long_definition.substr(
+                      0,
+                      150
+                    )}
+                    {indiQueryM?.data[2]?.description.long_definition.length >
+                    150
+                      ? "..."
+                      : " "}
+                  </p>
+                </div>
+              )}
             </div>
             <div className={style.singleIndicator}>
               {indiQueryM?.isLoading && (
@@ -274,13 +338,22 @@ const DataSlider = () => {
                 !indiQueryM?.isLoading && (
                   <MainLineChart chartData={chartData4} />
                 )}
-              <div className={style.indicatorTxt}>
-                <h3>
-                  {indiQueryM?.data &&
-                    convertFieldName(indiQueryM?.data[3]?.indicator)}
-                </h3>
-                {/* <p>{t("accessTxt")}</p> */}
-              </div>
+              {indiQueryM?.data && (
+                <div className={style.indicatorTxt}>
+                  <h3>{convertFieldName(indiQueryM?.data[3]?.indicator)}</h3>
+                  {/* <p>{t("accessTxt")}</p> */}
+                  <p>
+                    {indiQueryM?.data[3]?.description.long_definition.substr(
+                      0,
+                      150
+                    )}
+                    {indiQueryM?.data[3]?.description.long_definition.length >
+                    150
+                      ? "..."
+                      : " "}
+                  </p>
+                </div>
+              )}
             </div>
             <div className={style.singleIndicator}>
               {indiQueryM?.isLoading && (
@@ -291,13 +364,22 @@ const DataSlider = () => {
                 !indiQueryM?.isLoading && (
                   <MainLineChart chartData={chartData5} />
                 )}
-              <div className={style.indicatorTxt}>
-                <h3>
-                  {indiQueryM?.data &&
-                    convertFieldName(indiQueryM?.data[4]?.indicator)}
-                </h3>
-                {/* <p>{t("accessTxt")}</p> */}
-              </div>
+              {indiQueryM?.data && (
+                <div className={style.indicatorTxt}>
+                  <h3>{convertFieldName(indiQueryM?.data[4]?.indicator)}</h3>
+                  {/* <p>{t("accessTxt")}</p> */}
+                  <p>
+                    {indiQueryM?.data[4]?.description.long_definition.substr(
+                      0,
+                      150
+                    )}
+                    {indiQueryM?.data[4]?.description.long_definition.length >
+                    150
+                      ? "..."
+                      : " "}
+                  </p>
+                </div>
+              )}
             </div>
           </Slider>
         </div>
