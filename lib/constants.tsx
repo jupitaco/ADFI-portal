@@ -1,3 +1,4 @@
+"use client";
 import { allImages } from "@/public/images/allImages";
 import Image from "next/image";
 import formula from "@/public/images/formula.png";

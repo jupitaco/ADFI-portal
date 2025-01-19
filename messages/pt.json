@@ -254,7 +254,11 @@
       "1": "Agricultura",
       "2": "Cibersegurança",
       "3": "Publicação do Grupo do Banco Africano de Desenvolvimento"
-    }
+    },
+    "view": "Visualizar relatório",
+    "download": "Baixar",
+    "more": "Carregar mais",
+    "clear": "Limpar filtros"
   },
   "HowtoGuide": {
     "title": "Guia prático",
@@ -349,6 +353,23 @@
       "2": "Personalize selecionando ou anulando a seleção de países, indicadores ou períodos de tempo específicos.",
       "3": "Utilize filtros para se concentrar nos dados mais relevantes.",
       "4": "Descarregue ou partilhe os gráficos utilizando as opções fornecidas para cada gráfico."
+    },
+    "download": "Descarregamento",
+    "downloadTxt": "Pode descarregar conjuntos de dados ou gráficos para utilização offline, facilitando a integração de dados em relatórios ou apresentações.",
+    "downloadListTxt": "Como descarregar dados ou gráficos:",
+    "downloadList": {
+      "0": "Em qualquer página de país ou indicador, localize as opções de descarregamento junto aos conjuntos de dados ou gráficos.",
+      "1": "Descarregue dados em bruto em formatos como CSV, XML ou Excel para uma análise detalhada.",
+      "2": "Guarde as visualizações como PDFs ou PNGs para utilização em apresentações ou documentos."
+    },
+    "share": "Partilhar",
+    "shareTxt": "Partilhar informações visuais é simples, quer pretenda incorporar gráficos num sítio Web ou partilhar ligações para dados dinâmicos.",
+    "shareListTxt": "Como partilhar gráficos:",
+    "shareList": {
+      "0": "Localize o gráfico que pretende partilhar e clique no botão Partilhar no canto superior direito.",
+      "1": "Para incorporar o gráfico, copie o código HTML gerado e cole-o no seu sítio ou blogue.",
+      "2": "Para partilhar uma ligação direta, clique em Copiar ligação e partilhe-a por correio eletrónico ou nas redes sociais.",
+      "3": "Actualizações dinâmicas: Os gráficos incorporados são actualizados automaticamente à medida que novos dados ficam disponíveis."
     }
   },
   "SubscribeModal": {
