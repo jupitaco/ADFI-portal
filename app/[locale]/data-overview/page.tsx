@@ -1,12 +1,22 @@
+"use client";
 import { allImages } from "@/public/images/allImages";
 import Image from "next/image";
 import styles from "./overview.module.scss";
-import Link from "next/link";
+//import Link from "next/link";
 import AccordionComponent from "@/components/ui/AccordionComponent";
 import { dataToLookFor, sourceDBData } from "@/lib/constants";
 import Map from "./Map";
 import PageTabBtns from "../components/PageTabBtns";
 import ShowScroll from "../components/ShowScroll";
+import { useQuery } from "@tanstack/react-query";
+import { publicRequest } from "../utils/requestMethods";
+import { useEffect, useState } from "react";
+import { CircularProgress } from "@mui/material";
+
+import style from "../Generic.module.scss";
+import { useLocale, useTranslations } from "next-intl";
+import { IndexCal } from "@/public/svgs/Exportsvgs";
+import formulaImg from "@/public/images/formula.png";
 
 const tabData = [
   {
@@ -18,6 +28,429 @@ const tabData = [
 ];
 
 export default function page() {
+  const [pageData, setPageData] = useState<any>(null);
+  const g = useTranslations("General");
+  const locale = useLocale();
+
+  const endpoint = `jsonapi/node/data_overview_page_english`;
+  const pageQuery = useQuery({
+    queryKey: ["dataOverviewPage", locale],
+    queryFn: async () =>
+      await publicRequest.get(endpoint).then((res: any) => {
+        return res.data;
+      }),
+  });
+  console.log("pageQuery", pageQuery?.data?.data);
+
+  function setPageDataByLocale(data: any) {
+    // Find the correct data based on locale
+    const pageFetch = data?.find((item: any) => {
+      switch (locale) {
+        case "fr":
+          return item.attributes.title === "Data overview page french";
+        case "pt":
+          return item.attributes.title === "Data overview page portuguese";
+        case "en":
+          return item.attributes.title === "Data overview page english";
+        default:
+          return item.attributes.title === "Data overview page english"; // Fallback to default About Page
+      }
+    });
+
+    // Set the state if we found matching data
+    if (pageFetch) {
+      setPageData(pageFetch.attributes);
+    }
+  }
+
+  useEffect(() => {
+    setPageDataByLocale(pageQuery?.data?.data);
+  }, [locale, pageQuery?.data?.data]);
+
+  const dataToLookFor: any = [
+    {
+      id: 1,
+      question: "Indices",
+      answer: (
+        <div
+          className={styles.bMap}
+          dangerouslySetInnerHTML={{
+            __html: pageData?.field_indices[0].value,
+          }}
+        ></div>
+      ),
+    },
+    {
+      id: 2,
+      question: "Survey Data",
+      answer: (
+        <div
+          className={styles.bMap}
+          dangerouslySetInnerHTML={{
+            __html: pageData?.field_survey_data[0].value,
+          }}
+        ></div>
+      ),
+    },
+    {
+      id: 3,
+      question: "Administrative Data",
+      answer: (
+        <div
+          className={styles.bMap}
+          dangerouslySetInnerHTML={{
+            __html: pageData?.field_administrative_data.value,
+          }}
+        ></div>
+      ),
+    },
+  ];
+
+  const sourceDBData: any = [
+    {
+      id: 1,
+      question: "The World Bank, Global Findex Database",
+      answer: (
+        <>
+          <figure className="faqFigure my-5 mb-20">
+            <Image src={allImages.datafaq1} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_global_findex_db.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 2,
+      question: "GSMA, Mobile connectivity index",
+      answer: (
+        <>
+          <figure className="faqFigure  my-5">
+            <Image src={allImages.datafaq2} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_gsma.value,
+            }}
+          ></div>
+          <div className={`${style.mtRm} mb-2 `}>
+            <IndexCal />
+          </div>
+        </>
+      ),
+    },
+    {
+      id: 31,
+      question:
+        "Africanenda, State of Inclusive Instant Payment Systems Report",
+      answer: (
+        <>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_africanenda.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 32,
+      question: "FSD Network, Finscope Survey",
+      answer: (
+        <>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_fsd.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 3,
+      question: "The World Bank, Development Indicators Database",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq3} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_development_indicators_dat.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 4,
+      question: "The World Economic Forum, Global Competitiveness Index",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq4} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_world_economic_forum.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 5,
+      question: "Atlantic Council, Central Bank Digital Currency Tracker",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq5} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_atlantic_council.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 6,
+      question:
+        "The International Monetary Fund, Financial Access Survey (FAS)",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq6} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_international_monetary_fun.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 7,
+      question: "GSMA, Mobile Money Deployment Tracker",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq7} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_gsma_mobile_money_deployme.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 8,
+      question: "The World Bank, Identification For Development",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq8} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_world_bank_identification.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 9,
+      question: "Standard & Poor, Global Financial Literacy Survey",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq9} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_global_financial_literacy.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 10,
+      question: "The World Bank, Jobs Indicators",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq3} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_world_bank_jobs_indicators.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 11,
+      question: "The World Bank, Poverty And Inequality Platform",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq10} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_world_bank_poverty_and_ine.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 12,
+      question: "GSMA, Mobile Money Regulatory Index",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq11} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_gsma_mobile_money_regulato.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 13,
+      question: "The World Bank, Global Fintech-Enabling Regulations Database",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq12} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_global_fintech_enabling_r.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 14,
+      question: "African Development Bank, African Information Highway",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq13} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_african_development_bank.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 15,
+      question: "GSMA, Mobile Money Prevalence Index",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq14} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_gsma_mobile_money_prevalen.value,
+            }}
+          ></div>
+          <figure className="faqFigure my-5">
+            <Image src={formulaImg} alt="formula" />
+          </figure>
+        </>
+      ),
+    },
+    {
+      id: 16,
+      question: "SME Finance Forum, MSME Finance Gap Database",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq15} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_sme_finance_forum.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 17,
+      question: "The World Bank, Education Statistics",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq16} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_world_bank_education_stati.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+    {
+      id: 18,
+      question: "The World Bank, Health Nutrition And Population",
+      answer: (
+        <>
+          <figure className="faqFigure my-5">
+            <Image src={allImages.datafaq17} alt="" />
+          </figure>
+          <div
+            className={styles.acc}
+            dangerouslySetInnerHTML={{
+              __html: pageData?.field_world_bank_health_nutritio.value,
+            }}
+          ></div>
+        </>
+      ),
+    },
+  ];
+
   return (
     <main className={`${styles.overview} mt-24`}>
       <section
@@ -27,15 +460,9 @@ export default function page() {
         <ShowScroll />
         <article className="w-full lg:w-6/12 space-y-5 pl-24">
           <h2 className="text-2xl lg:text-5xl text-pryColor font-semibold">
-            Digital Financial Inclusion Data Overview
+            {pageData?.field_hero_text || g("load")}
           </h2>
-          <p>
-            We unpack the challenges with digital financial inclusion data on
-            the continent, explain where to find and how to use different
-            databases and indicators. <br />
-            Learn more about where to find important digital financial inclusion
-            data, how to use and interpret it appropriately. 
-          </p>
+          <p>{pageData?.field_dfi_hero_body || g("load")}</p>
         </article>
         <figure className="flex-1">
           <Image
@@ -46,100 +473,96 @@ export default function page() {
         </figure>
       </section>
 
-      <section className="container py-10  ">
-        <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
-        <div className="space-x-2 my-5">
-          <PageTabBtns data={tabData} />
+      {pageQuery?.isLoading ? (
+        <div className={style.loadingBx}>
+          <CircularProgress color="inherit" size="50px" />
+          <p className="mt-4">{g("load")}</p>
         </div>
-        <hr className="text-grayish-150" />
+      ) : (
+        <section className="container py-10  ">
+          <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
+          <div className="space-x-2 my-5">
+            <PageTabBtns data={tabData} />
+          </div>
+          <hr className="text-grayish-150" />
 
-        <article
-          id="digital"
-          className="flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 "
-        >
-          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-            The Challenges of Digital Financial Inclusion Data in Africa
-          </h3>
+          <article
+            id="digital"
+            className="flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 "
+          >
+            <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
+              {pageData?.field_challenges_title}
+            </h3>
 
-          <p>
-            Reliable, timely, comprehensive and comparable data is key for
-            evidence-based decision making. Yet, data across the continent is
-            disparate, incomplete and often outdated. This compromises the
-            ability to pinpoint barriers to digital financial inclusion and
-            design targeted solutions. Reaching the most excluded with quality
-            digital financial solutions requires stakeholders to invest in data
-            gathering, and standardise what data is collected and how it is
-            collected. We see three critical data challenges that require
-            collective action to address:
-          </p>
+            <div
+              className={styles.bMap}
+              dangerouslySetInnerHTML={{
+                __html: pageData?.field_challenges_text_before_map[0].value,
+              }}
+            ></div>
 
-          <ul className="list-disc pl-5 space-y-4 mt-8">
-            <li>
-              <b> Availability:</b> For some African countries, there is very
-              limited data that is collected and available. Francophone Africa
-              and smaller, low-income nations tend to have less data available.
-            </li>
-            <li>
-              <b> Availability of Data by Country:</b>
-              <Map />
-            </li>
-            <li>
-              <b>Timeliness: </b>Often the available data is outdated,
-              particularly where there are limited resources to run regular
-              surveys.
-            </li>
-            <li>
-              <b>Standardisation:</b> There are a variety of funders and
-              statistics organisations that commission data  using different
-              methodologies, causing a lack of standardisation.
-            </li>
-          </ul>
+            <Map />
 
-          <p>
-            These challenges limit how comparable digital financial inclusion
-            data is across the continent. Comparability is a really important
-            driver in decision making as it provides context. For example, if we
-            want to understand the levels of uptake of financial services in a
-            country, we might look at neighbouring countries, a regional average
-            or countries of a similar income group. But if the time periods for
-            two different countries are not the same or if the data is collected
-            in a different way, then the comparison may not be robust or
-            insightful. 
-          </p>
-        </article>
+            {/* <ul className="list-disc pl-5 space-y-4 mt-8">
+              <li>
+                <b> Availability:</b> For some African countries, there is very
+                limited data that is collected and available. Francophone Africa
+                and smaller, low-income nations tend to have less data
+                available.
+              </li>
+              <li>
+                <b> Availability of Data by Country:</b>
+               
+              </li>
+              <li>
+                <b>Timeliness: </b>Often the available data is outdated,
+                particularly where there are limited resources to run regular
+                surveys.
+              </li>
+              <li>
+                <b>Standardisation:</b> There are a variety of funders and
+                statistics organisations that commission data  using different
+                methodologies, causing a lack of standardisation.
+              </li>
+            </ul> */}
 
-        <article
-          id="data"
-          className="flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 "
-        >
-          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-            Data: What To Look For
-          </h3>
-          <p>
-            There are also trade-offs between the types of data you use. This
-            site uses three main types of data sources: Indices, Survey Data and
-            Administrative Data.
-          </p>
-          <AccordionComponent data={dataToLookFor} />{" "}
-        </article>
+            <div
+              className={styles.bMap}
+              dangerouslySetInnerHTML={{
+                __html: pageData?.field_challenges_text_after_map[0].value,
+              }}
+            ></div>
+          </article>
 
-        <article
-          id="Source-Databases"
-          className="flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 "
-        >
-          <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-            Source Databases
-          </h3>
-          <p>
-            We explain the history, context and methodologies of the databases
-            used in this portal. You can also explore details on each of the
-            indicators found in these databases (i.e. how they are defined and
-            calculated) on the home page
-          </p>
-          <AccordionComponent data={sourceDBData} />{" "}
-        </article>
+          <article
+            id="data"
+            className="flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 "
+          >
+            <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
+              {pageData?.field_what_to_look_for}
+            </h3>
+            <p>{pageData?.field_what_to_look_for_text}</p>
+            <AccordionComponent data={dataToLookFor} />{" "}
+          </article>
 
-        {/* <article className='flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 '>
+          <article
+            id="Source-Databases"
+            className="flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 "
+          >
+            <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
+              {pageData?.field_source_db_title}
+            </h3>
+            <p>
+              {/* We explain the history, context and methodologies of the databases
+              used in this portal. You can also explore details on each of the
+              indicators found in these databases (i.e. how they are defined and
+              calculated) on the home page */}
+              {pageData?.field_source_db_text}
+            </p>
+            <AccordionComponent data={sourceDBData} />{" "}
+          </article>
+
+          {/* <article className='flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 '>
           <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
             Africanenda, State of Inclusive Instant Payment Systems Report
           </h3>
@@ -295,7 +718,8 @@ export default function page() {
             strategies to improve living standards worldwide.
           </p>
         </article> */}
-      </section>
+        </section>
+      )}
     </main>
   );
 }

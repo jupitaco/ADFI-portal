@@ -68,6 +68,7 @@
   position: relative;
   margin-top: 3.5em;
   @include flexRegular(row, space-between);
+  //border: 1px solid #000;
 }
 .filtersBox {
   width: 58%;
@@ -99,16 +100,18 @@
 .reports {
   position: relative;
   margin: 2.5em auto 1em auto;
-  @include gridRegular(2em);
+  @include gridRegular(2.46em);
   //justify-content: space-between;
   // row-gap: 2%;
   // column-gap: 2%;
-  grid-template-columns: repeat(4, 22%);
+  grid-template-columns: repeat(4, 22.5%);
   //border: 1px solid #000;
 }
 .report {
   position: relative;
   margin-bottom: 2.5em;
+  //margin-left: 2em;
+  //border: 1px solid #000;
 }
 
 .searchBox {
@@ -189,6 +192,7 @@
 }
 
 //
+
 .report {
   //border: 1px solid #000;
   //position: relative;
@@ -319,10 +323,7 @@
   .content {
     width: 90%;
   }
-  .filters {
-    @include flexRegular(column, flex-start);
-    align-items: flex-start;
-  }
+
   .filtersBox {
     width: 100%;
   }

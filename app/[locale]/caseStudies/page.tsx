@@ -344,7 +344,7 @@ const CaseStudies = () => {
                 />
               </div>
               <div className={style.filter}>
-                <button onClick={() => clearFilters()}>Clear Filters</button>
+                <button onClick={() => clearFilters()}>{t("clear")}</button>
               </div>
 
               {/* <div className={style.filter}>
@@ -451,7 +451,7 @@ const CaseStudies = () => {
                           <div className={style.reBtns}>
                             <button className={style.viewBtn}>
                               <a target="_blank" href={siteUrl + report?.file}>
-                                View report
+                                {t("view")}
                               </a>
                             </button>
                             <a target="_blank" href={siteUrl + report?.file}>
@@ -469,7 +469,7 @@ const CaseStudies = () => {
                                   src={download}
                                   alt="download"
                                 />
-                                Download
+                                {t("download")}
                               </button>{" "}
                             </a>
                           </div>
@@ -492,7 +492,7 @@ const CaseStudies = () => {
                 //onClick={loadMore}
                 onClick={handleLoadMore}
               >
-                Load more
+                {t("more")}
               </button>
             </div>
           )}

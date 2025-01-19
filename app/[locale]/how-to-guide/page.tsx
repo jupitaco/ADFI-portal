@@ -206,145 +206,77 @@ export default function page() {
 
         <article id="Analysis" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
-            Comparative analysis
+            {t("comparative")}
           </h3>
-          <p>
-            The comparative analysis feature allows you to compare data from
-            multiple countries and regions side-by-side, making it easier to
-            identify trends and contrasts.
-          </p>
+          <p>{t("compTxt")}</p>
 
           <figure className="w-8/12 mx-auto my-5">
             <Image src={allImages.guidechart1} alt="" />
           </figure>
 
-          <p className="mt-3">How to conduct a comparative analysis:</p>
+          <p className="mt-3">{t("compListTxt")}</p>
 
           <ul className=" list-disc pl-5 space-y-3 mt-5">
-            <li>
-              Start by selecting Countries and Regions in the search bar on the
-              homepage.
-            </li>
-            <li>
-              Next, choose an indicator to compare (e.g., mobile data
-              affordability, account ownership).
-            </li>
-            <li>
-              The portal will generate comparison charts or tables
-              automatically.
-            </li>
-            <li>
-              Customise your comparison by adjusting the time range, chart type
-              (e.g., bar or line charts), or filtering by country or region.
-            </li>
-            <li>
-              You can also achieve this analysis by searching the indicator
-              first, then searching and adding countries or regions.
-            </li>
+            {Array.from({ length: 5 }, (_, index) => (
+              <li key={index}>{t(`compList.${index}`)}</li>
+            ))}
           </ul>
         </article>
 
         <article id="Charts" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
-            Charts
+            {t("charts")}
           </h3>
-          <p>
-            Charts provide an interactive and visual representation of the data,
-            helping users quickly understand patterns, trends, and relationships
-            between variables.
-          </p>
+          <p>{t("chartTxt")}</p>
 
           <figure className="w-8/12 mx-auto my-5">
             <Image src={allImages.guidechart2} alt="" />
           </figure>
 
-          <p className="mt-3">How to view and customize charts:</p>
+          <p className="mt-3">{t("chartListTxt")}</p>
 
           <ul className=" list-disc pl-5 space-y-3 mt-5">
-            <li>
-              Each country or indicator page automatically generates relevant
-              charts.
-            </li>
-
-            <li>
-              Hover over data points for specific values, zoom in, or adjust
-              axes for deeper analysis.
-            </li>
-
-            <li>
-              Customise by selecting or deselecting specific countries,
-              indicators, or time periods.
-            </li>
-            <li>Use filters to focus on the most relevant data.</li>
-            <li>
-              Download or share charts using the options provided for each
-              chart.
-            </li>
+            <ul className=" list-disc pl-5 space-y-3 mt-5">
+              {Array.from({ length: 5 }, (_, index) => (
+                <li key={index}>{t(`chartList.${index}`)}</li>
+              ))}
+            </ul>
           </ul>
         </article>
         <article id="Downloading" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
-            Downloads
+            {t("download")}
           </h3>
-          <p>
-            You can download datasets or charts for offline use, making it easy
-            to integrate data into reports or presentations.
-          </p>
+          <p>{t("downloadTxt")}</p>
 
           <figure className="w-3/12 mx-auto my-5">
             <Image src={allImages.Download} alt="" />
           </figure>
 
-          <p className="mt-3">How to download data or charts:</p>
+          <p className="mt-3">{t("downloadListTxt")}</p>
 
           <ul className=" list-disc pl-5 space-y-3 mt-5">
-            <li>
-              On any country or indicator page, locate the download options next
-              to the datasets or charts.
-            </li>
-
-            <li>
-              Download raw data in formats like CSV, XML, or Excel for detailed
-              analysis.
-            </li>
-            <li>
-              Save visualisations as PDFs or PNGs for use in presentations or
-              documents.
-            </li>
+            {Array.from({ length: 3 }, (_, index) => (
+              <li key={index}>{t(`downloadList.${index}`)}</li>
+            ))}
           </ul>
         </article>
         <article id="Sharing" className="mt-10">
           <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold mb-2">
-            Sharing
+            {t("share")}
           </h3>
-          <p>
-            Sharing visual insights is simple, whether you want to embed charts
-            on a website or share links to dynamic data.
-          </p>
+          <p>{t("shareTxt")}</p>
 
           <figure className="w-8/12 mx-auto my-5">
             <Image src={allImages.guidechart3} alt="" />
           </figure>
 
-          <p className="mt-3">How to share charts:</p>
+          <p className="mt-3">{t("shareListTxt")}</p>
 
           <ul className=" list-disc pl-5 space-y-3 mt-5">
-            <li>
-              Find the chart you want to share, and click the Share button at
-              the top right corner.
-            </li>
-            <li>
-              To embed the chart, copy the HTML code generated and paste it into
-              your site or blog.
-            </li>
-            <li>
-              For sharing a direct link, click Copy Link and share it via email
-              or social media.
-            </li>
-            <li>
-              Dynamic Updates: Embedded charts automatically update as new data
-              becomes available.
-            </li>
+            {Array.from({ length: 4 }, (_, index) => (
+              <li key={index}>{t(`shareList.${index}`)}</li>
+            ))}
           </ul>
         </article>
       </section>

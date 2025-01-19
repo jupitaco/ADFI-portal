@@ -254,7 +254,11 @@
       "1": "Agriculture",
       "2": "Cybersécurité",
       "3": "Publication du Groupe de la Banque Africaine de Développement"
-    }
+    },
+    "view": "Voir le rapport",
+    "download": "Télécharger",
+    "more": "Charger plus",
+    "clear": "Effacer les filtres"
   },
   "HowtoGuide": {
     "title": "Guide pratique",
@@ -349,6 +353,23 @@
       "2": "Personnaliser en sélectionnant ou retirant des pays, des indicateurs ou des périodes spécifiques.",
       "3": "Utilisez des filtres afin de vous concentrer sur les données les plus pertinentes.",
       "4": "Téléchargez ou partagez les graphiques en utilisant les options fournies pour chaque graphique."
+    },
+    "download": "Téléchargements",
+    "downloadTxt": "Vous pouvez télécharger des ensembles de données ou des graphiques afin de les utiliser hors ligne, ce qui facilite l'intégration des données dans des rapports ou des présentations.",
+    "downloadListTxt": "Comment télécharger des données ou des graphiques:",
+    "downloadList": {
+      "0": "Sur la page d'un pays ou d'un indicateur, repérez les options de téléchargement à côté des ensembles de données ou des graphiques.",
+      "1": "Téléchargez les données brutes dans des formats tels que CSV, XML ou Excel pour une analyse détaillée.",
+      "2": "Enregistrez les visualisations au format PDF ou PNG pour les utiliser dans des présentations ou des documents."
+    },
+    "share": "Partage",
+    "shareTxt": "Le partage d'informations visuelles est simple, qu'il s'agisse d'intégrer des graphiques sur un site web ou de partager des liens vers des données dynamiques.",
+    "shareListTxt": "Comment partager des graphiques:",
+    "shareList": {
+      "0": "Recherchez le graphique que vous souhaitez partager et cliquez sur le bouton Partager dans le coin supérieur droit.",
+      "1": "Afin d’intégrer le graphique, copiez le code HTML généré et collez-le sur votre site ou votre blog.",
+      "2": "Pour partager un lien direct, cliquez sur Copier le lien et partagez-le par courriel ou via les réseaux sociaux.",
+      "3": "Mises à jour dynamique : Les graphiques intégrés sont automatiquement mis à jour lorsque de nouvelles données sont disponibles."
     }
   },
   "SubscribeModal": {

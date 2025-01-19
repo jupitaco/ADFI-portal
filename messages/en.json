@@ -258,7 +258,11 @@
       "1": "Agriculture",
       "2": "Cybersecurity",
       "3": "African Development Bank Group Publication"
-    }
+    },
+    "view": "View report",
+    "download": "Download",
+    "more": "Load more",
+    "clear": "Clear filters"
   },
   "HowtoGuide": {
     "title": "How-to guide",
@@ -353,6 +357,23 @@
       "2": "Customise by selecting or deselecting specific countries, indicators, or time periods.",
       "3": "Use filters to focus on the most relevant data.",
       "4": "Download or share charts using the options provided for each chart."
+    },
+    "download": "Downloads",
+    "downloadTxt": "You can download datasets or charts for offline use, making it easy to integrate data into reports or presentations.",
+    "downloadListTxt": "How to download data or charts:",
+    "downloadList": {
+      "0": "On any country or indicator page, locate the download options next to the datasets or charts.",
+      "1": "Download raw data in formats like CSV, XML, or Excel for detailed analysis.",
+      "2": "Save visualisations as PDFs or PNGs for use in presentations or documents."
+    },
+    "share": "Sharing",
+    "shareTxt": "Sharing visual insights is simple, whether you want to embed charts on a website or share links to dynamic data.",
+    "shareListTxt": "How to share charts:",
+    "shareList": {
+      "0": "Find the chart you want to share, and click the Share button at the top right corner.",
+      "1": "To embed the chart, copy the HTML code generated and paste it into your site or blog.",
+      "2": "For sharing a direct link, click Copy Link and share it via email or social media.",
+      "3": "Dynamic Updates: Embedded charts automatically update as new data becomes available."
     }
   },
   "SubscribeModal": {
