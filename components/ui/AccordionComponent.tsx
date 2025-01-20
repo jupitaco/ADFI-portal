@@ -1,4 +1,5 @@
 "use client";
+import { capitalizeWords } from "@/app/[locale]/utils/format";
 import { Minus, Plus } from "lucide-react";
 import { ReactNode, useState } from "react";
 
@@ -30,7 +31,7 @@ const AccordionComponent = ({
               onClick={() => toggle(id)}
             >
               <p className={` font-medium !text-pryColor text-base`}>
-                {question}
+                {capitalizeWords(question)}
               </p>
               <span>{selected[id] ? <Minus /> : <Plus />}</span>
             </div>
