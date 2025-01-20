@@ -251,6 +251,9 @@ export function convertLinkUrl(machineName: string): string {
 export function underscores(machineName: string): string {
   return machineName.replace(/\s/g, "_");
 }
+export function reverseUnderscores(machineName: string): string {
+  return machineName.replace(/_/g, " ");
+}
 
 export const customEncode = (str: string) => {
   return str

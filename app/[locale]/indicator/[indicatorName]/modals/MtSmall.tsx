@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
 import { formatLargeNumber } from "@/app/[locale]/utils/format";
+import { useTranslations } from "next-intl";
 
 interface DataPoint {
   year: number;
@@ -21,6 +22,7 @@ const MultiregionChart = ({
   chartData,
   isLoading = false,
 }: MultiregionChartProps) => {
+  const g = useTranslations("General");
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
   //const [data, setData] = useState<RegionData[]>([]);
@@ -116,7 +118,7 @@ const MultiregionChart = ({
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        Loading chart data...
+        {g("load")}...
       </div>
     );
   }

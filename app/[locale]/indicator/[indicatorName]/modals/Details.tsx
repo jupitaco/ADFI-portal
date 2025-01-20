@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 import Close from "./close.svg";
+import { useLocale, useTranslations } from "next-intl";
 
 const overlayFunc = {
   hidden: {
@@ -46,7 +47,10 @@ const modalFunc = {
   },
 };
 const Details = (props: any) => {
-  console.log("props..", props);
+  // console.log("props..", props);
+
+  const locale = useLocale();
+  const t = useTranslations("DetailsModal");
 
   return (
     <>
@@ -73,38 +77,74 @@ const Details = (props: any) => {
             <Image onClick={props?.handleClose} src={Close} alt="close" />
           </div>
           <div className={style.detailsContent}>
-            <p>{props?.indicatorInfo?.long_definition}</p>
+            <p>
+              {locale === "en"
+                ? props?.indicatorInfo?.long_definition
+                : locale === "fr"
+                ? props?.indicatorInfo?.french_long_definition
+                : props?.indicatorInfo?.portuguese_long_definition}
+            </p>
             {/* <p>ID: </p> */}
             {props?.indicatorInfo?.source && (
-              <p>Source: {props?.indicatorInfo?.source}</p>
+              <p>
+                {t("source")}:{" "}
+                {locale === "en"
+                  ? props?.indicatorInfo?.source
+                  : locale === "fr"
+                  ? props?.indicatorInfo?.french_source
+                  : props?.indicatorInfo?.portuguese_source}
+              </p>
             )}
             {props?.indicatorInfo?.license && (
-              <p>License: {props?.indicatorInfo?.license}</p>
+              <p>
+                {t("license")}: {props?.indicatorInfo?.license}
+              </p>
             )}
             {props?.indicatorInfo?.regional_aggregrational_me && (
               <p>
-                Aggregation method:{" "}
-                {props?.indicatorInfo?.regional_aggregrational_me}
+                {t("agg")}:{" "}
+                {locale === "en"
+                  ? props?.indicatorInfo?.regional_aggregrational_me
+                  : locale === "fr"
+                  ? props?.indicatorInfo?.french_regional_aggregrational_me
+                  : props?.indicatorInfo?.portuguese_regional_aggregrational_me}
               </p>
             )}
             {/* <p>Development reference: </p>
             <p>General comments:</p> */}
             {props?.indicatorInfo?.limitations && (
               <p>
-                Limitations and expectations:{" "}
-                {props?.indicatorInfo?.limitations}
+                {t("limits")}: {props?.indicatorInfo?.limitations}
               </p>
             )}
             {props?.indicatorInfo?.long_definition && (
-              <p>Long definition: {props?.indicatorInfo?.long_definition}</p>
+              <p>
+                {t("longDef")}:{" "}
+                {locale === "en"
+                  ? props?.indicatorInfo?.long_definition
+                  : locale === "fr"
+                  ? props?.indicatorInfo?.french_long_definition
+                  : props?.indicatorInfo?.portuguese_long_definition}
+              </p>
             )}
             {props?.indicatorInfo?.periodicity && (
-              <p>Periodicity: {props?.indicatorInfo?.periodicity}</p>
+              <p>
+                {t("period")}:{" "}
+                {locale === "en"
+                  ? props?.indicatorInfo?.periodicity
+                  : locale === "fr"
+                  ? props?.indicatorInfo?.french_periodicity
+                  : props?.indicatorInfo?.portuguese_periodicity}
+              </p>
             )}
             {props?.indicatorInfo?.methodology && (
               <p>
-                Statistical concept and methodology:{" "}
-                {props?.indicatorInfo?.methodology}
+                {t("method")}:{" "}
+                {locale === "en"
+                  ? props?.indicatorInfo?.methodology
+                  : locale === "fr"
+                  ? props?.indicatorInfo?.french_methodology
+                  : props?.indicatorInfo?.portuguese_methodology}
               </p>
             )}
             {/* <p>Topic</p> */}
