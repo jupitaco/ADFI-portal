@@ -353,6 +353,17 @@ const PortalHome = () => {
       }` as "/indicator/:slug"
     );
   };
+  const indicatorSelect2 = (indicator: any) => {
+    // console.log("indicator ><", indicator);
+
+    localStorage.setItem("currentIndicator", JSON.stringify(indicator));
+    router.push(
+      `/indicator/${
+        indicator?.english &&
+        cleanUrlPath(convertFieldName(indicator?.english).replace(/\//g, "_"))
+      }` as "/indicator/:slug"
+    );
+  };
 
   //console.log("results<<", results);
 
@@ -513,7 +524,7 @@ const PortalHome = () => {
                         <li key={result?.englishName}>
                           <div
                             style={{ cursor: "pointer" }}
-                            onClick={() => indicatorSelect(result)}
+                            onClick={() => indicatorSelect2(result)}
                           >
                             {result && convertFieldName(result?.[currentLang2])}
                           </div>
