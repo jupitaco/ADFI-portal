@@ -5,11 +5,14 @@ import Image from "next/image";
 
 import OtherLogo from "./assets/otherLogo.svg";
 import adfiLogo from "./assets/adfiLogo.svg";
-import Link from "next/link";
 
 import Ham from "./assets/ham.svg";
 import Close from "./assets/close.svg";
 import AccordionTwo from "./Accordion2";
+import { Link } from "@/i18n/routing";
+import { Locale, usePathname, useRouter } from "@/i18n/routing";
+import { useParams } from "next/navigation";
+import { ReactNode } from "react";
 
 const HeaderMobile = () => {
   const menu = useRef<HTMLDivElement>(null);
@@ -19,6 +22,21 @@ const HeaderMobile = () => {
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);
   };
+
+  const router = useRouter();
+
+  const pathname = usePathname();
+  const params = useParams();
+
+  function handleLang(nextLocale: string) {
+    router.replace(
+      // @ts-expect-error -- TypeScript will validate that only known `params`
+      // are used in combination with a given `pathname`. Since the two will
+      // always match for the current route, we can skip runtime checks.
+      { pathname, params },
+      { locale: nextLocale as Locale }
+    );
+  }
 
   return (
     <>
@@ -50,17 +68,17 @@ const HeaderMobile = () => {
             <div className={style.menuContent}>
               <ul className={`${style.menuLinks} mLinks`}>
                 <li>
-                  <Link href="/" onClick={toggleMenu}>
+                  <Link href={"/" as "/"} onClick={toggleMenu}>
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/countries" onClick={toggleMenu}>
+                  <Link href={"/countries" as "/"} onClick={toggleMenu}>
                     Countries & Regions
                   </Link>
                 </li>
                 <li>
-                  <Link href="/indicators" onClick={toggleMenu}>
+                  <Link href={"/indicators" as "/"} onClick={toggleMenu}>
                     Indicators
                   </Link>
                 </li>
@@ -69,13 +87,15 @@ const HeaderMobile = () => {
                   <AccordionTwo toggleMenu={toggleMenu} />
                 </li>
                 <li>
-                  <Link href="mailto:adfi@afdb.org">Contact us</Link>
+                  <a href="mailto:adfi@afdb.org">Contact us</a>
                 </li>
               </ul>
             </div>
             <div className={style.menuBtm}>
               <ul>
-                <li>English</li> <li>French</li> <li>Portuguese</li>
+                <li onClick={() => handleLang("en")}>English</li>
+                <li onClick={() => handleLang("fr")}>French</li>
+                <li onClick={() => handleLang("pt")}>Portuguese</li>
               </ul>
             </div>
           </div>

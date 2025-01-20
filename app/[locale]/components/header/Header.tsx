@@ -283,25 +283,35 @@ const Header = () => {
 
   const router = useRouter();
 
-  const handleIndicator = (indicator: any) => {
-    setIndicatorState({
-      ...indicatorState,
-      title: indicator && convertFieldName(indicator).replace(/\//g, "_"),
-    });
-    localStorage.setItem("currentIndicator", convertFieldName(indicator));
+  const handleCountry = (country: any) => {
+    //console.log("country ><", country);
     setSearchQuery("");
+    //console.log("country", country);
+    localStorage.setItem("selectedCountry", JSON.stringify(country));
     router.push(
-      indicator &&
-        (`/indicator/${cleanUrlPath(
-          convertFieldName(indicator).replace(/\//g, "_")
-        )}` as "/indicator/:slug")
+      `/country/${
+        country?.englishName && cleanUrlPath(country.englishName)
+      }` as "/country/:slug"
     );
   };
 
-  const handleCountry = (country: any) => {
+  const indicatorSelect = (indicator: any) => {
+    // console.log("indicator ><", indicator);
     setSearchQuery("");
-    router.push(`/country/${country}` as "/country/:slug");
-    console.log("country", country);
+    const indiObj = {
+      english: indicator?.translations?.en,
+      french: indicator?.translations?.fr,
+      portuguese: indicator?.translations?.pt,
+    };
+    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
+    router.push(
+      `/indicator/${
+        indicator?.translations &&
+        cleanUrlPath(
+          convertFieldName(indicator?.translations?.en).replace(/\//g, "_")
+        )
+      }` as "/indicator/:slug"
+    );
   };
 
   return (
@@ -435,8 +445,8 @@ const Header = () => {
                           onClick={
                             result.type === "country" ||
                             result.type === "region"
-                              ? () => handleCountry(result?.englishName)
-                              : () => handleIndicator(result?.indicatorName)
+                              ? () => handleCountry(result)
+                              : () => indicatorSelect(result)
                           }
                           key={`${result.type}-${
                             result.englishName || result.indicatorName
