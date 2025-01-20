@@ -248,7 +248,28 @@
   "DataOverview": {
     "ind": "Indices",
     "surv": "Survey Data",
-    "Admin": "Administrative Data"
+    "Admin": "Administrative Data",
+    "source1": "The World Bank, Global Findex Database",
+    "source2": "GSMA, Mobile connectivity index",
+    "source3": "Africanenda, State of Inclusive Instant Payment Systems Report",
+    "source4": "FSD Network, Finscope Survey",
+    "source5": "The World Bank, Development Indicators Database",
+    "source6": "The World Economic Forum, Global Competitiveness Index",
+    "source7": "Atlantic Council, Central Bank Digital Currency Tracker",
+    "source8": "The International Monetary Fund, Financial Access Survey (FAS)",
+    "source9": "GSMA, Mobile Money Deployment Tracker",
+    "source10": "The World Bank, Identification For Development",
+
+    "source11": "Standard & Poor, Global Financial Literacy Survey",
+    "source12": "The World Bank, Jobs Indicators",
+    "source13": "The World Bank, Poverty And Inequality Platform",
+    "source14": "GSMA, Mobile Money Regulatory Index",
+    "source15": "The World Bank, Global Fintech-Enabling Regulations Database",
+    "source16": "African Development Bank, African Information Highway",
+    "source17": "GSMA, Mobile Money Prevalence Index",
+    "source18": "SME Finance Forum, MSME Finance Gap Database",
+    "source19": "The World Bank, Education Statistics",
+    "source20": "The World Bank, Health Nutrition And Population"
   },
   "Case studies": {
     "title": "Case studies & reports",

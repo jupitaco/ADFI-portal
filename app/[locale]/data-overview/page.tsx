@@ -110,7 +110,7 @@ export default function page() {
   const sourceDBData: any = [
     {
       id: 1,
-      question: "The World Bank, Global Findex Database",
+      question: t("source1"),
       answer: (
         <>
           <figure className="faqFigure my-5 mb-20">
@@ -127,7 +127,7 @@ export default function page() {
     },
     {
       id: 2,
-      question: "GSMA, Mobile connectivity index",
+      question: t("source2"),
       answer: (
         <>
           <figure className="faqFigure  my-5">
@@ -147,8 +147,7 @@ export default function page() {
     },
     {
       id: 31,
-      question:
-        "Africanenda, State of Inclusive Instant Payment Systems Report",
+      question: t("source3"),
       answer: (
         <>
           <div
@@ -162,7 +161,7 @@ export default function page() {
     },
     {
       id: 32,
-      question: "FSD Network, Finscope Survey",
+      question: t("source4"),
       answer: (
         <>
           <div
@@ -176,7 +175,7 @@ export default function page() {
     },
     {
       id: 3,
-      question: "The World Bank, Development Indicators Database",
+      question: t("source5"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -193,7 +192,7 @@ export default function page() {
     },
     {
       id: 4,
-      question: "The World Economic Forum, Global Competitiveness Index",
+      question: t("source6"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -210,7 +209,7 @@ export default function page() {
     },
     {
       id: 5,
-      question: "Atlantic Council, Central Bank Digital Currency Tracker",
+      question: t("source7"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -227,8 +226,7 @@ export default function page() {
     },
     {
       id: 6,
-      question:
-        "The International Monetary Fund, Financial Access Survey (FAS)",
+      question: t("source8"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -245,7 +243,7 @@ export default function page() {
     },
     {
       id: 7,
-      question: "GSMA, Mobile Money Deployment Tracker",
+      question: t("source9"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -262,7 +260,7 @@ export default function page() {
     },
     {
       id: 8,
-      question: "The World Bank, Identification For Development",
+      question: t("source10"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -279,7 +277,7 @@ export default function page() {
     },
     {
       id: 9,
-      question: "Standard & Poor, Global Financial Literacy Survey",
+      question: t("source11"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -296,7 +294,7 @@ export default function page() {
     },
     {
       id: 10,
-      question: "The World Bank, Jobs Indicators",
+      question: t("source12"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -313,7 +311,7 @@ export default function page() {
     },
     {
       id: 11,
-      question: "The World Bank, Poverty And Inequality Platform",
+      question: t("source13"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -330,7 +328,7 @@ export default function page() {
     },
     {
       id: 12,
-      question: "GSMA, Mobile Money Regulatory Index",
+      question: t("source14"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -347,7 +345,7 @@ export default function page() {
     },
     {
       id: 13,
-      question: "The World Bank, Global Fintech-Enabling Regulations Database",
+      question: t("source15"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -364,7 +362,7 @@ export default function page() {
     },
     {
       id: 14,
-      question: "African Development Bank, African Information Highway",
+      question: t("source16"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -381,7 +379,7 @@ export default function page() {
     },
     {
       id: 15,
-      question: "GSMA, Mobile Money Prevalence Index",
+      question: t("source17"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -401,7 +399,7 @@ export default function page() {
     },
     {
       id: 16,
-      question: "SME Finance Forum, MSME Finance Gap Database",
+      question: t("source18"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -418,7 +416,7 @@ export default function page() {
     },
     {
       id: 17,
-      question: "The World Bank, Education Statistics",
+      question: t("source19"),
       answer: (
         <>
           <figure className="faqFigure my-5">
@@ -435,7 +433,7 @@ export default function page() {
     },
     {
       id: 18,
-      question: "The World Bank, Health Nutrition And Population",
+      question: t("source20"),
       answer: (
         <>
           <figure className="faqFigure my-5">
