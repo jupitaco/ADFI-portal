@@ -222,8 +222,13 @@
   },
   "About": {
     "infra": "Infrastructure numérique",
-    "policy": "Policy and Regulation",
+    "policy": "Politiques et réglementations",
     "products": "Produits numériques et innovations"
+  },
+  "DataOverview": {
+    "ind": "Indices",
+    "surv": "Données d'enquête",
+    "Admin": "Données administratives"
   },
   "Case studies": {
     "title": "Études de cas et rapports",
