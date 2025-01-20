@@ -412,14 +412,17 @@ function SingleIndicator() {
 
       console.log("transformMData ---", transformMData);
 
-      // Remove years with null values from the end (2024, 2023, 2022)
-      const filteredData = [];
-      for (let i = transformMData.length - 1; i >= 0; i--) {
-        const { year, value } = transformMData[i];
-        if (value !== null || year < 2022) {
-          filteredData.unshift(transformMData[i]);
-        }
-      }
+      // // Remove years with null values from the end (2024, 2023, 2022)
+      // const filteredData = [];
+      // for (let i = transformMData.length - 1; i >= 0; i--) {
+      //   const { year, value } = transformMData[i];
+      //   if (value !== null || year < 2022) {
+      //     filteredData.unshift(transformMData[i]);
+      //   }
+      // }
+
+      // Remove all years with null values
+      const filteredData = transformMData.filter((item) => item.value !== null);
 
       return {
         region: countryData.country,
@@ -466,7 +469,7 @@ function SingleIndicator() {
       };
     });
   }
-  console.log("locations ch", locations);
+  //  console.log("locations ch", locations);
 
   const chartObj = {
     indicatorName: IndicatorTitle

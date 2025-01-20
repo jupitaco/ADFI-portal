@@ -326,20 +326,38 @@ const PortalHome = () => {
 
   const handleCountry = (country: any) => {
     setSearchQuery("");
-    router.push(`/country/${country}` as "/country/:slug");
+    console.log("country", country);
+    localStorage.setItem("selectedCountry", JSON.stringify(country));
+    router.push(
+      `/country/${
+        country?.englishName && cleanUrlPath(country.englishName)
+      }` as "/country/:slug"
+    );
   };
 
+  // const indicatorSelect = (indicator: any) => {
+  //   setIndicatorState({
+  //     ...indicatorState,
+  //     title: convertFieldName(indicator).replace(/\//g, "_"),
+  //   });
+  //   localStorage.setItem("currentIndicator", convertFieldName(indicator));
+  //   //alert(convertFieldName(indicator));
+  //   router.push(
+  //     `/indicator/${cleanUrlPath(
+  //       convertFieldName(indicator).replace(/\//g, "_")
+  //     )}` as "/indicator/:slug"
+  //   );
+  // };
   const indicatorSelect = (indicator: any) => {
-    setIndicatorState({
-      ...indicatorState,
-      title: convertFieldName(indicator).replace(/\//g, "_"),
-    });
-    localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    //alert(convertFieldName(indicator));
+    console.log("indicator ><", indicator);
+    localStorage.setItem("currentIndicator", JSON.stringify(indicator));
     router.push(
-      `/indicator/${cleanUrlPath(
-        convertFieldName(indicator).replace(/\//g, "_")
-      )}` as "/indicator/:slug"
+      `/indicator/${
+        indicator?.indicatorName &&
+        cleanUrlPath(
+          convertFieldName(indicator?.indicatorName).replace(/\//g, "_")
+        )
+      }` as "/indicator/:slug"
     );
   };
 
@@ -399,8 +417,8 @@ const PortalHome = () => {
                             onClick={
                               result.type === "country" ||
                               result.type === "region"
-                                ? () => handleCountry(result?.englishName)
-                                : () => handleIndicator(result?.indicatorName)
+                                ? () => handleCountry(result)
+                                : () => handleIndicator(result)
                             }
                             key={`${result.type}-${
                               result.name || result.indicatorName
@@ -456,15 +474,12 @@ const PortalHome = () => {
                       {allCountriesQuery?.data &&
                         allCountries?.map((result: any) => (
                           <li key={result}>
-                            <Link
-                              href={
-                                `/country/${cleanUrlPath(
-                                  result?.englishName
-                                )}` as "/country/:slug"
-                              }
+                            <div
+                              className="cursor-pointer"
+                              onClick={() => handleCountry(result)}
                             >
                               {result?.[currentLang]}
-                            </Link>
+                            </div>
                           </li>
                         ))}
                     </ul>
@@ -503,7 +518,7 @@ const PortalHome = () => {
                         <li key={result?.englishName}>
                           <div
                             style={{ cursor: "pointer" }}
-                            onClick={() => indicatorSelect(result?.english)}
+                            onClick={() => indicatorSelect(result)}
                           >
                             {result && convertFieldName(result?.[currentLang2])}
                           </div>
