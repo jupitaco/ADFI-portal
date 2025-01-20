@@ -325,6 +325,7 @@ const PortalHome = () => {
   };
 
   const handleCountry = (country: any) => {
+    //console.log("country ><", country);
     setSearchQuery("");
     console.log("country", country);
     localStorage.setItem("selectedCountry", JSON.stringify(country));
@@ -335,31 +336,25 @@ const PortalHome = () => {
     );
   };
 
-  // const indicatorSelect = (indicator: any) => {
-  //   setIndicatorState({
-  //     ...indicatorState,
-  //     title: convertFieldName(indicator).replace(/\//g, "_"),
-  //   });
-  //   localStorage.setItem("currentIndicator", convertFieldName(indicator));
-  //   //alert(convertFieldName(indicator));
-  //   router.push(
-  //     `/indicator/${cleanUrlPath(
-  //       convertFieldName(indicator).replace(/\//g, "_")
-  //     )}` as "/indicator/:slug"
-  //   );
-  // };
   const indicatorSelect = (indicator: any) => {
     console.log("indicator ><", indicator);
-    localStorage.setItem("currentIndicator", JSON.stringify(indicator));
+    const indiObj = {
+      english: indicator?.translations?.en,
+      french: indicator?.translations?.fr,
+      portuguese: indicator?.translations?.pt,
+    };
+    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
     router.push(
       `/indicator/${
-        indicator?.indicatorName &&
+        indicator?.translations &&
         cleanUrlPath(
-          convertFieldName(indicator?.indicatorName).replace(/\//g, "_")
+          convertFieldName(indicator?.translations?.en).replace(/\//g, "_")
         )
       }` as "/indicator/:slug"
     );
   };
+
+  //console.log("results<<", results);
 
   return (
     <>
@@ -418,7 +413,7 @@ const PortalHome = () => {
                               result.type === "country" ||
                               result.type === "region"
                                 ? () => handleCountry(result)
-                                : () => handleIndicator(result)
+                                : () => indicatorSelect(result)
                             }
                             key={`${result.type}-${
                               result.name || result.indicatorName

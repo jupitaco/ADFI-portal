@@ -71,8 +71,6 @@ const DataSlider = () => {
     value: number | null;
   }
 
-  const endpoint1 = `adfistreamone/indicator/africa/aggregate?indicatorName=Population`;
-  const endpoint2 = `adfistreamone/indicator/africa/aggregate?indicatorName=Access_to_electricity`;
   // individual fetch
   const indiQueryM = useQuery({
     queryKey: ["afrFive"],
@@ -176,46 +174,86 @@ const DataSlider = () => {
   const router = useRouter();
   const handleIndicator = () => {
     if (indiQueryM?.data) {
-      const indicator1 = indiQueryM?.data[0]?.indicator;
-      const indicator2 = indiQueryM?.data[1]?.indicator;
-      const indicator3 = indiQueryM?.data[2]?.indicator;
-      const indicator4 = indiQueryM?.data[3]?.indicator;
-      const indicator5 = indiQueryM?.data[4]?.indicator;
+      const indicator1 = indiQueryM?.data[0];
+      const indicator2 = indiQueryM?.data[1];
+      const indicator3 = indiQueryM?.data[2];
+      const indicator4 = indiQueryM?.data[3];
+      const indicator5 = indiQueryM?.data[4];
 
       if (slideIndex === 0) {
-        localStorage.setItem("currentIndicator", convertFieldName(indicator1));
+        const indiObj = {
+          english: indicator1?.indicator,
+          french: indicator1?.description?.french_indicator_name,
+          portuguese: indicator1?.description?.portuguese_indicator_name,
+        };
+        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${cleanUrlPath(
-            convertFieldName(indicator1).replace(/\//g, "_")
-          )}` as "/indicator/:slug"
+          `/indicator/${
+            indicator1?.indicator &&
+            cleanUrlPath(
+              convertFieldName(indicator1?.indicator).replace(/\//g, "_")
+            )
+          }` as "/indicator/:slug"
         );
       } else if (slideIndex === 1) {
-        localStorage.setItem("currentIndicator", convertFieldName(indicator2));
+        const indiObj = {
+          english: indicator2?.indicator,
+          french: indicator2?.description?.french_indicator_name,
+          portuguese: indicator2?.description?.portuguese_indicator_name,
+        };
+        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${cleanUrlPath(
-            convertFieldName(indicator2).replace(/\//g, "_")
-          )}` as "/indicator/:slug"
+          `/indicator/${
+            indicator2?.indicator &&
+            cleanUrlPath(
+              convertFieldName(indicator2?.indicator).replace(/\//g, "_")
+            )
+          }` as "/indicator/:slug"
         );
       } else if (slideIndex === 2) {
-        localStorage.setItem("currentIndicator", convertFieldName(indicator3));
+        const indiObj = {
+          english: indicator3?.indicator,
+          french: indicator3?.description?.french_indicator_name,
+          portuguese: indicator3?.description?.portuguese_indicator_name,
+        };
+        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${cleanUrlPath(
-            convertFieldName(indicator3).replace(/\//g, "_")
-          )}` as "/indicator/:slug"
+          `/indicator/${
+            indicator3?.indicator &&
+            cleanUrlPath(
+              convertFieldName(indicator3?.indicator).replace(/\//g, "_")
+            )
+          }` as "/indicator/:slug"
         );
       } else if (slideIndex === 3) {
-        localStorage.setItem("currentIndicator", convertFieldName(indicator4));
+        const indiObj = {
+          english: indicator4?.indicator,
+          french: indicator4?.description?.french_indicator_name,
+          portuguese: indicator4?.description?.portuguese_indicator_name,
+        };
+        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${cleanUrlPath(
-            convertFieldName(indicator4).replace(/\//g, "_")
-          )}` as "/indicator/:slug"
+          `/indicator/${
+            indicator4?.indicator &&
+            cleanUrlPath(
+              convertFieldName(indicator4?.indicator).replace(/\//g, "_")
+            )
+          }` as "/indicator/:slug"
         );
       } else if (slideIndex === 4) {
-        localStorage.setItem("currentIndicator", convertFieldName(indicator5));
+        const indiObj = {
+          english: indicator5?.indicator,
+          french: indicator5?.description?.french_indicator_name,
+          portuguese: indicator5?.description?.portuguese_indicator_name,
+        };
+        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${cleanUrlPath(
-            convertFieldName(indicator5).replace(/\//g, "_")
-          )}` as "/indicator/:slug"
+          `/indicator/${
+            indicator5?.indicator &&
+            cleanUrlPath(
+              convertFieldName(indicator5?.indicator).replace(/\//g, "_")
+            )
+          }` as "/indicator/:slug"
         );
       }
     }
@@ -279,21 +317,21 @@ const DataSlider = () => {
                   {/* <p>{t("populationtxt")}</p> */}
                   <p>
                     {locale === "en"
-                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.long_definition?.substr(
                           0,
                           150
                         )
                       : locale === "fr"
-                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.french_long_definition?.substr(
                           0,
                           150
                         )
-                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                      : indiQueryM?.data[0]?.description?.portuguese_long_definition?.substr(
                           0,
                           150
                         )}
-                    {indiQueryM?.data[0]?.description.long_definition.length >=
-                    150
+                    {indiQueryM?.data[0]?.description?.long_definition
+                      ?.length >= 150
                       ? "..."
                       : " "}
                   </p>
@@ -327,20 +365,20 @@ const DataSlider = () => {
                   {/* <p>{t("accessTxt")}</p> */}
                   <p>
                     {locale === "en"
-                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.long_definition?.substr(
                           0,
                           150
                         )
                       : locale === "fr"
-                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.french_long_definition?.substr(
                           0,
                           150
                         )
-                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                      : indiQueryM?.data[0]?.description?.portuguese_long_definition?.substr(
                           0,
                           150
                         )}
-                    {indiQueryM?.data[1]?.description.long_definition.length >
+                    {indiQueryM?.data[1]?.description?.long_definition?.length >
                     150
                       ? "..."
                       : " "}
@@ -375,20 +413,20 @@ const DataSlider = () => {
                   {/* <p>{t("accessTxt")}</p> */}
                   <p>
                     {locale === "en"
-                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.long_definition?.substr(
                           0,
                           150
                         )
                       : locale === "fr"
-                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.french_long_definition?.substr(
                           0,
                           150
                         )
-                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                      : indiQueryM?.data[0]?.description?.portuguese_long_definition?.substr(
                           0,
                           150
                         )}
-                    {indiQueryM?.data[2]?.description.long_definition.length >
+                    {indiQueryM?.data[2]?.description?.long_definition?.length >
                     150
                       ? "..."
                       : " "}
@@ -423,20 +461,20 @@ const DataSlider = () => {
                   {/* <p>{t("accessTxt")}</p> */}
                   <p>
                     {locale === "en"
-                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.long_definition?.substr(
                           0,
                           150
                         )
                       : locale === "fr"
-                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.french_long_definition?.substr(
                           0,
                           150
                         )
-                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                      : indiQueryM?.data[0]?.description?.portuguese_long_definition?.substr(
                           0,
                           150
                         )}
-                    {indiQueryM?.data[3]?.description.long_definition.length >
+                    {indiQueryM?.data[3]?.description?.long_definition?.length >
                     150
                       ? "..."
                       : " "}
@@ -471,20 +509,20 @@ const DataSlider = () => {
                   {/* <p>{t("accessTxt")}</p> */}
                   <p>
                     {locale === "en"
-                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.long_definition?.substr(
                           0,
                           150
                         )
                       : locale === "fr"
-                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                      ? indiQueryM?.data[0]?.description?.french_long_definition?.substr(
                           0,
                           150
                         )
-                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                      : indiQueryM?.data[0]?.description?.portuguese_long_definition?.substr(
                           0,
                           150
                         )}
-                    {indiQueryM?.data[4]?.description.long_definition.length >
+                    {indiQueryM?.data[4]?.description?.long_definition?.length >
                     150
                       ? "..."
                       : " "}

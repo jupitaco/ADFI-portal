@@ -562,55 +562,61 @@ const SingleCountry = () => {
     }
   }, [locale]);
 
-  //console.log("country digital", countryOneDigital);
+  // const indQuery = useQuery({
+  //   queryKey: ["indicatorsGrouped"],
+  //   queryFn: async () =>
+  //     await customPublicRequest
+  //       .get(`adfistreamone/indicators-ids-names/sorted`)
+  //       .then((res: any) => {
+  //         return res?.data;
+  //       }),
+  // });
+  //console.log("indi query", indQuery?.data);
 
-  const indQuery = useQuery({
-    queryKey: ["indicatorsGrouped"],
+  // function combineSubItems(data: any) {
+  //   // Combine all the sub-items into a single array
+  //   const combinedArray = Object.values(data).flat();
+  //   return combinedArray;
+  // }
+
+  const indiQuery = useQuery({
+    queryKey: ["afrFive"],
     queryFn: async () =>
       await customPublicRequest
-        .get(`adfistreamone/indicators-ids-names/sorted`)
+        .get(`/adfistreamone/indicator-search/top-five`)
         .then((res: any) => {
           return res?.data;
         }),
   });
-  //console.log("indi query", indQuery?.data);
-
-  function combineSubItems(data: any) {
-    // Combine all the sub-items into a single array
-    const combinedArray = Object.values(data).flat();
-
-    return combinedArray;
-  }
+  //console.log("indi query", indiQuery?.data);
 
   useEffect(() => {
-    const indicators = indQuery?.data && combineSubItems(indQuery?.data);
-    //console.log("indicators>>>", indicators);
-
-    setIndicatorsList(indicators);
-  }, [indQuery?.data]);
-  //console.log("indicatorsList", indicatorsList);
+    setIndicatorsList(indiQuery?.data);
+  }, [indiQuery?.data]);
 
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
   const router = useRouter();
+
   const indicatorSelect = (indicator: any) => {
-    setIndicatorState({
-      ...indicatorState,
-      title: convertFieldName(indicator).replace(/\//g, "_"),
-    });
-    localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    //alert(convertFieldName(indicator));
+    // setIndicatorState({
+    //   ...indicatorState,
+    //   title: convertFieldName(indicator).replace(/\//g, "_"),
+    // });
+    //localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    console.log("indicator ><", indicator);
+    const indiObj = {
+      english: indicator?.indicator,
+      french: indicator?.description?.french_indicator_name,
+      portuguese: indicator?.description?.portuguese_indicator_name,
+    };
+    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
     router.push(
-      `/indicator/${cleanUrlPath(
-        convertFieldName(indicator).replace(/\//g, "_")
-      )}` as "/indicator/:slug"
+      `/indicator/${
+        indicator?.indicator &&
+        cleanUrlPath(convertFieldName(indicator?.indicator).replace(/\//g, "_"))
+      }` as "/indicator/:slug"
     );
   };
-
-  // countryOneFull &&
-  //   console.log(
-  //     "actual",
-  //     countryOneFull[0]?.groups?.socio_economic_overview.transformed
-  //   );
 
   return (
     <>
@@ -965,13 +971,22 @@ const SingleCountry = () => {
                     {t("explore")}
                   </p>
                   <ul>
-                    {indicatorsList?.slice(0, 10).map((result: any) => (
-                      <li key={result?.english}>
+                    {indicatorsList?.map((result: any) => (
+                      <li key={result?.indicator}>
                         <div
                           style={{ cursor: "pointer" }}
-                          onClick={() => indicatorSelect(result?.english)}
+                          onClick={() => indicatorSelect(result)}
                         >
-                          {result && convertFieldName(result?.[currentLang])}
+                          {/* {result && convertFieldName(result?.[currentLang])} */}
+                          {locale === "en"
+                            ? convertFieldName(result?.indicator)
+                            : locale === "fr"
+                            ? convertFieldName(
+                                result?.description?.french_indicator_name
+                              )
+                            : convertFieldName(
+                                result?.description?.portuguese_indicator_name
+                              )}
                         </div>
                       </li>
                     ))}

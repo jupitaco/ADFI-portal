@@ -748,45 +748,42 @@ function SingleIndicator() {
 
   //console.log("allIndicators", allIndicatorsQuery?.data);
 
-  const indQuery = useQuery({
-    queryKey: ["indicatorsGrouped"],
+  const topQuery = useQuery({
+    queryKey: ["afrFive"],
     queryFn: async () =>
       await customPublicRequest
-        .get(`adfistreamone/indicators-ids-names/sorted`)
+        .get(`/adfistreamone/indicator-search/top-five`)
         .then((res: any) => {
           return res?.data;
         }),
   });
-  //console.log("indi query", indQuery?.data);
-
-  function combineSubItems(data: any) {
-    // Combine all the sub-items into a single array
-    const combinedArray = Object.values(data).flat();
-
-    return combinedArray;
-  }
+  //console.log("indi query", indiQuery?.data);
 
   useEffect(() => {
-    const indicators = indQuery?.data && combineSubItems(indQuery?.data);
-    //console.log("indicators>>>", indicators);
-
-    setIndicatorsList(indicators);
-  }, [indQuery?.data]);
+    setIndicatorsList(topQuery?.data);
+  }, [topQuery?.data]);
   //console.log("indicatorsList", indicatorsList);
 
-  const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
+  //const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
 
   const indicatorSelect = (indicator: any) => {
-    setIndicatorState({
-      ...indicatorState,
-      title: convertFieldName(indicator).replace(/\//g, "_"),
-    });
-    localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    //alert(convertFieldName(indicator));
+    // setIndicatorState({
+    //   ...indicatorState,
+    //   title: convertFieldName(indicator).replace(/\//g, "_"),
+    // });
+    //localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    console.log("indicator ><", indicator);
+    const indiObj = {
+      english: indicator?.indicator,
+      french: indicator?.description?.french_indicator_name,
+      portuguese: indicator?.description?.portuguese_indicator_name,
+    };
+    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
     router.push(
-      `/indicator/${cleanUrlPath(
-        convertFieldName(indicator).replace(/\//g, "_")
-      )}` as "/indicator/:slug"
+      `/indicator/${
+        indicator?.indicator &&
+        cleanUrlPath(convertFieldName(indicator?.indicator).replace(/\//g, "_"))
+      }` as "/indicator/:slug"
     );
   };
 
@@ -1241,9 +1238,17 @@ function SingleIndicator() {
                     <li key={result?.english}>
                       <div
                         style={{ cursor: "pointer" }}
-                        onClick={() => indicatorSelect(result?.english)}
+                        onClick={() => indicatorSelect(result)}
                       >
-                        {result && convertFieldName(result?.[currentLang])}
+                        {locale === "en"
+                          ? convertFieldName(result?.indicator)
+                          : locale === "fr"
+                          ? convertFieldName(
+                              result?.description?.french_indicator_name
+                            )
+                          : convertFieldName(
+                              result?.description?.portuguese_indicator_name
+                            )}
                       </div>
                     </li>
                   ))}
