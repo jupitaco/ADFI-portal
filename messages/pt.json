@@ -225,6 +225,11 @@
     "policy": "Politique et réglementation",
     "products": "Produtos digitais e inovações"
   },
+  "DataOverview": {
+    "ind": "Índices",
+    "surv": "Dados do Inquérito",
+    "Admin": "Dados Administrativos"
+  },
   "Case studies": {
     "title": "Estudos de Casos e Relatórios",
     "subtitle": "Todos os relatórios, guias, estudos de caso para todos os perfis de países e respectivos autores podem ser consultados",

@@ -171,7 +171,7 @@ export function convertFieldName(machineName: string): string {
         : machineName;
 
     throw new TypeError(
-      `Input must be a string. Received: ${readableInput} (${typeof machineName})`
+      `Input must be a string. Received: ${machineName} ${readableInput} (${typeof machineName})`
     );
   }
   return (

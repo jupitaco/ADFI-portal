@@ -1,0 +1,24 @@
+"use client";
+import { handleScroll } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import React from "react";
+
+const TabBtns = ({ data }: any) => {
+  const t = useTranslations("HowtoGuide");
+  return (
+    <>
+      {data?.map((tab: any, i: number) => (
+        <a
+          key={tab.id}
+          href={tab.id}
+          className="border border-grayish-200 bg-grayish-150 p-2"
+          onClick={(e) => handleScroll(e, tab.id)}
+        >
+          {t(`tabs.${i}.title`)}
+        </a>
+      ))}
+    </>
+  );
+};
+
+export default TabBtns;

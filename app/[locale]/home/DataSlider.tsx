@@ -17,7 +17,7 @@ import {
 } from "../utils/format";
 import MainLineChart from "./charts/LineChart";
 //import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 
 const DataSlider = () => {
@@ -222,6 +222,7 @@ const DataSlider = () => {
   };
 
   const t = useTranslations("Homepage");
+  const locale = useLocale();
 
   return (
     <div className={style.exploreBox}>
@@ -262,13 +263,35 @@ const DataSlider = () => {
               {indiQueryM?.data && (
                 <div className={style.indicatorTxt}>
                   {/* <h3>{t("population")}</h3> */}
-                  <h3>{convertFieldName(indiQueryM?.data[0]?.indicator)}</h3>
+                  <h3>
+                    {locale === "en"
+                      ? convertFieldName(indiQueryM?.data[0]?.indicator || " ")
+                      : locale === "fr"
+                      ? convertFieldName(
+                          indiQueryM?.data[0]?.description
+                            ?.french_indicator_name || " "
+                        )
+                      : convertFieldName(
+                          indiQueryM?.data[0]?.description
+                            ?.portuguese_indicator_name || " "
+                        )}
+                  </h3>
                   {/* <p>{t("populationtxt")}</p> */}
                   <p>
-                    {indiQueryM?.data[0]?.description.long_definition.substr(
-                      0,
-                      150
-                    )}
+                    {locale === "en"
+                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                          0,
+                          150
+                        )
+                      : locale === "fr"
+                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                          0,
+                          150
+                        )
+                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                          0,
+                          150
+                        )}
                     {indiQueryM?.data[0]?.description.long_definition.length >=
                     150
                       ? "..."
@@ -288,13 +311,35 @@ const DataSlider = () => {
                 )}
               {indiQueryM?.data && (
                 <div className={style.indicatorTxt}>
-                  <h3>{convertFieldName(indiQueryM?.data[1]?.indicator)}</h3>
+                  <h3>
+                    {locale === "en"
+                      ? convertFieldName(indiQueryM?.data[1]?.indicator || " ")
+                      : locale === "fr"
+                      ? convertFieldName(
+                          indiQueryM?.data[1]?.description
+                            ?.french_indicator_name || " "
+                        )
+                      : convertFieldName(
+                          indiQueryM?.data[1]?.description
+                            ?.portuguese_indicator_name || " "
+                        )}
+                  </h3>
                   {/* <p>{t("accessTxt")}</p> */}
                   <p>
-                    {indiQueryM?.data[1]?.description.long_definition.substr(
-                      0,
-                      150
-                    )}
+                    {locale === "en"
+                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                          0,
+                          150
+                        )
+                      : locale === "fr"
+                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                          0,
+                          150
+                        )
+                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                          0,
+                          150
+                        )}
                     {indiQueryM?.data[1]?.description.long_definition.length >
                     150
                       ? "..."
@@ -314,13 +359,35 @@ const DataSlider = () => {
                 )}
               {indiQueryM?.data && (
                 <div className={style.indicatorTxt}>
-                  <h3>{convertFieldName(indiQueryM?.data[2]?.indicator)}</h3>
+                  <h3>
+                    {locale === "en"
+                      ? convertFieldName(indiQueryM?.data[2]?.indicator || " ")
+                      : locale === "fr"
+                      ? convertFieldName(
+                          indiQueryM?.data[2]?.description
+                            ?.french_indicator_name || " "
+                        )
+                      : convertFieldName(
+                          indiQueryM?.data[2]?.description
+                            ?.portuguese_indicator_name || " "
+                        )}
+                  </h3>
                   {/* <p>{t("accessTxt")}</p> */}
                   <p>
-                    {indiQueryM?.data[2]?.description.long_definition.substr(
-                      0,
-                      150
-                    )}
+                    {locale === "en"
+                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                          0,
+                          150
+                        )
+                      : locale === "fr"
+                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                          0,
+                          150
+                        )
+                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                          0,
+                          150
+                        )}
                     {indiQueryM?.data[2]?.description.long_definition.length >
                     150
                       ? "..."
@@ -340,13 +407,35 @@ const DataSlider = () => {
                 )}
               {indiQueryM?.data && (
                 <div className={style.indicatorTxt}>
-                  <h3>{convertFieldName(indiQueryM?.data[3]?.indicator)}</h3>
+                  <h3>
+                    {locale === "en"
+                      ? convertFieldName(indiQueryM?.data[3]?.indicator || " ")
+                      : locale === "fr"
+                      ? convertFieldName(
+                          indiQueryM?.data[3]?.description
+                            ?.french_indicator_name || " "
+                        )
+                      : convertFieldName(
+                          indiQueryM?.data[3]?.description
+                            ?.portuguese_indicator_name || " "
+                        )}
+                  </h3>
                   {/* <p>{t("accessTxt")}</p> */}
                   <p>
-                    {indiQueryM?.data[3]?.description.long_definition.substr(
-                      0,
-                      150
-                    )}
+                    {locale === "en"
+                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                          0,
+                          150
+                        )
+                      : locale === "fr"
+                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                          0,
+                          150
+                        )
+                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                          0,
+                          150
+                        )}
                     {indiQueryM?.data[3]?.description.long_definition.length >
                     150
                       ? "..."
@@ -366,13 +455,35 @@ const DataSlider = () => {
                 )}
               {indiQueryM?.data && (
                 <div className={style.indicatorTxt}>
-                  <h3>{convertFieldName(indiQueryM?.data[4]?.indicator)}</h3>
+                  <h3>
+                    {locale === "en"
+                      ? convertFieldName(indiQueryM?.data[4]?.indicator || " ")
+                      : locale === "fr"
+                      ? convertFieldName(
+                          indiQueryM?.data[4]?.description
+                            ?.french_indicator_name || " "
+                        )
+                      : convertFieldName(
+                          indiQueryM?.data[4]?.description
+                            ?.portuguese_indicator_name || " "
+                        )}
+                  </h3>
                   {/* <p>{t("accessTxt")}</p> */}
                   <p>
-                    {indiQueryM?.data[4]?.description.long_definition.substr(
-                      0,
-                      150
-                    )}
+                    {locale === "en"
+                      ? indiQueryM?.data[0]?.description.long_definition.substr(
+                          0,
+                          150
+                        )
+                      : locale === "fr"
+                      ? indiQueryM?.data[0]?.description.french_long_definition.substr(
+                          0,
+                          150
+                        )
+                      : indiQueryM?.data[0]?.description.portuguese_long_definition.substr(
+                          0,
+                          150
+                        )}
                     {indiQueryM?.data[4]?.description.long_definition.length >
                     150
                       ? "..."

@@ -86,10 +86,12 @@ interface Props {
 }
 
 function SingleIndicator() {
+  const c = useTranslations("SingleCountry");
+  const t = useTranslations("SingleIndicator");
+  const g = useTranslations("General");
+
   const [tags, setTags] = useState<any>([]);
-  const [placeText, setPlaceText] = useState(
-    "Search and compare indicators across Africa, between countries, and more"
-  );
+  const [placeText, setPlaceText] = useState(t("placeText"));
   const [location, setLocation] = useState<any>("Nigeria");
   const [locations, setLocations] = useState<any>([]);
   const [addLocation, setAddLocation] = useState<any>(0);
@@ -113,9 +115,6 @@ function SingleIndicator() {
   const [procTableData, setProcTableData] = useState<any[]>([]);
   const [mapYear, setMapYear] = useState(2010);
   const [barYear, setBarYear] = useState(2022);
-  const c = useTranslations("SingleCountry");
-  const t = useTranslations("SingleIndicator");
-  const g = useTranslations("General");
 
   const chartRef = useRef<any>(null);
 
@@ -602,7 +601,7 @@ function SingleIndicator() {
   useEffect(() => {
     setIndicatorInfo(indicatorInfoQuery?.data || "");
   }, [indicatorInfoQuery?.data]);
-  //console.log("indi info", indicatorInfo);
+  console.log("indi info <<", indicatorInfo);
   const handleClose = () => {
     setCurrentModal("none");
   };
@@ -840,16 +839,20 @@ function SingleIndicator() {
                   {/* {countryOneTitle}
                   {secondCountry !== "" ? ", " + secondCountry : ""} */}
                 </h2>
-                <p>
-                  {indicatorInfo?.input_metric_short_def
-                    ? indicatorInfo.input_metric_short_def
-                    : ""}
-
-                  {indicatorInfo &&
-                  indicatorInfo.input_metric_short_def?.length > 200
-                    ? "..."
-                    : ""}
-                </p>
+                {indicatorInfo?.input_metric_short_def && (
+                  <p>
+                    {locale === "en"
+                      ? indicatorInfo.input_metric_short_def
+                      : locale === "fr"
+                      ? indicatorInfo.french_long_definition.substr(0, 70) +
+                        "..."
+                      : indicatorInfo.portuguese_long_definition.substr(0, 70) +
+                        "..."}
+                    {indicatorInfo.input_metric_short_def?.length > 200
+                      ? "..."
+                      : ""}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -1018,9 +1021,9 @@ function SingleIndicator() {
                                 <Slider.Thumb className="block h-4 w-4 rounded-full border bg-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
                               </Slider.Root>
 
-                              <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
+                              {/* <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
                                 <p>2023</p>
-                              </div>
+                              </div> */}
                             </div>
                           </div>
                         </div>

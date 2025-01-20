@@ -228,6 +228,11 @@
     "policy": "Policy and Regulation",
     "products": "Digital Products and Innovations"
   },
+  "DataOverview": {
+    "ind": "Indices",
+    "surv": "Survey Data",
+    "Admin": "Administrative Data"
+  },
   "Case studies": {
     "title": "Case studies & reports",
     "subtitle": "All reports, guides, case studies for all country profiles and their authors are found ",

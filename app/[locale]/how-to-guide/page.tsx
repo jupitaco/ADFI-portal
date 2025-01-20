@@ -7,6 +7,7 @@ import PageTabBtns from "../components/PageTabBtns";
 import ShowScroll from "../components/ShowScroll";
 import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
+import TabBtns from "./Tabs";
 
 const tabData = [
   {
@@ -54,6 +55,7 @@ export default function page() {
 
   const t = useTranslations("HowtoGuide");
   const g = useTranslations("General");
+  const c = useTranslations("SingleCountry");
 
   return (
     <main className="mt-24 text-pryColor">
@@ -76,7 +78,7 @@ export default function page() {
       <section className="container py-10  ">
         <h5 className="text-xl font-medium text-pryColor">{g("pageGuide")}</h5>
         <div className="space-x-2 my-5">
-          <PageTabBtns data={tabData} />
+          <TabBtns data={tabData} />
         </div>
         <hr className="text-grayish-150" />
 
@@ -176,23 +178,23 @@ export default function page() {
           </h3>
           <ul className="my-5 flex items-center gap-2 text-xs">
             <li className="border border-grayish-200 bg-grayish-150 p-2">
-              Socio-Economic Overview
+              {c("socio")}
             </li>
             <li className="border border-grayish-200 bg-grayish-150 p-2">
-              Digital Infrastructure
+              {c("dig")}
             </li>
 
             <li className="border border-grayish-200 bg-grayish-150 p-2">
-              Financial Inclusion
+              {c("fin")}
             </li>
-            <li className="border border-grayish-200 bg-grayish-150 p-2">
+            {/* <li className="border border-grayish-200 bg-grayish-150 p-2">
               Payments
+            </li> */}
+            <li className="border border-grayish-200 bg-grayish-150 p-2">
+              {c("pol")}
             </li>
             <li className="border border-grayish-200 bg-grayish-150 p-2">
-              Policy & Regulations
-            </li>
-            <li className="border border-grayish-200 bg-grayish-150 p-2">
-              MSME Development
+              {c("msm")}
             </li>
           </ul>
           <p>{t("indicatorTxt")}</p>

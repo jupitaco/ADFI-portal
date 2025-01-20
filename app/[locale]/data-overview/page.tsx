@@ -4,7 +4,7 @@ import Image from "next/image";
 import styles from "./overview.module.scss";
 //import Link from "next/link";
 import AccordionComponent from "@/components/ui/AccordionComponent";
-import { dataToLookFor, sourceDBData } from "@/lib/constants";
+//import { dataToLookFor, sourceDBData } from "@/lib/constants";
 import Map from "./Map";
 import PageTabBtns from "../components/PageTabBtns";
 import ShowScroll from "../components/ShowScroll";
@@ -30,6 +30,7 @@ const tabData = [
 export default function page() {
   const [pageData, setPageData] = useState<any>(null);
   const g = useTranslations("General");
+  const t = useTranslations("DataOverview");
   const locale = useLocale();
 
   const endpoint = `jsonapi/node/data_overview_page_english`;
@@ -70,7 +71,7 @@ export default function page() {
   const dataToLookFor: any = [
     {
       id: 1,
-      question: "Indices",
+      question: t("ind"),
       answer: (
         <div
           className={styles.bMap}
@@ -82,7 +83,7 @@ export default function page() {
     },
     {
       id: 2,
-      question: "Survey Data",
+      question: t("surv"),
       answer: (
         <div
           className={styles.bMap}
@@ -94,7 +95,7 @@ export default function page() {
     },
     {
       id: 3,
-      question: "Administrative Data",
+      question: t("Admin"),
       answer: (
         <div
           className={styles.bMap}

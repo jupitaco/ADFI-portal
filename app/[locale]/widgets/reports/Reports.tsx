@@ -16,6 +16,7 @@ const Reports = ({ data, isLoading }: any) => {
     //do something
   };
   const t = useTranslations("ReportsWidget");
+  const c = useTranslations("Case studies");
   return (
     <>
       <div className={style.container}>
@@ -70,7 +71,7 @@ const Reports = ({ data, isLoading }: any) => {
                     <div className={style.reBtns}>
                       <button className={style.viewBtn}>
                         <a target="_blank" href={siteUrl + report?.file}>
-                          View report
+                          {c("view")}
                         </a>
                       </button>
                       <a target="_blank" href={siteUrl + report?.file}>
@@ -84,7 +85,7 @@ const Reports = ({ data, isLoading }: any) => {
                             src={download}
                             alt="download"
                           />
-                          Download
+                          {c("download")}
                         </button>
                       </a>
                     </div>
