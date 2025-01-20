@@ -220,6 +220,23 @@
     "value": "Valeur",
     "labels": "Étiquettes du graphique"
   },
+  "ShareModal": {
+    "title": "Partager le graphique en tant que widget",
+    "embed": "Code d'intégration",
+    "copyCode": "Copier le code",
+    "copyLink": "Copier le lien pour partager le graphique",
+    "copied": "Copié"
+  },
+  "DetailsModal": {
+    "source": "Source",
+    "license": "License",
+    "agg": "Méthode d'agrégation",
+    "limits": "Limitations et attentes",
+    "longDef": "Définition longue",
+    "shortDef": "Définition courte",
+    "period": "Périodicité",
+    "method": "Concept statistique et méthodologie"
+  },
   "About": {
     "infra": "Infrastructure numérique",
     "policy": "Politiques et réglementations",

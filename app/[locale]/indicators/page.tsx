@@ -47,19 +47,22 @@ const Indicators = () => {
           return res?.data;
         }),
   });
-  console.log("indi query", indQuery?.data);
+  //console.log("indi query", indQuery?.data);
+  //console.log("data", indQuery?.data?.socio_economic_overview);
 
   const indicatorSelect = (indicator: any) => {
-    setIndicatorState({
-      ...indicatorState,
-      title: convertFieldName(indicator).replace(/\//g, "_"),
-    });
-    localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    //alert(convertFieldName(indicator));
+    // setIndicatorState({
+    //   ...indicatorState,
+    //   title: convertFieldName(indicator).replace(/\//g, "_"),
+    // });
+    //localStorage.setItem("currentIndicator", convertFieldName(indicator));
+    console.log("indicator ><", indicator);
+    localStorage.setItem("currentIndicator", JSON.stringify(indicator));
     router.push(
-      `/indicator/${cleanUrlPath(
-        convertFieldName(indicator).replace(/\//g, "_")
-      )}` as "/indicator/:slug"
+      `/indicator/${
+        indicator?.english &&
+        cleanUrlPath(convertFieldName(indicator?.english).replace(/\//g, "_"))
+      }` as "/indicator/:slug"
     );
   };
 
@@ -188,7 +191,7 @@ const Indicators = () => {
                       indQuery?.data?.financial_inclusion.map((indi: any) => (
                         <div
                           key={indi?.english}
-                          onClick={() => indicatorSelect(indi?.english)}
+                          onClick={() => indicatorSelect(indi)}
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
                         </div>
@@ -208,7 +211,7 @@ const Indicators = () => {
                         (indi: any) => (
                           <div
                             key={indi?.english}
-                            onClick={() => indicatorSelect(indi?.english)}
+                            onClick={() => indicatorSelect(indi)}
                           >
                             <p>
                               {indi && convertFieldName(indi?.[currentLang])}
@@ -230,7 +233,7 @@ const Indicators = () => {
                       indQuery?.data?.policy_and_regulation.map((indi: any) => (
                         <div
                           key={indi?.english}
-                          onClick={() => indicatorSelect(indi?.english)}
+                          onClick={() => indicatorSelect(indi)}
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
                         </div>
@@ -249,7 +252,7 @@ const Indicators = () => {
                       indQuery?.data?.msme_development.map((indi: any) => (
                         <div
                           key={indi?.english}
-                          onClick={() => indicatorSelect(indi?.english)}
+                          onClick={() => indicatorSelect(indi)}
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
                         </div>
@@ -269,7 +272,7 @@ const Indicators = () => {
                         (indi: any) => (
                           <div
                             key={indi?.english}
-                            onClick={() => indicatorSelect(indi?.english)}
+                            onClick={() => indicatorSelect(indi)}
                           >
                             <p>
                               {indi && convertFieldName(indi?.[currentLang])}

@@ -223,6 +223,23 @@
     "value": "Value",
     "labels": "Chart labels"
   },
+  "ShareModal": {
+    "title": "Share chart as a widget",
+    "embed": "Embed code",
+    "copyCode": "Copy code",
+    "copyLink": "Copy link to share chart",
+    "copied": "Copied"
+  },
+  "DetailsModal": {
+    "source": "Source",
+    "license": "License",
+    "agg": "Aggregation method",
+    "limits": "Limitations and expectations",
+    "longDef": "Long definition",
+    "shortDef": "Short definition",
+    "period": "Periodicity",
+    "method": "Statistical concept and methodology"
+  },
   "About": {
     "infra": "Digital Infrastructure",
     "policy": "Policy and Regulation",

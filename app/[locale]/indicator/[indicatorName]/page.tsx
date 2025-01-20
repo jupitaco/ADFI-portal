@@ -16,6 +16,7 @@ import {
   removePercentage,
   repParenthesis,
   reverseConvertedFieldnames,
+  reverseUnderscores,
   underscores,
 } from "@/app/[locale]/utils/format";
 import {
@@ -136,11 +137,14 @@ function SingleIndicator() {
 
   const router = useRouter();
 
-  //const IndicatorTitle = indicatorState?.title;
-  const IndicatorTitle =
+  const Indicator: any =
     typeof window !== "undefined"
       ? localStorage.getItem("currentIndicator")
-      : " ";
+      : null;
+  const indParsed = JSON.parse(Indicator);
+  const IndicatorTitle = indParsed?.english;
+  const IndicatorTitlefr = indParsed?.french;
+  const IndicatorTitlept = indParsed?.portuguese;
   // console.log("IndicatorTitle", IndicatorTitle);
 
   useEffect(() => {
@@ -148,9 +152,7 @@ function SingleIndicator() {
       const convIndicatorName = underscores(IndicatorTitle);
       const encode = encodeURIComponent(convIndicatorName);
       const rep = repParenthesis(encode);
-      // console.log("co", convIndicatorName);
-      // console.log("encode", encode);
-      // console.log("encoded rep", rep);
+
       setIndicatorParam(rep === "population" ? "Population" : rep);
     }
   }, [IndicatorTitle]);
@@ -464,7 +466,7 @@ function SingleIndicator() {
       };
     });
   }
-  //console.log("locations", locations);
+  console.log("locations ch", locations);
 
   const chartObj = {
     indicatorName: IndicatorTitle
@@ -792,7 +794,19 @@ function SingleIndicator() {
       <AnimatePresence mode="wait">
         {currentModal === "Details" ? (
           <Details
-            currentIndicator={capitalizeFirstLetter(IndicatorTitle || "")}
+            currentIndicator={
+              locale === "en"
+                ? capitalizeFirstLetter(
+                    reverseUnderscores(IndicatorTitle || "")
+                  )
+                : locale === "fr"
+                ? capitalizeFirstLetter(
+                    reverseUnderscores(IndicatorTitlefr || "")
+                  )
+                : capitalizeFirstLetter(
+                    reverseUnderscores(IndicatorTitlept || "")
+                  )
+            }
             indicatorInfo={indicatorInfo}
             handleClose={handleClose}
           />
@@ -800,7 +814,19 @@ function SingleIndicator() {
           <ShareModal
             currentChart={currentChart}
             chartData={chartData}
-            currentIndicator={capitalizeFirstLetter(IndicatorTitle || "")}
+            currentIndicator={
+              locale === "en"
+                ? capitalizeFirstLetter(
+                    reverseUnderscores(IndicatorTitle || "")
+                  )
+                : locale === "fr"
+                ? capitalizeFirstLetter(
+                    reverseUnderscores(IndicatorTitlefr || "")
+                  )
+                : capitalizeFirstLetter(
+                    reverseUnderscores(IndicatorTitlept || "")
+                  )
+            }
             handleClose={handleClose}
             location={location}
             param={param}
@@ -816,7 +842,19 @@ function SingleIndicator() {
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
               <SearchMultiTagInput
-                currentCountry={capitalizeFirstLetter(IndicatorTitle || "")}
+                currentCountry={
+                  locale === "en"
+                    ? capitalizeFirstLetter(
+                        reverseUnderscores(IndicatorTitle || "")
+                      )
+                    : locale === "fr"
+                    ? capitalizeFirstLetter(
+                        reverseUnderscores(IndicatorTitlefr || "")
+                      )
+                    : capitalizeFirstLetter(
+                        reverseUnderscores(IndicatorTitlept || "")
+                      )
+                }
                 tags={tags}
                 setTags={setTags}
                 locations={locations}
@@ -835,7 +873,17 @@ function SingleIndicator() {
             <div className={style.title}>
               <div>
                 <h2>
-                  {capitalizeFirstLetter(IndicatorTitle || "")}
+                  {locale === "en"
+                    ? capitalizeFirstLetter(
+                        reverseUnderscores(IndicatorTitle || "")
+                      )
+                    : locale === "fr"
+                    ? capitalizeFirstLetter(
+                        reverseUnderscores(IndicatorTitlefr || "")
+                      )
+                    : capitalizeFirstLetter(
+                        reverseUnderscores(IndicatorTitlept || "")
+                      )}
                   {/* {countryOneTitle}
                   {secondCountry !== "" ? ", " + secondCountry : ""} */}
                 </h2>

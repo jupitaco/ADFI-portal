@@ -20,6 +20,7 @@ import {
 } from "react-share";
 
 import LogoC from "./logo.png";
+import { useTranslations } from "next-intl";
 
 const overlayFunc = {
   hidden: {
@@ -68,6 +69,9 @@ const Share = (props: any) => {
   const [copy1, setCopy1] = useState(false);
   const [copy2, setCopy2] = useState(false);
   const [iframeCode, setIframeCode] = useState<any>("");
+
+  const g = useTranslations("General");
+  const t = useTranslations("ShareModal");
   const copyToClipboard = async (text: string): Promise<boolean> => {
     try {
       await navigator.clipboard.writeText(text);
@@ -129,7 +133,7 @@ const Share = (props: any) => {
           ref={props?.ref}
         >
           <div className={style.top}>
-            <h3>Share chart as a widget</h3>
+            <h3>{t("title")}</h3>
             <Image onClick={props?.handleClose} src={Close} alt="close" />
           </div>
           <div className={style.shareContent}>
@@ -166,7 +170,7 @@ const Share = (props: any) => {
 
           <div className={style.shareBox}>
             <div className={style.shareTop}>
-              <p className={style.embedTxt}>Embed code</p>
+              <p className={style.embedTxt}>{t("embed")}</p>
               <div
                 className={style.copy}
                 onClick={() => iframeCode && handleCopy("copy1")}
@@ -192,9 +196,9 @@ const Share = (props: any) => {
                   />
                 </svg>
 
-                <p className="text-xs">Copy code</p>
+                <p className="text-xs">{t("copyCode")}</p>
               </div>
-              {copy1 && <div className={style.copied}>Copied</div>}
+              {copy1 && <div className={style.copied}>{t("copied")}</div>}
             </div>
             <div className={style.embedBx}>{iframeCode}</div>
             <div className={style.shareSocial}>
@@ -226,9 +230,9 @@ const Share = (props: any) => {
                   className="text-xs text-pryColor cursor-pointer"
                   onClick={() => handleCopy("copy2")}
                 >
-                  Copy link to share chart
+                  {t("copyLink")}
                 </p>
-                {copy2 && <div className={style.copied2}>Copied</div>}
+                {copy2 && <div className={style.copied2}>{t("copied")}</div>}
               </div>
               <div className={style.icons}>
                 <LinkedinShareButton
