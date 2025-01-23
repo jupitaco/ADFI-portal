@@ -75,7 +75,7 @@ const Footer = () => {
     },
     {
       name: "Digital Products and Innovations",
-      path: "https://www.adfi.org/digital-infrastructure",
+      path: "https://www.adfi.org/digital-products-and-innovation",
     },
     {
       name: "Capacity Building",

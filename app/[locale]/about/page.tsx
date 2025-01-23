@@ -45,20 +45,19 @@ export default function page() {
   });
   console.log("aboutQuery", aboutQuery?.data?.data);
 
-  useEffect(() => {
-    document.querySelectorAll("a").forEach((link) => {
-      link.setAttribute("target", "_blank");
-    });
-    // const links = document.querySelectorAll("a"); // Select all <a> tags in the DOM
-    // links.forEach((link) => {
-    //   console.log("link?", link);
-
-    //   if (!link.target) {
-    //     link.setAttribute("target", "_blank"); // Add target="_blank" if not already set
-    //     link.setAttribute("rel", "noopener noreferrer"); // Add security attributes for external links
-    //   }
-    // });
-  }, [aboutQuery?.data?.data]);
+  // useEffect(() => {
+  //   // document.querySelectorAll("a").forEach((link) => {
+  //   //   link.setAttribute("target", "_blank");
+  //   // });
+  //   // const links = document.querySelectorAll("a"); // Select all <a> tags in the DOM
+  //   // links.forEach((link) => {
+  //   //   console.log("link?", link);
+  //   //   if (!link.target) {
+  //   //     link.setAttribute("target", "_blank"); // Add target="_blank" if not already set
+  //   //     link.setAttribute("rel", "noopener noreferrer"); // Add security attributes for external links
+  //   //   }
+  //   // });
+  // }, [aboutQuery?.data?.data]);
 
   function setAboutDataByLocale(data: any) {
     // Find the correct data based on locale

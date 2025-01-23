@@ -65,21 +65,38 @@ const Indicators = () => {
       }` as "/indicator/:slug"
     );
   };
+  const indicatorSelect2 = (indicator: any) => {
+    // console.log("indicator ><", indicator);
+    setSearchQuery("");
+    const indiObj = {
+      english: indicator?.translations?.en,
+      french: indicator?.translations?.fr,
+      portuguese: indicator?.translations?.pt,
+    };
+    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
+    router.push(
+      `/indicator/${
+        indicator?.translations &&
+        cleanUrlPath(
+          convertFieldName(indicator?.translations?.en).replace(/\//g, "_")
+        )
+      }` as "/indicator/:slug"
+    );
+  };
 
   const searchIndicatorQuery = useQuery({
-    queryKey: ["payment", searchQuery.length >= 3],
+    queryKey: ["indicatorsSearch", searchQuery.length],
     queryFn: async () =>
-      await customPublicRequest
-        .get(
-          `/drupalconnection/indicators/all-groups/search/former/process-data?keyword=${searchQuery}&title=Africa`
-        )
-        .then((res: any) => {
-          return res?.data;
-        }),
+      await customPublicRequest(
+        `adfistreamone/indicator/wildcard/search?query=${searchQuery}`
+      ).then((res: any) => {
+        return res?.data;
+      }),
+    enabled: searchQuery.length >= 3,
   });
 
-  // searchQuery.length >= 3 &&
-  //   console.log("searchIndicatorQuery", searchIndicatorQuery?.data);
+  searchQuery.length >= 3 &&
+    console.log("searchIndicatorQuery", searchIndicatorQuery?.data);
 
   const locale = useLocale();
 
@@ -287,7 +304,23 @@ const Indicators = () => {
           ) : (
             <div className={style.indicatorGroup}>
               <div className={style.indicators}>
-                {searchIndicatorQuery?.data &&
+                {searchIndicatorQuery?.data.length >= 1 &&
+                  searchIndicatorQuery?.data.map((indi: any) => (
+                    <div
+                      key={indi?.indicatorName}
+                      onClick={() => indicatorSelect2(indi)}
+                    >
+                      <p>
+                        {locale === "en"
+                          ? convertFieldName(indi?.translations.en)
+                          : locale === "fr"
+                          ? convertFieldName(indi?.translations.fr)
+                          : convertFieldName(indi?.translations.pt)}
+                      </p>
+                      {/* indi && convertFieldName(indi?.[currentLang]) */}
+                    </div>
+                  ))}
+                {/* {searchIndicatorQuery?.data &&
                 Object.keys(searchIndicatorQuery?.data).length !== 0 ? (
                   Object.entries(searchIndicatorQuery?.data).map(
                     ([key]: any) => (
@@ -300,7 +333,7 @@ const Indicators = () => {
                   )
                 ) : (
                   <p>No results found</p>
-                )}
+                )} */}
               </div>
             </div>
           )}

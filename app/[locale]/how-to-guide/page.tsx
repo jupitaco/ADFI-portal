@@ -87,7 +87,17 @@ export default function page() {
             {t("started")}
           </h3>
           <ul className="list-disc pl-5 space-y-3 mt-5">
-            {Array.from({ length: 2 }, (_, index) => (
+            <li>
+              {t("startedOne")}{" "}
+              <a
+                className="cursor text-darkGreen underline"
+                href="https://adfi.vercel.app/"
+              >
+                https://adfi.vercel.app/
+              </a>{" "}
+              {t("startedOneB")}
+            </li>
+            {Array.from({ length: 1 }, (_, index) => (
               <li key={index}>{t(`startedItems.${index}`)}</li>
             ))}
           </ul>
