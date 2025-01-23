@@ -59,10 +59,10 @@ const Footer = () => {
     //   name: "FAQs",
     //   path: "/faqs",
     // },
-    {
-      name: "How-to Guide",
-      path: "/how-to-guide",
-    },
+    // {
+    //   name: "How-to Guide",
+    //   path: "/how-to-guide",
+    // },
   ];
   const workLinks = [
     {
@@ -199,6 +199,9 @@ const Footer = () => {
                       </a>
                     </li>
                   ))}
+                  <Link href={"/how-to-guide" as "/"}>
+                    <li>How-to Guide</li>
+                  </Link>
                 </ul>
               </div>
               <div className={style.infoBox}>

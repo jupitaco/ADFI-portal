@@ -197,8 +197,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   );
 
   const xGridLines = Array.from(
-    { length: 8 },
-    (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 7)
+    { length: 12 }, // Use 7 to revert
+    (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 10) // USE 7 or 8 to revert
   );
 
   const handleYearRangeChange = (data: RegionData[]) => {
@@ -404,7 +404,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                               }}
                             >
                               <rect
-                                x={0}
+                                x={-10}
                                 y={-10}
                                 width={80} // You can make this dynamic if needed
                                 height={30} // You can make this dynamic if needed
@@ -416,7 +416,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                                 }} // Optional: adds a smooth transition for resizing
                               />
                               <text
-                                x={40}
+                                x={30}
                                 y={9}
                                 textAnchor="middle"
                                 fill={region.color}
