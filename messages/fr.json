@@ -337,9 +337,10 @@
     ],
     "started": "Commencer",
     "startedItems": [
-      "Accéder au portail : Visitez [URL du portail] pour commencer votre exploration.",
       "Familiarisez-vous : Prenez le temps d'examiner la présentation du portail et les options de navigation."
     ],
+    "startedOne": "Accéder au portail : Visitez",
+    "startedOneB": "pour commencer votre exploration.",
     "keyFeats": " Principales caractéristiques et comment les utiliser",
     "keyFeatsItems": {
       "0": "Barre de recherche",

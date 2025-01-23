@@ -201,6 +201,7 @@ const Header = () => {
       ).then((res: any) => {
         return res?.data;
       }),
+    enabled: searchQuery.length > 3,
   });
 
   const filterCountries = (countries: string[]) => {

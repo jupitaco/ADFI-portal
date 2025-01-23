@@ -340,10 +340,11 @@
       }
     ],
     "started": "Getting started",
-    "startedItems": {
-      "0": "Access the Portal: Visit [Portal URL] to begin your exploration.",
-      "1": "Familiarise Yourself: Take a moment to review the portal's layout and navigation options."
-    },
+    "startedItems": [
+      "Familiarise Yourself: Take a moment to review the portal's layout and navigation options."
+    ],
+    "startedOne": "Access the Portal: Visit ",
+    "startedOneB": "to begin your exploration.",
     "keyFeats": "Key features and how to use them",
     "keyFeatsItems": {
       "0": "Search bar",
