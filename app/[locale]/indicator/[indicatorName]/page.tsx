@@ -515,9 +515,6 @@ function SingleIndicator() {
     },
   });
 
-  const prevLocationsLength = useRef(locations.length);
-  const prevTagsLength = useRef(tags.length);
-
   useEffect(() => {
     // if (
     //   tags.length > prevTagsLength.current &&
@@ -676,10 +673,34 @@ function SingleIndicator() {
     "Central Republic African",
   ];
 
+  const quickSort: any = (data: any) => {
+    if (data.length <= 1) {
+      return data; // Base case: an array of 0 or 1 element is already sorted
+    }
+
+    const pivot = data[data.length - 1]; // Choose the last element as the pivot
+    const left = []; // Array for elements less than the pivot
+    const right = []; // Array for elements greater than or equal to the pivot
+
+    for (let i = 0; i < data.length - 1; i++) {
+      const item = data[i];
+      if (item.fieldName.toLowerCase() < pivot.fieldName.toLowerCase()) {
+        left.push(item);
+      } else {
+        right.push(item);
+      }
+    }
+
+    // Recursively sort and combine
+    return [...quickSort(left), pivot, ...quickSort(right)];
+  };
+
   useEffect(() => {
     const transformedData = transformData(tableQuery?.data, excludedCountries);
     //console.log("new transform", transformedData);
-    setProcTableData(transformedData);
+    // console.log("transformedData", transformedData);
+
+    setProcTableData(quickSort(transformedData));
   }, [tableQuery?.data]);
   //console.log("history newww", procTableData[1]?.historicalData);
   const handleBarYearChange = (newValue: any) => {
