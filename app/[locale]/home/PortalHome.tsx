@@ -129,6 +129,7 @@ const PortalHome = () => {
       ).then((res: any) => {
         return res?.data;
       }),
+    enabled: searchQuery.length > 3,
   });
   // searchQuery && countriesQuery
   //   ? console.log("countriess", countriesQuery?.data)
@@ -142,6 +143,7 @@ const PortalHome = () => {
       ).then((res: any) => {
         return res?.data;
       }),
+    enabled: searchQuery.length > 3,
   });
   // searchQuery && countriesQuery
   //   ? console.log("indicators", indicatorsQuery?.data)
@@ -325,9 +327,8 @@ const PortalHome = () => {
   };
 
   const handleCountry = (country: any) => {
-    //console.log("country ><", country);
     setSearchQuery("");
-    console.log("country", country);
+    // console.log("country", country);
     localStorage.setItem("selectedCountry", JSON.stringify(country));
     router.push(
       `/country/${
@@ -337,7 +338,7 @@ const PortalHome = () => {
   };
 
   const indicatorSelect = (indicator: any) => {
-    console.log("indicator ><", indicator);
+    //console.log("indicator ><", indicator);
     const indiObj = {
       english: indicator?.translations?.en,
       french: indicator?.translations?.fr,
@@ -364,8 +365,6 @@ const PortalHome = () => {
       }` as "/indicator/:slug"
     );
   };
-
-  //console.log("results<<", results);
 
   return (
     <>
@@ -479,7 +478,7 @@ const PortalHome = () => {
                       )}
                       {allCountriesQuery?.data &&
                         allCountries?.map((result: any) => (
-                          <li key={result}>
+                          <li key={result?.englishName}>
                             <div
                               className="cursor-pointer"
                               onClick={() => handleCountry(result)}
@@ -521,7 +520,7 @@ const PortalHome = () => {
                           )
                         )} */}
                       {indicatorsList?.map((result: any) => (
-                        <li key={result?.englishName}>
+                        <li key={result?.english}>
                           <div
                             style={{ cursor: "pointer" }}
                             onClick={() => indicatorSelect2(result)}

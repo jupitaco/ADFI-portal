@@ -93,6 +93,7 @@ const Header = () => {
   const dropdownRef1 = useRef<HTMLDivElement>(null);
   const buttonRef2 = useRef<HTMLLIElement>(null);
   const dropdownRef2 = useRef<HTMLDivElement>(null);
+  const dropdownRef3 = useRef<HTMLDivElement>(null);
 
   // Toggle dropdown visibility
   const handleMoreToggle = () => {
@@ -116,6 +117,12 @@ const Header = () => {
       !dropdownRef2.current.contains(event.target as Node)
     ) {
       setShowLangs(false);
+    }
+    if (
+      dropdownRef3.current &&
+      !dropdownRef3.current.contains(event.target as Node)
+    ) {
+      setSearchQuery("");
     }
   };
 
@@ -201,7 +208,7 @@ const Header = () => {
       ).then((res: any) => {
         return res?.data;
       }),
-    enabled: searchQuery.length > 3,
+    enabled: searchQuery.length >= 3,
   });
 
   const filterCountries = (countries: string[]) => {
@@ -223,38 +230,6 @@ const Header = () => {
       try {
         const countriesData: [] = await countriesQuery?.data;
         const indicatorsData: [] = await indicatorsQuery?.data;
-
-        // const filterCountries = (countries: string[]) => {
-        //   const excludedCountries = [
-        //     "East African",
-        //     "East Africa",
-        //     "Southern Africa",
-        //     "Africa",
-        //     "West Africa",
-        //     "Central Africa",
-        //     "Central Republic African",
-        //   ];
-
-        //   // First remove duplicates using Array.from() for better compatibility
-        //   const uniqueCountries = Array.from(new Set(countries));
-
-        //   // Then filter out excluded countries
-        //   return uniqueCountries.filter(
-        //     (country) =>
-        //       !excludedCountries.some((excluded) =>
-        //         country.toLowerCase().includes(excluded.toLowerCase())
-        //       )
-        //   );
-        // };
-        // const filteredCountries = filterCountries(countriesData);
-
-        // console.log("indicators data", indicatorsData);
-
-        // const countriesWithType =
-        //   filteredCountries?.map((countryName: any) => ({
-        //     name: countryName,
-        //     type: "country",
-        //   })) || [];
 
         const indicatorsWithType =
           indicatorsData?.map((item: any) => ({
@@ -298,7 +273,7 @@ const Header = () => {
 
   const indicatorSelect = (indicator: any) => {
     // console.log("indicator ><", indicator);
-    setSearchQuery("");
+    setSearchQuery(" ");
     const indiObj = {
       english: indicator?.translations?.en,
       french: indicator?.translations?.fr,
@@ -430,13 +405,14 @@ const Header = () => {
               </svg>
               <input
                 type="text"
+                value={searchQuery}
                 placeholder={t("search")}
                 aria-label="Search"
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{ fontWeight: "300" }}
               />
-              {searchQuery && (
-                <div className={style.searchDrop}>
+              {searchQuery.length >= 3 && (
+                <div className={style.searchDrop} ref={dropdownRef3}>
                   {countriesQuery.isLoading || indicatorsQuery.isLoading ? (
                     <div className="p-2 text-black">Loading...</div>
                   ) : results.length > 0 ? (

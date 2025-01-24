@@ -142,7 +142,7 @@ const DataSlider = () => {
 
   useEffect(() => {
     //const popData: any = transformDataOptimized(indiQuery1?.data);
-    console.log("main Data", indiQueryM?.data);
+    //console.log("main Data", indiQueryM?.data);
     if (indiQueryM?.data?.length >= 1) {
       const data1: any = transformDataOptimized(
         indiQueryM?.data[0]?.aggregatedValues
