@@ -1,13 +1,13 @@
 "use client";
 import { allImages } from "@/public/images/allImages";
 import Image from "next/image";
-import Link from "next/link";
 import React, { useEffect } from "react";
 import PageTabBtns from "../components/PageTabBtns";
 import ShowScroll from "../components/ShowScroll";
 import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import TabBtns from "./Tabs";
+import style from "@/app/[locale]/Generic.module.scss";
 
 const tabData = [
   {
@@ -49,10 +49,6 @@ const tabData = [
 ];
 
 export default function page() {
-  useEffect(() => {
-    console.log("Component mounted");
-  }, []);
-
   const t = useTranslations("HowtoGuide");
   const g = useTranslations("General");
   const c = useTranslations("SingleCountry");
@@ -93,7 +89,7 @@ export default function page() {
                 className="cursor text-darkGreen underline"
                 href="https://adfi.vercel.app/"
               >
-                https://adfi.vercel.app/
+                https://adfi.vercel.app
               </a>{" "}
               {t("startedOneB")}
             </li>

@@ -12,7 +12,6 @@ import AccordionTwo from "./Accordion2";
 import { Link } from "@/i18n/routing";
 import { Locale, usePathname, useRouter } from "@/i18n/routing";
 import { useParams } from "next/navigation";
-import { ReactNode } from "react";
 
 const HeaderMobile = () => {
   const menu = useRef<HTMLDivElement>(null);
