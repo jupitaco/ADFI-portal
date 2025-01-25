@@ -56,8 +56,8 @@ const HeaderMobile = () => {
         <div className={style.hamburger}>
           <Image alt="hamburger" src={Ham} onClick={toggleMenu} />
         </div>
-        <div className={style.navMenu} ref={menu}>
-          <div className={`overlay ${menuOpen ? "overlay-active" : ""}`}></div>
+        <div className={style.navMenu}>
+          {/* <div className={`overlay ${menuOpen ? "overlay-active" : ""}`}></div> */}
           <div
             className={style.menuMain + " " + (menuOpen ? style.menuOpen : "")}
           >
