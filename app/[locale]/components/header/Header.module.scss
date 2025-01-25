@@ -189,25 +189,24 @@
     margin-right: 22px;
   }
   .navLinks {
-    font-size: 0.5em;
-    // border: 1px solid #fff;
+    //border: 1px solid #fff;
+    word-break: keep-all;
+    white-space: nowrap;
     li {
       margin-right: 28px;
     }
   }
   .searchBox {
     input {
-      font-size: 0.5em;
-      &::placeholder {
-        font-size: 0.5em;
-      }
+      width: 50%;
+      min-width: 170px;
     }
   }
 }
 
 @media (max-width: 1024px) {
   .navLinks {
-    font-size: 0.4em;
+    //font-size: 0.4em;
     img {
       width: 70%;
     }
@@ -219,7 +218,7 @@
   }
 }
 
-@media (max-width: 834px) {
+@media (max-width: 920px) {
   .content {
     display: none;
   }

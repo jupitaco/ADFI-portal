@@ -81,6 +81,11 @@ const HeaderMobile = () => {
                     Indicators
                   </Link>
                 </li>
+                <li>
+                  <Link href={"/about" as "/"} onClick={toggleMenu}>
+                    About ADFI
+                  </Link>
+                </li>
 
                 <li>
                   <AccordionTwo toggleMenu={toggleMenu} />
