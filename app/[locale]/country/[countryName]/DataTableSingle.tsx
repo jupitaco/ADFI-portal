@@ -158,7 +158,7 @@ const DataTableSingle = ({ data }: { data: TimeSeriesData[] }) => {
             </p>
             <div className={style.chart}>
               {field.historicalData.length > 0 ? (
-                <LineChart width={100} height={91} data={field.historicalData}>
+                <LineChart width={100} height={71} data={field.historicalData}>
                   <YAxis hide domain={["auto", "auto"]} />
                   <Line
                     type="natural"

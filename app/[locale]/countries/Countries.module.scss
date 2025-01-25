@@ -162,6 +162,12 @@
   .activeLetter {
     margin-right: 0.5em;
   }
+  .searchBox {
+    width: 100%;
+    input {
+      width: 100%;
+    }
+  }
 }
 
 @media (max-width: 430px) {
