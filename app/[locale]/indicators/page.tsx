@@ -305,8 +305,8 @@ const Indicators = () => {
           ) : (
             <div className={style.indicatorGroup}>
               <div className={style.indicators}>
-                {searchIndicatorQuery?.data.length >= 1 &&
-                  searchIndicatorQuery?.data.map((indi: any) => (
+                {searchIndicatorQuery?.data?.length >= 1 &&
+                  searchIndicatorQuery?.data?.map((indi: any) => (
                     <div
                       key={indi?.indicatorName}
                       onClick={() => indicatorSelect2(indi)}
