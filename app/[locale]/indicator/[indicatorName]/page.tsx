@@ -377,6 +377,10 @@ function SingleIndicator() {
     // If value is null, return null
     if (value === null) return null;
 
+    if (Number.isNaN(value)) {
+      return null;
+    }
+
     // If value is already a number, return it
     if (typeof value === "number") return value;
 
@@ -413,12 +417,27 @@ function SingleIndicator() {
       colorIndex = (colorIndex + 1) % colors.length;
 
       // Transform the data into the required format
-      const transformMData = Object.entries(countryData.data).map(
-        ([year, value]: [string, any]) => ({
-          year: parseInt(year, 10),
-          value: transformStrValue(value),
+      // const transformMData = Object.entries(countryData.data).map(
+      //   ([year, value]: [string, any]) => ({
+      //     year: parseInt(year, 10),
+      //     value: transformStrValue(value),
+      //   })
+      // );
+      const transformMData = Object.entries(countryData.data)
+        .map(([year, value]: [string, any]) => {
+          const parsedYear = parseInt(year, 10);
+
+          // Skip this entry if the year is NaN
+          if (Number.isNaN(parsedYear)) {
+            return null; // Return null for invalid entries
+          }
+
+          return {
+            year: parsedYear,
+            value: transformStrValue(value),
+          };
         })
-      );
+        .filter((item) => item !== null); // Filter out null entries
 
       // console.log("transformMData ---", transformMData);
 
