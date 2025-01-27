@@ -1,0 +1,70 @@
+@import "../mixin";
+@import "../variables";
+
+.tabs {
+  @include flexRegular(row, flex-start);
+  margin-top: 1em;
+
+  a,
+  li {
+    margin-right: 1em;
+    color: #4e4e4e;
+  }
+}
+.textBox {
+  margin: 2em 0 4em 0;
+
+  h3 {
+    font-size: 2em;
+    font-weight: 500;
+    color: $headingColor;
+    margin-bottom: 0.5em;
+  }
+  p {
+    font-weight: 300;
+    width: 70%;
+  }
+  a {
+    text-decoration: underline;
+    color: $lightGreen;
+  }
+  ul {
+    font-weight: 300;
+  }
+}
+
+@media (max-width: 1024px) {
+  .textBox {
+    p {
+      width: 100%;
+    }
+  }
+  .bMap {
+    ul {
+      width: 100%;
+    }
+  }
+  .tabs {
+    @include flexRegular(column, flex-start);
+    align-items: flex-start;
+    a,
+    li {
+      margin: 1em 1em 0.5em 0;
+      width: 80%;
+    }
+  }
+}
+@media (max-width: 990px) {
+  .tabs {
+    @include flexRegular(column, flex-start);
+    align-items: flex-start;
+    a,
+    li {
+      margin: 1em 1em 0.5em 0;
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+}

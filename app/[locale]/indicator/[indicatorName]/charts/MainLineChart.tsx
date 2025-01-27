@@ -29,7 +29,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const [filteredData, setFilteredData] = useState<RegionData[]>(chartData);
   //const [xGridLines, setXGridLines] = useState<any>();
   const [numValues, setNumValues] = useState(12);
-  const [pathData, setPathData] = useState<any>();
 
   //const [data, setData] = useState<RegionData[]>([]);
 
@@ -65,13 +64,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     d.data.map((point) => point.value)
   );
 
-  // console.log("all values", allValues);
-
   const minYear = Math.min(...allYears);
   const maxYear = Math.max(...allYears);
-
-  // const minValue = Math.min(...allValues);
-  // const maxValue = Math.max(...allValues);
 
   const minValue = Math.floor(Math.min(...allValues) / 10) * 10;
   const maxValue = Math.ceil(Math.max(...allValues) / 10) * 10;
@@ -94,10 +88,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     return ((x - minYear) / (maxYear - minYear)) * (innerWidth * paddingFactor);
   };
 
-  // const yScale = (y: number) =>
-  //   innerHeight - ((y - minValue) / (maxValue - minValue)) * innerHeight;
-  // innerHeight = 400
-
   const yScale = (y: number) =>
     innerHeight - ((y - minValue) / (maxValue - minValue)) * innerHeight;
 
@@ -110,8 +100,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
       .join(" ");
   };
 
-  //console.log("genphd", generatePathD);
-
   if (loading) {
     return <div className={style.loader}>Loading chart data...</div>;
   }
@@ -120,26 +108,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
   let step;
 
-  // Choose a step size based on the magnitude of the range -- tens
-  // if (range < 100) {
-  //   step = 10; // Step in tens
-  // } else if (range < 1000) {
-  //   step = 100; // Step in hundreds
-  // } else if (range < 10000) {
-  //   step = 1000; // Step in thousands
-  // } else if (range < 100000) {
-  //   step = 10000; // Step in tens of thousands
-  // } else if (range < 1000000) {
-  //   step = 100000; // Step in hundreds of thousands
-  // } else if (range < 10000000) {
-  //   step = 1000000; // Step in millions
-  // } else if (range < 100000000) {
-  //   step = 10000000; // Step in tens of millions
-  // } else if (range < 1000000000) {
-  //   step = 100000000; // Step in hundreds of millions
-  // } else {
-  //   step = 1000000000; // Step in billions
-  // }
   // Choose a step size based on the magnitude of the range -- fives
   if (range < 100) {
     //100
@@ -176,12 +144,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     step = 200000000; // Step in billions
   }
 
-  //console.log("currentRage ? > ", Math.ceil(range / step));
-
-  //const numValues = 12; // You can adjust this to control how many intervals you want
-
   useEffect(() => {
-    //setNumValues(Math.ceil(range / step));
     if (range < 100) {
       //setNumValues(Math.ceil(range / step));
       setNumValues(16);
@@ -225,22 +188,45 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     return newG.x;
   }
 
-  // const x = innerWidth - 100;
-  // const y = yScale(region.data[region.data.length - 1]?.value);
-
   // Define size for <g>
   const gWidth = 80;
   const gHeight = 30;
 
-  // Check and adjust for overlap
-  // const adjustedX = checkAndAdjustOverlap({
+  // New function to calculate label positions
+  const calculateLabelPositions = (data: RegionData[]) => {
+    const LABEL_HEIGHT = 40; // Height of label including padding
+    const positions: { [key: string]: number } = {};
 
-  //   y,
-  //   width: gWidth,
-  //   height: gHeight,
-  // });
+    // Sort regions by their final y-value to start positioning from top to bottom
+    const sortedRegions = [...data].sort((a, b) => {
+      const aValue = a.data[a.data.length - 1]?.value || 0;
+      const bValue = b.data[b.data.length - 1]?.value || 0;
+      return bValue - aValue;
+    });
 
-  //chartData[0]?.data?.length < 1 && console.log("chart data", chartData);
+    sortedRegions.forEach((region, index) => {
+      const baseY = yScale(region.data[region.data.length - 1]?.value || 0);
+      let adjustedY = baseY;
+
+      // Check for overlaps with previously positioned labels
+      const overlaps = Object.entries(positions).some(([_, existingY]) => {
+        return Math.abs(existingY - adjustedY) < LABEL_HEIGHT;
+      });
+
+      if (overlaps) {
+        // If there's an overlap, shift the label down
+        const shift = LABEL_HEIGHT;
+        adjustedY += shift;
+      }
+
+      positions[region.region] = adjustedY;
+    });
+
+    return positions;
+  };
+
+  // Calculate label positions once when filtered data changes
+  const labelPositions = calculateLabelPositions(filteredData);
 
   const t = useTranslations("SingleIndicator");
   return (
@@ -367,25 +353,14 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                           {showLabels && region?.region && (
                             <g
                               className={style.label}
-                              transform={`translate(${
-                                innerWidth - 50
-                              }, ${yScale(
-                                region?.data[region?.data?.length - 1]?.value
-                              )})`}
-                              // onMouseEnter={() =>
-                              //   setHoveredPoint({
-                              //     region: region.region,
-                              //     point: region.data[region.data.length - 1],
-                              //     color: region.color,
-                              //     x: xScale(
-                              //       region.data[region.data.length - 1].year
-                              //     ),
-                              //     y: yScale(
-                              //       region.data[region.data.length - 1].value
-                              //     ),
-                              //   })
-                              //   //region.data.length > 1 ? setShowLabels(false) : setShowLabels(true)
-                              // }
+                              // transform={`translate(${
+                              //   innerWidth - 50
+                              // }, ${yScale(
+                              //   region?.data[region?.data?.length - 1]?.value
+                              // )})`}
+                              transform={`translate(${innerWidth - 50}, ${
+                                labelPositions[region.region]
+                              })`}
                               onMouseEnter={() => {
                                 setHoveredPoint({
                                   region: region.region,
@@ -415,6 +390,28 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                                   transition: "all 0.3s ease",
                                 }} // Optional: adds a smooth transition for resizing
                               />
+                              {/* Connect label to line with a path if it's been moved */}
+                              {Math.abs(
+                                labelPositions[region.region] -
+                                  yScale(
+                                    region.data[region.data.length - 1]
+                                      ?.value || 0
+                                  )
+                              ) > 5 && (
+                                <path
+                                  d={`M -10 0 L -30 ${
+                                    yScale(
+                                      region.data[region.data.length - 1]
+                                        ?.value || 0
+                                    ) - labelPositions[region.region]
+                                  }`}
+                                  stroke={region.color}
+                                  strokeWidth="2"
+                                  fill="none"
+                                  strokeDasharray="3,3"
+                                />
+                              )}
+
                               <text
                                 x={30}
                                 y={9}
