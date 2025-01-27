@@ -30,7 +30,7 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
   }, {});
 
   return (
-    <>
+    <div id="tableBox" className="bg-white">
       {locations?.length >= 1 ? (
         <div className={style.chartTableMulti}>
           <div className={style.tableTopM}>
@@ -74,7 +74,7 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 };
 

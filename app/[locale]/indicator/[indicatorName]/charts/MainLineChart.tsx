@@ -56,6 +56,16 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     }
   }, [chartData]);
 
+  function isWidthLessThanOrEqual1024() {
+    return window.innerWidth <= 1024 && window.innerWidth > 840;
+  }
+  function isWidthLessThanOrEqual840() {
+    return window.innerWidth <= 840 && window.innerWidth > 550;
+  }
+  function isWidthLessThanOrEqual550() {
+    return window.innerWidth <= 550;
+  }
+
   // Fixed data processing
   const allYears = filteredData.flatMap((d) =>
     d.data.map((point) => point.year)
@@ -72,7 +82,11 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
   const range = maxValue - minValue;
 
-  const width = 1000;
+  const width = isWidthLessThanOrEqual1024()
+    ? 900
+    : isWidthLessThanOrEqual840()
+    ? 750
+    : 1000;
   const height = 500;
   const margin =
     range > 1000 && range < 5000
@@ -160,7 +174,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   );
 
   const xGridLines = Array.from(
-    { length: 12 }, // Use 7 to revert
+    { length: isWidthLessThanOrEqual840() ? 8 : 12 }, // Use 7 to revert
     (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 10) // USE 7 or 8 to revert
   );
 

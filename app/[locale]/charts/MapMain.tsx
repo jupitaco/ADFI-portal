@@ -38,6 +38,7 @@ const MapMain = (props: any) => {
   return (
     <>
       <div
+        id="shareMapBox"
         className={style.mContainer}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}

@@ -28,8 +28,12 @@ const AfricanCountriesChart = ({ chartData }: any) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState<DataPoint[]>(chartData);
 
+  function isWidthLessThanOrEqual840() {
+    return window.innerWidth <= 840 && window.innerWidth > 550;
+  }
+
   // Chart dimensions
-  const width = 900;
+  const width = isWidthLessThanOrEqual840() ? 700 : 900;
   const height = 500;
   const margin = { top: 50, right: 40, bottom: 30, left: 60 };
   //const margin = { top: 40, right: 120, bottom: 40, left: 70 };
@@ -152,7 +156,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
   console.log("hoveredBar", hoveredBar);
 
   return (
-    <div className="relative bg-white ">
+    <div id="barChartBox" className="relative bg-white ">
       <div className="mt-4 ml-4 mb-11 text-xs text-#525252">Value</div>
 
       <svg width={width} height={height} className="overflow-visible">
