@@ -44,6 +44,15 @@
       width: 100%;
     }
   }
+  .tabs {
+    @include flexRegular(column, flex-start);
+    align-items: flex-start;
+    a,
+    li {
+      margin: 1em 1em 0.5em 0;
+      width: 80%;
+    }
+  }
 }
 @media (max-width: 990px) {
   .tabs {

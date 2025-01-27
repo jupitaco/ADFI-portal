@@ -365,7 +365,13 @@ function SingleIndicator() {
   // });
   // console.log("add>>>", additionalQuery);
 
-  const colors = ["#367347", "#DE7D1E", "#397DC1", "#256A3C", "#022C47"]; // Add more colors as needed
+  const colors = [
+    "#367347", // green
+    "#DE7D1E", // orange
+    "#397DC1", // skyblue
+    "#b941f1", // purple
+    "#AE2A2A", //reddish brown
+  ]; // Add more colors as needed
 
   function transformStrValue(value: string | number | null): number | null {
     // If value is null, return null
@@ -389,7 +395,17 @@ function SingleIndicator() {
     return null;
   }
 
+  function shuffleArray(array: any[]) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+
   function trLineData(inputData: any, colors: any) {
+    // Shuffle the colors array to ensure unique colors are assigned
+    const shuffledColors = shuffleArray([...colors]);
     let colorIndex = 0;
 
     return inputData.map((countryData: any) => {
@@ -400,17 +416,11 @@ function SingleIndicator() {
       const transformMData = Object.entries(countryData.data).map(
         ([year, value]: [string, any]) => ({
           year: parseInt(year, 10),
-          // value:
-          //   typeof value === "string" && value
-          //     ? parseFloat(value.replace(/[^0-9]/g, ""))
-          //     : typeof value === "number"
-          //     ? value
-          //     : null,
           value: transformStrValue(value),
         })
       );
 
-      console.log("transformMData ---", transformMData);
+      // console.log("transformMData ---", transformMData);
 
       // // Remove years with null values from the end (2024, 2023, 2022)
       // const filteredData = [];
