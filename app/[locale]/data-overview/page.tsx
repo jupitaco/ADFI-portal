@@ -451,58 +451,52 @@ export default function page() {
   ];
 
   return (
-    <main className={`${styles.overview} mt-24`}>
-      <section
-        className="  flex flex-wrap justify-between gap-3 items-center bg-grayish-100"
-        id="top"
-      >
-        <ShowScroll />
-        <article className="w-full lg:w-6/12 space-y-5 pl-24">
-          <h2 className="text-2xl lg:text-5xl text-pryColor font-semibold">
-            {pageData?.field_hero_text || g("load")}
-          </h2>
-          <p>{pageData?.field_dfi_hero_body || g("load")}</p>
-        </article>
-        <figure className="flex-1">
-          <Image
-            src={allImages.overviewHero}
-            alt=""
-            className="!w-full !h-full"
-          />
-        </figure>
-      </section>
-
-      {pageQuery?.isLoading ? (
-        <div className={style.loadingBx}>
-          <CircularProgress color="inherit" size="50px" />
-          <p className="mt-4">{g("load")}</p>
-        </div>
-      ) : (
-        <section className="container py-10  ">
-          <h5 className="text-xl font-medium text-pryColor">Page guide</h5>
-          <div className="space-x-2 my-5">
-            <PageTabBtns data={tabData} />
+    <main className={style.container}>
+      <section className={style.hero} id="top">
+        <div className={style.heroContent}>
+          <div className={style.heroTxt}>
+            <div className={style.heroTxtA}>
+              <h2>{pageData?.field_hero_text || g("load")}</h2>
+              <p>{pageData?.field_dfi_hero_body || g("load")}</p>
+            </div>
           </div>
-          <hr className="text-grayish-150" />
+          <div className={style.heroImg}>
+            <Image src={allImages.overviewHero} alt="Data overview" />
+          </div>
+        </div>
+      </section>
+      <div className={style.contentA}>
+        <ShowScroll />
+        {pageQuery?.isLoading ? (
+          <div className={style.loadingBx}>
+            <CircularProgress color="inherit" size="50px" />
+            <p className="mt-4">{g("load")}</p>
+          </div>
+        ) : (
+          <section className=" py-10  ">
+            <h5 className="text-xl font-medium text-pryColor">
+              {g("pageGuide")}
+            </h5>
+            <div className={styles.tabs}>
+              <PageTabBtns data={tabData} />
+            </div>
 
-          <article
-            id="digital"
-            className="flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 "
-          >
-            <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-              {pageData?.field_challenges_title}
-            </h3>
+            <hr className="mt-3 text-grayish-50" />
 
-            <div
-              className={styles.bMap}
-              dangerouslySetInnerHTML={{
-                __html: pageData?.field_challenges_text_before_map[0].value,
-              }}
-            ></div>
+            <article id="digital" className={styles.textBox}>
+              <h3>{pageData?.field_challenges_title}</h3>
 
-            <Map />
+              <div
+                className={styles.bMap}
+                dangerouslySetInnerHTML={{
+                  __html: pageData?.field_challenges_text_before_map[0].value,
+                }}
+              ></div>
+              <div className={styles.mapBx}>
+                <Map />
+              </div>
 
-            {/* <ul className="list-disc pl-5 space-y-4 mt-8">
+              {/* <ul className="list-disc pl-5 space-y-4 mt-8">
               <li>
                 <b> Availability:</b> For some African countries, there is very
                 limited data that is collected and available. Francophone Africa
@@ -525,43 +519,34 @@ export default function page() {
               </li>
             </ul> */}
 
-            <div
-              className={styles.bMap}
-              dangerouslySetInnerHTML={{
-                __html: pageData?.field_challenges_text_after_map[0].value,
-              }}
-            ></div>
-          </article>
+              <div
+                className={styles.bMap}
+                dangerouslySetInnerHTML={{
+                  __html: pageData?.field_challenges_text_after_map[0].value,
+                }}
+              ></div>
+            </article>
+            <article id="data" className={styles.textBox}>
+              <h3>{pageData?.field_what_to_look_for}</h3>
+              <p>{pageData?.field_what_to_look_for_text}</p>
+              <br />
+              <AccordionComponent data={dataToLookFor} />{" "}
+            </article>
 
-          <article
-            id="data"
-            className="flex flex-col gap-4 mt-10 w-11/12 lg:w-9/12 "
-          >
-            <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-              {pageData?.field_what_to_look_for}
-            </h3>
-            <p>{pageData?.field_what_to_look_for_text}</p>
-            <AccordionComponent data={dataToLookFor} />{" "}
-          </article>
-
-          <article
-            id="Source-Databases"
-            className="flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 "
-          >
-            <h3 className="text-xl lg:text-[32px] text-pryColor font-semibold">
-              {pageData?.field_source_db_title}
-            </h3>
-            <p>
-              {/* We explain the history, context and methodologies of the databases
+            <article id="Source-Databases" className={styles.textBox}>
+              <h3>{pageData?.field_source_db_title}</h3>
+              <p>
+                {/* We explain the history, context and methodologies of the databases
               used in this portal. You can also explore details on each of the
               indicators found in these databases (i.e. how they are defined and
               calculated) on the home page */}
-              {pageData?.field_source_db_text}
-            </p>
-            <AccordionComponent data={sourceDBData} />{" "}
-          </article>
+                {pageData?.field_source_db_text}
+              </p>
+              <br />
+              <AccordionComponent data={sourceDBData} />{" "}
+            </article>
 
-          {/* <article className='flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 '>
+            {/* <article className='flex flex-col gap-4 mt-20 w-11/12 lg:w-9/12 '>
           <h3 className='text-xl lg:text-[32px] text-pryColor font-semibold'>
             Africanenda, State of Inclusive Instant Payment Systems Report
           </h3>
@@ -717,8 +702,9 @@ export default function page() {
             strategies to improve living standards worldwide.
           </p>
         </article> */}
-        </section>
-      )}
+          </section>
+        )}
+      </div>
     </main>
   );
 }

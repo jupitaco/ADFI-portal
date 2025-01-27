@@ -13,6 +13,9 @@ import { formatLargeNumber } from "@/app/[locale]/utils/format";
 
 const MapOne = (props: any) => {
   const [tooltipContent, setTooltipContent] = useState("");
+  function isWidthLessThanOrEqual500() {
+    return window.innerWidth <= 500;
+  }
   function getAfricanCountries(geojsonData: any) {
     // List of ISO codes for African countries
 
@@ -28,7 +31,9 @@ const MapOne = (props: any) => {
   const allCountriesGeoJSON = countries;
   const africanCountries = getAfricanCountries(allCountriesGeoJSON);
 
-  const [projectionScale, setProjectionScale] = useState(375);
+  const [projectionScale, setProjectionScale] = useState(
+    isWidthLessThanOrEqual500() ? 255 : 375
+  );
 
   //console.log("mapdata", props?.mapData);
 
@@ -42,6 +47,35 @@ const MapOne = (props: any) => {
 
   const minValue = 0;
   const maxValue = 70;
+
+  const legendsArr: any = !isWidthLessThanOrEqual500()
+    ? [
+        {
+          anchor: "right",
+          direction: "column",
+          justify: true,
+          translateX: -100,
+          translateY: -40,
+          itemsSpacing: 0,
+          itemWidth: 92,
+          itemHeight: 18,
+          itemDirection: "left-to-right",
+          itemOpacity: 0.85,
+          symbolSize: 18,
+
+          effects: [
+            {
+              on: "hover",
+              style: {
+                itemTextColor: "#000000",
+                itemOpacity: 1,
+              },
+            },
+          ],
+          //range: [minValue, maxValue],
+        },
+      ]
+    : [];
 
   return (
     <>
@@ -67,32 +101,7 @@ const MapOne = (props: any) => {
         borderColor="#999999"
         isInteractive={true}
         domain={[minValue, maxValue]}
-        legends={[
-          {
-            anchor: "right",
-            direction: "column",
-            justify: true,
-            translateX: -100,
-            translateY: -40,
-            itemsSpacing: 0,
-            itemWidth: 92,
-            itemHeight: 18,
-            itemDirection: "left-to-right",
-            itemOpacity: 0.85,
-            symbolSize: 18,
-
-            effects: [
-              {
-                on: "hover",
-                style: {
-                  itemTextColor: "#000000",
-                  itemOpacity: 1,
-                },
-              },
-            ],
-            //range: [minValue, maxValue],
-          },
-        ]}
+        legends={legendsArr}
         //tooltip={customLabel}
         tooltip={({ feature }) => {
           // console.log("feeee", feature);
@@ -123,7 +132,7 @@ const MapOne = (props: any) => {
         }}
       />
       <div className={style.zTxt}>
-        <p>Map zoom</p>
+        <p style={{ width: "100%" }}>Map zoom</p>
       </div>
 
       <div

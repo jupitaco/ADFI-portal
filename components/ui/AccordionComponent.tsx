@@ -30,7 +30,10 @@ const AccordionComponent = ({
               className="flex justify-between gap-3 bg-grayish-250 p-5 "
               onClick={() => toggle(id)}
             >
-              <p className={` font-medium !text-pryColor text-base`}>
+              <p
+                className={` font-medium !text-pryColor text-base`}
+                style={{ fontWeight: 500 }}
+              >
                 {capitalizeWords(question)}
               </p>
               <span>{selected[id] ? <Minus /> : <Plus />}</span>

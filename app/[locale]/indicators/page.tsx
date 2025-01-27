@@ -12,7 +12,7 @@ import { customPublicRequest, publicRequest } from "../utils/requestMethods";
 import { CircularProgress } from "@mui/material";
 import { IndicatorContext } from "../context/IndicatorContext";
 import { useRouter } from "@/i18n/routing";
-import ShowScroll from "../components/ShowScroll";
+import ShowScroll from "../components/ShowScroll2";
 import { useLocale, useTranslations } from "next-intl";
 
 const Indicators = () => {
@@ -194,10 +194,10 @@ const Indicators = () => {
               </div>
             </div>
           </div>
+          <ShowScroll />
 
           {searchQuery.length < 3 ? (
             <div className={style.indicatorsContent}>
-              <ShowScroll />
               {(currentView === "All" || currentView === "Financial") && (
                 <div className={style.indicatorGroup}>
                   <h4> {c("fin")}</h4>
@@ -219,6 +219,7 @@ const Indicators = () => {
 
               {(currentView === "All" || currentView === "Digital") && (
                 <div className={style.indicatorGroup}>
+                  <ShowScroll />
                   <h4>{c("dig")}</h4>
                   <div className={style.subTabs}></div>
 

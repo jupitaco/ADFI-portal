@@ -11,7 +11,7 @@ const TabBtns = ({ data }: any) => {
         <a
           key={tab.id}
           href={tab.id}
-          className="border border-grayish-200 bg-grayish-150 p-2"
+          className="border border-grayish-200 bg-grayish-150 p-2 font-normal text-sm"
           onClick={(e) => handleScroll(e, tab.id)}
         >
           {t(`tabs.${i}.title`)}
