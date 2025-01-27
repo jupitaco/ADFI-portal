@@ -447,28 +447,61 @@ function SingleIndicator() {
       const { country, data } = countryData;
 
       // Convert the data object into an array of { year, value } pairs
+      // const allData = Object.entries(data).map(
+      //   ([year, value]: [string, any]) => ({
+      //     year: parseInt(year, 10),
+      //     // value: value ? parseInt(value.replace(/[^0-9]/g, ""), 10) : null,
+      //     value:
+      //       typeof value === "string" && value
+      //         ? parseInt(value.replace(/[^0-9]/g, ""), 10)
+      //         : typeof value === "number"
+      //         ? value
+      //         : null,
+      //   })
+      // );
       const allData = Object.entries(data).map(
-        ([year, value]: [string, any]) => ({
-          year: parseInt(year, 10),
-          // value: value ? parseInt(value.replace(/[^0-9]/g, ""), 10) : null,
-          value:
-            typeof value === "string" && value
-              ? parseInt(value.replace(/[^0-9]/g, ""), 10)
-              : typeof value === "number"
-              ? value
-              : null,
-        })
+        ([year, value]: [string, any]) => {
+          // Parse the year
+          const parsedYear = parseInt(year, 10);
+
+          // Process the value
+          let processedValue: number | null = null;
+
+          if (typeof value === "string" && value) {
+            // Extract numbers from the string and parse as integer
+            const numericValue = parseInt(value.replace(/[^0-9]/g, ""), 10);
+
+            // Check if the value is a 3-digit number
+            if (numericValue >= 100 && numericValue <= 999) {
+              processedValue = numericValue / 10; // Convert to two-digit decimal
+            } else {
+              processedValue = numericValue; // Keep as is
+            }
+          } else if (typeof value === "number") {
+            // Check if the value is a 3-digit number
+            if (value >= 100 && value <= 999) {
+              processedValue = value / 10; // Convert to two-digit decimal
+            } else {
+              processedValue = value; // Keep as is
+            }
+          }
+
+          return {
+            year: parsedYear,
+            value: processedValue,
+          };
+        }
       );
 
       // Find the most recent year with a non-null value
-      const mostRecentData = allData
-        .slice()
-        .reverse()
-        .find((entry) => entry.value !== null);
+      // const mostRecentData = allData
+      //   .slice()
+      //   .reverse()
+      //   .find((entry) => entry.value !== null);
 
       const yearData = allData?.find((entry: any) => entry.year === barYear);
 
-      //console.log("yearData??", yearData);
+      console.log("allData ??", allData);
 
       return {
         country: country,
@@ -868,7 +901,7 @@ function SingleIndicator() {
         )}
       </AnimatePresence>
       <div className={style.container}>
-        <ChartPng chartData={chartData} isLoading={isLoading} />
+        {/* <ChartPng chartData={chartData} isLoading={isLoading} /> */}
         <div className={style.content} id="top">
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
@@ -1232,13 +1265,33 @@ function SingleIndicator() {
                   </svg>
 
                   {/* <p onClick={() => chartData && exportAsPNG(chartData)}>PNG</p> */}
-                  <p
-                    onClick={() =>
-                      exportCompAsPNG("shareChartBox", "chart.png")
-                    }
-                  >
-                    PNG
-                  </p>
+                  {currentChart === "line" ? (
+                    <p
+                      onClick={() =>
+                        exportCompAsPNG("shareChartBox", "LineChart.png")
+                      }
+                    >
+                      PNG
+                    </p>
+                  ) : currentChart === "bar" ? (
+                    <p
+                      onClick={() =>
+                        exportCompAsPNG("barChartBox", "BarChart.png")
+                      }
+                    >
+                      PNG
+                    </p>
+                  ) : currentChart === "map" ? (
+                    <p
+                      onClick={() => exportCompAsPNG("shareMapBox", "Map.png")}
+                    >
+                      PNG
+                    </p>
+                  ) : (
+                    <p onClick={() => exportCompAsPNG("tableBox", "Table.png")}>
+                      PNG
+                    </p>
+                  )}
                 </div>
               </div>
               <div className={style.explore}>

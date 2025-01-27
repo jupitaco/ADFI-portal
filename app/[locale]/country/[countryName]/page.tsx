@@ -409,7 +409,7 @@ const SingleCountry = () => {
       setIsLoading(false);
       //const structured = convertGroupsToYearlyDataDynamic(res?.data);
       const structured = transformDataWithOriginal(res?.data);
-      //console.log("structured>>", structured);
+      console.log("structured>>", structured);
       setCountryOneFull(structured);
       const exportedData =
         secondCountry === ""
@@ -433,16 +433,16 @@ const SingleCountry = () => {
 
   console.log("exportData>>", exportData);
 
-  currentView === "Policy" &&
-    console.log(
-      "policy 1",
-      countryOneFull[0]?.groups?.policy_and_regulation?.transformed
-    );
-  currentView === "Policy" &&
-    console.log(
-      "policy 2",
-      countryOneFull[1]?.groups?.policy_and_regulation?.transformed
-    );
+  // currentView === "Policy" &&
+  //   console.log(
+  //     "policy 1",
+  //     countryOneFull[0]?.groups?.policy_and_regulation?.transformed
+  //   );
+  // currentView === "Policy" &&
+  //   console.log(
+  //     "policy 2",
+  //     countryOneFull[1]?.groups?.policy_and_regulation?.transformed
+  //   );
 
   useEffect(() => {
     //alert("run");
@@ -640,6 +640,7 @@ const SingleCountry = () => {
                 setTags={setTags}
                 placeText={placeText}
                 setPlaceText={setPlaceText}
+                //Search and compare indicators between countries across Africa.
                 countries={countries}
                 setCountries={setCountries}
               />

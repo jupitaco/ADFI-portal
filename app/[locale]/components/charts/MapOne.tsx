@@ -28,10 +28,19 @@ const MapOne = (props: any) => {
 
   // const allCountriesGeoJSON = countries;
   // const africanCountries = getAfricanCountries(allCountriesGeoJSON);
-
-  const [projectionScale, setProjectionScale] = useState(366);
+  function isWidthLessThanOrEqual500() {
+    return window.innerWidth <= 500;
+  }
+  function isWidthLessThanOrEqual1024() {
+    return window.innerWidth <= 1024;
+  }
+  //const [projectionScale, setProjectionScale] = useState(366);
+  const [projectionScale, setProjectionScale] = useState(
+    isWidthLessThanOrEqual500() ? 255 : 366
+  );
 
   //console.log("mapdata", props?.mapData);
+  console.log("500>?", isWidthLessThanOrEqual500());
 
   // Scale
   const increaseScale = () => {
@@ -207,6 +216,35 @@ const MapOne = (props: any) => {
     return input.replace(/[^0-9.]/g, "");
   }
 
+  const legendsArr: any = !isWidthLessThanOrEqual500()
+    ? [
+        {
+          anchor: "right",
+          direction: "column",
+          justify: true,
+          translateX: isWidthLessThanOrEqual1024() ? -10 : -100,
+          translateY: isWidthLessThanOrEqual1024() ? -170 : -40,
+          itemsSpacing: 0,
+          itemWidth: 92,
+          itemHeight: 18,
+          itemDirection: "left-to-right",
+          itemOpacity: 0.85,
+          symbolSize: 18,
+
+          effects: [
+            {
+              on: "hover",
+              style: {
+                itemTextColor: "#000000",
+                itemOpacity: 1,
+              },
+            },
+          ],
+          //range: [minValue, maxValue],
+        },
+      ]
+    : [];
+
   return (
     <>
       <ResponsiveChoroplethCanvas
@@ -235,32 +273,7 @@ const MapOne = (props: any) => {
           0,
           result.maxVal ? result.maxVal : 0,
         ]}
-        legends={[
-          {
-            anchor: "right",
-            direction: "column",
-            justify: true,
-            translateX: -100,
-            translateY: -40,
-            itemsSpacing: 0,
-            itemWidth: 92,
-            itemHeight: 18,
-            itemDirection: "left-to-right",
-            itemOpacity: 0.85,
-            symbolSize: 18,
-
-            effects: [
-              {
-                on: "hover",
-                style: {
-                  itemTextColor: "#000000",
-                  itemOpacity: 1,
-                },
-              },
-            ],
-            //range: [minValue, maxValue],
-          },
-        ]}
+        legends={legendsArr}
         //tooltip={customLabel}
         tooltip={({ feature }) => {
           // console.log("feeee", feature);

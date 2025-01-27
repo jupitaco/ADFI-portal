@@ -231,7 +231,7 @@
   .navLinks {
     p {
       color: #fff;
-      font-size: 1.8em;
+      font-size: 1.5em;
     }
   }
   .hamburger {
@@ -314,12 +314,13 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 490px) {
   .navLinks {
     // border: 1px solid #fff;
     width: 85%;
     p {
       font-size: 9px;
+      font-size: 1em;
     }
   }
   .line {
