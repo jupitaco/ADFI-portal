@@ -37,9 +37,18 @@ const MultiregionChart = ({
 
   // const width = 670;
   // const height = 380;
-  const width = 650;
+  function isWidthLessThanOrEqual550() {
+    return window.innerWidth <= 550;
+  }
+
+  const width = isWidthLessThanOrEqual550() ? 420 : 650;
   const height = 360;
-  const margin = { top: 40, right: 120, bottom: 40, left: 40 };
+  const margin = {
+    top: 40,
+    right: isWidthLessThanOrEqual550() ? 110 : 120,
+    bottom: 40,
+    left: isWidthLessThanOrEqual550() ? 45 : 40,
+  };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 

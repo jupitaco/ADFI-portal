@@ -173,13 +173,22 @@
 @media (max-width: 500px) {
   .modal,
   .modal2 {
+    padding: 2em 0.4em;
     width: 98vw;
     left: 1vw;
     right: 1vw;
-    top: 30vh;
+    top: 15vh;
+    height: 85vh;
   }
   .shareContent {
     width: 100%;
     margin: 0.5em 0;
+  }
+  .top {
+    h3 {
+      font-size: 1.25em;
+      line-height: 24px;
+      font-weight: 600;
+    }
   }
 }
