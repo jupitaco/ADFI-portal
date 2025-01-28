@@ -53,6 +53,7 @@ select,
 textarea {
   font-size: 100%;
   box-sizing: border-box;
+  font-size: 16px !important;
 }
 
 .overlay {
