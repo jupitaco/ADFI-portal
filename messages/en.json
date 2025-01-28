@@ -45,6 +45,7 @@
     "title": "Explore Africa Financial Inclusion Data Portal",
     "subtitle": "Find country and regional data on indicators related to digital financial inclusion in Africa",
     "placeText": "Search and compare indicators across Africa, between countries, and more.",
+    "placeTextShort": "Search and compare indicators across Africa, between countries, and more.",
     "explore": "Explore data by",
     "or": "or",
     "co/re": "Country/Region",

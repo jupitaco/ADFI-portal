@@ -186,7 +186,7 @@ function SingleIndicator() {
         }),
   });
 
-  console.log("afrQuery main.....", afrQuery?.data);
+  // console.log("afrQuery main.....", afrQuery?.data);
 
   function transformDataOptimized(
     data: { totalValue: number; year: string }[]
@@ -216,7 +216,8 @@ function SingleIndicator() {
       color: string;
       data: { year: number; countryName: string; value: number }[];
     } = {
-      region: "Africa", // Replace with the actual region name if needed
+      region:
+        locale === "pt" ? "África" : locale === "fr" ? "Afrique" : "Africa", // add fr and pt conditional
       color: "#367347", // Replace with the desired color
       data: [],
     };
@@ -224,15 +225,17 @@ function SingleIndicator() {
     for (const year in groupedData) {
       transformedData.data.push({
         year: Number(year),
-        countryName: "Africa", // Replace with the actual region name if needed
+        countryName:
+          locale === "pt" ? "África" : locale === "fr" ? "Afrique" : "Africa", // Replace with the actual region name if needed
         value: groupedData[year],
       });
     }
 
     return [transformedData];
   }
-
-  const transformedBarData = (data: any, region = "Africa") => {
+  const regionTr =
+    locale === "pt" ? "África" : locale === "fr" ? "Afrique" : "Africa";
+  const transformedBarData = (data: any, region = regionTr) => {
     const mostRecentData = data?.at(-1);
     const yearData = data?.find((entry: any) => entry.year === barYear);
 
@@ -240,7 +243,7 @@ function SingleIndicator() {
       {
         //year: mostRecentData?.year, // Most recent year
         year: barYear,
-        region: "Africa", // Default region or provided region
+        region: regionTr, // Default region or provided region
         //value: mostRecentData?.value, // Value from the most recent year
         value: yearData?.value || null, // Value for the specified year or null if not found
         otherData: transformDataOptimized(afrQuery?.data)[0]?.data, // Original data
@@ -291,7 +294,7 @@ function SingleIndicator() {
   useEffect(() => {
     // if (afrQuery?.data) {}
     //const africaData: any = transformRegionData(afrQuery.data);
-    console.log("afrQuery >", afrQuery?.data);
+    // console.log("afrQuery >", afrQuery?.data);
 
     const africaData: any = transformDataOptimized(afrQuery?.data);
     //console.log("africaData", africaData);
@@ -456,7 +459,7 @@ function SingleIndicator() {
       const filteredData = transformMData.filter((item) => item.value !== null);
 
       return {
-        region: countryData.country,
+        region: countryData.country, // change to countryData.country.englishName after adding object in search
         color: color,
         data: filteredData,
       };
@@ -527,7 +530,7 @@ function SingleIndicator() {
       console.log("allData ??", allData);
 
       return {
-        country: country,
+        country: country, // change to country.englishName
         year: yearData?.year || null,
         value: yearData?.value || null,
         color: colors[index % colors.length],
@@ -898,6 +901,10 @@ function SingleIndicator() {
 
   //console.log("allIndicators", allIndicatorsQuery?.data);
 
+  function isWidthLessThanOrEqual550() {
+    return window.innerWidth <= 550;
+  }
+
   return (
     <>
       <AnimatePresence mode="wait">
@@ -950,6 +957,7 @@ function SingleIndicator() {
         <div className={style.content} id="top">
           <div className={style.top} id="topBar">
             <div className={style.searchContainer}>
+              <p className={style.smPlaceTxt}>{placeText}</p>
               <SearchMultiTagInput
                 currentCountry={
                   locale === "en"
@@ -974,7 +982,7 @@ function SingleIndicator() {
                 setChartData={setChartData}
                 addLocation={addLocation}
                 setAddLocation={setAddLocation}
-                placeText={placeText}
+                placeText={isWidthLessThanOrEqual550() ? "" : placeText}
                 setPlaceText={setPlaceText}
               />
             </div>

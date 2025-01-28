@@ -118,6 +118,11 @@ const PortalHome = () => {
   };
 
   // func
+
+  function isWidthLessThanOrEqual550() {
+    return window.innerWidth <= 550;
+  }
+
   // Debounce the search query
   const debouncedQuery = useDebounce(searchQuery, 400);
 
@@ -388,6 +393,7 @@ const PortalHome = () => {
                     : style.searchBox
                 }
               >
+                <p className={style.smPlaceTxt}>{placeText}</p>
                 <svg
                   width="20"
                   height="20"
@@ -405,7 +411,7 @@ const PortalHome = () => {
 
                 <input
                   type="text"
-                  placeholder={placeText}
+                  placeholder={isWidthLessThanOrEqual550() ? "" : placeText}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={handleFocus}
                   onBlur={handleBlur}
