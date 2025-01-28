@@ -17,17 +17,49 @@ interface MultiregionChartProps {
 }
 
 const Table = ({ chartData, locations }: MultiregionChartProps) => {
-  // chartData?.map((regionData: RegionData) => {
-  //   console.log(regionData.data);
-  // });
-  //console.log("chhhh", chartData);
-  const groupedByYear = chartData.reduce((acc: any, region: any) => {
-    region.data.forEach(({ year, value }: any) => {
-      if (!acc[year]) acc[year] = [];
-      acc[year].push(value);
+  console.log("chhhh", chartData);
+  // const groupedByYear = chartData.reduce((acc: any, region: any) => {
+  //   region.data.forEach(({ year, value }: any) => {
+  //     if (!acc[year]) acc[year] = [];
+  //     acc[year].push(value);
+  //   });
+  //   return acc;
+  // }, {});
+
+  //console.log("groupedByYear >>>", groupedByYear);
+
+  function transformData(
+    data: {
+      region: string;
+      color: string;
+      data: { year: number; value: number }[];
+    }[]
+  ) {
+    const result: { [key: string]: number[] } = {};
+    const regions: string[] = [];
+
+    // Extract region names in order
+    data?.forEach((regionData) => regions.push(regionData.region));
+
+    // Initialize years from first region's data
+    data[0]?.data?.forEach((item) => {
+      result[item.year] = [];
     });
-    return acc;
-  }, {});
+
+    // Populate values in original region order
+    data?.forEach((regionData) => {
+      regionData?.data.forEach((item) => {
+        result[item.year].push(item.value);
+      });
+    });
+
+    return {
+      data: result,
+      regions: regions,
+    };
+  }
+  const trData = chartData && transformData(chartData);
+  console.log("trData >>>", trData);
 
   return (
     <div id="tableBox" className="bg-white">
@@ -35,20 +67,20 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
         <div className={style.chartTableMulti}>
           <div className={style.tableTopM}>
             <p>Year</p>
-            {locations.map((location: any, index: any) => (
+            {trData?.regions.map((location: any, index: any) => (
               <p key={index}>{location?.toUpperCase()}</p>
             ))}
             {/* <p>{locations[0]?.toUpperCase()}</p> */}
           </div>
 
-          {Object.entries(groupedByYear).map(([year, values]: any) => (
+          {Object.entries(trData?.data).map(([year, values]: any) => (
             <div className={style.tableItemM}>
               <div className={style.chartTableItemM}>
                 <p>{year}</p>
               </div>
               {values?.map((value: any, index: any) => (
                 <div className={style.chartTableValueM}>
-                  <p>{value && formatLargeNumber(value)}</p>
+                  <p>{value ? formatLargeNumber(value) : "N/A"}</p>
                 </div>
               ))}
             </div>
