@@ -28,6 +28,36 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
 
   //console.log("groupedByYear >>>", groupedByYear);
 
+  // function transformData(
+  //   data: {
+  //     region: string;
+  //     color: string;
+  //     data: { year: number; value: number }[];
+  //   }[]
+  // ) {
+  //   const result: { [key: string]: number[] } = {};
+  //   const regions: string[] = [];
+
+  //   // Extract region names in order
+  //   data?.forEach((regionData) => regions.push(regionData.region));
+
+  //   // Initialize years from first region's data
+  //   data[0]?.data?.forEach((item) => {
+  //     result[item.year] = [];
+  //   });
+
+  //   // Populate values in original region order
+  //   data?.forEach((regionData) => {
+  //     regionData?.data.forEach((item) => {
+  //       result[item.year].push(item.value);
+  //     });
+  //   });
+
+  //   return {
+  //     data: result,
+  //     regions: regions,
+  //   };
+  // }
   function transformData(
     data: {
       region: string;
@@ -35,21 +65,30 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
       data: { year: number; value: number }[];
     }[]
   ) {
-    const result: { [key: string]: number[] } = {};
+    const result: { [key: string]: (number | string)[] } = {};
     const regions: string[] = [];
 
     // Extract region names in order
-    data?.forEach((regionData) => regions.push(regionData.region));
+    data.forEach((regionData) => regions.push(regionData.region));
 
-    // Initialize years from first region's data
-    data[0]?.data?.forEach((item) => {
-      result[item.year] = [];
+    // Get all unique years from all regions
+    const allYears = new Set<number>();
+    data.forEach((regionData) => {
+      regionData.data.forEach((item) => allYears.add(item.year));
+    });
+
+    // Initialize years with empty arrays
+    allYears.forEach((year) => {
+      result[year] = new Array(data.length).fill("N/A");
     });
 
     // Populate values in original region order
-    data?.forEach((regionData) => {
-      regionData?.data.forEach((item) => {
-        result[item.year].push(item.value);
+    data.forEach((regionData, regionIndex) => {
+      regionData.data.forEach((item) => {
+        // Replace NaN values with "N/A"
+        result[item.year][regionIndex] = Number.isNaN(item.value)
+          ? "N/A"
+          : item.value;
       });
     });
 
@@ -59,7 +98,7 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
     };
   }
   const trData = chartData && transformData(chartData);
-  console.log("trData >>>", trData);
+  //console.log("trData >>>", trData);
 
   return (
     <div id="tableBox" className="bg-white">
@@ -80,7 +119,9 @@ const Table = ({ chartData, locations }: MultiregionChartProps) => {
               </div>
               {values?.map((value: any, index: any) => (
                 <div className={style.chartTableValueM}>
-                  <p>{value ? formatLargeNumber(value) : "N/A"}</p>
+                  <p>
+                    {value && !isNaN(value) ? formatLargeNumber(value) : "N/A"}
+                  </p>
                 </div>
               ))}
             </div>
