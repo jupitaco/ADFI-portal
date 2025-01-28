@@ -186,6 +186,8 @@ function SingleIndicator() {
         }),
   });
 
+  console.log("afrQuery main.....", afrQuery?.data);
+
   function transformDataOptimized(
     data: { totalValue: number; year: string }[]
   ): {
