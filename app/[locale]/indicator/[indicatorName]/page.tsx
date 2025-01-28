@@ -497,12 +497,14 @@ function SingleIndicator() {
               processedValue = numericValue; // Keep as is
             }
           } else if (typeof value === "number") {
+            processedValue = value; // Keep as is
+
             // Check if the value is a 3-digit number
-            if (value >= 100 && value <= 999) {
-              processedValue = value / 10; // Convert to two-digit decimal
-            } else {
-              processedValue = value; // Keep as is
-            }
+            // if (value >= 100 && value <= 999) {
+            //   processedValue = value / 10; // Convert to two-digit decimal
+            // } else {
+            //  processedValue = value; // Keep as is
+            //}
           }
 
           return {
@@ -532,7 +534,24 @@ function SingleIndicator() {
     });
   }
   //  console.log("locations ch", locations);
+  function sortDataByYear(
+    data: {
+      region: string;
+      color: string;
+      data: { year: number; value: number }[];
+    }[]
+  ) {
+    return data.map((item) => {
+      // Sort the `data` array by the `year` property
+      const sortedData = item.data.sort((a, b) => a.year - b.year);
 
+      // Return the object with the sorted `data` array
+      return {
+        ...item,
+        data: sortedData,
+      };
+    });
+  }
   const chartObj = {
     indicatorName: IndicatorTitle
       ? underscores(
@@ -558,7 +577,11 @@ function SingleIndicator() {
       console.log("current data", res?.data);
       const lineData = trLineData(res?.data, colors);
       console.log("structured!!!!!!>>", lineData);
-      lineData[0]?.data && setChartData(lineData);
+
+      const sortedData: any = sortDataByYear(lineData);
+      console.log("sortedData><", sortedData);
+
+      lineData[0]?.data && setChartData(sortedData);
 
       // locations.length > 0 && lineData[0]?.data
       //   ? setChartData([...chartData, lineData])
@@ -756,6 +779,7 @@ function SingleIndicator() {
     // Recursively sort and combine
     return [...quickSort(left), pivot, ...quickSort(right)];
   };
+  console.log("tableee query", tableQuery?.data);
 
   useEffect(() => {
     const transformedData = transformData(tableQuery?.data, excludedCountries);
