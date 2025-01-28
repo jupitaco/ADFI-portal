@@ -205,11 +205,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
     // );
 
     //console.log("current country", title);
-
     const remLoc = removeLocation(locations, title);
-
     //console.log("remLoc", remLoc);
-
     setLocations(remLoc);
 
     setChartData((prevData: any) =>
@@ -247,6 +244,10 @@ const SearchMultiTagInput: React.FC<Props> = ({
 
   const router = useRouter();
 
+  function isWidthLessThanOrEqual550() {
+    return window.innerWidth <= 550;
+  }
+
   return (
     <>
       <div>
@@ -255,7 +256,11 @@ const SearchMultiTagInput: React.FC<Props> = ({
           <div className={style.groupTags}>
             {tags.map((tag, index) => (
               <div key={index} className={style.groupTag}>
-                <span>{tag.title}</span>
+                <span>
+                  {isWidthLessThanOrEqual550() && tag.title.length > 10
+                    ? `${tag.title.slice(0, 10)}...`
+                    : tag.title}
+                </span>
                 {/* Only show remove button if it's not the default country tag */}
                 {!(index === 0 && tag.title === currentCountry) ? (
                   <button

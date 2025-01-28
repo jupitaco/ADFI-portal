@@ -327,3 +327,10 @@
     margin: 0 1em;
   }
 }
+@media (max-width: 400px) {
+  .navLinks {
+    img {
+      width: 42%;
+    }
+  }
+}

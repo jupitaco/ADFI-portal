@@ -72,8 +72,12 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     y: number;
   } | null>(null);
 
-  const width = 450;
-  const height = 240;
+  function isWidthLessThanOrEqual550() {
+    return window.innerWidth <= 550;
+  }
+
+  const width = isWidthLessThanOrEqual550() ? 375 : 450;
+  const height = isWidthLessThanOrEqual550() ? 220 : 240;
   const margin = { top: 25, right: 70, bottom: 40, left: 90 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
@@ -294,9 +298,9 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                         >
                           <rect
                             x={0}
-                            y={-10}
+                            y={isWidthLessThanOrEqual550() ? -5 : -10}
                             width={50} // You can make this dynamic if needed
-                            height={30} // You can make this dynamic if needed
+                            height={isWidthLessThanOrEqual550() ? 20 : 30} // You can make this dynamic if needed
                             fill="white"
                             stroke={region.color}
                             strokeWidth="1"
@@ -307,8 +311,11 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                             y={9}
                             textAnchor="middle"
                             fill={region.color}
-                            className="text-xs font-medium"
-                            style={{ fontSize: "10px" }}
+                            style={{
+                              fontSize: isWidthLessThanOrEqual550()
+                                ? "8px"
+                                : "10px",
+                            }}
                           >
                             {region.region.length > 10
                               ? `${region.region.substring(0, 10)}...`

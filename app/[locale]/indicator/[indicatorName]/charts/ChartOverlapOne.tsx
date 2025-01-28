@@ -29,7 +29,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const [filteredData, setFilteredData] = useState<RegionData[]>(chartData);
   //const [xGridLines, setXGridLines] = useState<any>();
   const [numValues, setNumValues] = useState(12);
-  const [pathData, setPathData] = useState<any>();
 
   //const [data, setData] = useState<RegionData[]>([]);
 
@@ -57,6 +56,16 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     }
   }, [chartData]);
 
+  function isWidthLessThanOrEqual1024() {
+    return window.innerWidth <= 1024 && window.innerWidth > 840;
+  }
+  function isWidthLessThanOrEqual840() {
+    return window.innerWidth <= 840 && window.innerWidth > 550;
+  }
+  function isWidthLessThanOrEqual550() {
+    return window.innerWidth <= 550;
+  }
+
   // Fixed data processing
   const allYears = filteredData.flatMap((d) =>
     d.data.map((point) => point.year)
@@ -73,7 +82,11 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
   const range = maxValue - minValue;
 
-  const width = 1000;
+  const width = isWidthLessThanOrEqual1024()
+    ? 900
+    : isWidthLessThanOrEqual840()
+    ? 750
+    : 1000;
   const height = 500;
   const margin =
     range > 1000 && range < 5000
@@ -161,7 +174,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   );
 
   const xGridLines = Array.from(
-    { length: 12 }, // Use 7 to revert
+    { length: isWidthLessThanOrEqual840() ? 8 : 12 }, // Use 7 to revert
     (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 10) // USE 7 or 8 to revert
   );
 
@@ -192,6 +205,42 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   // Define size for <g>
   const gWidth = 80;
   const gHeight = 30;
+
+  // New function to calculate label positions
+  const calculateLabelPositions = (data: RegionData[]) => {
+    const LABEL_HEIGHT = 40; // Height of label including padding
+    const positions: { [key: string]: number } = {};
+
+    // Sort regions by their final y-value to start positioning from top to bottom
+    const sortedRegions = [...data].sort((a, b) => {
+      const aValue = a.data[a.data.length - 1]?.value || 0;
+      const bValue = b.data[b.data.length - 1]?.value || 0;
+      return bValue - aValue;
+    });
+
+    sortedRegions.forEach((region, index) => {
+      const baseY = yScale(region.data[region.data.length - 1]?.value || 0);
+      let adjustedY = baseY;
+
+      // Check for overlaps with previously positioned labels
+      const overlaps = Object.entries(positions).some(([_, existingY]) => {
+        return Math.abs(existingY - adjustedY) < LABEL_HEIGHT;
+      });
+
+      if (overlaps) {
+        // If there's an overlap, shift the label down
+        const shift = LABEL_HEIGHT;
+        adjustedY += shift;
+      }
+
+      positions[region.region] = adjustedY;
+    });
+
+    return positions;
+  };
+
+  // Calculate label positions once when filtered data changes
+  const labelPositions = calculateLabelPositions(filteredData);
 
   const t = useTranslations("SingleIndicator");
   return (
@@ -318,11 +367,14 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                           {showLabels && region?.region && (
                             <g
                               className={style.label}
-                              transform={`translate(${
-                                innerWidth - 50
-                              }, ${yScale(
-                                region?.data[region?.data?.length - 1]?.value
-                              )})`}
+                              // transform={`translate(${
+                              //   innerWidth - 50
+                              // }, ${yScale(
+                              //   region?.data[region?.data?.length - 1]?.value
+                              // )})`}
+                              transform={`translate(${innerWidth - 50}, ${
+                                labelPositions[region.region]
+                              })`}
                               onMouseEnter={() => {
                                 setHoveredPoint({
                                   region: region.region,
@@ -352,6 +404,28 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                                   transition: "all 0.3s ease",
                                 }} // Optional: adds a smooth transition for resizing
                               />
+                              {/* Connect label to line with a path if it's been moved */}
+                              {Math.abs(
+                                labelPositions[region.region] -
+                                  yScale(
+                                    region.data[region.data.length - 1]
+                                      ?.value || 0
+                                  )
+                              ) > 5 && (
+                                <path
+                                  d={`M -10 0 L -30 ${
+                                    yScale(
+                                      region.data[region.data.length - 1]
+                                        ?.value || 0
+                                    ) - labelPositions[region.region]
+                                  }`}
+                                  stroke={region.color}
+                                  strokeWidth="2"
+                                  fill="none"
+                                  strokeDasharray="3,3"
+                                />
+                              )}
+
                               <text
                                 x={30}
                                 y={9}

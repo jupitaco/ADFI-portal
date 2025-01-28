@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
 import { formatLargeNumber } from "@/app/[locale]/utils/format";
 import YearRangeSlider from "./RangeSlider";
-
 import style from "../Indicator.module.scss";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -165,7 +164,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     } else {
       setNumValues(12);
     }
-  }, []);
+  }, [range]);
 
   const yGridLines = Array.from(
     { length: numValues },
@@ -207,39 +206,58 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const gHeight = 30;
 
   // New function to calculate label positions
+  // Enhanced label position calculation
+  // New helper functions and enhanced label position calculation
   const calculateLabelPositions = (data: RegionData[]) => {
-    const LABEL_HEIGHT = 40; // Height of label including padding
+    const LABEL_HEIGHT = 40;
+    const MIN_VERTICAL_GAP = 35; // Minimum gap between labels
     const positions: { [key: string]: number } = {};
 
-    // Sort regions by their final y-value to start positioning from top to bottom
+    // Sort regions by their final y-value from top to bottom
     const sortedRegions = [...data].sort((a, b) => {
       const aValue = a.data[a.data.length - 1]?.value || 0;
       const bValue = b.data[b.data.length - 1]?.value || 0;
       return bValue - aValue;
     });
 
-    sortedRegions.forEach((region, index) => {
-      const baseY = yScale(region.data[region.data.length - 1]?.value || 0);
-      let adjustedY = baseY;
-
-      // Check for overlaps with previously positioned labels
-      const overlaps = Object.entries(positions).some(([_, existingY]) => {
-        return Math.abs(existingY - adjustedY) < LABEL_HEIGHT;
+    const checkOverlap = (newY: number, region: string): boolean => {
+      return Object.entries(positions).some(([existingRegion, existingY]) => {
+        if (existingRegion === region) return false;
+        return Math.abs(existingY - newY) < MIN_VERTICAL_GAP;
       });
+    };
 
-      if (overlaps) {
-        // If there's an overlap, shift the label down
-        const shift = LABEL_HEIGHT;
-        adjustedY += shift;
+    const findNonOverlappingPosition = (
+      baseY: number,
+      region: string
+    ): number => {
+      let newY = baseY;
+      let offset = MIN_VERTICAL_GAP;
+      let iterations = 0;
+      const maxIterations = 50; // Prevent infinite loops
+
+      while (checkOverlap(newY, region) && iterations < maxIterations) {
+        // Alternate between moving up and down from the base position
+        const direction = iterations % 2 === 0 ? 1 : -1;
+        const distance = Math.ceil(iterations / 2) * offset * direction;
+        newY = baseY + distance;
+        iterations++;
       }
 
-      positions[region.region] = adjustedY;
+      return newY;
+    };
+
+    sortedRegions.forEach((region) => {
+      const baseY = yScale(region.data[region.data.length - 1]?.value || 0);
+      positions[region.region] = findNonOverlappingPosition(
+        baseY,
+        region.region
+      );
     });
 
     return positions;
   };
 
-  // Calculate label positions once when filtered data changes
   const labelPositions = calculateLabelPositions(filteredData);
 
   const t = useTranslations("SingleIndicator");
@@ -367,11 +385,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                           {showLabels && region?.region && (
                             <g
                               className={style.label}
-                              // transform={`translate(${
-                              //   innerWidth - 50
-                              // }, ${yScale(
-                              //   region?.data[region?.data?.length - 1]?.value
-                              // )})`}
                               transform={`translate(${innerWidth - 50}, ${
                                 labelPositions[region.region]
                               })`}
@@ -394,17 +407,15 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                             >
                               <rect
                                 x={-10}
-                                y={-10}
-                                width={80} // You can make this dynamic if needed
-                                height={30} // You can make this dynamic if needed
+                                y={-15} // Changed from y={-10} to better center the text
+                                width={80}
+                                height={30}
                                 fill="white"
                                 stroke={region.color}
                                 strokeWidth="1"
-                                style={{
-                                  transition: "all 0.3s ease",
-                                }} // Optional: adds a smooth transition for resizing
+                                style={{ transition: "all 0.3s ease" }}
                               />
-                              {/* Connect label to line with a path if it's been moved */}
+
                               {Math.abs(
                                 labelPositions[region.region] -
                                   yScale(
@@ -420,7 +431,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                                     ) - labelPositions[region.region]
                                   }`}
                                   stroke={region.color}
-                                  strokeWidth="2"
+                                  strokeWidth="1"
                                   fill="none"
                                   strokeDasharray="3,3"
                                 />
@@ -428,7 +439,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
 
                               <text
                                 x={30}
-                                y={9}
+                                y={4} // Changed from y={9} to better center the text vertically
                                 textAnchor="middle"
                                 fill={region.color}
                                 className="text-xs font-medium animate-fadeIn"
