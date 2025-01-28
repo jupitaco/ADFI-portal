@@ -257,8 +257,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
             {tags.map((tag, index) => (
               <div key={index} className={style.groupTag}>
                 <span>
-                  {isWidthLessThanOrEqual550() && tag.title.length > 10
-                    ? `${tag.title.slice(0, 10)}...`
+                  {isWidthLessThanOrEqual550() && tag.title.length > 7
+                    ? `${tag.title.slice(0, 7)}...`
                     : tag.title}
                 </span>
                 {/* Only show remove button if it's not the default country tag */}

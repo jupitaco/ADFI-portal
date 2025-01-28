@@ -58,7 +58,7 @@ const EmbedCodeGenerator: React.FC<EmbedCodeGeneratorProps> = ({
         </button>
       </div>
       <pre className="p-4 bg-gray-100 rounded-md overflow-x-auto">
-        <code>{generateEmbedCode()}</code>
+        <code style={{ width: "90%" }}>{generateEmbedCode()}</code>
       </pre>
     </div>
   );

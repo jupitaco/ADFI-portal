@@ -27,7 +27,7 @@ button:disabled {
 }
 
 html {
-  font-size: 16px;
+  /* font-size: 16px; */
   height: 100%;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
