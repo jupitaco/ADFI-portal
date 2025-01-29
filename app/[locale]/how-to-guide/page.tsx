@@ -5,8 +5,14 @@ import Image from "next/image";
 import React, { useEffect } from "react";
 import PageTabBtns from "../components/PageTabBtns";
 import ShowScroll from "../components/ShowScroll";
-import { useTranslations } from "next-intl";
-import { useQuery } from "@tanstack/react-query";
+import { useLocale, useTranslations } from "next-intl";
+import SearchEn from "./screenshots/search-en.png";
+import SearchFr from "./screenshots/search-fr.png";
+import SearchPt from "./screenshots/search-pt.png";
+import DlEn from "./screenshots/dl-en.png";
+import DlFr from "./screenshots/dl-fr.png";
+import DlPt from "./screenshots/dl-pt.png";
+//import { useQuery } from "@tanstack/react-query";
 import TabBtns from "./Tabs";
 import style from "@/app/[locale]/Generic.module.scss";
 import styles from "./HowTo.module.scss";
@@ -54,6 +60,8 @@ export default function page() {
   const t = useTranslations("HowtoGuide");
   const g = useTranslations("General");
   const c = useTranslations("SingleCountry");
+
+  const locale = useLocale();
 
   return (
     <main className={style.container}>
@@ -118,7 +126,16 @@ export default function page() {
             <p>{t("searchBTxt")}</p>
 
             <figure className="w-8/12 mx-auto my-5">
-              <Image src={allImages.search} alt="" />
+              <Image
+                src={
+                  locale === "pt"
+                    ? SearchPt
+                    : locale === "fr"
+                    ? SearchFr
+                    : SearchEn
+                }
+                alt="Search"
+              />
             </figure>
 
             <ul className=" list-disc pl-5 space-y-3 mt-5">
@@ -260,7 +277,10 @@ export default function page() {
             <p>{t("downloadTxt")}</p>
 
             <figure className="w-3/12 mx-auto my-5">
-              <Image src={allImages.Download} alt="" />
+              <Image
+                src={locale === "fr" ? DlFr : locale === "pt" ? DlPt : DlEn}
+                alt="download"
+              />
             </figure>
 
             <p className="mt-3">{t("downloadListTxt")}</p>
