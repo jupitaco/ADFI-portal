@@ -1254,6 +1254,7 @@ function SingleIndicator() {
                 </div>
               </div>
             </div>
+
             <div
               className={style.sticky}
               //id="sideBar"
@@ -1347,6 +1348,7 @@ function SingleIndicator() {
                   )}
                 </div>
               </div>
+
               <div className={style.explore}>
                 <p
                   className=" text-green-950"
@@ -1371,6 +1373,7 @@ function SingleIndicator() {
                           
                         </li>
                       ))} */}
+
                   {indicatorsList?.slice(0, 10).map((result: any) => (
                     <li key={result?.english}>
                       <div
