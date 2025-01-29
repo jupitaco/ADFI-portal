@@ -1,5 +1,5 @@
 "use client";
-import React, { use, useContext, useEffect, useState } from "react";
+import React, { use, useContext, useEffect, useRef, useState } from "react";
 import style from "./Indicators.module.scss";
 //import Link from "next/link";
 import {
@@ -110,6 +110,56 @@ const Indicators = () => {
     }
   }, [locale]);
 
+  const tr = useTranslations("General");
+  const [showScroll, setShowScroll] = useState(false);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // useEffect(() => {
+  //   const containerDiv: HTMLElement = document.getElementById(
+  //     "targetDiv"
+  //   ) as HTMLElement;
+  //   console.log("containerDiv", containerDiv);
+
+  //   // Type the event handler function
+  //   if (containerDiv) {
+  //     const handleScroll = (setShowScroll: (show: boolean) => void): void => {
+  //       containerDiv.addEventListener("scroll", function () {
+  //         let scrollTop: number = containerDiv.scrollTop;
+  //         if (scrollTop > 700) {
+  //           setShowScroll(true);
+  //         } else {
+  //           setShowScroll(false);
+  //         }
+  //       });
+  //     };
+  //     handleScroll(setShowScroll);
+  //   }
+  // }, []);
+
+  useEffect(() => {
+    const containerDiv = containerRef.current;
+    console.log("containerDiv", containerDiv);
+
+    if (!containerDiv) {
+      console.error("Container ref not initialized");
+      return;
+    }
+
+    const handleScroll = () => {
+      let scrollTop = containerDiv.scrollTop;
+      if (scrollTop > 1000) {
+        setShowScroll(true);
+      } else {
+        setShowScroll(false);
+      }
+    };
+
+    containerDiv.addEventListener("scroll", handleScroll);
+
+    return () => containerDiv.removeEventListener("scroll", handleScroll);
+  }, [indQuery, searchQuery.length]);
+
   return (
     <div className={style.container}>
       {indQuery.isLoading ? (
@@ -197,9 +247,33 @@ const Indicators = () => {
           <ShowScroll />
 
           {searchQuery.length < 3 ? (
-            <div className={style.indicatorsContent}>
+            <div className={style.indicatorsContent} ref={containerRef}>
+              {showScroll && (
+                <a className={style.scrollBtn} href="#finTop">
+                  <button>
+                    <svg
+                      className="mr-1"
+                      width="10"
+                      height="12"
+                      viewBox="0 0 10 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M8.5409 4.58234L5.00006 1.0415L1.45923 4.58234M5.00006 10.9582V1.14067"
+                        stroke="#367347"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+
+                    {tr("topBtn")}
+                  </button>
+                </a>
+              )}
               {(currentView === "All" || currentView === "Financial") && (
-                <div className={style.indicatorGroup}>
+                <div className={style.indicatorGroup} id="finTop">
                   <h4> {c("fin")}</h4>
                   <div className={style.subTabs}></div>
 
@@ -219,7 +293,6 @@ const Indicators = () => {
 
               {(currentView === "All" || currentView === "Digital") && (
                 <div className={style.indicatorGroup}>
-                  <ShowScroll />
                   <h4>{c("dig")}</h4>
                   <div className={style.subTabs}></div>
 
