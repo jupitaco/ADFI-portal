@@ -185,6 +185,58 @@ const MultiregionChart = ({
     (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 7)
   );
 
+  const calculateLabelPositions = (data: RegionData[]) => {
+    const LABEL_HEIGHT = 40;
+    const MIN_VERTICAL_GAP = 25; // Minimum gap between labels
+    const positions: { [key: string]: number } = {};
+
+    // Sort regions by their final y-value from top to bottom
+    const sortedRegions = [...data].sort((a, b) => {
+      const aValue = a.data[a.data.length - 1]?.value || 0;
+      const bValue = b.data[b.data.length - 1]?.value || 0;
+      return bValue - aValue;
+    });
+
+    const checkOverlap = (newY: number, region: string): boolean => {
+      return Object.entries(positions).some(([existingRegion, existingY]) => {
+        if (existingRegion === region) return false;
+        return Math.abs(existingY - newY) < MIN_VERTICAL_GAP;
+      });
+    };
+
+    const findNonOverlappingPosition = (
+      baseY: number,
+      region: string
+    ): number => {
+      let newY = baseY;
+      let offset = MIN_VERTICAL_GAP;
+      let iterations = 0;
+      const maxIterations = 50; // Prevent infinite loops
+
+      while (checkOverlap(newY, region) && iterations < maxIterations) {
+        // Alternate between moving up and down from the base position
+        const direction = iterations % 2 === 0 ? 1 : -1;
+        const distance = Math.ceil(iterations / 2) * offset * direction;
+        newY = baseY + distance;
+        iterations++;
+      }
+
+      return newY;
+    };
+
+    sortedRegions.forEach((region) => {
+      const baseY = yScale(region.data[region.data.length - 1]?.value || 0);
+      positions[region.region] = findNonOverlappingPosition(
+        baseY,
+        region.region
+      );
+    });
+
+    return positions;
+  };
+
+  const labelPositions = calculateLabelPositions(chartData);
+
   return (
     <div className="relative ">
       {/* <div className="absolute right-4 top-0 flex items-center gap-2">
@@ -263,7 +315,7 @@ const MultiregionChart = ({
                   }}
                 />
 
-                {showLabels && (
+                {/* {showLabels && (
                   <g
                     className="mt-4"
                     transform={`translate(${innerWidth - 10}, ${yScale(
@@ -288,6 +340,68 @@ const MultiregionChart = ({
                       style={{ fontSize: "10px" }}
                     >
                       {region.region}
+                    </text>
+                  </g>
+                )} */}
+
+                {showLabels && region?.region && (
+                  <g
+                    // className={style.label}
+                    transform={`translate(${innerWidth - 50}, ${
+                      labelPositions[region.region]
+                    })`}
+                    onMouseEnter={() => {
+                      setHoveredPoint({
+                        region: region.region,
+                        point: region.data[region.data.length - 1],
+                        color: region.color,
+                        x: xScale(region.data[region.data.length - 1].year),
+                        y: yScale(region.data[region.data.length - 1].value),
+                      });
+                    }}
+                    onMouseLeave={() => {
+                      setHoveredPoint(null);
+                    }}
+                  >
+                    <rect
+                      x={0}
+                      y={-15}
+                      width={50}
+                      height={25}
+                      fill="white"
+                      stroke={region.color}
+                      strokeWidth="1"
+                      style={{ transition: "all 0.3s ease" }}
+                    />
+
+                    {Math.abs(
+                      labelPositions[region.region] -
+                        yScale(region.data[region.data.length - 1]?.value || 0)
+                    ) > 5 && (
+                      <path
+                        d={`M -10 0 L -30 ${
+                          yScale(
+                            region.data[region.data.length - 1]?.value || 0
+                          ) - labelPositions[region.region]
+                        }`}
+                        stroke={region.color}
+                        strokeWidth="1"
+                        fill="none"
+                        strokeDasharray="3,3"
+                      />
+                    )}
+
+                    <text
+                      x={25}
+                      y={2} // Changed from y={9} to better center the text vertically
+                      textAnchor="middle"
+                      fill={region.color}
+                      className=" font-medium animate-fadeIn"
+                      style={{ fontSize: "10px" }}
+                    >
+                      {region.region.length > 6
+                        ? `${region.region.substring(0, 6)}...`
+                        : region.region}
                     </text>
                   </g>
                 )}

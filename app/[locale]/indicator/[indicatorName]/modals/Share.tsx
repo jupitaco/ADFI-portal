@@ -138,6 +138,9 @@ const Share = (props: any) => {
           </div>
           <div className={style.shareContent}>
             <div className={style.shareChart}>
+              <div className={style.chLogo}>
+                <Image src={LogoC} alt="logo" />
+              </div>
               <p
                 style={{
                   textAlign: "center",
