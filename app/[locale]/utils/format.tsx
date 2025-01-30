@@ -282,3 +282,95 @@ export const repParenthesis = (str: string) => {
     .replace(/\(/g, "%28") // opening parenthesis
     .replace(/\)/g, "%29"); // closing parenthesis
 };
+
+/**
+ * Maps special characters to URL-safe alternatives and vice versa
+ */
+const CHARACTER_MAP = {
+  encode: {
+    // test all characters on the right by searching for them
+    " ": "_",
+    "&": "aandd",
+    "/": "fsl", // changed from "-" to "fsl" (forward slash)
+    "\\": "bsl", // changed from "-" to "bsl" (back slash)
+    "(": "[",
+    ")": "]",
+    "%": "pct",
+    "+": "plus",
+    ",": "cm", // changed from "__" to "cm" (comma)
+    ".": "dot",
+    "'": "sq", // changed from "" to "sq" (single quote)
+    '"': "dq", // changed from "" to "dq" (double quote)
+    "!": "excl", // ----------------------- to change
+    "@": "at", // ----------------------- to change
+    "#": "hash",
+    $: "usd",
+    "*": "star",
+    "=": "eq",
+    "?": "qm",
+    ":": "col", // changed from "--" to "col" (colon)
+    ";": "scol", // changed from "sc" to "scol" (semicolon)
+    "<": "lt",
+    ">": "gt",
+    "|": "pipe",
+    "{": "lcb",
+    "}": "rcb",
+    "`": "bq", // changed from "" to "bq" (backtick)
+    "~": "tilde",
+    "-": "hyp", // Added explicit mapping for hyphen
+  },
+  decode: {} as { [key: string]: string },
+};
+
+// Build reverse mapping for decode
+CHARACTER_MAP.decode = Object.entries(CHARACTER_MAP.encode).reduce(
+  (acc, [key, value]) => {
+    if (value) {
+      acc[value] = key;
+    }
+    return acc;
+  },
+  {} as { [key: string]: string }
+);
+
+export function encodeToUrl(str: string): string {
+  if (!str) return "";
+
+  let result = str;
+
+  // Sort replacements by length (longest first) to avoid partial matches
+  const sortedReplacements = Object.entries(CHARACTER_MAP.encode).sort(
+    (a, b) => b[1].length - a[1].length
+  );
+
+  // Replace special characters with their URL-safe alternatives
+  for (const [char, replacement] of sortedReplacements) {
+    const escapedChar = char.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escapedChar, "g");
+    result = result.replace(regex, replacement);
+  }
+
+  // Remove any remaining special characters
+  result = result.replace(/[^a-zA-Z0-9_\-\[\]]/g, "");
+
+  return result;
+}
+
+export function decodeFromUrl(urlStr: string): string {
+  if (!urlStr) return "";
+
+  let result = urlStr;
+
+  // Sort replacements by length (longest first) to avoid partial matches
+  const sortedReplacements = Object.entries(CHARACTER_MAP.decode).sort(
+    (a, b) => b[0].length - a[0].length
+  );
+
+  for (const [urlSafe, original] of sortedReplacements) {
+    const escapedUrlSafe = urlSafe.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escapedUrlSafe, "g");
+    result = result.replace(regex, original);
+  }
+
+  return result;
+}
