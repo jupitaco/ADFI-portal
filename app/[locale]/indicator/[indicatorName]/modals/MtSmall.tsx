@@ -45,9 +45,9 @@ const MultiregionChart = ({
   const height = 360;
   const margin = {
     top: 40,
-    right: isWidthLessThanOrEqual550() ? 110 : 120,
+    right: isWidthLessThanOrEqual550() ? 105 : 120,
     bottom: 40,
-    left: isWidthLessThanOrEqual550() ? 45 : 40,
+    left: isWidthLessThanOrEqual550() ? 45 : 50,
   };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
@@ -137,23 +137,38 @@ const MultiregionChart = ({
 
   // Choose a step size based on the magnitude of the range
   if (range < 100) {
-    step = 10; // Step in tens
+    //100
+    step = 5; // Step in tens
   } else if (range < 1000) {
-    step = 100; // Step in hundreds
+    //1,000
+    step = 50; // Step in hundreds
+  } else if (range < 5000) {
+    //10,000
+    step = 500;
   } else if (range < 10000) {
+    //10,000
     step = 1000; // Step in thousands
   } else if (range < 100000) {
-    step = 10000; // Step in tens of thousands
+    //100,000
+    step = 5000; // Step in tens of thousands
   } else if (range < 1000000) {
-    step = 100000; // Step in hundreds of thousands
+    //1,000,000
+    step = 50000; // Step in hundreds of thousands
   } else if (range < 10000000) {
-    step = 1000000; // Step in millions
+    //10,000,000
+    step = 500000; // Step in millions
   } else if (range < 100000000) {
+    //100,000,000
     step = 10000000; // Step in tens of millions
+  } else if (range < 300000000) {
+    //300,000,000
+    step = 20000000; // Step in tens of millions
   } else if (range < 1000000000) {
-    step = 100000000; // Step in hundreds of millions
+    //1,000,000,000
+    step = 50000000; // Step in hundreds of millions
   } else {
-    step = 1000000000; // Step in billions
+    //10,000,000,000
+    step = 200000000; // Step in billions
   }
   // const yGridLines = [];
   // for (let i = minValue; i <= maxValue; i += step) {

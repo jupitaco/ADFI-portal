@@ -12,6 +12,12 @@ import SearchPt from "./screenshots/search-pt.png";
 import DlEn from "./screenshots/dl-en.png";
 import DlFr from "./screenshots/dl-fr.png";
 import DlPt from "./screenshots/dl-pt.png";
+import ChartEn from "./screenshots/ch-en.png";
+import ChartFr from "./screenshots/ch-fr.png";
+import ChartPt from "./screenshots/ch-pt.png";
+import ShareEn from "./screenshots/sh-en.png";
+import ShareFr from "./screenshots/sh-fr.png";
+import SharePt from "./screenshots/sh-pt.png";
 //import { useQuery } from "@tanstack/react-query";
 import TabBtns from "./Tabs";
 import style from "@/app/[locale]/Generic.module.scss";
@@ -125,7 +131,7 @@ export default function page() {
             </h3>
             <p>{t("searchBTxt")}</p>
 
-            <figure className="w-8/12 mx-auto my-5">
+            <figure className="w-8/12 mx-auto my-7">
               <Image
                 src={
                   locale === "pt"
@@ -237,8 +243,17 @@ export default function page() {
             </h3>
             <p>{t("compTxt")}</p>
 
-            <figure className="w-8/12 mx-auto my-5">
-              <Image src={allImages.guidechart1} alt="" />
+            <figure className="w-8/12 mx-auto my-7">
+              <Image
+                src={
+                  locale === "pt"
+                    ? ChartPt
+                    : locale === "fr"
+                    ? ChartFr
+                    : ChartEn
+                }
+                alt="charts"
+              />
             </figure>
 
             <p className="mt-3">{t("compListTxt")}</p>
@@ -256,8 +271,17 @@ export default function page() {
             </h3>
             <p>{t("chartTxt")}</p>
 
-            <figure className="w-8/12 mx-auto my-5">
-              <Image src={allImages.guidechart2} alt="" />
+            <figure className="w-8/12 mx-auto my-7">
+              <Image
+                src={
+                  locale === "pt"
+                    ? ChartPt
+                    : locale === "fr"
+                    ? ChartFr
+                    : ChartEn
+                }
+                alt="charts"
+              />
             </figure>
 
             <p className="mt-3">{t("chartListTxt")}</p>
@@ -297,8 +321,17 @@ export default function page() {
             </h3>
             <p>{t("shareTxt")}</p>
 
-            <figure className="w-8/12 mx-auto my-5">
-              <Image src={allImages.guidechart3} alt="" />
+            <figure className="w-8/12 mx-auto my-7">
+              <Image
+                src={
+                  locale === "pt"
+                    ? SharePt
+                    : locale === "fr"
+                    ? ShareFr
+                    : ShareEn
+                }
+                alt="share"
+              />
             </figure>
 
             <p className="mt-3">{t("shareListTxt")}</p>

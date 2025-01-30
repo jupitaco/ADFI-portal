@@ -459,7 +459,12 @@ function SingleIndicator() {
       const filteredData = transformMData.filter((item) => item.value !== null);
 
       return {
-        region: countryData.country, // change to countryData.country.englishName after adding object in search
+        region:
+          locale === "pt"
+            ? countryData.portuguese
+            : locale === "fr"
+            ? countryData.french
+            : countryData.country, // change to countryData.country.englishName after adding object in search
         color: color,
         data: filteredData,
       };
