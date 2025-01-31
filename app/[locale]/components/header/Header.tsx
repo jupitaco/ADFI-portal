@@ -27,6 +27,7 @@ import {
   // cleanUrlPath,
   // convertFieldName,
   convertFieldNameRe,
+  encodeToUrl,
 } from "@/app/[locale]/utils/format";
 import LocaleSwitcher from "../localeSwitch/LocaleSwitcher";
 import { useLocale, useTranslations } from "next-intl";
@@ -274,19 +275,11 @@ const Header = () => {
   const indicatorSelect = (indicator: any) => {
     // console.log("indicator ><", indicator);
     setSearchQuery(" ");
-    const indiObj = {
-      english: indicator?.translations?.en,
-      french: indicator?.translations?.fr,
-      portuguese: indicator?.translations?.pt,
-    };
-    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
+
     router.push(
-      `/indicator/${
-        indicator?.translations &&
-        cleanUrlPath(
-          convertFieldName(indicator?.translations?.en).replace(/\//g, "_")
-        )
-      }` as "/indicator/:slug"
+      `/indicator/${encodeToUrl(
+        indicator?.translations?.en
+      )}` as "/indicator/:slug"
     );
   };
 

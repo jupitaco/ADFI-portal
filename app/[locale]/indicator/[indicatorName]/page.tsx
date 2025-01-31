@@ -81,7 +81,7 @@ function SingleIndicator() {
   const [mapData, setMapData] = useState<any>([]);
   const [indicatorsList, setIndicatorsList] = useState<any>([]);
   const [currentLang, setCurrentLang] = useState<any>("english");
-  const param = convertFieldName(useParams()?.indicatorName.toString());
+  const param = useParams()?.indicatorName.toString();
   const indicatorfromUrl = decodeFromUrl(useParams()?.indicatorName.toString());
 
   const [indicatorParam, setIndicatorParam] = useState("");
