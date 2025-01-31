@@ -12,6 +12,7 @@ import { customPublicRequest } from "../utils/requestMethods";
 import {
   cleanUrlPath,
   convertFieldName,
+  encodeToUrl,
   reverseConvertedFieldnames,
   underscores,
 } from "../utils/format";
@@ -181,79 +182,34 @@ const DataSlider = () => {
       const indicator5 = indiQueryM?.data[4];
 
       if (slideIndex === 0) {
-        const indiObj = {
-          english: indicator1?.indicator,
-          french: indicator1?.description?.french_indicator_name,
-          portuguese: indicator1?.description?.portuguese_indicator_name,
-        };
-        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${
-            indicator1?.indicator &&
-            cleanUrlPath(
-              convertFieldName(indicator1?.indicator).replace(/\//g, "_")
-            )
-          }` as "/indicator/:slug"
+          `/indicator/${encodeToUrl(
+            indicator1?.indicator
+          )}` as "/indicator/:slug"
         );
       } else if (slideIndex === 1) {
-        const indiObj = {
-          english: indicator2?.indicator,
-          french: indicator2?.description?.french_indicator_name,
-          portuguese: indicator2?.description?.portuguese_indicator_name,
-        };
-        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${
-            indicator2?.indicator &&
-            cleanUrlPath(
-              convertFieldName(indicator2?.indicator).replace(/\//g, "_")
-            )
-          }` as "/indicator/:slug"
+          `/indicator/${encodeToUrl(
+            indicator2?.indicator
+          )}` as "/indicator/:slug"
         );
       } else if (slideIndex === 2) {
-        const indiObj = {
-          english: indicator3?.indicator,
-          french: indicator3?.description?.french_indicator_name,
-          portuguese: indicator3?.description?.portuguese_indicator_name,
-        };
-        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${
-            indicator3?.indicator &&
-            cleanUrlPath(
-              convertFieldName(indicator3?.indicator).replace(/\//g, "_")
-            )
-          }` as "/indicator/:slug"
+          `/indicator/${encodeToUrl(
+            indicator3?.indicator
+          )}` as "/indicator/:slug"
         );
       } else if (slideIndex === 3) {
-        const indiObj = {
-          english: indicator4?.indicator,
-          french: indicator4?.description?.french_indicator_name,
-          portuguese: indicator4?.description?.portuguese_indicator_name,
-        };
-        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${
-            indicator4?.indicator &&
-            cleanUrlPath(
-              convertFieldName(indicator4?.indicator).replace(/\//g, "_")
-            )
-          }` as "/indicator/:slug"
+          `/indicator/${encodeToUrl(
+            indicator4?.indicator
+          )}` as "/indicator/:slug"
         );
       } else if (slideIndex === 4) {
-        const indiObj = {
-          english: indicator5?.indicator,
-          french: indicator5?.description?.french_indicator_name,
-          portuguese: indicator5?.description?.portuguese_indicator_name,
-        };
-        localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
         router.push(
-          `/indicator/${
-            indicator5?.indicator &&
-            cleanUrlPath(
-              convertFieldName(indicator5?.indicator).replace(/\//g, "_")
-            )
-          }` as "/indicator/:slug"
+          `/indicator/${encodeToUrl(
+            indicator5?.indicator
+          )}` as "/indicator/:slug"
         );
       }
     }
