@@ -94,7 +94,7 @@ function SingleIndicator() {
 
   const searchParams = useSearchParams();
   const query = searchParams?.get("locations");
-  console.log("query ><", query);
+  //console.log("query ><", query);
 
   const indicatorfromUrl = decodeFromUrl(useParams()?.indicatorName.toString());
 
@@ -555,6 +555,7 @@ function SingleIndicator() {
 
     setProcTableData(quickSort(transformedData));
   }, [tableQuery?.data]);
+  console.log("procTableData", procTableData);
   const handleBarYearChange = (newValue: any) => {
     setBarYear(newValue[0]);
   };
@@ -942,19 +943,36 @@ function SingleIndicator() {
                           <span>{formatNumber(field?.recentValue)}</span>
                         </p>
                         <div className={style.chart}>
-                          <LineChart
-                            width={100}
-                            height={91}
-                            data={field?.historicalData}
-                          >
-                            <YAxis hide domain={["auto", "auto"]} />
-                            <Line
-                              type="natural"
-                              dataKey="value"
-                              stroke="#367347"
-                              dot={false}
-                            />
-                          </LineChart>
+                          {field?.historicalData &&
+                            ((field?.historicalData.filter(
+                              (item: any) => item.value === null
+                            ).length /
+                              field?.historicalData.length) *
+                              100 >
+                            50 ? (
+                              <p
+                                style={{
+                                  textAlign: "right",
+                                  marginLeft: "5em",
+                                }}
+                              >
+                                N/A
+                              </p>
+                            ) : (
+                              <LineChart
+                                width={100}
+                                height={91}
+                                data={field?.historicalData}
+                              >
+                                <YAxis hide domain={["auto", "auto"]} />
+                                <Line
+                                  type="natural"
+                                  dataKey="value"
+                                  stroke="#367347"
+                                  dot={false}
+                                />
+                              </LineChart>
+                            ))}
                         </div>
                       </div>
                     ))}
