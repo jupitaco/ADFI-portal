@@ -81,6 +81,9 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const [currentLang, setCurrentLang] = useState("englishName");
   const TAG_LIMIT = 6;
 
+  const updateUrl = useUpdateUrlWithArray();
+  const selectedItems: any = useArrayFromUrl("locations");
+
   // Set default tag on component mount
   useEffect(() => {
     if (currentCountry) {
@@ -91,7 +94,26 @@ const SearchMultiTagInput: React.FC<Props> = ({
         },
       ]);
     }
-  }, [currentCountry]);
+    if (locations.length >= 1 && selectedItems) {
+      setTags((prevTags) => {
+        // Convert locations into SearchResult objects
+        const newTags = selectedItems.map((location: string) => ({
+          type: "country",
+          title: location,
+        }));
+
+        // Merge existing tags with new ones, avoiding duplicates
+        const mergedTags = [...prevTags, ...newTags].filter(
+          (tag, index, self) =>
+            self.findIndex(
+              (t) => t.title === tag.title && t.type === tag.type
+            ) === index
+        );
+
+        return mergedTags;
+      });
+    }
+  }, [currentCountry, locations]);
 
   const locale = useLocale();
   useEffect(() => {
@@ -158,9 +180,6 @@ const SearchMultiTagInput: React.FC<Props> = ({
   //     setResults([]);
   //   }
   // };
-
-  const updateUrl = useUpdateUrlWithArray();
-  const selectedItems: any = useArrayFromUrl("locations");
 
   console.log("selectedItems ><", selectedItems);
 

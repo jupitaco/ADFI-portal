@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import style from "./Indicator.module.scss";
 import SearchMultiTagInput from "./MultiSearch";
 import { CircularProgress } from "@mui/material";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import {
   capitalizeFirstLetter,
   cleanUrlPath,
@@ -45,6 +45,7 @@ import {
 import ShowScroll from "@/app/[locale]/components/ShowScroll";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
+import { useArrayFromUrl } from "../../utils/urlHelpers";
 
 interface RegionData {
   region: string;
@@ -62,15 +63,23 @@ interface Props {
   continent: string;
 }
 
+interface SearchResult {
+  type: "country" | "indicator";
+  title: string;
+}
+
 function SingleIndicator() {
   const c = useTranslations("SingleCountry");
   const t = useTranslations("SingleIndicator");
   const g = useTranslations("General");
+  const selectedItems: any = useArrayFromUrl("locations");
+  //console.log("selectedItems <>", selectedItems);
 
-  const [tags, setTags] = useState<any>([]);
+  // const [tags, setTags] = useState<any>([]);
+  const [tags, setTags] = useState<SearchResult[]>([]);
   const [placeText, setPlaceText] = useState(t("placeText"));
   const [location, setLocation] = useState<any>("Nigeria");
-  const [locations, setLocations] = useState<any>([]);
+  const [locations, setLocations] = useState<any>(selectedItems || []);
   const [addLocation, setAddLocation] = useState<any>(0);
   const [regions, setRegions] = useState<any>([]);
   const [currentChart, setCurrentChart] = useState<string>("line");
@@ -82,6 +91,11 @@ function SingleIndicator() {
   const [indicatorsList, setIndicatorsList] = useState<any>([]);
   const [currentLang, setCurrentLang] = useState<any>("english");
   const param = useParams()?.indicatorName.toString();
+
+  const searchParams = useSearchParams();
+  const query = searchParams?.get("locations");
+  console.log("query ><", query);
+
   const indicatorfromUrl = decodeFromUrl(useParams()?.indicatorName.toString());
 
   const [indicatorParam, setIndicatorParam] = useState("");
@@ -89,6 +103,8 @@ function SingleIndicator() {
   const [mapYear, setMapYear] = useState(2010);
   const [barYear, setBarYear] = useState(2022);
   const chartRef = useRef<any>(null);
+
+  // console.log("tags ><", tags);
 
   const locale = useLocale();
   useEffect(() => {
@@ -653,6 +669,7 @@ function SingleIndicator() {
             handleClose={handleClose}
             location={location}
             param={param}
+            query={query}
             ref={chartRef}
           />
         ) : (

@@ -94,7 +94,13 @@ const Share = (props: any) => {
       }, 3000);
     }
     if (copyType === "copy2") {
-      copyToClipboard(`https://adfi.vercel.app/en/indicator/${props?.param}`);
+      copyToClipboard(
+        `https://adfi.vercel.app/en/indicator/${
+          props?.query
+            ? `${props?.param}?locations=${props?.query}`
+            : props?.param
+        }`
+      );
       setCopy2(true);
       setTimeout(() => {
         setCopy1(false);
@@ -239,20 +245,32 @@ const Share = (props: any) => {
               </div>
               <div className={style.icons}>
                 <LinkedinShareButton
-                  url={`https://adfi.vercel.app/en/indicator/${props?.param}`}
+                  url={`https://adfi.vercel.app/en/indicator/${
+                    props?.query
+                      ? `${props?.param}?locations=${props?.query}`
+                      : props?.param
+                  }`}
                 >
                   <Image src={In} alt="linkedIn" width={20} height={20} />
                 </LinkedinShareButton>
 
                 <TwitterShareButton
                   //title={shareTxt}
-                  url={`https://adfi.vercel.app/en/indicator/${props?.param}`}
+                  url={`https://adfi.vercel.app/en/indicator/${
+                    props?.query
+                      ? `${props?.param}?locations=${props?.query}`
+                      : props?.param
+                  }`}
                 >
                   <Image src={x} alt="x" width={20} height={20} />
                 </TwitterShareButton>
                 <FacebookShareButton
                   //title={shareTxt}
-                  url={`https://adfi.vercel.app/en/indicator/${props?.param}`}
+                  url={`https://adfi.vercel.app/en/indicator/${
+                    props?.query
+                      ? `${props?.param}?locations=${props?.query}`
+                      : props?.param
+                  }`}
                 >
                   <Image src={Facebook} alt="Facebook" width={20} height={20} />
                 </FacebookShareButton>
