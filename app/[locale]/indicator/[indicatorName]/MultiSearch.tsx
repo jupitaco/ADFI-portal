@@ -10,6 +10,7 @@ import {
 import { cleanAndUniqueTitles } from "@/app/[locale]/utils/format";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
+import { useArrayFromUrl, useUpdateUrlWithArray } from "../../utils/urlHelpers";
 
 interface SearchResult {
   type: "country" | "indicator";
@@ -157,6 +158,13 @@ const SearchMultiTagInput: React.FC<Props> = ({
   //     setResults([]);
   //   }
   // };
+
+  const updateUrl = useUpdateUrlWithArray();
+  const selectedItems = useArrayFromUrl("locations");
+
+  const handleSelection = (items: string[]) => {
+    updateUrl(items, "locations");
+  };
   const addTag = (result: any) => {
     if (
       tags.length < TAG_LIMIT &&
@@ -173,6 +181,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
       setAddLocation(addLocation + 1);
       setInputValue("");
       setResults([]);
+
+      //handleSelection([...locations, result?.englishName]);
     }
   };
 

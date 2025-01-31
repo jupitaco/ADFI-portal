@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
-import {
-  decodeFromUrl,
-  encodeToUrl,
-  formatLargeNumber,
-} from "@/app/[locale]/utils/format";
+import { formatLargeNumber } from "@/app/[locale]/utils/format";
 import YearRangeSlider from "./RangeSlider";
 import style from "../Indicator.module.scss";
 import { useTranslations } from "next-intl";
@@ -43,11 +39,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     x: number;
     y: number;
   } | null>(null);
-
-  const encoded = encodeToUrl("Financial exclusion rate (%)");
-  console.log("encoded <>", encoded);
-  const decoded = decodeFromUrl(encoded);
-  console.log("decoded ><", decoded);
 
   useEffect(() => {
     setFilteredData(chartData);

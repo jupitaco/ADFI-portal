@@ -290,34 +290,34 @@ const CHARACTER_MAP = {
   encode: {
     // test all characters on the right by searching for them
     " ": "_",
-    "&": "aandd",
-    "/": "fsl", // changed from "-" to "fsl" (forward slash)
-    "\\": "bsl", // changed from "-" to "bsl" (back slash)
-    "(": "[",
-    ")": "]",
-    "%": "pct",
-    "+": "plus",
-    ",": "cm", // changed from "__" to "cm" (comma)
-    ".": "dot",
-    "'": "sq", // changed from "" to "sq" (single quote)
-    '"': "dq", // changed from "" to "dq" (double quote)
-    "!": "excl", // ----------------------- to change
-    "@": "at", // ----------------------- to change
-    "#": "hash",
-    $: "usd",
-    "*": "star",
-    "=": "eq",
-    "?": "qm",
-    ":": "col", // changed from "--" to "col" (colon)
-    ";": "scol", // changed from "sc" to "scol" (semicolon)
-    "<": "lt",
-    ">": "gt",
-    "|": "pipe",
-    "{": "lcb",
-    "}": "rcb",
-    "`": "bq", // changed from "" to "bq" (backtick)
-    "~": "tilde",
-    "-": "hyp", // Added explicit mapping for hyphen
+    "&": "andd5",
+    "/": "fslash", // changed from "-" to "fsl" (forward slash)
+    "\\": "bslash", // changed from "-" to "bsl" (back slash)
+    "(": "lbrk8",
+    ")": "rbrk8",
+    "%": "pctge",
+    "+": "plusss",
+    ",": "cmma", // changed from "__" to "cm" (comma)
+    ".": "do0t",
+    "'": "sq8", // changed from "" to "sq" (single quote)
+    '"': "dq8", // changed from "" to "dq" (double quote)
+    "!": "exclam8", // ----------------------- to change
+    "@": "at01", // ----------------------- to change
+    "#": "hash8",
+    $: "usd5",
+    "*": "starr",
+    "=": "eq0",
+    "?": "qmrk",
+    ":": "col8", // changed from "--" to "col" (colon)
+    ";": "scol8", // changed from "sc" to "scol" (semicolon)
+    "<": "lt8",
+    ">": "gr8t",
+    "|": "pipe1",
+    "{": "lcbr4",
+    "}": "rcbr4",
+    "`": "bkq8", // changed from "" to "bq" (backtick)
+    "~": "tilde5",
+    "-": "hyp7", // Added explicit mapping for hyphen
   },
   decode: {} as { [key: string]: string },
 };
@@ -373,4 +373,48 @@ export function decodeFromUrl(urlStr: string): string {
   }
 
   return result;
+}
+
+/**
+ * Converts an array of strings to a URL-friendly format
+ * @param strings Array of strings to convert
+ * @returns URL-friendly string representing the array
+ */
+export function encodeArrayToUrl(strings: string[]): string {
+  if (!strings || !strings.length) return "";
+
+  // Encode each string and join with a delimiter
+  // Using '~' as a delimiter since it's unlikely to appear in encoded strings
+  const encodedStrings = strings.map((str) => encodeToUrl(str));
+
+  // Remove any empty strings
+  const filteredStrings = encodedStrings.filter((str) => str.length > 0);
+
+  // Join with delimiter and encode the entire string for URL safety
+  return encodeURIComponent(filteredStrings.join("~"));
+}
+
+/**
+ * Converts a URL-friendly string back to an array of original strings
+ * @param urlStr The URL-friendly string to convert
+ * @returns Array of original strings
+ */
+export function decodeArrayFromUrl(urlStr: string): string[] {
+  if (!urlStr) return [];
+
+  try {
+    // First decode the URL encoding
+    const decodedStr = decodeURIComponent(urlStr);
+
+    // Split by delimiter
+    const encodedStrings = decodedStr.split("~");
+
+    // Decode each individual string
+    return encodedStrings
+      .map((str) => decodeFromUrl(str))
+      .filter((str) => str.length > 0); // Remove any empty strings
+  } catch (error) {
+    console.error("Error decoding array from URL:", error);
+    return [];
+  }
 }
