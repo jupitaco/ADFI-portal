@@ -6,6 +6,8 @@ import {
   capitalizeFirstLetter,
   cleanUrlPath,
   convertFieldName,
+  decodeFromUrl,
+  encodeToUrl,
 } from "../utils/format";
 import { useQuery } from "@tanstack/react-query";
 import { customPublicRequest, publicRequest } from "../utils/requestMethods";
@@ -56,14 +58,17 @@ const Indicators = () => {
     //   title: convertFieldName(indicator).replace(/\//g, "_"),
     // });
     //localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    console.log("indicator ><", indicator);
+    //console.log("indicator ><", indicator);
     localStorage.setItem("currentIndicator", JSON.stringify(indicator));
-    router.push(
-      `/indicator/${
-        indicator?.english &&
-        cleanUrlPath(convertFieldName(indicator?.english).replace(/\//g, "_"))
-      }` as "/indicator/:slug"
-    );
+    // router.push(
+    //   `/indicator/${
+    //     indicator?.english &&
+    //     cleanUrlPath(convertFieldName(indicator?.english).replace(/\//g, "_"))
+    //   }` as "/indicator/:slug"
+    // );
+    const url = encodeToUrl(indicator?.english);
+    router.push(`/indicator/${url}` as "/indicator/:slug");
+    //alert(encodeToUrl(indicator?.english));
   };
   const indicatorSelect2 = (indicator: any) => {
     // console.log("indicator ><", indicator);
@@ -95,8 +100,8 @@ const Indicators = () => {
     enabled: searchQuery.length >= 3,
   });
 
-  searchQuery.length >= 3 &&
-    console.log("searchIndicatorQuery", searchIndicatorQuery?.data);
+  // searchQuery.length >= 3 &&
+  // console.log("searchIndicatorQuery", searchIndicatorQuery?.data);
 
   const locale = useLocale();
 
@@ -139,7 +144,7 @@ const Indicators = () => {
 
   useEffect(() => {
     const containerDiv = containerRef.current;
-    console.log("containerDiv", containerDiv);
+    //console.log("containerDiv", containerDiv);
 
     if (!containerDiv) {
       console.error("Container ref not initialized");
@@ -159,6 +164,11 @@ const Indicators = () => {
 
     return () => containerDiv.removeEventListener("scroll", handleScroll);
   }, [indQuery, searchQuery.length]);
+
+  const encoded = encodeToUrl("Financial exclusion & rate (%)");
+  console.log("encoded <>", encoded);
+  const decoded = decodeFromUrl(encoded);
+  console.log("decoded ><", decoded);
 
   return (
     <div className={style.container}>

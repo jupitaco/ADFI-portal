@@ -11,6 +11,7 @@ import {
   //convertFieldNameRe,
   convertLinkUrl,
   customEncode,
+  decodeFromUrl,
   encodeParam,
   formatNumber,
   removePercentage,
@@ -61,9 +62,9 @@ import {
 import ShowScroll from "@/app/[locale]/components/ShowScroll";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
-import { IndicatorContext } from "../../context/IndicatorContext";
-import ChartPng from "./modals/chartPng";
-import YearRangeSlider from "./charts/RangeSlider";
+//import { IndicatorContext } from "../../../context/IndicatorContext";
+//import ChartPng from "../modals/chartPng";
+//import YearRangeSlider from "../charts/RangeSlider";
 
 interface SearchResult {
   type: "country" | "indicator" | "region";
@@ -109,6 +110,7 @@ function SingleIndicator() {
   const [indicatorsList, setIndicatorsList] = useState<any>([]);
   const [currentLang, setCurrentLang] = useState<any>("english");
   const param = convertFieldName(useParams()?.indicatorName.toString());
+  const fromUrl = decodeFromUrl(useParams()?.indicatorName.toString());
   const currentIndicator = capitalizeFirstLetter(
     convertLinkUrl(convertFieldName(param))
   );
@@ -881,14 +883,7 @@ function SingleIndicator() {
   }, [topQuery?.data]);
   //console.log("indicatorsList", indicatorsList);
 
-  //const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
-
   const indicatorSelect = (indicator: any) => {
-    // setIndicatorState({
-    //   ...indicatorState,
-    //   title: convertFieldName(indicator).replace(/\//g, "_"),
-    // });
-    //localStorage.setItem("currentIndicator", convertFieldName(indicator));
     console.log("indicator ><", indicator);
     const indiObj = {
       english: indicator?.indicator,
@@ -903,8 +898,6 @@ function SingleIndicator() {
       }` as "/indicator/:slug"
     );
   };
-
-  //console.log("allIndicators", allIndicatorsQuery?.data);
 
   function isWidthLessThanOrEqual550() {
     return window.innerWidth <= 550;
@@ -995,6 +988,7 @@ function SingleIndicator() {
             <div className={style.title}>
               <div>
                 <h2>
+                  {/* {fromUrl} */}
                   {locale === "en"
                     ? capitalizeFirstLetter(
                         reverseUnderscores(IndicatorTitle || "")
@@ -1006,8 +1000,6 @@ function SingleIndicator() {
                     : capitalizeFirstLetter(
                         reverseUnderscores(IndicatorTitlept || "")
                       )}
-                  {/* {countryOneTitle}
-                  {secondCountry !== "" ? ", " + secondCountry : ""} */}
                 </h2>
                 {indicatorInfo?.input_metric_short_def && (
                   <p>
