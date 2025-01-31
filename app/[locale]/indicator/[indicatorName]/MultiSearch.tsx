@@ -8,7 +8,7 @@ import {
   publicRequest,
 } from "@/app/[locale]/utils/requestMethods";
 import { cleanAndUniqueTitles } from "@/app/[locale]/utils/format";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useLocale } from "next-intl";
 import { useArrayFromUrl, useUpdateUrlWithArray } from "../../utils/urlHelpers";
 
@@ -160,7 +160,9 @@ const SearchMultiTagInput: React.FC<Props> = ({
   // };
 
   const updateUrl = useUpdateUrlWithArray();
-  const selectedItems = useArrayFromUrl("locations");
+  const selectedItems: any = useArrayFromUrl("locations");
+
+  console.log("selectedItems ><", selectedItems);
 
   const handleSelection = (items: string[]) => {
     updateUrl(items, "locations");
@@ -182,16 +184,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
       setInputValue("");
       setResults([]);
 
-      //handleSelection([...locations, result?.englishName]);
+      handleSelection([...locations, result?.englishName]);
     }
-  };
-
-  const remChartData = (prevData: any, indexToRemove: number) => {
-    const updatedData = prevData.filter(
-      (_: any, index: any) => index !== indexToRemove
-    );
-    // console.log("After update:", updatedData);
-    return updatedData;
   };
 
   function removeLocation(array: any, title: any) {
@@ -203,18 +197,8 @@ const SearchMultiTagInput: React.FC<Props> = ({
   }
 
   const removeTag = (indexToRemove: number, title: string) => {
-    // If removing default country tag, replace it immediately
-    // if (indexToRemove === 0 && tags[0]?.title === currentCountry) {
-    //   setTags([{ type: "country", title: currentCountry }, ...tags.slice(1)]);
-    //   return;
-    // }
-
     setTags(tags.filter((_, index) => index !== indexToRemove));
-    // setLocations(
-    //   locations.filter((_: any, index: any) => index !== indexToRemove)
-    // );
 
-    //console.log("current country", title);
     const remLoc = removeLocation(locations, title);
     //console.log("remLoc", remLoc);
     setLocations(remLoc);
@@ -223,18 +207,11 @@ const SearchMultiTagInput: React.FC<Props> = ({
       prevData.filter((item: any) => item.region !== title)
     );
 
-    //console.log("Before update:", chartData);
-
-    //const removedData = remChartData(chartData, indexToRemove);
-    // const removedData = chartData.filter((item: any) => item.region !== title);
-
-    // setChartData(removedData);
-    // setChartData((chartData: any) =>
-    //   chartData.filter((_: any, index: any) => index !== indexToRemove)
+    // const updatedItems = selectedItems.filter(
+    //   (item: any) => item.region !== title
     // );
-
-    //console.log("after update real:", removedData);
-    //console.log("after update state:", chartData);
+    const updatedItems = removeLocation(selectedItems, title);
+    handleSelection(updatedItems);
   };
 
   //console.log("locations", locations);
@@ -282,7 +259,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
                   </button>
                 ) : (
                   <button
-                    onClick={() => router.back()} // go back to home
+                    onClick={() => router.push(`/indicators` as `/`)} // go back to indicators
                     className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
                   >

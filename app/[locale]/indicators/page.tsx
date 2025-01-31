@@ -1,19 +1,11 @@
 "use client";
-import React, { use, useContext, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import style from "./Indicators.module.scss";
-//import Link from "next/link";
-import {
-  capitalizeFirstLetter,
-  cleanUrlPath,
-  convertFieldName,
-  decodeFromUrl,
-  encodeToUrl,
-} from "../utils/format";
+import { convertFieldName, encodeToUrl } from "../utils/format";
 import { useQuery } from "@tanstack/react-query";
-import { customPublicRequest, publicRequest } from "../utils/requestMethods";
+import { customPublicRequest } from "../utils/requestMethods";
 import { CircularProgress } from "@mui/material";
-import { IndicatorContext } from "../context/IndicatorContext";
-import { useRouter } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import ShowScroll from "../components/ShowScroll2";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -26,19 +18,6 @@ const Indicators = () => {
   const t = useTranslations("Indicators");
   const g = useTranslations("General");
   const c = useTranslations("SingleCountry");
-  //const [results, setResults] = useState<any>([]);
-
-  const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
-  typeof window !== "undefined"
-    ? localStorage.removeItem("selectedIndicator")
-    : null;
-
-  // ORDER OF INDICATORS
-  // Financial
-  // Digital
-  // Policy
-  // Msme
-  // Socio economic
 
   const indQuery = useQuery({
     queryKey: ["indicatorsGrouped"],
@@ -49,45 +28,6 @@ const Indicators = () => {
           return res?.data;
         }),
   });
-  //console.log("indi query", indQuery?.data);
-  //console.log("data", indQuery?.data?.socio_economic_overview);
-
-  const indicatorSelect = (indicator: any) => {
-    // setIndicatorState({
-    //   ...indicatorState,
-    //   title: convertFieldName(indicator).replace(/\//g, "_"),
-    // });
-    //localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    //console.log("indicator ><", indicator);
-    localStorage.setItem("currentIndicator", JSON.stringify(indicator));
-    // router.push(
-    //   `/indicator/${
-    //     indicator?.english &&
-    //     cleanUrlPath(convertFieldName(indicator?.english).replace(/\//g, "_"))
-    //   }` as "/indicator/:slug"
-    // );
-    const url = encodeToUrl(indicator?.english);
-    router.push(`/indicator/${url}` as "/indicator/:slug");
-    //alert(encodeToUrl(indicator?.english));
-  };
-  const indicatorSelect2 = (indicator: any) => {
-    // console.log("indicator ><", indicator);
-    setSearchQuery("");
-    const indiObj = {
-      english: indicator?.translations?.en,
-      french: indicator?.translations?.fr,
-      portuguese: indicator?.translations?.pt,
-    };
-    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
-    router.push(
-      `/indicator/${
-        indicator?.translations &&
-        cleanUrlPath(
-          convertFieldName(indicator?.translations?.en).replace(/\//g, "_")
-        )
-      }` as "/indicator/:slug"
-    );
-  };
 
   const searchIndicatorQuery = useQuery({
     queryKey: ["indicatorsSearch", searchQuery.length],
@@ -99,9 +39,6 @@ const Indicators = () => {
       }),
     enabled: searchQuery.length >= 3,
   });
-
-  // searchQuery.length >= 3 &&
-  // console.log("searchIndicatorQuery", searchIndicatorQuery?.data);
 
   const locale = useLocale();
 
@@ -120,31 +57,8 @@ const Indicators = () => {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // useEffect(() => {
-  //   const containerDiv: HTMLElement = document.getElementById(
-  //     "targetDiv"
-  //   ) as HTMLElement;
-  //   console.log("containerDiv", containerDiv);
-
-  //   // Type the event handler function
-  //   if (containerDiv) {
-  //     const handleScroll = (setShowScroll: (show: boolean) => void): void => {
-  //       containerDiv.addEventListener("scroll", function () {
-  //         let scrollTop: number = containerDiv.scrollTop;
-  //         if (scrollTop > 700) {
-  //           setShowScroll(true);
-  //         } else {
-  //           setShowScroll(false);
-  //         }
-  //       });
-  //     };
-  //     handleScroll(setShowScroll);
-  //   }
-  // }, []);
-
   useEffect(() => {
     const containerDiv = containerRef.current;
-    //console.log("containerDiv", containerDiv);
 
     if (!containerDiv) {
       console.error("Container ref not initialized");
@@ -164,11 +78,6 @@ const Indicators = () => {
 
     return () => containerDiv.removeEventListener("scroll", handleScroll);
   }, [indQuery, searchQuery.length]);
-
-  const encoded = encodeToUrl("Financial exclusion & rate (%)");
-  console.log("encoded <>", encoded);
-  const decoded = decodeFromUrl(encoded);
-  console.log("decoded ><", decoded);
 
   return (
     <div className={style.container}>
@@ -290,12 +199,16 @@ const Indicators = () => {
                   <div className={style.indicators}>
                     {indQuery?.data?.financial_inclusion &&
                       indQuery?.data?.financial_inclusion.map((indi: any) => (
-                        <div
+                        <Link
                           key={indi?.english}
-                          onClick={() => indicatorSelect(indi)}
+                          href={
+                            `/indicator/${encodeToUrl(
+                              indi?.english
+                            )}` as "/indicator/:slug"
+                          }
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
-                        </div>
+                        </Link>
                       ))}
                   </div>
                 </div>
@@ -310,14 +223,18 @@ const Indicators = () => {
                     {indQuery?.data?.digital_infrastructure &&
                       indQuery?.data?.digital_infrastructure.map(
                         (indi: any) => (
-                          <div
+                          <Link
                             key={indi?.english}
-                            onClick={() => indicatorSelect(indi)}
+                            href={
+                              `/indicator/${encodeToUrl(
+                                indi?.english
+                              )}` as "/indicator/:slug"
+                            }
                           >
                             <p>
                               {indi && convertFieldName(indi?.[currentLang])}
                             </p>
-                          </div>
+                          </Link>
                         )
                       )}
                   </div>
@@ -332,12 +249,16 @@ const Indicators = () => {
                   <div className={style.indicators}>
                     {indQuery?.data?.policy_and_regulation &&
                       indQuery?.data?.policy_and_regulation.map((indi: any) => (
-                        <div
+                        <Link
                           key={indi?.english}
-                          onClick={() => indicatorSelect(indi)}
+                          href={
+                            `/indicator/${encodeToUrl(
+                              indi?.englishName
+                            )}` as "/indicator/:slug"
+                          }
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
-                        </div>
+                        </Link>
                       ))}
                   </div>
                 </div>
@@ -351,12 +272,16 @@ const Indicators = () => {
                   <div className={style.indicators}>
                     {indQuery?.data?.msme_development &&
                       indQuery?.data?.msme_development.map((indi: any) => (
-                        <div
+                        <Link
                           key={indi?.english}
-                          onClick={() => indicatorSelect(indi)}
+                          href={
+                            `/indicator/${encodeToUrl(
+                              indi?.english
+                            )}` as "/indicator/:slug"
+                          }
                         >
                           <p>{indi && convertFieldName(indi?.[currentLang])}</p>
-                        </div>
+                        </Link>
                       ))}
                   </div>
                 </div>
@@ -371,14 +296,18 @@ const Indicators = () => {
                     {indQuery?.data?.socio_economic_overview &&
                       indQuery?.data?.socio_economic_overview.map(
                         (indi: any) => (
-                          <div
+                          <Link
                             key={indi?.english}
-                            onClick={() => indicatorSelect(indi)}
+                            href={
+                              `/indicator/${encodeToUrl(
+                                indi?.english
+                              )}` as "/indicator/:slug"
+                            }
                           >
                             <p>
                               {indi && convertFieldName(indi?.[currentLang])}
                             </p>
-                          </div>
+                          </Link>
                         )
                       )}
                   </div>
@@ -390,9 +319,13 @@ const Indicators = () => {
               <div className={style.indicators}>
                 {searchIndicatorQuery?.data?.length >= 1 &&
                   searchIndicatorQuery?.data?.map((indi: any) => (
-                    <div
+                    <Link
                       key={indi?.indicatorName}
-                      onClick={() => indicatorSelect2(indi)}
+                      href={
+                        `/indicator/${encodeToUrl(
+                          indi?.translations?.en
+                        )}` as "/indicator/:slug"
+                      }
                     >
                       <p>
                         {locale === "en"
@@ -401,23 +334,8 @@ const Indicators = () => {
                           ? convertFieldName(indi?.translations.fr)
                           : convertFieldName(indi?.translations.pt)}
                       </p>
-                      {/* indi && convertFieldName(indi?.[currentLang]) */}
-                    </div>
+                    </Link>
                   ))}
-                {/* {searchIndicatorQuery?.data &&
-                Object.keys(searchIndicatorQuery?.data).length !== 0 ? (
-                  Object.entries(searchIndicatorQuery?.data).map(
-                    ([key]: any) => (
-                      <div key={key} onClick={() => indicatorSelect(key)}>
-                        <p>
-                          {key && capitalizeFirstLetter(convertFieldName(key))}
-                        </p>
-                      </div>
-                    )
-                  )
-                ) : (
-                  <p>No results found</p>
-                )} */}
               </div>
             </div>
           )}
