@@ -31,6 +31,7 @@ import {
   cleanUrlPath,
   convertFieldName,
   convertFieldNameRe,
+  encodeToUrl,
 } from "../utils/format";
 import DataSlider from "./DataSlider";
 import { IndicatorContext } from "../context/IndicatorContext";
@@ -314,22 +315,6 @@ const PortalHome = () => {
   //for async functions
   //const t = await getTranslations("Homepage");
   const router = useRouter();
-  const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
-
-  const handleIndicator = (indicator: any) => {
-    setIndicatorState({
-      ...indicatorState,
-      title: indicator && convertFieldName(indicator).replace(/\//g, "_"),
-    });
-    localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    setSearchQuery("");
-    router.push(
-      indicator &&
-        (`/indicator/${cleanUrlPath(
-          convertFieldName(indicator).replace(/\//g, "_")
-        )}` as "/indicator/:slug")
-    );
-  };
 
   const handleCountry = (country: any) => {
     setSearchQuery("");
@@ -343,31 +328,10 @@ const PortalHome = () => {
   };
 
   const indicatorSelect = (indicator: any) => {
-    //console.log("indicator ><", indicator);
-    const indiObj = {
-      english: indicator?.translations?.en,
-      french: indicator?.translations?.fr,
-      portuguese: indicator?.translations?.pt,
-    };
-    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
     router.push(
-      `/indicator/${
-        indicator?.translations &&
-        cleanUrlPath(
-          convertFieldName(indicator?.translations?.en).replace(/\//g, "_")
-        )
-      }` as "/indicator/:slug"
-    );
-  };
-  const indicatorSelect2 = (indicator: any) => {
-    // console.log("indicator ><", indicator);
-
-    localStorage.setItem("currentIndicator", JSON.stringify(indicator));
-    router.push(
-      `/indicator/${
-        indicator?.english &&
-        cleanUrlPath(convertFieldName(indicator?.english).replace(/\//g, "_"))
-      }` as "/indicator/:slug"
+      `/indicator/${encodeToUrl(
+        indicator?.translations?.en
+      )}` as "/indicator/:slug"
     );
   };
 
@@ -512,27 +476,20 @@ const PortalHome = () => {
                       {indQuery?.isLoading && (
                         <div className={style.loader}>Loading...</div>
                       )}
-                      {/* {allIndicatorsQuery?.data?.data &&
-                        Object.entries(allIndicatorsQuery.data.data).map(
-                          ([key, value]) => (
-                            <li key={key}>
-                              <div
-                                style={{ cursor: "pointer" }}
-                                onClick={() => indicatorSelect(key)}
-                              >
-                                {convertFieldName(key)}
-                              </div>
-                            </li>
-                          )
-                        )} */}
+
                       {indicatorsList?.map((result: any) => (
                         <li key={result?.english}>
-                          <div
+                          <Link
                             style={{ cursor: "pointer" }}
-                            onClick={() => indicatorSelect2(result)}
+                            // onClick={() => indicatorSelect2(result)}
+                            href={
+                              `/indicator/${encodeToUrl(
+                                result?.english
+                              )}` as "/indicator/:slug"
+                            }
                           >
                             {result && convertFieldName(result?.[currentLang2])}
-                          </div>
+                          </Link>
                         </li>
                       ))}
                     </ul>

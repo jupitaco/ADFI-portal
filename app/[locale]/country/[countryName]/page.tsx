@@ -10,10 +10,10 @@ import {
   cleanString,
   cleanUrlPath,
   convertFieldName,
+  encodeToUrl,
   formatNumber,
   toCamelCase,
 } from "@/app/[locale]/utils/format";
-import Link from "next/link";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
@@ -33,7 +33,7 @@ import { useLocale, useTranslations } from "next-intl";
 import DataTableSingle from "./DataTableSingle";
 import DataTableMulti from "./DataTableMulti";
 import { IndicatorContext } from "../../context/IndicatorContext";
-import { useRouter } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { exportCompAsPNG } from "../../indicator/exports";
 import { CountryContext } from "../../context/CountryContext";
 
@@ -597,26 +597,26 @@ const SingleCountry = () => {
   const [indicatorState, setIndicatorState] = useContext<any>(IndicatorContext);
   const router = useRouter();
 
-  const indicatorSelect = (indicator: any) => {
-    // setIndicatorState({
-    //   ...indicatorState,
-    //   title: convertFieldName(indicator).replace(/\//g, "_"),
-    // });
-    //localStorage.setItem("currentIndicator", convertFieldName(indicator));
-    console.log("indicator ><", indicator);
-    const indiObj = {
-      english: indicator?.indicator,
-      french: indicator?.description?.french_indicator_name,
-      portuguese: indicator?.description?.portuguese_indicator_name,
-    };
-    localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
-    router.push(
-      `/indicator/${
-        indicator?.indicator &&
-        cleanUrlPath(convertFieldName(indicator?.indicator).replace(/\//g, "_"))
-      }` as "/indicator/:slug"
-    );
-  };
+  // const indicatorSelect = (indicator: any) => {
+  //   // setIndicatorState({
+  //   //   ...indicatorState,
+  //   //   title: convertFieldName(indicator).replace(/\//g, "_"),
+  //   // });
+  //   //localStorage.setItem("currentIndicator", convertFieldName(indicator));
+  //   console.log("indicator ><", indicator);
+  //   const indiObj = {
+  //     english: indicator?.indicator,
+  //     french: indicator?.description?.french_indicator_name,
+  //     portuguese: indicator?.description?.portuguese_indicator_name,
+  //   };
+  //   localStorage.setItem("currentIndicator", JSON.stringify(indiObj));
+  //   router.push(
+  //     `/indicator/${
+  //       indicator?.indicator &&
+  //       cleanUrlPath(convertFieldName(indicator?.indicator).replace(/\//g, "_"))
+  //     }` as "/indicator/:slug"
+  //   );
+  // };
 
   return (
     <>
@@ -661,13 +661,13 @@ const SingleCountry = () => {
                 </h2>
                 {/* <p>Data availability: 98 / 104 metrics available (94.23%)</p> */}
               </div>
-              <Link
+              <a
                 href="https://www.adfi.org/news-resources/projects"
                 target="_blank"
                 className={style.titleBtn}
               >
                 <button>{t("seeWork")}</button>
-              </Link>
+              </a>
             </div>
             <div className={style.tabs}>
               <div className={style.tab} onClick={() => handleView("All")}>
@@ -974,9 +974,14 @@ const SingleCountry = () => {
                   <ul>
                     {indicatorsList?.map((result: any) => (
                       <li key={result?.indicator}>
-                        <div
+                        <Link
                           style={{ cursor: "pointer" }}
-                          onClick={() => indicatorSelect(result)}
+                          // onClick={() => indicatorSelect(result)}
+                          href={
+                            `/indicator/${encodeToUrl(
+                              result?.indicator
+                            )}` as "/indicator/:slug"
+                          }
                         >
                           {/* {result && convertFieldName(result?.[currentLang])} */}
                           {locale === "en"
@@ -988,7 +993,7 @@ const SingleCountry = () => {
                             : convertFieldName(
                                 result?.description?.portuguese_indicator_name
                               )}
-                        </div>
+                        </Link>
                       </li>
                     ))}
                   </ul>
