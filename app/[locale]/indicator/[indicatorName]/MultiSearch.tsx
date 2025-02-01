@@ -284,7 +284,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
                   </button>
                 ) : (
                   <button
-                    onClick={() => router.back()} // go back to home
+                    onClick={() => router.push(`/indicators` as `/`)} // go back to home
                     className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
                   >
