@@ -555,7 +555,7 @@ function SingleIndicator() {
 
     setProcTableData(quickSort(transformedData));
   }, [tableQuery?.data]);
-  console.log("procTableData", procTableData);
+  //console.log("procTableData", procTableData);
   const handleBarYearChange = (newValue: any) => {
     setBarYear(newValue[0]);
   };
