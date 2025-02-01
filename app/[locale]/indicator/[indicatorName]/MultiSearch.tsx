@@ -8,7 +8,7 @@ import {
   publicRequest,
 } from "@/app/[locale]/utils/requestMethods";
 import { cleanAndUniqueTitles } from "@/app/[locale]/utils/format";
-import { useRouter } from "@/i18n/routing";
+import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useArrayFromUrl, useUpdateUrlWithArray } from "../../utils/urlHelpers";
 
@@ -82,7 +82,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
   const TAG_LIMIT = 6;
 
   const updateUrl = useUpdateUrlWithArray();
-  const selectedItems: any = useArrayFromUrl("locations");
+  const selectedItems = useArrayFromUrl("locations");
 
   // Set default tag on component mount
   useEffect(() => {
@@ -95,7 +95,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
       ]);
     }
     if (locations.length >= 1 && selectedItems) {
-      setTags((prevTags) => {
+      setTags((prevTags: any) => {
         // Convert locations into SearchResult objects
         const newTags = selectedItems.map((location: string) => ({
           type: "country",
@@ -113,7 +113,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
         return mergedTags;
       });
     }
-  }, [currentCountry, locations]);
+  }, [currentCountry]);
 
   const locale = useLocale();
   useEffect(() => {
@@ -181,8 +181,6 @@ const SearchMultiTagInput: React.FC<Props> = ({
   //   }
   // };
 
-  console.log("selectedItems ><", selectedItems);
-
   const handleSelection = (items: string[]) => {
     updateUrl(items, "locations");
   };
@@ -205,6 +203,14 @@ const SearchMultiTagInput: React.FC<Props> = ({
 
       handleSelection([...locations, result?.englishName]);
     }
+  };
+
+  const remChartData = (prevData: any, indexToRemove: number) => {
+    const updatedData = prevData.filter(
+      (_: any, index: any) => index !== indexToRemove
+    );
+    // console.log("After update:", updatedData);
+    return updatedData;
   };
 
   function removeLocation(array: any, title: any) {
@@ -278,7 +284,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
                   </button>
                 ) : (
                   <button
-                    onClick={() => router.push(`/indicators` as `/`)} // go back to indicators
+                    onClick={() => router.push(`/indicators` as `/`)} // go back to home
                     className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
                   >

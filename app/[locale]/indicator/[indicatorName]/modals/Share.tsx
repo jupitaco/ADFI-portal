@@ -109,9 +109,11 @@ const Share = (props: any) => {
   };
 
   const generateIframe = () => {
-    const baseUrl = "https://adfi.vercel.app/indicator"; // Replace with your hosted app URL
+    const baseUrl = "https://adfi.vercel.app/en/indicator"; // Replace with your hosted app URL
 
-    const iframe = `<iframe src="${baseUrl}?indicator=${props?.currentIndicator}+region=${props?.location}"width="200" height="200" style="border:none;"></iframe>`;
+    const iframe = props?.query
+      ? `<iframe src="${baseUrl}/${props?.param}/embed?locations=${props?.query} width='450' height='300' frameBorder='0' scrolling="no" ></iframe>`
+      : `<iframe src="${baseUrl}/${props?.param}/embed width='450' height='300' frameBorder='0' scrolling="no" ></iframe>`;
     setIframeCode(iframe);
   };
   useEffect(() => {
