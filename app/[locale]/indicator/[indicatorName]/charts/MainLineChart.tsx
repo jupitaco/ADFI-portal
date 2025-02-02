@@ -89,8 +89,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const height = 500;
   const margin =
     range > 1000 && range < 5000
-      ? { top: 90, right: 130, bottom: 60, left: 70 }
-      : { top: 30, right: 120, bottom: 40, left: 70 };
+      ? { top: 90, right: 140, bottom: 60, left: 70 }
+      : { top: 30, right: 130, bottom: 40, left: 70 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -100,6 +100,14 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     const paddingFactor = 0.98;
     return ((x - minYear) / (maxYear - minYear)) * (innerWidth * paddingFactor);
   };
+  // const xScale = (x: number) => {
+  //   const paddingFactor = 0.95; // Reduced from 0.98 to create more right padding
+  //   const fixedOffset = 15; // Additional fixed offset
+  //   return (
+  //     ((x - minYear) / (maxYear - minYear)) * (innerWidth * paddingFactor) +
+  //     fixedOffset
+  //   );
+  // };
 
   const yScale = (y: number) =>
     innerHeight - ((y - minValue) / (maxValue - minValue)) * innerHeight;
@@ -176,6 +184,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
     { length: isWidthLessThanOrEqual840() ? 8 : 12 }, // Use 7 to revert
     (_, i) => minYear + i * Math.ceil((maxYear - minYear) / 10) // USE 7 or 8 to revert
   );
+  //console.log("x lines", xGridLines);
 
   const handleYearRangeChange = (data: RegionData[]) => {
     setFilteredData(data);
@@ -261,6 +270,9 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   const labelPositions = calculateLabelPositions(filteredData);
 
   const t = useTranslations("SingleIndicator");
+
+  //console.log("xGridlines", xGridLines);
+
   return (
     <>
       {chartData[0]?.data?.length > 0 ? (
@@ -289,7 +301,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                 <svg width={width} height={height} className="overflow-visible">
                   <g transform={`translate(${margin.left}, ${margin.top})`}>
                     {/* Grid lines */}
-
                     {yGridLines.map((value, i) =>
                       range > 1000 && range < 5000 ? (
                         <g
@@ -317,12 +328,10 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                           </text>
                         </g>
                       ) : (
-                        <g
-                          key={i}
-                          style={{ border: "1px solid red", marginTop: "50px" }}
-                        >
+                        <g key={i} style={{ marginTop: "50px" }}>
                           <line
-                            x1={0}
+                            x1={20}
+                            // x1={0}
                             y1={yScale(value)}
                             x2={innerWidth}
                             y2={yScale(value)}
@@ -349,11 +358,11 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                       </div>
                     )}
 
-                    {xGridLines.map((year: any) => (
+                    {Array.from(new Set(xGridLines)).map((year: any) => (
                       <g key={year}>
                         <text
-                          x={xScale(year)}
-                          y={innerHeight + 30}
+                          x={xScale(year) + 20}
+                          y={innerHeight + 35}
                           textAnchor="middle"
                           className="text-xs text-gray-600 animate-fadeIn"
                         >
@@ -361,7 +370,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                         </text>
                       </g>
                     ))}
-
                     {/* Trend lines */}
                     {filteredData.map((region) => {
                       const pathLength = 0;
@@ -476,7 +484,6 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
                         </g>
                       );
                     })}
-
                     {/* Hover tooltip */}
                     {hoveredPoint && (
                       <g

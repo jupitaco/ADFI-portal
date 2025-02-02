@@ -8,7 +8,7 @@ import {
   publicRequest,
 } from "@/app/[locale]/utils/requestMethods";
 import { cleanAndUniqueTitles } from "@/app/[locale]/utils/format";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useLocale } from "next-intl";
 import { useArrayFromUrl, useUpdateUrlWithArray } from "../../utils/urlHelpers";
 
@@ -284,7 +284,7 @@ const SearchMultiTagInput: React.FC<Props> = ({
                   </button>
                 ) : (
                   <button
-                    onClick={() => router.push(`/indicators` as `/`)} // go back to home
+                    onClick={() => router.push(`/indicators` as `/`)} // go back
                     className={`rounded-full p-0.5 
                   ${style.tagBtn}`}
                   >
