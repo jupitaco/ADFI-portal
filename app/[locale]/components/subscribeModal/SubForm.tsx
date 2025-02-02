@@ -22,6 +22,7 @@ const SubForm = ({
   const handleSubmit = (event: any) => {
     event.preventDefault();
     const isFormValidated = onValidated({ EMAIL: email });
+    window.localStorage.setItem("subStatus", "true");
     // On success return true
     console.log("success!");
 
@@ -105,10 +106,10 @@ const SubForm = ({
             <p>{t("thanks")}</p>
 
             <button onClick={handleClose}>{t("expl")}</button>
-            <div className={style.countdown}>
+            {/* <div className={style.countdown}>
               <Image src={Info} alt="info" />
               <p>This message will close in </p>
-            </div>
+            </div> */}
           </div>
         </>
       )}
