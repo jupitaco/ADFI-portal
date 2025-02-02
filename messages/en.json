@@ -212,8 +212,8 @@
     "searchPlaceHolder": "Search for indicator..."
   },
   "SingleIndicator": {
-    "tabletitle": "Selected countries and their data",
-    "tableSubtitle": "Here is a list of selected countries and their data for the selected indicator.",
+    "tabletitle": "Countries and their data",
+    "tableSubtitle": "Here is a list of countries and their data for the selected indicator.",
     "placeText": "Search and compare indicators across Africa, between countries, and more",
     "line": "Line chart",
     "bar": "Column chart",

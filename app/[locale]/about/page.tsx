@@ -33,6 +33,10 @@ export default function page() {
   const g = useTranslations("General");
   const locale = useLocale();
 
+  const subStatus =
+    typeof window !== "undefined" ? localStorage.getItem("subStatus") : "false";
+  // console.log("subStatus", subStatus);
+
   const endpoint = `jsonapi/node/about_page`;
   const aboutQuery = useQuery({
     queryKey: ["aboutPage", locale],
@@ -78,27 +82,17 @@ export default function page() {
     }
   }
 
-  // useEffect(() => {
-  //   if (aboutQuery?.data?.data) {
-  //     if (locale === "en") {
-  //       setAboutPageData(aboutQuery?.data?.data[2].attributes);
-  //     } else if (locale === "fr") {
-  //       setAboutPageData(aboutQuery?.data?.data[1].attributes);
-  //     } else if (locale === "pt") {
-  //       setAboutPageData(aboutQuery?.data?.data[0].attributes);
-  //     }
-  //   }
-  // }, [aboutQuery?.data?.data, locale]);
-
   useEffect(() => {
     setAboutDataByLocale(aboutQuery?.data?.data);
   }, [locale, aboutQuery?.data?.data]);
 
   return (
     <>
-      {/* <AnimatePresence mode="wait">
-        {showModal && <SubscribeModal handleClose={handleClose} />}
-      </AnimatePresence> */}
+      <AnimatePresence mode="wait">
+        {showModal && subStatus !== "true" && (
+          <SubscribeModal handleClose={handleClose} />
+        )}
+      </AnimatePresence>
 
       <div className={style.container}>
         <div className={style.hero} id="top">

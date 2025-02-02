@@ -208,8 +208,8 @@
     "searchPlaceHolder": "Pesquisar por indicador..."
   },
   "SingleIndicator": {
-    "tabletitle": "Países selecionados e seus dados",
-    "tableSubtitle": "Aqui está uma lista dos países selecionados e seus dados para o indicador selecionado.",
+    "tabletitle": "Países e seus dados",
+    "tableSubtitle": "Aqui está uma lista de países e seus dados para o indicador selecionado.",
     "placeText": "Pesquise e compare indicadores em toda a África, entre países e muito mais.",
     "line": "Gráfico de linha",
     "bar": "Gráfico de barras",
