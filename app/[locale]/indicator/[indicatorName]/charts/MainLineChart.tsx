@@ -274,19 +274,19 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   //console.log("xGridlines", xGridLines);
 
   return (
-    <>
+    <div id="shareChartBox" className="bg-white">
       {chartData[0]?.data?.length > 0 ? (
         <>
-          <div id="shareChartBox" className={style.chartContainer}>
+          <div className={style.chartContainer}>
             <div className="relative bg-white">
               <div className="absolute right-4 top-0 flex items-center gap-2">
                 <Switch
                   checked={showLabels}
                   onCheckedChange={setShowLabels}
                   className="bg-gray-200"
-                  style={{
-                    backgroundColor: "#367347",
-                  }}
+                  // style={{
+                  //   backgroundColor: "#367347",
+                  // }}
                 />
                 <span style={{ color: "#213738" }} className="text-xs">
                   {t("labels")}
@@ -550,7 +550,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
           </div>
         </>
       )}
-    </>
+    </div>
   );
 };
 

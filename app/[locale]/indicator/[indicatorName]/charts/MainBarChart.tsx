@@ -156,7 +156,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
   console.log("hoveredBar", hoveredBar);
 
   return (
-    <div id="barChartBox" className="relative bg-white ">
+    <div className="relative bg-white ">
       <div className="mt-4 ml-4 mb-11 text-xs text-#525252">Value</div>
 
       <svg width={width} height={height} className="overflow-visible">
