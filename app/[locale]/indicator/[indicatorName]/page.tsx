@@ -829,7 +829,7 @@ function SingleIndicator() {
                   {currentChart === "bar" &&
                     barChartData &&
                     chartData.length >= 1 && (
-                      <>
+                      <div id="barChartBox">
                         <MainBarChart chartData={barChartData} />
                         {/* {locations.length < 1 && ( */}
                         <div className={style.chartsBottom}>
@@ -864,7 +864,7 @@ function SingleIndicator() {
                           </div>
                         </div>
                         {/* )} */}
-                      </>
+                      </div>
                     )}
                   {currentChart === "map" && mapData && (
                     <>
