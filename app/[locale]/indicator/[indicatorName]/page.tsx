@@ -219,7 +219,8 @@ function SingleIndicator() {
 
   useEffect(() => {
     const africaData: any = transformDataOptimized(afrQuery?.data);
-    //console.log("africaData", africaData);
+    console.log("africaData from query", afrQuery?.data);
+    console.log("africaData from transform", africaData);
 
     locations.length < 1 && setChartData(africaData || []);
 
@@ -447,12 +448,18 @@ function SingleIndicator() {
     chartsMutation.mutate();
   }, [addLocation, barYear, locations.length]);
 
+  //console.log("indicatorParam", indicatorParam);
+
   const indicatorInfoQuery = useQuery({
     queryKey: ["indicatorInfo", indicatorParam],
     queryFn: async () =>
       await customPublicRequest
         .get(
-          `adfistreamone/find-indicator-description/description/${indicatorParam}`
+          `adfistreamone/find-indicator-description/description/${
+            indicatorParam === "Population%2C_Female"
+              ? "population_female"
+              : indicatorParam
+          }`
         )
         .then((res: any) => {
           return res?.data;
@@ -822,6 +829,7 @@ function SingleIndicator() {
                         chartData={
                           chartData || transformDataOptimized(afrQuery?.data)
                         }
+                        type={indicatorInfo?.output_type}
                         isLoading={afrQuery?.isLoading}
                       />
                     )}

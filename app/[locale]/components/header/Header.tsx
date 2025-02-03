@@ -274,7 +274,7 @@ const Header = () => {
 
   const indicatorSelect = (indicator: any) => {
     // console.log("indicator ><", indicator);
-    setSearchQuery(" ");
+    setSearchQuery("");
 
     router.push(
       `/indicator/${encodeToUrl(

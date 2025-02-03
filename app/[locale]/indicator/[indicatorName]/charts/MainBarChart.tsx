@@ -153,7 +153,7 @@ const AfricanCountriesChart = ({ chartData }: any) => {
 
   const sorted = sortByCountry(data);
 
-  console.log("hoveredBar", hoveredBar);
+  //console.log("hoveredBar", hoveredBar);
 
   return (
     <div className="relative bg-white ">
