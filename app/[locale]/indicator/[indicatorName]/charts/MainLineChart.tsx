@@ -20,9 +20,14 @@ interface RegionData {
 interface MultiregionChartProps {
   chartData: RegionData[];
   isLoading?: boolean;
+  type?: string;
 }
 
-const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
+const MainLineChart = ({
+  chartData,
+  isLoading,
+  type,
+}: MultiregionChartProps) => {
   const [showLabels, setShowLabels] = useState(true);
   const [isAnimating, setIsAnimating] = useState(true);
   const [filteredData, setFilteredData] = useState<RegionData[]>(chartData);
@@ -133,6 +138,8 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
   if (range < 100) {
     //100
     step = 5; // Step in tens
+  } else if (range < 300) {
+    step = 20; // Step is less than 300
   } else if (range < 1000) {
     //1,000
     step = 50; // Step in hundreds
@@ -294,7 +301,7 @@ const MainLineChart = ({ chartData, isLoading }: MultiregionChartProps) => {
               </div>
 
               <div className="ml-8 mb-7 text-xs text-gray-600">
-                {t("value")}
+                {t("value")} {type && `: ${type}`}
               </div>
 
               {yGridLines && xGridLines ? (
