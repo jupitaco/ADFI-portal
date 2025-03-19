@@ -1,4 +1,3 @@
-import React from "react";
 import PortalHome from "./home/PortalHome";
 
 const Home = () => {

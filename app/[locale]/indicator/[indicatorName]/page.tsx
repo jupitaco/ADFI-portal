@@ -846,13 +846,13 @@ function SingleIndicator() {
                               <div className="flex items-center">
                                 <div className="flex items-center">
                                   <div className="flex items-center text-xs font-normal text-gray-700 ml-10">
-                                    <p>{mapYear}</p>
+                                    <p>{barYear}</p>
                                   </div>
                                 </div>
                                 <Slider.Root
                                   defaultValue={[2010]}
                                   min={2010}
-                                  max={2023}
+                                  max={2023} // get the max year of the data
                                   step={1}
                                   value={[barYear]}
                                   onValueChange={handleBarYearChange}
@@ -864,9 +864,9 @@ function SingleIndicator() {
                                   <Slider.Thumb className="block h-4 w-4 rounded-full border bg-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
                                 </Slider.Root>
 
-                                <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
+                                {/* <div className="flex items-center text-xs font-normal text-gray-700 mr-10">
                                   <p>2023</p>
-                                </div>
+                                </div> */}
                               </div>
                             </div>
                           </div>
@@ -893,7 +893,7 @@ function SingleIndicator() {
                               <Slider.Root
                                 defaultValue={[2010]}
                                 min={2010}
-                                max={2023}
+                                max={2023} // get the max year of the data
                                 step={1}
                                 value={[mapYear]}
                                 onValueChange={handleYearChange}
