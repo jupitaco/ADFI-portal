@@ -137,19 +137,6 @@ const CaseStudies = () => {
     }
   };
 
-  // const handleFilter = async () => {
-  //   try {
-  //     const response = await customPublicRequest.get(
-  //       `adfistreamone/reports/filter?publisher=${filters.publisher}&sector=${filters.sector}&type=${filters.type}`
-  //     );
-  //     console.log("response", response?.data);
-
-  //     setReports(response.data.reports);
-  //     setTotalReports(response.data.totalReports);
-  //   } catch (error) {
-  //     console.error("Error filtering reports:", error);
-  //   }
-  // };
   const handleFilterChange = async (filterType: string, value: string) => {
     setFilters((prevFilters) => ({ ...prevFilters, [filterType]: value }));
 
@@ -207,16 +194,6 @@ const CaseStudies = () => {
       }),
   });
   filterQuery?.data && console.log("case studies filter", filterQuery?.data);
-  // old search
-  //const searchEndpoint = `drupalconnection/reports/title/search?titleKeyword=${searchTerm}`;
-  // const searchQuery = useQuery({
-  //   queryKey: ["caseStudiesSearch", searchTerm.length >= 3],
-  //   queryFn: async () =>
-  //     await customPublicRequest.get(searchEndpoint).then((res: any) => {
-  //       return res.data;
-  //     }),
-  // });
-  //console.log("search query", searchQuery?.data);
 
   const clearFilters = () => {
     setFilters({

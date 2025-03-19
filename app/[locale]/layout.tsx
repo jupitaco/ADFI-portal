@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   icons: [{ rel: "icon", url: Favicon.src }],
 };
 
+/**
+ * Root layout component that wraps the entire application
+ * Handles internationalization, providers, and common layout elements
+ */
 export default async function RootLayout({
   children,
   params: { locale },
@@ -33,19 +37,21 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: { locale: string };
 }>) {
-  // Ensure that the incoming `locale` is valid
+  // Validate the locale parameter against supported locales
   if (!routing.locales.includes(locale as any)) {
     notFound();
   }
 
-  // Providing all messages to the client
-  // side is the easiest way to get started
+  // Fetch messages for internationalization
   const messages = await getMessages();
+
   return (
     <html lang={locale}>
+      {/* Wrap the application with necessary providers */}
       <ReactQueryProvider>
         <IndicatorContextProvider>
           <CountryContextProvider>
+            {/* Add essential meta tags for proper rendering */}
             <Head>
               <meta charSet="UTF-8" />
               <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -55,6 +61,7 @@ export default async function RootLayout({
               />
             </Head>
             <body>
+              {/* Provide internationalization context to child components */}
               <NextIntlClientProvider messages={messages}>
                 <Header />
                 {children}
