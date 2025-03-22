@@ -226,7 +226,7 @@ To deploy:
 
 ## Authors
 
-- **Ayo Niyi** - _Lead Developer_
+- **Ayo Niyi**
 - _Add additional team members here_
 
 © 2024/2025 Africa Digital Financial Inclusion Facility (ADFI). All rights reserved.
