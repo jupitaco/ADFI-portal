@@ -137,9 +137,9 @@ The ADFI Portal is built using modern web technologies:
 Create a `.env.local` file in the root directory with the following variables:
 
 ```
-API_URL=your_api_url_here
-MAILCHIMP_API_KEY=your_mailchimp_api_key
-MAILCHIMP_LIST_ID=your_mailchimp_list_id
+NEXT_PUBLIC_BASE_URL=drupal_api_url
+NEXT_PUBLIC_CUSTOM_BASE_URL=custom_api_url
+NEXT_PUBLIC_ENV=your_environment_(dev_or_production)
 ```
 
 ## Internationalization (i18n)
