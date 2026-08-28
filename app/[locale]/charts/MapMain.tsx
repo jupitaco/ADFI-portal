@@ -1,14 +1,14 @@
-"use client";
-import React, { useState } from "react";
-import MapOne from "../components/charts/MapOne";
-import style from "./Charts.module.scss";
-import Map22 from "../components/charts/Map22";
+'use client';
+import React, { useState } from 'react';
+import MapOne from '../components/charts/MapOne';
+import style from './Charts.module.scss';
+import Map22 from '../components/charts/Map22';
 
 const MapMain = (props: any) => {
   const [translation, setTranslation] = useState<[number, number]>([0.3, 0.55]); // Initial translate values
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(
-    null
+    null,
   );
 
   // Start drag
@@ -38,15 +38,15 @@ const MapMain = (props: any) => {
   return (
     <>
       <div
-        id="shareMapBox"
+        id='shareMapBox'
         className={style.mContainer}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp} // End drag if the mouse leaves the map area
         style={{
-          cursor: isDragging ? "grabbing" : "grab", // Change cursor based on drag state
-          userSelect: "none", // Prevent text selection during drag
+          cursor: isDragging ? 'grabbing' : 'grab', // Change cursor based on drag state
+          userSelect: 'none', // Prevent text selection during drag
         }}
       >
         <MapOne

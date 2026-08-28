@@ -1,24 +1,24 @@
-"use client";
-import React, { useEffect, useRef, useState } from "react";
+'use client';
+import React, { useEffect, useRef, useState } from 'react';
 //import style from "./Indicator.module.scss";
-import style from "../modals/Modal.module.scss";
-import { useParams, useSearchParams } from "next/navigation";
+import style from '../modals/Modal.module.scss';
+import { useParams, useSearchParams } from 'next/navigation';
 import {
   decodeFromUrl,
   repParenthesis,
   underscores,
-} from "@/app/[locale]/utils/format";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { customPublicRequest } from "@/app/[locale]/utils/requestMethods";
+} from '@/app/[locale]/utils/format';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { customPublicRequest } from '@/app/[locale]/utils/requestMethods';
 
-import Image from "next/image";
+import Image from 'next/image';
 
-import { useLocale, useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/routing";
-import { useArrayFromUrl } from "@/app/[locale]/utils/urlHelpers";
-import MultiContinentChart from "@/app/[locale]/indicator/[indicatorName]/modals/MtSmall";
+import { useLocale, useTranslations } from 'next-intl';
+import { Link, useRouter } from '@/i18n/routing';
+import { useArrayFromUrl } from '@/app/[locale]/utils/urlHelpers';
+import MultiContinentChart from '@/app/[locale]/indicator/[indicatorName]/modals/MtSmall';
 
-import LogoC from "../logo.png";
+import LogoC from '../logo.png';
 
 interface RegionData {
   region: string;
@@ -37,14 +37,14 @@ interface Props {
 }
 
 interface SearchResult {
-  type: "country" | "indicator";
+  type: 'country' | 'indicator';
   title: string;
 }
 
 function Embed() {
-  const t = useTranslations("SingleIndicator");
+  const t = useTranslations('SingleIndicator');
 
-  const selectedItems: any = useArrayFromUrl("locations");
+  const selectedItems: any = useArrayFromUrl('locations');
   //console.log("selectedItems <>", selectedItems);
 
   // const [tags, setTags] = useState<any>([]);
@@ -54,28 +54,28 @@ function Embed() {
   const [indicatorInfo, setIndicatorInfo] = useState<any>();
   const [chartData, setChartData] = useState<RegionData[]>([]);
 
-  const [currentLang, setCurrentLang] = useState<any>("english");
+  const [currentLang, setCurrentLang] = useState<any>('english');
   const param = useParams()?.indicatorName.toString();
 
   const searchParams = useSearchParams();
-  const query = searchParams?.get("locations");
+  const query = searchParams?.get('locations');
   //console.log("query ><", query);
 
   const indicatorfromUrl = decodeFromUrl(useParams()?.indicatorName.toString());
 
-  const [indicatorParam, setIndicatorParam] = useState("");
+  const [indicatorParam, setIndicatorParam] = useState('');
   const chartRef = useRef<any>(null);
 
   // console.log("tags ><", tags);
 
   const locale = useLocale();
   useEffect(() => {
-    if (locale === "en") {
-      setCurrentLang("english");
-    } else if (locale === "fr") {
-      setCurrentLang("french");
-    } else if (locale === "pt") {
-      setCurrentLang("portuguese");
+    if (locale === 'en') {
+      setCurrentLang('english');
+    } else if (locale === 'fr') {
+      setCurrentLang('french');
+    } else if (locale === 'pt') {
+      setCurrentLang('portuguese');
     }
   }, [locale]);
 
@@ -86,19 +86,19 @@ function Embed() {
       const convIndicatorName = underscores(indicatorfromUrl);
       const encode = encodeURIComponent(convIndicatorName);
       const rep = repParenthesis(encode);
-      setIndicatorParam(rep === "population" ? "Population" : rep);
+      setIndicatorParam(rep === 'population' ? 'Population' : rep);
     }
   }, [indicatorfromUrl]);
 
   //fetch data for africa
   const afrQuery = useQuery({
-    queryKey: ["afrQuery", indicatorParam],
+    queryKey: ['afrQuery', indicatorParam],
     queryFn: async () =>
       await customPublicRequest
         .get(
           `adfistreamone/indicator/africa/aggregate?indicatorName=${
-            indicatorParam || " "
-          }`
+            indicatorParam || ' '
+          }`,
         )
         .then((res: any) => {
           return res?.data;
@@ -106,19 +106,19 @@ function Embed() {
   });
 
   function transformDataOptimized(
-    data: { totalValue: number; year: string }[]
+    data: { totalValue: number; year: string }[],
   ): {
     region: string;
     color: string;
     data: { year: number; countryName: string; value: number }[];
   }[] {
     if (!Array.isArray(data)) {
-      console.error("Error: Input data is not an array.");
+      console.error('Error: Input data is not an array.');
       return [];
     }
 
     const filteredData = data.filter(
-      (item) => typeof item.year === "string" && !isNaN(Number(item.year))
+      (item) => typeof item.year === 'string' && !isNaN(Number(item.year)),
     );
 
     const groupedData: { [key: string]: number } = {};
@@ -134,8 +134,8 @@ function Embed() {
       data: { year: number; countryName: string; value: number }[];
     } = {
       region:
-        locale === "pt" ? "África" : locale === "fr" ? "Afrique" : "Africa",
-      color: "#367347",
+        locale === 'pt' ? 'África' : locale === 'fr' ? 'Afrique' : 'Africa',
+      color: '#367347',
       data: [],
     };
 
@@ -143,7 +143,7 @@ function Embed() {
       transformedData.data.push({
         year: Number(year),
         countryName:
-          locale === "pt" ? "África" : locale === "fr" ? "Afrique" : "Africa",
+          locale === 'pt' ? 'África' : locale === 'fr' ? 'Afrique' : 'Africa',
         value: groupedData[year],
       });
     }
@@ -151,7 +151,7 @@ function Embed() {
     return [transformedData];
   }
   const regionTr =
-    locale === "pt" ? "África" : locale === "fr" ? "Afrique" : "Africa";
+    locale === 'pt' ? 'África' : locale === 'fr' ? 'Afrique' : 'Africa';
 
   useEffect(() => {
     const africaData: any = transformDataOptimized(afrQuery?.data);
@@ -169,11 +169,11 @@ function Embed() {
   }
 
   const colors = [
-    "#367347", // green
-    "#DE7D1E", // orange
-    "#397DC1", // skyblue
-    "#b941f1", // purple
-    "#AE2A2A", //reddish brown
+    '#367347', // green
+    '#DE7D1E', // orange
+    '#397DC1', // skyblue
+    '#b941f1', // purple
+    '#AE2A2A', //reddish brown
   ]; // Add more colors as needed
 
   function transformStrValue(value: string | number | null): number | null {
@@ -185,12 +185,12 @@ function Embed() {
     }
 
     // If value is already a number, return it
-    if (typeof value === "number") return value;
+    if (typeof value === 'number') return value;
 
     // If value is a string
-    if (typeof value === "string") {
+    if (typeof value === 'string') {
       // Remove any non-numeric characters except decimal points and minus signs
-      const cleanedValue = value.replace(/[^0-9.-]/g, "");
+      const cleanedValue = value.replace(/[^0-9.-]/g, '');
 
       // Parse the cleaned string to a float
       const parsedValue = parseFloat(cleanedValue);
@@ -234,9 +234,9 @@ function Embed() {
 
       return {
         region:
-          locale === "pt"
+          locale === 'pt'
             ? countryData.portuguese
-            : locale === "fr"
+            : locale === 'fr'
             ? countryData.french
             : countryData.country,
         color: color,
@@ -250,7 +250,7 @@ function Embed() {
       region: string;
       color: string;
       data: { year: number; value: number }[];
-    }[]
+    }[],
   ) {
     return data.map((item) => {
       // Sort the `data` array by the `year` property
@@ -265,8 +265,8 @@ function Embed() {
   }
   const chartObj = {
     indicatorName: indicatorfromUrl
-      ? underscores(indicatorfromUrl === "atms" ? "ATMs" : indicatorfromUrl)
-      : "Population",
+      ? underscores(indicatorfromUrl === 'atms' ? 'ATMs' : indicatorfromUrl)
+      : 'Population',
     countryList: locations,
   };
 
@@ -276,14 +276,14 @@ function Embed() {
     mutationFn: async () =>
       customPublicRequest?.post(
         `adfistreamone/values/for-each-year/arranged/country-and-region`,
-        chartObj
+        chartObj,
       ),
     onError: (err: any) => {
-      console.log("err", err);
+      console.log('err', err);
     },
     onSuccess: (res: any) => {
       const lineData = trLineData(res?.data, colors);
-      console.log("ress>>", res?.data);
+      console.log('ress>>', res?.data);
 
       const sortedData: any = sortDataByYear(lineData);
       lineData[0]?.data && setChartData(sortedData);
@@ -300,11 +300,11 @@ function Embed() {
   }, [addLocation, locations.length]);
 
   const indicatorInfoQuery = useQuery({
-    queryKey: ["indicatorInfo", indicatorParam],
+    queryKey: ['indicatorInfo', indicatorParam],
     queryFn: async () =>
       await customPublicRequest
         .get(
-          `adfistreamone/find-indicator-description/description/${indicatorParam}`
+          `adfistreamone/find-indicator-description/description/${indicatorParam}`,
         )
         .then((res: any) => {
           return res?.data;
@@ -313,7 +313,7 @@ function Embed() {
   });
 
   useEffect(() => {
-    setIndicatorInfo(indicatorInfoQuery?.data || "");
+    setIndicatorInfo(indicatorInfoQuery?.data || '');
   }, [indicatorInfoQuery?.data]);
   //console.log("indi info <<", indicatorInfo); // ------
 
@@ -328,19 +328,19 @@ function Embed() {
           <div className={style.shareContent}>
             <div className={style.shareChart}>
               <div className={style.chLogo}>
-                <Image src={LogoC} alt="logo" />
+                <Image src={LogoC} alt='logo' />
               </div>
               <p
                 style={{
-                  textAlign: "center",
-                  fontSize: ".85rem",
-                  color: "#367347",
-                  fontWeight: "500",
+                  textAlign: 'center',
+                  fontSize: '.85rem',
+                  color: '#367347',
+                  fontWeight: '500',
                 }}
               >
-                {locale === "fr"
+                {locale === 'fr'
                   ? indicatorInfo?.french_indicator_name
-                  : locale === "pt"
+                  : locale === 'pt'
                   ? indicatorInfo?.portuguese_indicator_name
                   : indicatorfromUrl}
               </p>
