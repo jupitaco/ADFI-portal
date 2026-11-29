@@ -67,6 +67,7 @@ export default function page() {
   }
 
   useEffect(() => {
+    console.log("??", aboutQuery?.data?.data);
     setAboutDataByLocale(aboutQuery?.data?.data);
   }, [locale, aboutQuery?.data?.data]);
 
@@ -83,15 +84,15 @@ export default function page() {
           <div className={style.heroContent}>
             <div className={style.heroTxt}>
               <div className={style.heroTxtA}>
-                <h2>{aboutPageData?.field_about_hero_title || g("load")}</h2>
-                <p>{aboutPageData?.field_about_hero_body || g("load")}</p>
+                <h2>{aboutPageData?.field_hero_title || g("load")}</h2>
+                <p>{aboutPageData?.field_hero_body || g("load")}</p>
                 <Button className="bg-secColor mt-1">
                   <a
                     href="https://www.adfi.org/about-us/overview"
                     target="_blank"
                     rel="no referrer"
                   >
-                    {aboutPageData?.field_hero_buttion_text || "..."}
+                    {aboutPageData?.field_hero_button_text || "..."}
                   </a>
                 </Button>
               </div>
@@ -167,9 +168,9 @@ export default function page() {
                 <div
                   dangerouslySetInnerHTML={{
                     __html:
-                      aboutPageData?.field_about_text_second_content[0].value,
+                      aboutPageData?.field_about_text_first_content[1].value,
                   }}
-                  // className="list-disc pl-5 space-y-4 mt-8"
+                  //className="list-disc pl-5 space-y-4 mt-8"
                   className={styles.list}
                 ></div>{" "}
               </article>
@@ -178,7 +179,7 @@ export default function page() {
                 <div
                   dangerouslySetInnerHTML={{
                     __html:
-                      aboutPageData?.field_about_second_item_text_con.value,
+                      aboutPageData?.field_about_text_second_content[0].value,
                   }}
                 ></div>{" "}
                 <figure className={styles.logos}>
