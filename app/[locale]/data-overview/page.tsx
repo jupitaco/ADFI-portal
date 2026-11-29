@@ -33,7 +33,7 @@ export default function page() {
   const t = useTranslations("DataOverview");
   const locale = useLocale();
 
-  const endpoint = `jsonapi/node/data_overview_page_english`;
+  const endpoint = `jsonapi/node/data_overview_page`;
   const pageQuery = useQuery({
     queryKey: ["dataOverviewPage", locale],
     queryFn: async () =>
@@ -41,7 +41,6 @@ export default function page() {
         return res.data;
       }),
   });
-  console.log("pageQuery", pageQuery?.data?.data);
 
   function setPageDataByLocale(data: any) {
     // Find the correct data based on locale
@@ -52,9 +51,9 @@ export default function page() {
         case "pt":
           return item.attributes.title === "Data overview page portuguese";
         case "en":
-          return item.attributes.title === "Data overview page english";
+          return item.attributes.title === "Data Overview Page";
         default:
-          return item.attributes.title === "Data overview page english"; // Fallback to default About Page
+          return item.attributes.title === "Data Overview Page"; // Fallback to default About Page
       }
     });
 
@@ -136,7 +135,7 @@ export default function page() {
           <div
             className={styles.acc}
             dangerouslySetInnerHTML={{
-              __html: pageData?.field_gsma.value,
+              __html: pageData?.field_gsma_mobile_connectivity_i.value,
             }}
           ></div>
           <div className={`${style.mtRm} mb-2 `}>
@@ -145,34 +144,34 @@ export default function page() {
         </>
       ),
     },
-    {
-      id: 31,
-      question: t("source3"),
-      answer: (
-        <>
-          <div
-            className={styles.acc}
-            dangerouslySetInnerHTML={{
-              __html: pageData?.field_africanenda.value,
-            }}
-          ></div>
-        </>
-      ),
-    },
-    {
-      id: 32,
-      question: t("source4"),
-      answer: (
-        <>
-          <div
-            className={styles.acc}
-            dangerouslySetInnerHTML={{
-              __html: pageData?.field_fsd.value,
-            }}
-          ></div>
-        </>
-      ),
-    },
+    // {
+    //   id: 31,
+    //   question: t("source3"),
+    //   answer: (
+    //     <>
+    //       <div
+    //         className={styles.acc}
+    //         dangerouslySetInnerHTML={{
+    //           __html: pageData?.field_africanenda.value,
+    //         }}
+    //       ></div>
+    //     </>
+    //   ),
+    // },
+    // {
+    //   id: 32,
+    //   question: t("source4"),
+    //   answer: (
+    //     <>
+    //       <div
+    //         className={styles.acc}
+    //         dangerouslySetInnerHTML={{
+    //           __html: pageData?.field_fsd.value,
+    //         }}
+    //       ></div>
+    //     </>
+    //   ),
+    // },
     {
       id: 3,
       question: t("source5"),
@@ -292,23 +291,23 @@ export default function page() {
         </>
       ),
     },
-    {
-      id: 10,
-      question: t("source12"),
-      answer: (
-        <>
-          <figure className="faqFigure my-5">
-            <Image src={allImages.datafaq3} alt="" />
-          </figure>
-          <div
-            className={styles.acc}
-            dangerouslySetInnerHTML={{
-              __html: pageData?.field_world_bank_jobs_indicators.value,
-            }}
-          ></div>
-        </>
-      ),
-    },
+    // {
+    //   id: 10,
+    //   question: t("source12"),
+    //   answer: (
+    //     <>
+    //       <figure className="faqFigure my-5">
+    //         <Image src={allImages.datafaq3} alt="" />
+    //       </figure>
+    //       <div
+    //         className={styles.acc}
+    //         dangerouslySetInnerHTML={{
+    //           __html: pageData?.field_world_bank_jobs_indicators.value,
+    //         }}
+    //       ></div>
+    //     </>
+    //   ),
+    // },
     {
       id: 11,
       question: t("source13"),
@@ -354,7 +353,7 @@ export default function page() {
           <div
             className={styles.acc}
             dangerouslySetInnerHTML={{
-              __html: pageData?.field_global_fintech_enabling_r.value,
+              __html: pageData?.field_global_fintech_enabling_re.value,
             }}
           ></div>
         </>
